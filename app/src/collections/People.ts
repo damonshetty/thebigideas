@@ -1,0 +1,117 @@
+import type { CollectionConfig } from 'payload'
+import { isStaff, ownOrStaff, signedIn, staffOnly, adminOnly } from '../lib/access'
+const setUser = ({ req, data, operation }: any) => {
+  if (operation === 'create' && req.user && !isStaff(req.user)) data.user = req.user.id
+  return data
+}
+export const Votes: CollectionConfig = {
+  slug: 'votes',
+  admin: { group: 'People’s layer', defaultColumns: ['idea', 'user', 'createdAt'] },
+  access: { read: ownOrStaff(), create: signedIn, update: () => false, delete: ownOrStaff() },
+  indexes: [{ fields: ['user', 'idea'], unique: true }],
+  fields: [
+    { name: 'user', type: 'relationship', relationTo: 'users', required: true },
+    { name: 'idea', type: 'relationship', relationTo: 'ideas', required: true },
+  ],
+  hooks: { beforeValidate: [setUser] },
+}
+export const Comments: CollectionConfig = {
+  slug: 'comments',
+  admin: { group: 'People’s layer', useAsTitle: 'body' },
+  access: {
+    read: ({ req }) => (isStaff(req.user as any) ? true : { status: { equals: 'published' } }),
+    create: signedIn, update: staffOnly, delete: staffOnly,
+  },
+  fields: [
+    { name: 'user', type: 'relationship', relationTo: 'users', required: true },
+    { name: 'idea', type: 'relationship', relationTo: 'ideas', required: true },
+    { name: 'parent', type: 'relationship', relationTo: 'comments' },
+    { name: 'body', type: 'textarea', required: true, maxLength: 4000 },
+    { name: 'status', type: 'select', defaultValue: 'pending', options: ['pending', 'published', 'hidden'],
+      access: { create: ({ req }) => isStaff(req.user as any), update: ({ req }) => isStaff(req.user as any) } },
+  ],
+  hooks: { beforeValidate: [setUser] },
+}
+export const Submissions: CollectionConfig = {
+  slug: 'submissions',
+  admin: { group: 'People’s layer', useAsTitle: 'title', defaultColumns: ['title', 'moderationStatus', 'createdAt'] },
+  access: { read: ownOrStaff('submitter'), create: signedIn, update: staffOnly, delete: adminOnly },
+  fields: [
+    { name: 'submitter', type: 'relationship', relationTo: 'users', required: true },
+    { name: 'title', type: 'text', required: true, maxLength: 120 },
+    { name: 'description', type: 'textarea', required: true, maxLength: 5000 },
+    { name: 'category', type: 'relationship', relationTo: 'categories' },
+    { name: 'link', type: 'text' },
+    { name: 'declOriginator', type: 'checkbox', required: true, label: 'I am the originator or have the right to submit' },
+    { name: 'declNoConfidential', type: 'checkbox', required: true, label: 'Contains no confidential or third-party material' },
+    { name: 'declLicence', type: 'checkbox', required: true, label: 'I accept the Submission Licence' },
+    { name: 'ipWarningAcknowledged', type: 'checkbox', required: true },
+    { name: 'licenceVersion', type: 'text', required: true },
+    { name: 'licenceAcceptedAt', type: 'date', required: true },
+    { name: 'moderationStatus', type: 'select', defaultValue: 'pending', options: ['pending', 'changes_requested', 'published', 'rejected', 'withdrawn'],
+      access: { create: ({ req }) => isStaff(req.user as any), update: ({ req }) => isStaff(req.user as any) } },
+    { name: 'moderatorNotes', type: 'textarea', access: { read: ({ req }) => isStaff(req.user as any) } },
+  ],
+  hooks: {
+    beforeValidate: [({ req, data, operation }: any) => {
+      if (operation === 'create' && req.user && !isStaff(req.user)) data.submitter = req.user.id
+      if (operation === 'create' && !(data.declOriginator && data.declNoConfidential && data.declLicence && data.ipWarningAcknowledged))
+        throw new Error('All declarations and the IP warning must be accepted.')
+      return data
+    }],
+    afterChange: [async ({ doc, previousDoc, req, operation }) => {
+      if (operation === 'update' && previousDoc?.moderationStatus !== doc.moderationStatus) {
+        await req.payload.create({ collection: 'moderation-log', req, data: {
+          targetCollection: 'submissions', targetId: String(doc.id), action: doc.moderationStatus,
+          reason: doc.moderatorNotes || '', moderator: req.user?.id } as any })
+      }
+    }],
+  },
+}
+export const Reports: CollectionConfig = {
+  slug: 'reports',
+  admin: { group: 'Moderation' },
+  access: { read: staffOnly, create: () => true, update: staffOnly, delete: adminOnly },
+  fields: [
+    { name: 'targetCollection', type: 'select', required: true, options: ['ideas', 'comments', 'submissions'] },
+    { name: 'targetId', type: 'text', required: true },
+    { name: 'reason', type: 'select', required: true, options: ['illegal', 'ip', 'defamation', 'personal_data', 'spam', 'other'] },
+    { name: 'details', type: 'textarea' },
+    { name: 'status', type: 'select', defaultValue: 'open', options: ['open', 'actioned', 'dismissed'] },
+  ],
+}
+export const ModerationLog: CollectionConfig = {
+  slug: 'moderation-log',
+  admin: { group: 'Moderation', defaultColumns: ['targetCollection', 'targetId', 'action', 'createdAt'] },
+  access: { read: staffOnly, create: staffOnly, update: () => false, delete: () => false },
+  fields: [
+    { name: 'targetCollection', type: 'text', required: true },
+    { name: 'targetId', type: 'text', required: true },
+    { name: 'action', type: 'text', required: true },
+    { name: 'reason', type: 'textarea' },
+    { name: 'moderator', type: 'relationship', relationTo: 'users' },
+  ],
+}
+export const TakedownRequests: CollectionConfig = {
+  slug: 'takedown-requests',
+  admin: { group: 'Moderation' },
+  access: { read: staffOnly, create: () => true, update: staffOnly, delete: adminOnly },
+  fields: [
+    { name: 'kind', type: 'select', required: true, options: ['featured_person', 'rights_holder', 'legal'] },
+    { name: 'contactEmail', type: 'email', required: true },
+    { name: 'url', type: 'text', required: true },
+    { name: 'details', type: 'textarea', required: true },
+    { name: 'status', type: 'select', defaultValue: 'open', options: ['open', 'actioned', 'rejected'] },
+  ],
+}
+export const PageHits: CollectionConfig = {
+  slug: 'page-hits',
+  admin: { group: 'Stats', description: 'Cookieless daily counter. Bots (UA containing "bot") are never counted.' },
+  access: { read: staffOnly, create: () => false, update: () => false, delete: adminOnly },
+  indexes: [{ fields: ['day', 'path'], unique: true }],
+  fields: [
+    { name: 'day', type: 'text', required: true },
+    { name: 'path', type: 'text', required: true },
+    { name: 'count', type: 'number', defaultValue: 0 },
+  ],
+}

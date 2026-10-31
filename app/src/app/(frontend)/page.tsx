@@ -1,0 +1,34 @@
+import Link from 'next/link'
+import { liveCategories, publishedIdeas, voteCounts } from '@/lib/data'
+import { Empty, IdeaRow } from './components'
+export const dynamic = 'force-dynamic'
+export const metadata = { title: { absolute: 'The Big Ideas: the best ideas, ranked' } }
+export default async function Home() {
+  const cats = await liveCategories()
+  const scored = cats.filter((c: any) => c.kind === 'scored')
+  const newCat = cats.find((c: any) => c.kind === 'new-ideas')
+  const fresh = newCat ? await publishedIdeas({ type: { equals: 'user_submitted' } }) : []
+  const votes = await voteCounts(fresh.map((i: any) => i.id))
+  return (<>
+    <section className="hero">
+      <span className="tag">Preview</span>
+      <h1>The best ideas humanity has had, ranked on evidence.</h1>
+      <p className="lede">Every Big Ideas Score comes from a published, versioned method and sourced facts with checked-on dates. The People’s rank is kept separate, and always labelled opinion.</p>
+      <p><Link className="btn" href="/ranking">See the ranking</Link> <Link className="btn ghost" href="/method">How we score</Link></p>
+    </section>
+    <h2>Categories</h2>
+    {scored.length ? <div className="grid">{scored.map((c: any) => (
+      <Link key={c.id} className="card" href={`/category/${c.slug}`}><h3>{c.name}</h3>{c.description && <p>{c.description}</p>}</Link>))}</div>
+      : <Empty>No live categories yet. Add them in the admin panel.</Empty>}
+    <div className="two" style={{ marginTop: 32 }}>
+      <section className="card"><span className="tag">Big Ideas Score</span><h3 style={{ marginTop: 10 }}>Evidence first</h3>
+        <p>Scores use only confirmed facts from official or primary sources. Missing data is shown as missing, never guessed.</p></section>
+      <section className="card"><span className="tag opinion">Opinion</span><h3 style={{ marginTop: 10 }}>People’s rank</h3>
+        <p>Signed-in members vote. Votes never change the Big Ideas Score. <Link href="/peoples-rank">See the People’s rank</Link>.</p></section>
+    </div>
+    <h2>New Ideas</h2>
+    <p className="muted">Submitted by members, ranked by votes only. Not scored until there is verifiable impact.</p>
+    {fresh.length ? <ol className="rank">{fresh.map((i: any) => <IdeaRow key={i.id} idea={i} right={<span className="muted small">{votes.get(String(i.id)) ?? 0} votes</span>} />)}</ol>
+      : <Empty>No new ideas published yet. <Link href="/submit">Submit one</Link>.</Empty>}
+  </>)
+}

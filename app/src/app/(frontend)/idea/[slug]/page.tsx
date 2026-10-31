@@ -1,0 +1,62 @@
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { db } from '@/lib/payload'
+import { scoreFor, voteCounts } from '@/lib/data'
+import { DraftMethodBanner, Empty, ExampleBanner } from '../../components'
+import VoteButton from './VoteButton'
+export const dynamic = 'force-dynamic'
+async function get(slug: string) {
+  const p = await db()
+  return (await p.find({ collection: 'ideas', where: { slug: { equals: slug } }, limit: 1, depth: 1, overrideAccess: false })).docs[0] as any
+}
+export async function generateMetadata({ params }: any) {
+  const i = await get((await params).slug); return { title: i ? i.title.slice(0, 40) : 'Idea' }
+}
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+export default async function Idea({ params }: any) {
+  const i = await get((await params).slug); if (!i) notFound()
+  const p = await db()
+  const isNew = i.type === 'user_submitted'
+  const facts = (await p.find({ collection: 'facts', where: { idea: { equals: i.id } }, limit: 200, overrideAccess: false })).docs as any[]
+  const comments = (await p.find({ collection: 'comments', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any[]
+  const s = isNew ? null : await scoreFor(i.id)
+  const votes = (await voteCounts([i.id])).get(String(i.id)) ?? 0
+  return (<article>
+    <p className="small"><Link href="/">Home</Link>{i.categories?.[0] && <> / <Link href={`/category/${i.categories[0].slug}`}>{i.categories[0].name}</Link></>}</p>
+    {i.isExample && <ExampleBanner />}
+    <h1>{i.title}</h1>
+    {i.summary && <p className="lede">{i.summary}</p>}
+    <p className="small muted">{[i.type?.replace('_', ' '), i.originDate, i.originPlace].filter(Boolean).join(' · ')}</p>
+    <div className="two">
+      <section className="card" aria-labelledby="bis">
+        <span className="tag">Big Ideas Score</span>
+        <h2 id="bis" style={{ marginTop: 10, fontSize: 22 }}>Evidence-based score</h2>
+        {isNew ? <p className="muted">New Ideas are not scored. They are ranked by People’s votes only until they have verifiable impact facts.</p>
+        : s ? <>
+          {s.method.status === 'draft' && <DraftMethodBanner version={s.method.version} />}
+          {s.doc.isExample && <p><span className="tag example">Example numbers, not real</span></p>}
+          <p className="score">{s.calc.total ?? '—'}<span className="muted" style={{ fontSize: 18 }}> / 100</span></p>
+          <p className="small muted">Range {s.calc.low}–{s.calc.high} (wider when data is missing). Method <Link href="/method">v{s.method.version}</Link>.</p>
+          <table><thead><tr><th>Criterion</th><th>Weight</th><th>Sub-score</th></tr></thead><tbody>
+            {s.method.criteria.map((c: any) => { const v = s.doc.subScores?.find((x: any) => x.key === c.key)?.value
+              return <tr key={c.key}><td>{c.label}</td><td>{c.weight}%</td><td>{v ?? <span className="muted">Missing</span>}</td></tr> })}
+          </tbody></table></>
+        : <p className="muted">Not yet scored.</p>}
+      </section>
+      <section className="card" aria-labelledby="pr">
+        <span className="tag opinion">Opinion</span>
+        <h2 id="pr" style={{ marginTop: 10, fontSize: 22 }}>People’s rank</h2>
+        <p><strong>{votes}</strong> {votes === 1 ? 'vote' : 'votes'} from signed-in members. Votes never change the Big Ideas Score.</p>
+        <VoteButton ideaId={i.id} />
+      </section>
+    </div>
+    <h2>Sourced facts</h2>
+    {facts.length ? <table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
+      {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ?? '—'}</td>
+        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
+    </tbody></table> : <Empty>No confirmed facts yet. Only facts confirmed from official or primary sources appear here.</Empty>}
+    <h2>Comments <span className="tag opinion">Opinion</span></h2>
+    {comments.length ? <ul>{comments.map((c) => <li key={c.id}>{c.body}</li>)}</ul> : <Empty>No comments yet. Comments open with member sign-in (phase 4).</Empty>}
+    <p className="small"><Link href={`/legal/copyright-takedown`}>Report this page</Link></p>
+  </article>)
+}
