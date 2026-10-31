@@ -1,17 +1,17 @@
-> **DRAFT: adapted from the Ali Archive drafts for thebigideas.org. Not legal advice. Not approved. Sections specific to the old site still need rewriting before launch.**
+> **DRAFT, not legal advice, not approved. Operator name, address and contact details are placeholders until Damon supplies them. Review before launch.**
 
 # Privacy Policy
 
 > **Draft, not legal advice, review before launch.** Last updated: [DATE]
 
 ## Who we are
-thebigideas.org is run by [OPERATOR NAME] ("we", "us"), of [CONTACT ADDRESS], contact legal@thebigideas.org. Under UK GDPR and the Data Protection Act 2018, we are the "controller" of your personal data.
+thebigideas.org is run by **[OPERATOR NAME: placeholder, Damon to supply]** ("we", "us"), of **[CONTACT ADDRESS: placeholder]**, contact legal@thebigideas.org. Under UK GDPR and the Data Protection Act 2018, we are the "controller" of your personal data.
 ICO registration: [ICO REGISTRATION NUMBER, PENDING]
 
 ## What we collect
 - **Account data:** username, email address, password (stored as a hash only), and optional name, avatar, bio, location and website.
 - **Content:** posts, private messages, likes, reactions, bookmarks, uploads, flags and poll votes.
-- **Technical data:** IP addresses (at sign-up, at login and for each post), browser or user agent, login and session times, and the pages you read. Discourse records these for security, anti-spam and features like "read" tracking.
+- **Technical data:** IP addresses (at sign-up, at login and for each post), browser or user agent, login and session times, and the pages you read. We record these for security and anti-spam. Page counts are cookieless and aggregated.
 - **Emails:** records of the emails we send you (for example confirmations and notifications).
 - **Cookies:** see the Cookie Notice.
 - **Moderation records:** reports, warnings, suspensions and our correspondence with you.

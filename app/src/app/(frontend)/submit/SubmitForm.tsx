@@ -9,7 +9,7 @@ export default function SubmitForm({ categories }: { categories: { id: number; n
     const body = Object.fromEntries(f.entries())
     const r = await fetch('/actions/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
     setBusy(false)
-    setMsg(r.ok ? 'Thank you. Your idea is waiting for a moderator.' : r.status === 401 ? 'Please sign in to submit (member sign-in arrives in phase 4).' : (await r.text()) || 'Something went wrong.')
+    setMsg(r.ok ? 'Thank you. Your idea is waiting for a moderator.' : r.status === 401 ? 'Please sign in to submit.' : (await r.text()) || 'Something went wrong.')
   }
   return (<form className="stack" onSubmit={onSubmit}>
     <div className="banner warn" role="alert" id="ipwarn">

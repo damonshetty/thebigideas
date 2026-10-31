@@ -1,15 +1,17 @@
-import { publishedIdeas, voteCounts } from '@/lib/data'
+import { peoples, publishedIdeas, sortPeoples } from '@/lib/data'
+import { siteConfig } from '@/lib/siteConfig'
 import { Empty, IdeaRow } from '../components'
+import PeoplesBadge from '../PeoplesBadge'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'People’s rank (opinion)' }
 export default async function PR() {
   const ideas = (await publishedIdeas({ type: { not_equals: 'user_submitted' } })) as any[]
-  const v = await voteCounts(ideas.map((i) => i.id))
-  ideas.sort((a, b) => (v.get(String(b.id)) ?? 0) - (v.get(String(a.id)) ?? 0))
+  const pm = await peoples(ideas.map((i) => i.id)); sortPeoples(ideas, pm)
   return (<>
     <span className="tag opinion">Opinion</span>
     <h1>People’s rank</h1>
     <p className="lede">How signed-in members vote. This is opinion, kept fully separate from the Big Ideas Score.</p>
-    {ideas.length ? <ol className="rank">{ideas.map((i) => <IdeaRow key={i.id} idea={i} right={<span className="muted small">{v.get(String(i.id)) ?? 0} votes</span>} />)}</ol> : <Empty>No ideas yet.</Empty>}
+    <p className="small muted">Votes fade with age (a vote counts half after {siteConfig.voteHalfLifeDays} days). An idea’s People’s rank shows once it has {siteConfig.minBallots} ballots. Votes only count from accounts at least {siteConfig.minAccountAgeHours} hours old.</p>
+    {ideas.length ? <ol className="rank">{ideas.map((i) => <IdeaRow key={i.id} idea={i} right={<PeoplesBadge p={pm.get(String(i.id))} />} />)}</ol> : <Empty>No ideas yet.</Empty>}
   </>)
 }

@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/payload'
+import { guard } from '@/lib/guard'
 const LICENCE_VERSION = 'draft-0.1'
 export async function POST(req: NextRequest) {
-  const p = await db()
-  const { user } = await p.auth({ headers: req.headers })
-  if (!user) return new NextResponse('Sign in required', { status: 401 })
+  const { p, user, res } = await guard(req, 'submit'); if (res) return res
   const b = await req.json()
   const on = (k: string) => b[k] === 'on' || b[k] === true
   if (!(on('declOriginator') && on('declNoConfidential') && on('declLicence') && on('ipWarningAcknowledged')))

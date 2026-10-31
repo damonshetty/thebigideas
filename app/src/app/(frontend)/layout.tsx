@@ -4,6 +4,9 @@ import Link from 'next/link'
 import './styles.css'
 import HitPing from './HitPing'
 import { SITE } from '@/lib/payload'
+import { currentUser } from '@/lib/data'
+import { isStaff } from '@/lib/access'
+import SignOut from './SignOut'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -14,7 +17,8 @@ export const metadata: Metadata = {
 
 const legal = [['terms-of-service','Terms'],['submission-licence','Submission Licence'],['privacy-policy','Privacy'],['cookie-notice','Cookies'],['community-guidelines','Community guidelines'],['copyright-takedown','Copyright & takedown'],['online-safety-risk-assessment','Online safety'],['disclaimer','Disclaimer']]
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const me = await currentUser()
   return (
     <html lang="en-GB">
       <body>
@@ -27,6 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <li><Link href="/peoples-rank">People’s rank</Link></li>
             <li><Link href="/new-ideas">New Ideas</Link></li>
             <li><Link href="/method">Method</Link></li>
+            {me && isStaff(me) && <li><Link href="/moderation">Moderation</Link></li>}
+            {me ? <li className="acct"><span className="muted">{me.displayName || me.email}</span><SignOut /></li> : <li><Link href="/login">Sign in</Link></li>}
             <li><Link href="/submit" className="btn">Submit an idea</Link></li>
           </ul></nav>
         </div></header>

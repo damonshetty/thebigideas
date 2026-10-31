@@ -4,6 +4,13 @@ const setUser = ({ req, data, operation }: any) => {
   if (operation === 'create' && req.user && !isStaff(req.user)) data.user = req.user.id
   return data
 }
+export const logStatus = (collection: string, field: string) => async ({ doc, previousDoc, req, operation }: any) => {
+  if (operation === 'update' && previousDoc?.[field] !== doc[field]) {
+    await req.payload.create({ collection: 'moderation-log', req, overrideAccess: true, data: {
+      targetCollection: collection, targetId: String(doc.id), action: `${field}: ${previousDoc?.[field] ?? '-'} -> ${doc[field]}`,
+      reason: doc.moderatorNotes || doc.resolution || '', moderator: req.user?.id } as any })
+  }
+}
 export const Votes: CollectionConfig = {
   slug: 'votes',
   admin: { group: 'People’s layer', defaultColumns: ['idea', 'user', 'createdAt'] },
@@ -26,11 +33,13 @@ export const Comments: CollectionConfig = {
     { name: 'user', type: 'relationship', relationTo: 'users', required: true },
     { name: 'idea', type: 'relationship', relationTo: 'ideas', required: true },
     { name: 'parent', type: 'relationship', relationTo: 'comments' },
+    { name: 'authorName', type: 'text', admin: { description: 'Display name snapshot shown publicly.' } },
     { name: 'body', type: 'textarea', required: true, maxLength: 4000 },
-    { name: 'status', type: 'select', defaultValue: 'pending', options: ['pending', 'published', 'hidden'],
+    { name: 'moderationMode', type: 'select', options: ['pre', 'post'], admin: { readOnly: true, description: 'pre = held until approved; post = published at once, reviewable.' } },
+    { name: 'status', type: 'select', defaultValue: 'pending', options: ['pending', 'published', 'hidden', 'rejected'],
       access: { create: ({ req }) => isStaff(req.user as any), update: ({ req }) => isStaff(req.user as any) } },
   ],
-  hooks: { beforeValidate: [setUser] },
+  hooks: { beforeValidate: [setUser], afterChange: [logStatus('comments', 'status')] },
 }
 export const Submissions: CollectionConfig = {
   slug: 'submissions',
@@ -59,13 +68,7 @@ export const Submissions: CollectionConfig = {
         throw new Error('All declarations and the IP warning must be accepted.')
       return data
     }],
-    afterChange: [async ({ doc, previousDoc, req, operation }) => {
-      if (operation === 'update' && previousDoc?.moderationStatus !== doc.moderationStatus) {
-        await req.payload.create({ collection: 'moderation-log', req, data: {
-          targetCollection: 'submissions', targetId: String(doc.id), action: doc.moderationStatus,
-          reason: doc.moderatorNotes || '', moderator: req.user?.id } as any })
-      }
-    }],
+    afterChange: [logStatus('submissions', 'moderationStatus')],
   },
 }
 export const Reports: CollectionConfig = {
@@ -76,9 +79,12 @@ export const Reports: CollectionConfig = {
     { name: 'targetCollection', type: 'select', required: true, options: ['ideas', 'comments', 'submissions'] },
     { name: 'targetId', type: 'text', required: true },
     { name: 'reason', type: 'select', required: true, options: ['illegal', 'ip', 'defamation', 'personal_data', 'spam', 'other'] },
-    { name: 'details', type: 'textarea' },
+    { name: 'details', type: 'textarea', maxLength: 2000 },
+    { name: 'reporter', type: 'relationship', relationTo: 'users' },
     { name: 'status', type: 'select', defaultValue: 'open', options: ['open', 'actioned', 'dismissed'] },
+    { name: 'resolution', type: 'textarea' },
   ],
+  hooks: { afterChange: [logStatus('reports', 'status')] },
 }
 export const ModerationLog: CollectionConfig = {
   slug: 'moderation-log',

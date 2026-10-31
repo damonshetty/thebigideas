@@ -264,9 +264,12 @@ export interface User {
   displayName?: string | null;
   roles?: ('admin' | 'moderator' | 'member')[] | null;
   /**
-   * Minimum age is an open decision for Damon.
+   * Minimum age the member confirmed at sign-up (site minimum is PENDING Damon, default 18).
    */
-  ageConfirmed?: ('13+' | '18+') | null;
+  ageConfirmedMin?: number | null;
+  ageConfirmedAt?: string | null;
+  termsVersion?: string | null;
+  status?: ('active' | 'suspended') | null;
   deletionRequestedAt?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -276,6 +279,8 @@ export interface User {
   salt?: string | null;
   hash?: string | null;
   resetPasswordRequestedAt?: string | null;
+  _verified?: boolean | null;
+  _verificationToken?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -373,8 +378,16 @@ export interface Comment {
   user: number | User;
   idea: number | Idea;
   parent?: (number | null) | Comment;
+  /**
+   * Display name snapshot shown publicly.
+   */
+  authorName?: string | null;
   body: string;
-  status?: ('pending' | 'published' | 'hidden') | null;
+  /**
+   * pre = held until approved; post = published at once, reviewable.
+   */
+  moderationMode?: ('pre' | 'post') | null;
+  status?: ('pending' | 'published' | 'hidden' | 'rejected') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -388,7 +401,9 @@ export interface Report {
   targetId: string;
   reason: 'illegal' | 'ip' | 'defamation' | 'personal_data' | 'spam' | 'other';
   details?: string | null;
+  reporter?: (number | null) | User;
   status?: ('open' | 'actioned' | 'dismissed') | null;
+  resolution?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -748,7 +763,9 @@ export interface CommentsSelect<T extends boolean = true> {
   user?: T;
   idea?: T;
   parent?: T;
+  authorName?: T;
   body?: T;
+  moderationMode?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -762,7 +779,9 @@ export interface ReportsSelect<T extends boolean = true> {
   targetId?: T;
   reason?: T;
   details?: T;
+  reporter?: T;
   status?: T;
+  resolution?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -810,7 +829,10 @@ export interface PageHitsSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   displayName?: T;
   roles?: T;
-  ageConfirmed?: T;
+  ageConfirmedMin?: T;
+  ageConfirmedAt?: T;
+  termsVersion?: T;
+  status?: T;
   deletionRequestedAt?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -820,6 +842,8 @@ export interface UsersSelect<T extends boolean = true> {
   salt?: T;
   hash?: T;
   resetPasswordRequestedAt?: T;
+  _verified?: T;
+  _verificationToken?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:

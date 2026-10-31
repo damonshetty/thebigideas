@@ -1,11 +1,11 @@
-> **DRAFT: adapted from the Ali Archive drafts for thebigideas.org. Not legal advice. Not approved. Sections specific to the old site still need rewriting before launch.**
+> **DRAFT, not legal advice, not approved. Operator name, address and contact details are placeholders until Damon supplies them. Review before launch.**
 
 # Copyright & Takedown Policy
 
 > **Draft, not legal advice, review before launch.** Last updated: [DATE]
 
 ## Our rules
-- **Do not upload** fight footage, TV broadcasts, press or agency photographs, book or magazine scans, or other copyrighted material unless you own it or have a licence.
+- **Do not upload** TV broadcasts, press or agency photographs, book, paper or magazine scans, confidential documents, or other copyrighted material unless you own it or have a licence.
 - **Embedding or linking official sources is fine**, for example official YouTube channels, broadcaster sites, museums and archives.
 - Short quotations for criticism, review or reporting, with proper credit, may count as fair dealing (CDPA 1988 s.30), but this is judged case by case.
 - Your own photos (for example of memorabilia you own) are fine to post.

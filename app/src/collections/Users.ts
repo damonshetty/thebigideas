@@ -1,12 +1,26 @@
 import type { CollectionConfig } from 'payload'
 import { adminField, isStaff } from '../lib/access'
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3210'
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: { useAsTitle: 'email', group: 'People' },
-  auth: true,
+  auth: {
+    verify: {
+      generateEmailSubject: () => 'Confirm your email for The Big Ideas',
+      generateEmailHTML: ({ token }: any) => `<p>Confirm your email to finish signing up:</p><p><a href="${SITE}/verify?token=${token}">${SITE}/verify?token=${token}</a></p>`,
+    },
+    forgotPassword: {
+      generateEmailSubject: () => 'Reset your password for The Big Ideas',
+      generateEmailHTML: (args: any) => `<p>Use this link to choose a new password (valid for 1 hour):</p><p><a href="${SITE}/reset-password?token=${args?.token}">${SITE}/reset-password?token=${args?.token}</a></p><p>If you did not ask for this, ignore this email.</p>`,
+    },
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
+    tokenExpiration: 60 * 60 * 24 * 14,
+    cookies: { sameSite: 'Lax', secure: process.env.NODE_ENV === 'production' && !SITE.startsWith('http://localhost') },
+  },
   access: {
     read: ({ req }) => (isStaff(req.user as any) ? true : req.user ? { id: { equals: req.user.id } } : false),
-    create: () => true,
+    create: ({ req }) => isStaff(req.user as any), // public sign-up goes through /actions/signup (age tick, limits)
     update: ({ req }) => (isStaff(req.user as any) ? true : req.user ? { id: { equals: req.user.id } } : false),
     delete: ({ req }) => isStaff(req.user as any),
   },
@@ -14,7 +28,10 @@ export const Users: CollectionConfig = {
     { name: 'displayName', type: 'text' },
     { name: 'roles', type: 'select', hasMany: true, defaultValue: ['member'], saveToJWT: true,
       options: ['admin', 'moderator', 'member'], access: { create: adminField, update: adminField } },
-    { name: 'ageConfirmed', type: 'select', options: ['13+', '18+'], admin: { description: 'Minimum age is an open decision for Damon.' } },
+    { name: 'ageConfirmedMin', type: 'number', admin: { description: 'Minimum age the member confirmed at sign-up (site minimum is PENDING Damon, default 18).' } },
+    { name: 'ageConfirmedAt', type: 'date' },
+    { name: 'termsVersion', type: 'text' },
+    { name: 'status', type: 'select', defaultValue: 'active', options: ['active', 'suspended'], access: { update: adminField, create: adminField } },
     { name: 'deletionRequestedAt', type: 'date' },
   ],
 }

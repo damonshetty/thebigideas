@@ -9,7 +9,7 @@ const email = 'admin@thebigideas.local'
 if (!(await exists('users', { email: { equals: email } }))) {
   const password = crypto.randomBytes(18).toString('base64url')
   fs.writeFileSync('.local-admin-credentials', `email=${email}\npassword=${password}\n`, { mode: 0o600 })
-  await p.create({ collection: 'users', data: { email, password, roles: ['admin'], displayName: 'Local admin' } as any })
+  await p.create({ collection: 'users', data: { email, password, roles: ['admin'], displayName: 'Local admin', _verified: true } as any })
 }
 const mv = (await exists('method-versions', { version: { equals: '0.1' } })) ?? await p.create({ collection: 'method-versions', data: {
   version: '0.1', scope: 'global', status: 'draft', harmsHandling: 'undecided',

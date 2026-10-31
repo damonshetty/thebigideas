@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { liveCategories, publishedIdeas, voteCounts } from '@/lib/data'
+import { liveCategories, peoples, publishedIdeas, sortPeoples } from '@/lib/data'
+import PeoplesBadge from './PeoplesBadge'
 import { Empty, IdeaRow } from './components'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: { absolute: 'The Big Ideas: the best ideas, ranked' } }
@@ -8,7 +9,7 @@ export default async function Home() {
   const scored = cats.filter((c: any) => c.kind === 'scored')
   const newCat = cats.find((c: any) => c.kind === 'new-ideas')
   const fresh = newCat ? await publishedIdeas({ type: { equals: 'user_submitted' } }) : []
-  const votes = await voteCounts(fresh.map((i: any) => i.id))
+  const pm = await peoples(fresh.map((i: any) => i.id)); sortPeoples(fresh, pm)
   return (<>
     <section className="hero">
       <span className="tag">Preview</span>
@@ -28,7 +29,7 @@ export default async function Home() {
     </div>
     <h2>New Ideas</h2>
     <p className="muted">Submitted by members, ranked by votes only. Not scored until there is verifiable impact.</p>
-    {fresh.length ? <ol className="rank">{fresh.map((i: any) => <IdeaRow key={i.id} idea={i} right={<span className="muted small">{votes.get(String(i.id)) ?? 0} votes</span>} />)}</ol>
+    {fresh.length ? <ol className="rank">{fresh.map((i: any) => <IdeaRow key={i.id} idea={i} right={<PeoplesBadge p={pm.get(String(i.id))} />} />)}</ol>
       : <Empty>No new ideas published yet. <Link href="/submit">Submit one</Link>.</Empty>}
   </>)
 }

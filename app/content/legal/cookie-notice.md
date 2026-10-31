@@ -1,4 +1,4 @@
-> **DRAFT: adapted from the Ali Archive drafts for thebigideas.org. Not legal advice. Not approved. Sections specific to the old site still need rewriting before launch.**
+> **DRAFT, not legal advice, not approved. Operator name, address and contact details are placeholders until Damon supplies them. Review before launch.**
 
 # Cookie Notice
 
@@ -8,8 +8,7 @@ thebigideas.org only uses cookies and similar storage that are **strictly necess
 
 | Name | Purpose | Duration |
 |---|---|---|
-| \_t | Keeps you logged in | Up to [60 days] (Discourse setting) |
-| \_forum_session | Session and security token (CSRF) | Browser session |
+| payload-token | Keeps you signed in (strictly necessary) | Until you sign out or it expires |
 | \_\_profilin / dosp | Diagnostic cookies, only for staff | Session |
 | Local storage | Remembers interface choices (for example draft posts, dark mode, dismissed notices) | Until cleared |
 

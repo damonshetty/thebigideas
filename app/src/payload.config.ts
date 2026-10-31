@@ -4,6 +4,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { devMailAdapter } from './lib/devMail'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Categories } from './collections/Categories'
@@ -17,7 +18,8 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' · thebigideas admin', robots: 'noindex, nofollow' } as any,
+    meta: { titleSuffix: ' · The Big Ideas admin', robots: 'noindex, nofollow' } as any,
+    components: { graphics: { Logo: '/components/AdminLogo#Logo', Icon: '/components/AdminLogo#Icon' }, beforeDashboard: ['/components/AdminLogo#Welcome'] },
   },
   collections: [Categories, Ideas, Facts, Leads, MethodVersions, Scores, Submissions, Votes, Comments, Reports, ModerationLog, TakedownRequests, PageHits, Users, Media],
   editor: lexicalEditor(),
@@ -25,5 +27,6 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL || '' }, push: true }),
   sharp,
+  email: devMailAdapter as any,
   plugins: [],
 })

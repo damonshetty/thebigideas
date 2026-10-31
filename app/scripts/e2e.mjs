@@ -1,0 +1,80 @@
+// End-to-end check against the local server. UA contains "bot" so nothing is counted in stats.
+// Creates EXAMPLE-labelled test content (for screenshots). Run `node scripts/e2e.mjs --cleanup` to remove it.
+import fs from 'node:fs'
+import pg from 'pg'
+import assert from 'node:assert/strict'
+const BASE = 'http://localhost:3210', UA = 'thebigideas-e2e-bot/1.0'
+const db = new pg.Client({ connectionString: fs.readFileSync('.env', 'utf8').match(/DATABASE_URL=(.*)/)[1] }); await db.connect()
+const EMAIL = 'example-member@example.test'
+async function cleanup() {
+  const u = await db.query('select id from users where email=$1', [EMAIL])
+  if (u.rows[0]) {
+    const id = u.rows[0].id
+    const subs = (await db.query('select id from submissions where submitter_id=$1', [id])).rows.map((r) => r.id)
+    await db.query("delete from ideas_rels where parent_id in (select id from ideas where submission_id = any($1))", [subs])
+    await db.query('delete from ideas where submission_id = any($1)', [subs])
+    await db.query('delete from votes where user_id=$1', [id]); await db.query('delete from comments where user_id=$1', [id])
+    await db.query('delete from submissions where submitter_id=$1', [id]); await db.query('delete from reports where details like $1', ['EXAMPLE%'])
+    await db.query("delete from users_sessions where _parent_id=$1", [id]).catch(() => {})
+    await db.query('delete from users where id=$1', [id])
+  }
+  await db.query('delete from moderation_log'); await db.query('delete from page_hits')
+}
+if (process.argv.includes('--cleanup')) { await cleanup(); console.log('cleaned'); process.exit(0) }
+await cleanup()
+fs.rmSync('.mail', { recursive: true, force: true })
+const jar = {}
+const req = async (path, { method = 'POST', body, form, cookie = jar } = {}) => {
+  const headers = { 'user-agent': UA, cookie: Object.entries(cookie).map(([k, v]) => `${k}=${v}`).join('; ') }
+  if (body) headers['content-type'] = 'application/json'
+  const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : form, redirect: 'manual' })
+  for (const c of r.headers.getSetCookie?.() ?? []) { const [kv] = c.split(';'); const [k, ...v] = kv.split('='); cookie[k] = v.join('=') }
+  return r
+}
+const mail = () => fs.readdirSync('.mail').sort().map((f) => JSON.parse(fs.readFileSync(`.mail/${f}`, 'utf8')))
+const PW = 'Example-pass-' + Math.random().toString(36).slice(2)
+let r = await req('/actions/signup', { body: { displayName: 'EXAMPLE member', email: EMAIL, password: PW, termsAccepted: 'on' } })
+assert.equal(r.status, 400, 'signup without age tick must fail')
+r = await req('/actions/signup', { body: { displayName: 'EXAMPLE member', email: EMAIL, password: PW, ageConfirmed: 'on', termsAccepted: 'on' } })
+assert.equal(r.status, 200)
+const vmail = mail().find((m) => /Confirm/.test(m.subject)); assert.ok(vmail, 'verification email in dev stub')
+r = await req('/api/users/login', { body: { email: EMAIL, password: PW } }); assert.notEqual(r.status, 200, 'unverified cannot log in')
+const vtoken = vmail.html.match(/token=([a-f0-9]+)/)[1]
+r = await req(`/verify?token=${vtoken}`, { method: 'GET' }); assert.match(await r.text(), /email is confirmed/)
+r = await req('/api/users/login', { body: { email: EMAIL, password: PW } }); assert.equal(r.status, 200, 'login after verify')
+const idea = (await db.query("select id from ideas where slug='example-scored-idea'")).rows[0].id
+const newIdea = (await db.query("select id from ideas where slug='example-new-idea'")).rows[0].id
+r = await req('/actions/vote', { body: { ideaId: newIdea } }); assert.equal(r.status, 403, 'new account cannot vote yet')
+await db.query("update users set created_at = now() - interval '3 days' where email=$1", [EMAIL])
+r = await req('/actions/vote', { body: { ideaId: newIdea } }); assert.equal(r.status, 200, 'vote after min account age')
+r = await req('/actions/vote', { body: { ideaId: newIdea } }); assert.equal(r.status, 409)
+r = await req('/actions/comment', { body: { ideaId: idea, body: 'EXAMPLE comment from a test member (not real).' } })
+assert.equal((await r.json()).status, 'pending', 'first comment pre-moderated')
+r = await req('/actions/report', { body: { targetCollection: 'ideas', targetId: String(idea), reason: 'other', details: 'EXAMPLE report from the end-to-end test.' } }); assert.equal(r.status, 200)
+r = await req('/actions/report', { body: { targetCollection: 'nope', targetId: '1', reason: 'other' } }); assert.equal(r.status, 400)
+r = await req('/actions/submit', { body: { title: 'EXAMPLE submitted idea (test)', description: 'EXAMPLE description from the end-to-end test. Not a real idea.', declOriginator: 'on', declNoConfidential: 'on', declLicence: 'on', ipWarningAcknowledged: 'on' } }); assert.equal(r.status, 200)
+r = await req('/moderation', { method: 'GET' }); assert.equal(r.status, 404, 'members cannot see the queue')
+// logout + password reset via dev mail stub
+r = await req('/api/users/logout'); assert.equal(r.status, 200)
+r = await req('/actions/forgot-password', { body: { email: EMAIL } }); assert.equal(r.status, 200)
+const rmail = mail().find((m) => /Reset/.test(m.subject)); assert.ok(rmail)
+const PW2 = PW + 'x'
+r = await req('/api/users/reset-password', { body: { token: rmail.html.match(/token=([a-f0-9]+)/)[1], password: PW2 } }); assert.equal(r.status, 200)
+r = await req('/api/users/login', { body: { email: EMAIL, password: PW2 }, cookie: {} }); assert.equal(r.status, 200, 'login with new password')
+// signup rate limit: 5/hour/IP
+const ipjar = {}; let codes = []
+for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', 'x-forwarded-for': '10.1.2.3' }, body: '{}' })).status)
+assert.equal(codes.at(-1), 429, 'signup rate limit')
+// admin moderation
+const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
+const admin = {}
+r = await req('/api/users/login', { body: { email: cred.email, password: cred.password }, cookie: admin }); assert.equal(r.status, 200)
+const sub = (await db.query("select s.id from submissions s join users u on u.id=s.submitter_id where u.email=$1", [EMAIL])).rows[0].id
+const fd = new URLSearchParams({ collection: 'submissions', id: String(sub), value: 'published', note: 'EXAMPLE moderation decision' })
+r = await fetch(BASE + '/actions/moderate', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded', cookie: Object.entries(admin).map(([k, v]) => `${k}=${v}`).join('; ') }, body: fd, redirect: 'manual' })
+assert.equal(r.status, 303)
+assert.equal((await db.query('select count(*)::int n from ideas where submission_id=$1', [sub])).rows[0].n, 1, 'published submission becomes a New Idea')
+assert.ok((await db.query('select count(*)::int n from moderation_log')).rows[0].n >= 1, 'moderation logged')
+assert.equal((await db.query('select count(*)::int n from page_hits')).rows[0].n, 0, 'bot UA never counted')
+console.log('e2e: all checks passed')
+await db.end()

@@ -1,7 +1,11 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { db } from '@/lib/payload'
-import { scoreFor, voteCounts } from '@/lib/data'
+import { currentUser, peoples, scoreFor } from '@/lib/data'
+import { siteConfig } from '@/lib/siteConfig'
+import PeoplesBadge from '../../PeoplesBadge'
+import ReportButton from '../../ReportButton'
+import CommentForm from './CommentForm'
 import { DraftMethodBanner, Empty, ExampleBanner } from '../../components'
 import VoteButton from './VoteButton'
 export const dynamic = 'force-dynamic'
@@ -20,7 +24,9 @@ export default async function Idea({ params }: any) {
   const facts = (await p.find({ collection: 'facts', where: { idea: { equals: i.id } }, limit: 200, overrideAccess: false })).docs as any[]
   const comments = (await p.find({ collection: 'comments', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any[]
   const s = isNew ? null : await scoreFor(i.id)
-  const votes = (await voteCounts([i.id])).get(String(i.id)) ?? 0
+  const pr = (await peoples([i.id])).get(String(i.id))!
+  const me = await currentUser()
+  const top = comments.filter((c) => !c.parent), replies = (id: any) => comments.filter((c) => (c.parent?.id ?? c.parent) === id)
   return (<article>
     <p className="small"><Link href="/">Home</Link>{i.categories?.[0] && <> / <Link href={`/category/${i.categories[0].slug}`}>{i.categories[0].name}</Link></>}</p>
     {i.isExample && <ExampleBanner />}
@@ -46,8 +52,9 @@ export default async function Idea({ params }: any) {
       <section className="card" aria-labelledby="pr">
         <span className="tag opinion">Opinion</span>
         <h2 id="pr" style={{ marginTop: 10, fontSize: 22 }}>People’s rank</h2>
-        <p><strong>{votes}</strong> {votes === 1 ? 'vote' : 'votes'} from signed-in members. Votes never change the Big Ideas Score.</p>
-        <VoteButton ideaId={i.id} />
+        <p><PeoplesBadge p={pr} /></p>
+        <p className="small muted">Votes fade with age and never change the Big Ideas Score. Shown after {siteConfig.minBallots} ballots.</p>
+        <VoteButton ideaId={i.id} signedIn={!!me} />
       </section>
     </div>
     <h2>Sourced facts</h2>
@@ -56,7 +63,13 @@ export default async function Idea({ params }: any) {
         <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table> : <Empty>No confirmed facts yet. Only facts confirmed from official or primary sources appear here.</Empty>}
     <h2>Comments <span className="tag opinion">Opinion</span></h2>
-    {comments.length ? <ul>{comments.map((c) => <li key={c.id}>{c.body}</li>)}</ul> : <Empty>No comments yet. Comments open with member sign-in (phase 4).</Empty>}
-    <p className="small"><Link href={`/legal/copyright-takedown`}>Report this page</Link></p>
+    {top.length ? <ul className="comments">{top.map((c) => <li key={c.id}>
+        <p className="small muted">{c.authorName || 'Member'} · {fmt(c.createdAt)}</p><p>{c.body}</p>
+        <div className="row"><ReportButton target="comments" id={c.id} /><details className="report"><summary>Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>
+        {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{r.authorName || 'Member'} · {fmt(r.createdAt)}</p><p>{r.body}</p><ReportButton target="comments" id={r.id} /></li>)}</ul>}
+      </li>)}</ul> : <Empty>No comments yet.</Empty>}
+    <CommentForm ideaId={i.id} signedIn={!!me} />
+    <ReportButton target="ideas" id={i.id} label="Report this idea" />
+    {i.submission && <ReportButton target="submissions" id={i.submission?.id ?? i.submission} label="Report this submission" />}
   </article>)
 }

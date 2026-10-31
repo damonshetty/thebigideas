@@ -1,20 +1,20 @@
-> **DRAFT: adapted from the Ali Archive drafts for thebigideas.org. Not legal advice. Not approved. Sections specific to the old site still need rewriting before launch.**
+> **DRAFT, not legal advice, not approved. Operator name, address and contact details are placeholders until Damon supplies them. Review before launch.**
 
 # Online Safety Act 2023: Illegal Content Risk Assessment and Reporting & Complaints Procedure
 
 > **Draft, not legal advice, review before launch.** Last updated: [DATE]
 
-**Service:** thebigideas.org (thebigideas.org), a user-to-user discussion forum built on Discourse
-**Provider:** [OPERATOR NAME], [CONTACT ADDRESS]
+**Service:** thebigideas.org (thebigideas.org), a user-to-user service (comments, votes and idea submissions) built on Next.js and Payload CMS
+**Provider:** **[OPERATOR NAME: placeholder, Damon to supply]**, **[CONTACT ADDRESS: placeholder]**
 **Named person accountable for online safety:** [NAME]
 **Assessment date:** [DATE] · **Next review:** [DATE + 12 months], or sooner if there is a significant change (for example adding chat, DMs for all users, or large growth)
 **Method:** follows the Ofcom four-step approach (Illegal Content Risk Assessment Guidance and Risk Profiles, Dec 2024)
 
 ## 1. Understand the service
-- Small (expected users: [<1,000]), volunteer-run, non-commercial fan forum about Muhammad Ali.
+- Small (expected users: [<1,000]), [volunteer-run / operator-run, TBC], listing site ranking ideas, with member comments, votes and idea submissions.
 - Features: public posts and threads, replies, likes, polls, image uploads, user profiles, private messages (PMs) between members (restricted by trust level), and flagging.
 - No livestreaming, no anonymous posting (an account is needed), no dating or marketplace features, and no recommender feed apart from "latest" and "top".
-- Users must be 13 or older and confirm this at sign-up. No highly effective age assurance is in place.
+- Users must be [MINIMUM AGE: 18 by default, pending Damon] or older and confirm this at sign-up. No highly effective age assurance is in place.
 - Risk profile factors that apply (Ofcom): user profiles, posting content, direct messaging, image sharing, possible child users.
 
 ## 2. Assess the risks (17 priority illegal harms + other illegal content)
@@ -23,7 +23,7 @@
 | Terrorism | Low | High | Low | Off-topic for the service; no history of this |
 | CSEA / grooming | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
 | CSAM (image) | Low | Very high | Low–Medium | Image uploads are enabled |
-| Hate offences | Medium | Medium | **Medium** | Ali's religion, race and politics can provoke hostile responses |
+| Hate offences | Medium | Medium | **Medium** | Debate about political, religious and social ideas can provoke hostile responses |
 | Harassment / stalking / threats | Low–Medium | Medium | Low–Medium | Heated debates |
 | Controlling or coercive behaviour | Low | Medium | Low | |
 | Intimate image abuse | Low | High | Low | |
@@ -42,9 +42,9 @@
 
 ## 3. Decide and implement measures
 - Terms, guidelines and this procedure are published and linked in the footer of every page.
-- Sign-up requires email verification and confirmation that the user is 13 or older. Accounts found to be under 13 are deleted.
-- Discourse trust levels: new users have limits on links, images and PMs. [Set personal message enabled for TL1+ / restrict uploads to TL1+]
-- Akismet or Discourse spam protection and rate limits. Automatic hiding after community flags.
+- Sign-up requires email verification and confirmation that the user is over the minimum age. Accounts found to be under it are deleted.
+- New accounts: comments are pre-moderated until a member has [3] approved comments; votes only count once an account is [24 hours] old; per-account and per-IP rate limits.
+- Bot protection (Cloudflare Turnstile, planned) on sign-up and forms; vote anomaly flags reviewed by moderators; Report button on every idea, comment and submission.
 - Moderators review the flag queue at least [daily]. A named moderator: [NAME].
 - Watched words to block, flag or require approval for slurs, scam phrases and known CSAM terms.
 - CSAM: zero tolerance. Remove the content, preserve evidence as the law requires, report to the IWF and NCA (CEOP), and ban the user. [Consider hash-matching if the service grows.]
