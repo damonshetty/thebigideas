@@ -58,6 +58,9 @@ r = await req('/moderation', { method: 'GET' }); assert.equal(r.status, 404, 'me
   r = await req('/actions/comment', { cookie: mj, body: { ideaId: idea, body: 'EXAMPLE comment from a young test member (not real).' } })
   assert.equal((await r.json()).status, 'pending', 'under-18 comments always pre-moderated, even after approvals')
   await db.query("delete from comments where user_id=$1 and body='EXAMPLE approved (test)'", [u.id])
+  assert.equal((await db.query("select author_name from comments where user_id=$1 and body like 'EXAMPLE comment from a young%'", [u.id])).rows[0].author_name, 'Member', 'under-18 shown as Member')
+  r = await req('/actions/argument', { cookie: mj, body: { ideaId: idea, side: 'for', text: 'EXAMPLE point from a young test member.' } }); assert.equal(r.status, 200)
+  assert.equal((await db.query("select author_name from arguments where user_id=$1", [u.id])).rows[0].author_name, 'Member', 'under-18 argument shown as Member')
   // safety fields cannot be self-edited through the REST API
   r = await req(`/api/users/${u.id}`, { method: 'PATCH', cookie: mj, body: { ageBand: '18+', roles: ['admin'], ageConfirmedMin: 99, termsVersion: 'x', status: 'active', privacy: { publicProfile: true, directMessages: true } } })
   const after = (await db.query('select age_band, age_confirmed_min, terms_version, privacy_public_profile, privacy_direct_messages, (select array_agg(value::text) from users_roles where parent_id=users.id) roles from users where id=$1', [u.id])).rows[0]
@@ -138,9 +141,31 @@ r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); asser
       ['/actions/report', { targetCollection: 'ideas', targetId: d.id, reason: 'other', details: 'EXAMPLE draft report' }]]) {
       for (const who of [jar, admin]) { r = await req(path, { body, cookie: who }); assert.ok([403, 404].includes(r.status), `${path} refused for draft (${r.status})`) } }
     assert.equal((await db.query('select count(*)::int n from reports where target_collection=$1 and target_id=$2', ['ideas', String(d.id)])).rows[0].n, 0)
+    // Fact confirmation + publish gate
+    { const pid = (await db.query("select id from ideas where slug='penicillin'")).rows[0].id
+      const fid = (await db.query("select id from facts where idea_id=$1 and status='unconfirmed' order by id limit 1", [pid])).rows[0].id
+      r = await req(`/api/ideas/${pid}`, { method: 'PATCH', cookie: admin, body: { status: 'published' } }); assert.equal(r.status, 400, 'publish blocked with unconfirmed facts')
+      assert.match(JSON.stringify(await r.json()), /still unconfirmed/)
+      assert.equal((await db.query('select status from ideas where id=$1', [pid])).rows[0].status, 'draft')
+      const form = (who) => fetch(BASE + '/actions/confirm-fact', { method: 'POST', redirect: 'manual', headers: { 'user-agent': UA, origin: BASE, 'cf-connecting-ip': '10.0.0.1', cookie: Object.entries(who).map(([k, v]) => `${k}=${v}`).join('; ') }, body: new URLSearchParams({ id: String(fid), note: 'EXAMPLE e2e confirmation' }) })
+      r = await form(jar); assert.equal(r.status, 404, 'members cannot confirm facts')
+      r = await form(admin); assert.equal(r.status, 303)
+      const f = (await db.query('select status, confirmed_by_id, confirmed_at, confirm_note from facts where id=$1', [fid])).rows[0]
+      assert.equal(f.status, 'confirmed'); assert.ok(f.confirmed_by_id && f.confirmed_at); assert.equal(f.confirm_note, 'EXAMPLE e2e confirmation')
+      assert.equal((await db.query("select count(*)::int n from moderation_log where target_collection='facts' and target_id=$1 and reason='EXAMPLE e2e confirmation'", [String(fid)])).rows[0].n, 1, 'confirmation logged')
+      r = await req(`/api/facts/${fid}`, { method: 'GET', cookie: {} }); assert.notEqual(r.status, 200, 'confirmed fact on a draft idea still not public')
+      // restore research state (e2e must not confirm real facts)
+      await db.query("update facts set status='unconfirmed', confirmed_by_id=null, confirmed_at=null, confirm_note=null where id=$1", [fid])
+      await db.query("delete from moderation_log where target_collection='facts' and target_id=$1 and reason='EXAMPLE e2e confirmation'", [String(fid)]) }
     r = await req('/idea/nuclear-fission?preview=1', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.ok(!t.includes('15.16%</strong>'), 'flagged conflict not a fact'); assert.match(t, /contradicted/) }
   } else console.log('note: research import not loaded; draft checks skipped')
 }
+r = await req('/data-quality', { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'data quality staff-only')
+r = await req('/data-quality', { method: 'GET' }); assert.equal(r.status, 404, 'data quality not for members')
+r = await req('/data-quality?missing=reach', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /Data quality/); assert.match(t, /Missing Reach/) }
+r = await req('/legal/dpia', { method: 'GET', cookie: {} }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /DRAFT/); assert.match(t, /OPERATOR NAME AND ADDRESS, TODO/) }
+r = await req('/legal/privacy-policy', { method: 'GET', cookie: {} }); assert.match(await r.text(), /href="\/legal\/dpia"/)
+r = await req('/no-such-page', { method: 'GET', cookie: {} }); assert.equal(r.status, 404); assert.match(await r.text(), /We could not find that page/)
 r = await req('/moderation', { method: 'GET', cookie: admin }); assert.match(await r.text(), /EXAMPLE e2e opinion point/, 'in moderation queue')
 r = await req('/', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Top \d+ by Big Ideas Score/)
 r = await req('/category/medicine-and-health', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Timeline/)

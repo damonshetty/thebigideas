@@ -1,0 +1,34 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { db } from '@/lib/payload'
+import { currentUser } from '@/lib/data'
+import { isStaff } from '@/lib/access'
+import { CRITERIA_KEYS, gapTotals, quality } from '@/lib/quality'
+import { TableWrap } from '../components'
+export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Data quality (staff)' }
+const LABEL: Record<string, string> = { reach: 'Reach', depth: 'Depth', longevity: 'Longevity', enabling: 'Enabling', recognition: 'Recognition', originality: 'Originality' }
+export default async function DataQuality({ searchParams }: any) {
+  const me = await currentUser(); if (!me || !isStaff(me)) notFound()
+  const sp = await searchParams, gap = CRITERIA_KEYS.includes(sp?.missing) ? sp.missing : null, showEx = sp?.examples === '1'
+  const pool = ((await db()).db as any).pool
+  const ideas = (await pool.query(`select id, title, slug, status, coalesce(is_example,false) "isExample" from ideas where type <> 'user_submitted' ${showEx ? '' : 'and not coalesce(is_example,false)'}`)).rows
+  const facts = (await pool.query(`select idea_id "ideaId", supports, kind, status, checked_on "checkedOn" from facts`)).rows
+  const leads = new Map<number, number>((await pool.query(`select idea_id, count(*)::int n from leads where outcome <> 'confirmed' and idea_id is not null group by 1`)).rows.map((r: any) => [r.idea_id, r.n]))
+  const all = quality(ideas, facts, leads), totals = gapTotals(all)
+  const rows = gap ? all.filter((r) => r.missing.includes(gap)) : all
+  return (<article>
+    <h1>Data quality</h1>
+    <p className="small muted">Staff only. Counts confirmed facts per scoring criterion for every idea{showEx ? '' : ' (EXAMPLE records hidden)'}. Sorted by fewest criteria covered. Nothing here is scored.</p>
+    <nav aria-label="Filter by missing criterion"><ul className="chips">
+      <li><Link href="/data-quality" aria-current={!gap ? 'page' : undefined}>All ({all.length})</Link></li>
+      {CRITERIA_KEYS.map((k) => <li key={k}><Link href={`/data-quality?missing=${k}`} aria-current={gap === k ? 'page' : undefined}>{`Missing ${LABEL[k]} (${totals[k]})`}</Link></li>)}
+    </ul></nav>
+    <TableWrap label="Ideas by missing criteria"><table className="dq-table"><thead><tr><th>Idea</th><th>Status</th><th>Covered</th>{CRITERIA_KEYS.map((k) => <th key={k}>{LABEL[k]}</th>)}<th>Downsides</th><th>Open leads</th><th>Stale (&gt;1y)</th></tr></thead><tbody>
+      {rows.map((r) => <tr key={r.id}><td><Link href={`/idea/${r.slug}?preview=1`}>{r.title}</Link> <Link className="small" href={`/admin/collections/ideas/${r.id}`}>edit</Link></td>
+        <td><span className={`tag ${r.status === 'published' ? '' : 'draft'}`}>{r.status}</span></td><td>{`${r.covered} of 6`}</td>
+        {CRITERIA_KEYS.map((k) => <td key={k} className={r.counts[k] ? '' : 'gap'}>{r.counts[k] || <span>missing</span>}</td>)}
+        <td>{r.downsides}</td><td>{r.openLeads}</td><td>{r.stale}</td></tr>)}
+    </tbody></table></TableWrap>
+  </article>)
+}

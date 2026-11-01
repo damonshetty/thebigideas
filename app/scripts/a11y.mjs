@@ -3,7 +3,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 const BASE = 'http://localhost:3210'
 const pages = ['/', '/ranking', '/peoples-rank', '/new-ideas', '/method', '/search?q=example', '/idea/example-scored-idea', '/idea/example-missing-data',
-  '/category/medicine-and-health', '/submit', '/signup', '/login', '/forgot-password', '/legal/privacy-policy', '/legal/online-safety-risk-assessment', '/legal/complaints', '/legal/young-people', '/legal/childrens-code-assessment']
+  '/category/medicine-and-health', '/submit', '/signup', '/login', '/forgot-password', '/legal/privacy-policy', '/legal/online-safety-risk-assessment', '/legal/complaints', '/legal/young-people', '/legal/childrens-code-assessment', '/legal/dpia', '/no-such-page']
 const b = await chromium.launch(); const ctx = await b.newContext({ userAgent: 'thebigideas-a11y-bot/1.0' })
 let total = 0
 for (const u of pages) {
@@ -35,7 +35,7 @@ const fs = await import('node:fs')
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
 const lp = await ctx.newPage(); await lp.goto(BASE + '/login'); await lp.fill('[name=email]', cred.email); await lp.fill('[name=password]', cred.password)
 await lp.click('button:has-text("Sign in")'); await lp.waitForTimeout(1500); await lp.close()
-for (const u of ['/account', '/moderation', '/idea/example-scored-idea', '/idea/public-key-cryptography?preview=1', '/idea/penicillin?preview=1']) {
+for (const u of ['/account', '/moderation', '/idea/example-scored-idea', '/idea/public-key-cryptography?preview=1', '/idea/penicillin?preview=1', '/data-quality']) {
   const p = await ctx.newPage(); await p.goto(BASE + u, { waitUntil: 'networkidle' })
   const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
   total += r.violations.length; console.log(`${r.violations.length ? 'FAIL' : 'ok  '} ${u} (signed in)`)

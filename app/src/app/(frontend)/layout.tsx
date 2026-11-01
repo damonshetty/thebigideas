@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const legalGroups: [string, [string, string][]][] = [
   ['Using the site', [['terms-of-service', 'Terms'], ['community-guidelines', 'Community guidelines'], ['submission-licence', 'Submission Licence'], ['disclaimer', 'Disclaimer']]],
-  ['Privacy', [['privacy-policy', 'Privacy'], ['young-people', 'Under 18?'], ['cookie-notice', 'Cookies'], ['childrens-code-assessment', 'Children’s Code']]],
+  ['Privacy', [['privacy-policy', 'Privacy'], ['young-people', 'Under 18?'], ['cookie-notice', 'Cookies'], ['childrens-code-assessment', 'Children’s Code'], ['dpia', 'DPIA (draft)']]],
   ['Safety and complaints', [['complaints', 'Complaints'], ['copyright-takedown', 'Copyright & takedown'], ['online-safety-risk-assessment', 'Online safety']]],
 ]
 
@@ -42,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <li><Link href="/method">Method</Link></li>
             <li><Link href="/search">Search</Link></li>
             {me && isStaff(me) && <li><Link href="/moderation">Moderation</Link></li>}
+            {me && isStaff(me) && <li><Link href="/data-quality">Data quality</Link></li>}
             {me ? <li className="acct"><Link className="muted" href="/account">{me.displayName || me.email}</Link><SignOut /></li> : <li><Link href="/login">Sign in</Link></li>}
             <li><Link href="/submit" className="btn">Submit an idea</Link></li>
           </ul></nav>

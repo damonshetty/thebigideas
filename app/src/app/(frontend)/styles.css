@@ -113,3 +113,12 @@ fieldset.decl{border:1px solid var(--line);border-radius:10px;padding:8px 16px 1
 .palette input{width:100%;font-size:1.1em;padding:.5em}.palette ul{list-style:none;padding:0;margin:.5em 0;max-height:50vh;overflow:auto}
 .palette li{padding:.5em .6em;border-radius:6px;cursor:pointer}.palette li.on{background:#1f4fd6;color:#fff}
 .draft-banner{background:#fff4d6;border:1px solid #c98a00;border-radius:8px;padding:.7em 1em;margin:.6em 0}.src-note{display:block}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4em}.chips a{display:inline-block;padding:.25em .7em;border:1px solid #c5cad2;border-radius:99px;text-decoration:none}.chips a[aria-current]{background:#1f4fd6;color:#fff;border-color:#1f4fd6}
+td.gap{color:#8a1c1c;background:#fff1f1}
+.error-page{max-width:40em;margin:2em 0}
+@media print{.preview-bar,header.site,footer.site,.skip,.report,details.reply,.palette-btn,.graph-wrap,form,.btn,button,.menu-btn{display:none!important}
+ body{background:#fff;color:#000;font-size:11pt}a{color:#000}main a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}
+ .card,.fa-list li{break-inside:avoid}table{font-size:9pt}details.cite{display:block}details:not([open])>*:not(summary){display:block}}
+.confirm-fact{display:flex;gap:.3em;flex-wrap:wrap}.confirm-fact input{max-width:11em}
+
+.dq-table td a { display: inline-block; min-height: 24px; min-width: 24px; padding: 3px 4px; }
