@@ -71,10 +71,12 @@ export async function factStats(ids: (number | string)[]) {
     `SELECT idea_id, count(*)::int n, max(checked_on) last FROM facts WHERE status='confirmed' AND coalesce(kind::text,'fact')<>'downside' AND idea_id = ANY($1) GROUP BY idea_id`, [ids.map(Number)])
   return new Map<string, { n: number; last: string | null }>(rows.map((r: any) => [String(r.idea_id), { n: r.n, last: r.last ? new Date(r.last).toISOString() : null }]))
 }
+/** EXAMPLE ideas/scores are layout-only and never ranked. */
+export const rankable = (r: { i: any; s: any }) => !!r.s && !r.i?.isExample && !r.s.doc?.isExample
 /** Top scored ideas across all scored categories (published only), best lower bound first. */
 export async function topScored(n = 10) {
   const ideas = (await publishedIdeas({ type: { not_equals: 'user_submitted' } })) as any[]
-  const rows = (await Promise.all(ideas.map(async (i) => ({ i, s: await scoreFor(i.id) })))).filter((r) => r.s)
+  const rows = (await Promise.all(ideas.map(async (i) => ({ i, s: await scoreFor(i.id) })))).filter(rankable)
   rows.sort((a, b) => (b.s!.calc.total ?? b.s!.calc.low) - (a.s!.calc.total ?? a.s!.calc.low))
   return rows.slice(0, n)
 }

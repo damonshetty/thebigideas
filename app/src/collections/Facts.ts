@@ -1,3 +1,4 @@
+import { evidenceIds, factChangeBreaks } from '../lib/scoreEvidence'
 import { APIError, type CollectionConfig, type Where } from 'payload'
 import { isStaff, staffOnly, adminOnly } from '../lib/access'
 import { CRITERIA } from './Ideas'
@@ -34,13 +35,28 @@ export const Facts: CollectionConfig = {
   ],
   hooks: {
     afterChange: [logStatus('facts', 'status')],
-    beforeChange: [({ data, originalDoc, req }) => {
+    // Don't let a fact that a score cites be deleted, or changed so the score loses its official/primary evidence.
+    beforeDelete: [async ({ id, req }) => {
+      const sc = (await req.payload.find({ collection: 'scores', where: { 'subScores.evidence': { in: [id] } }, depth: 0, limit: 100, overrideAccess: true, req })).docs
+      if (sc.length) throw new APIError(`Fact ${id} is cited as evidence by score ${sc.map((s: any) => s.id).join(', ')}. Remove it from those sub-scores first (or clear the sub-score), then delete the fact.`, 400, undefined, true)
+    }],
+    beforeChange: [async ({ data, originalDoc, req, operation }) => {
       // Official, primary and secondary facts can be confirmed; leads never. Any route to 'confirmed' (Confirm action or admin edit) records who and when.
       const st = data?.sourceType ?? originalDoc?.sourceType, becoming = data?.status === 'confirmed' && originalDoc?.status !== 'confirmed'
       if ((data?.status ?? originalDoc?.status) === 'confirmed' && !['official', 'primary', 'secondary'].includes(st))
         throw new APIError(`A ${st} cannot be confirmed. Leads are pointers only; find an official, primary or secondary source and add it as a new fact.`, 400, undefined, true)
       if (becoming) { data.confirmedBy = data.confirmedBy || req.user?.id || null; data.confirmedAt = data.confirmedAt || new Date().toISOString(); data.confirmNote = data.confirmNote || 'Confirmed in admin' }
       if (data?.status && data.status !== 'confirmed' && originalDoc?.status === 'confirmed') { data.confirmedBy = null; data.confirmedAt = null }
+      if (operation === 'update' && originalDoc?.id != null) {
+        const sc = (await req.payload.find({ collection: 'scores', where: { 'subScores.evidence': { in: [originalDoc.id] } }, depth: 0, limit: 100, overrideAccess: true, req })).docs as any[]
+        if (sc.length) {
+          const ids = [...new Set(sc.flatMap((s) => (s.subScores ?? []).flatMap((x: any) => evidenceIds(x))))]
+          const norm = (f: any) => ({ ...f, idea: typeof f.idea === 'object' && f.idea ? f.idea.id : f.idea })
+          const facts = (await req.payload.find({ collection: 'facts', where: { id: { in: ids } }, depth: 0, limit: ids.length, overrideAccess: true, req })).docs.map(norm)
+          const broken = factChangeBreaks(originalDoc.id, norm({ ...originalDoc, ...data, id: originalDoc.id }), sc, facts)
+          if (broken.length) throw new APIError(`This change would leave score ${broken.map((s) => s.id).join(', ')} without a confirmed official or primary fact for a sub-score (secondary facts do not count). Update or clear those sub-scores first.`, 400, undefined, true)
+        }
+      }
       return data
     }],
     beforeValidate: [({ data }) => {

@@ -111,14 +111,38 @@ const admin = {}
 r = await req('/api/users/login', { body: { email: cred.email, password: cred.password }, cookie: admin }); assert.equal(r.status, 200)
 // Secondary facts do not count towards the Score (Damon, 1 Nov 2026): a real (non-example) sub-score must cite a confirmed official/primary fact.
 { const mv = (await db.query("select id from method_versions order by id limit 1")).rows[0].id
-  const sec = (await db.query("select id, idea_id from facts where source_type='secondary' order by id limit 1")).rows[0]
+  const sec = (await db.query("select f.id, f.idea_id from facts f join ideas i on i.id=f.idea_id where f.source_type='secondary' and not coalesce(i.is_example,false) order by f.id limit 1")).rows[0]
   const before = (await db.query('select count(*)::int n from scores')).rows[0].n
-  const post = (subs) => req('/api/scores', { cookie: admin, body: { idea: sec.idea_id, methodVersion: mv, subScores: subs } })
+  const post = (subs, who = admin, extra = {}) => req('/api/scores', { cookie: who, body: { idea: sec.idea_id, methodVersion: mv, subScores: subs, ...extra } })
   r = await post([{ key: 'reach', value: 70 }]); assert.equal(r.status, 400, 'sub-score with no evidence blocked'); assert.match(await r.text(), /cites no fact/)
   r = await post([{ key: 'recognition', value: 70, evidence: [sec.id] }]); assert.equal(r.status, 400, 'secondary-only evidence blocked'); assert.match(await r.text(), /official or primary/)
+  // B-1 bypass: ticking isExample on a real idea's score must not skip the check (admin and moderator)
+  r = await post([{ key: 'reach', value: 70 }], admin, { isExample: true }); assert.equal(r.status, 400, 'admin: isExample on a real idea does not bypass')
+  const modId = (await db.query('select id from users where email=$1', [EMAIL])).rows[0].id
+  await db.query("update users_roles set value='moderator' where parent_id=$1", [modId])
+  try {
+    const mod = {}; r = await req('/api/users/login', { body: { email: EMAIL, password: PW2 }, cookie: mod }); assert.equal(r.status, 200)
+    r = await post([{ key: 'reach', value: 70 }], mod, { isExample: true }); assert.equal(r.status, 400, 'moderator: isExample bypass blocked'); assert.match(await r.text(), /cites no fact/)
+    r = await post([{ key: 'reach', value: null }], mod, { isExample: true }); assert.equal(r.status, 201, 'moderator may save a blank score')
+    const d = (await r.json()).doc; assert.equal(d.isExample, false, 'isExample follows the idea, not the request')
+    r = await req(`/api/scores/${d.id}`, { method: 'PATCH', cookie: mod, body: { isExample: true, subScores: [{ key: 'reach', value: 90 }] } }); assert.equal(r.status, 400, 'moderator: PATCH isExample bypass blocked')
+    await db.query('delete from scores where id=$1', [d.id])
+  } finally { await db.query("update users_roles set value='member' where parent_id=$1", [modId]) }
   r = await post([{ key: 'reach', value: null }]); assert.equal(r.status, 201, 'blank sub-score allowed'); const made = (await r.json()).doc.id
   r = await req(`/api/scores/${made}`, { method: 'PATCH', cookie: admin, body: { subScores: [{ key: 'reach', value: 50, evidence: [sec.id] }] } }); assert.equal(r.status, 400, 'update with secondary-only evidence blocked')
-  await db.query('delete from scores where id=$1', [made]); assert.equal((await db.query('select count(*)::int n from scores')).rows[0].n, before)
+  // A cited fact can't be unconfirmed, relabelled, moved or deleted out from under a score.
+  let fid
+  try {
+    r = await req('/api/facts', { cookie: admin, body: { idea: sec.idea_id, field: 'EXAMPLE e2e evidence fact (temporary)', value: '1', kind: 'impact', supports: 'reach', sourceUrl: 'https://example.org/e2e', sourceType: 'official', checkedOn: '2026-11-01', status: 'confirmed' } })
+    assert.equal(r.status, 201, 'temp fact'); fid = (await r.json()).doc.id
+    r = await req(`/api/scores/${made}`, { method: 'PATCH', cookie: admin, body: { subScores: [{ key: 'reach', value: 50, evidence: [fid] }] } }); assert.equal(r.status, 200, 'official evidence accepted')
+    const other = (await db.query('select id from ideas where id<>$1 and not coalesce(is_example,false) limit 1', [sec.idea_id])).rows[0].id
+    for (const [what, body] of [['unconfirm', { status: 'unconfirmed' }], ['relabel', { sourceType: 'secondary' }], ['move', { idea: other }], ['re-criterion', { supports: 'depth' }]]) {
+      r = await req(`/api/facts/${fid}`, { method: 'PATCH', cookie: admin, body }); assert.equal(r.status, 400, `cited fact ${what} blocked`); assert.match(await r.text(), new RegExp(`score ${made}`)) }
+    r = await req(`/api/facts/${fid}`, { method: 'PATCH', cookie: admin, body: { value: '2' } }); assert.equal(r.status, 200, 'harmless edit of a cited fact allowed')
+    r = await req(`/api/facts/${fid}`, { method: 'DELETE', cookie: admin }); assert.equal(r.status, 400, 'cited fact delete blocked'); assert.match(await r.text(), /cited as evidence/)
+  } finally { await db.query('delete from scores where id=$1', [made]); if (fid) await db.query('delete from facts where id=$1', [fid]) }
+  assert.equal((await db.query('select count(*)::int n from scores')).rows[0].n, before)
   { const t = await (await req('/data-quality', { method: 'GET', cookie: admin })).text(); assert.match(t, /Scores without official or primary evidence/) } }
 const sub = (await db.query("select s.id from submissions s join users u on u.id=s.submitter_id where u.email=$1", [EMAIL])).rows[0].id
 const fd = new URLSearchParams({ collection: 'submissions', id: String(sub), value: 'published', note: 'EXAMPLE moderation decision' })

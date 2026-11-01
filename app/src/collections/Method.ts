@@ -41,7 +41,7 @@ export const Scores: CollectionConfig = {
   fields: [
     { name: 'idea', type: 'relationship', relationTo: 'ideas', required: true, index: true },
     { name: 'methodVersion', type: 'relationship', relationTo: 'method-versions', required: true },
-    { name: 'isExample', type: 'checkbox', defaultValue: false },
+    { name: 'isExample', type: 'checkbox', defaultValue: false, admin: { readOnly: true, description: 'Set automatically from the idea: a score is an EXAMPLE only if its idea is an EXAMPLE idea. Cannot be ticked by hand.' } },
     { name: 'subScores', type: 'array', fields: [
       { name: 'key', type: 'text', required: true },
       { name: 'value', type: 'number', min: 0, max: 100, admin: { description: 'Blank = no sourced data (shown as \"No sourced data\", never guessed). Base values on confirmed official or primary facts only; secondary facts do not count (Damon, 1 Nov 2026).' } },
@@ -55,9 +55,12 @@ export const Scores: CollectionConfig = {
   hooks: {
     // Enforced, not just policy: block saving a sub-score with no confirmed official/primary evidence. EXAMPLE scores (layout only) are exempt.
     beforeChange: [async ({ data, originalDoc, req }) => {
-      const isExample = data?.isExample ?? originalDoc?.isExample
-      if (isExample) return data
+      // The exemption follows the IDEA, never the score's own checkbox (which is derived here and read-only in admin).
       const idea = data?.idea ?? originalDoc?.idea; const ideaId = typeof idea === 'object' && idea ? idea.id : idea
+      const ideaDoc: any = ideaId != null ? await req.payload.findByID({ collection: 'ideas', id: ideaId, depth: 0, overrideAccess: true, req, disableErrors: true }) : null
+      if (!ideaDoc) throw new APIError('A score must belong to an existing idea.', 400, undefined, true)
+      data.isExample = !!ideaDoc.isExample
+      if (data.isExample) return data
       const subs = (data?.subScores ?? originalDoc?.subScores ?? []) as any[]
       const ids = [...new Set(subs.flatMap((x) => evidenceIds(x)))]
       const facts = ids.length ? (await req.payload.find({ collection: 'facts', where: { id: { in: ids } }, limit: ids.length, depth: 0, overrideAccess: true, req })).docs : []

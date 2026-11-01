@@ -431,6 +431,9 @@ export interface Score {
   id: number;
   idea: number | Idea;
   methodVersion: number | MethodVersion;
+  /**
+   * Set automatically from the idea: a score is an EXAMPLE only if its idea is an EXAMPLE idea. Cannot be ticked by hand.
+   */
   isExample?: boolean | null;
   subScores?:
     | {
