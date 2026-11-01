@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); BIN=${PG_BIN:-/usr/lib/postgresql/17/bin}
 DBURL=${DATABASE_URL:-$(grep '^DATABASE_URL=' "$ROOT/app/.env" | cut -d= -f2-)}
 F=${1:-$(ls -t "$ROOT"/backups/*.dump | head -1)}
-(cd "$(dirname "$F")" && sha256sum --quiet -c "$(basename "$F").sha256") && echo "sha256: OK"
+if ! (cd "$(dirname "$F")" && sha256sum --quiet -c "$(basename "$F").sha256"); then echo "sha256: MISMATCH, backup is corrupt or altered"; exit 1; fi; echo "sha256: OK"
 TMP="tbi_restore_test_$$"; BASE=${DBURL%/*}; TMPURL="$BASE/$TMP"
 psql -q "$DBURL" -c "CREATE DATABASE $TMP" ; trap 'psql -q "$DBURL" -c "DROP DATABASE IF EXISTS $TMP"' EXIT
 "$BIN/pg_restore" --no-owner --no-privileges --exit-on-error --dbname="$TMPURL" "$F"
