@@ -58,5 +58,15 @@ if (!(await exists('scores', { idea: { equals: a.id } }))) {
   await p.create({ collection: 'facts', data: { idea: a.id, kind: 'downside', field: 'EXAMPLE downside (not real)',
     sourceUrl: 'https://example.org/', sourceType: 'official', checkedOn: new Date().toISOString(), status: 'confirmed', verifiedBy: 'seed (example)' } as any })
 }
+// EXAMPLE-only layout data for shared credit, origin dates (timeline) and score history. Not real.
+const exA: any = await p.findByID({ collection: 'ideas', id: a.id })
+if (!exA.credits?.length) await p.update({ collection: 'ideas', id: a.id, data: { creditType: 'shared', originDate: '1900', originDatePrecision: 'approx', credits: [
+  { name: 'EXAMPLE Person A (not real)', role: 'co-inventor', contribution: 'EXAMPLE: first working version (layout only).', sourceUrl: 'https://example.org/', sourceTitle: 'example.org (placeholder)', checkedOn: new Date().toISOString() },
+  { name: 'EXAMPLE Team B (not real)', role: 'team', contribution: 'EXAMPLE: made it practical at scale (layout only).', sourceUrl: 'https://example.org/', sourceTitle: 'example.org (placeholder)', checkedOn: new Date().toISOString() },
+  { name: 'EXAMPLE unsourced claim (never shown)', role: 'contributor' } ] } as any })
+if (!b.originDate) await p.update({ collection: 'ideas', id: b.id, data: { originDate: '1950', originDatePrecision: 'decade' } as any })
+const hist = await p.find({ collection: 'scores', where: { idea: { equals: a.id } }, limit: 5 })
+if (hist.totalDocs < 2) await p.create({ collection: 'scores', data: { idea: a.id, methodVersion: mv.id, isExample: true, computedAt: new Date(Date.now() - 864e5 * 7).toISOString(),
+  subScores: [['reach', 60], ['depth', 60], ['longevity', 50], ['enabling', 40], ['recognition', 30]].map(([key, value]) => ({ key, value })) } as any })
 console.log('seed complete')
 process.exit(0)

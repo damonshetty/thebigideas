@@ -58,3 +58,23 @@ export async function publishedIdeas(where: any = {}) {
   const p = await db()
   return (await p.find({ collection: 'ideas', where: { and: [{ status: { equals: 'published' } }, where] }, limit: 200, depth: 1, overrideAccess: false })).docs
 }
+export async function scoreHistory(ideaId: number | string) {
+  const p = await db()
+  const r = await p.find({ collection: 'scores', where: { idea: { equals: ideaId } }, sort: '-computedAt', limit: 50, depth: 1 })
+  return r.docs.map((s: any) => ({ computedAt: s.computedAt, version: s.methodVersion?.version ?? '?', isExample: !!s.isExample, subs: s.subScores ?? [],
+    calc: computeScore(s.methodVersion.criteria.map((c: any) => ({ key: c.key, weight: c.weight })), s.subScores ?? []) }))
+}
+export async function factStats(ids: (number | string)[]) {
+  if (!ids.length) return new Map<string, { n: number; last: string | null }>()
+  const p = await db()
+  const { rows } = await (p.db as any).pool.query(
+    `SELECT idea_id, count(*)::int n, max(checked_on) last FROM facts WHERE status='confirmed' AND coalesce(kind::text,'fact')<>'downside' AND idea_id = ANY($1) GROUP BY idea_id`, [ids.map(Number)])
+  return new Map<string, { n: number; last: string | null }>(rows.map((r: any) => [String(r.idea_id), { n: r.n, last: r.last ? new Date(r.last).toISOString() : null }]))
+}
+/** Top scored ideas across all scored categories (published only), best lower bound first. */
+export async function topScored(n = 10) {
+  const ideas = (await publishedIdeas({ type: { not_equals: 'user_submitted' } })) as any[]
+  const rows = (await Promise.all(ideas.map(async (i) => ({ i, s: await scoreFor(i.id) })))).filter((r) => r.s)
+  rows.sort((a, b) => (b.s!.calc.total ?? b.s!.calc.low) - (a.s!.calc.total ?? a.s!.calc.low))
+  return rows.slice(0, n)
+}

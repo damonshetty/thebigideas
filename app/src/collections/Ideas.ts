@@ -17,10 +17,15 @@ export const Ideas: CollectionConfig = {
       { name: 'originDate', type: 'text' },
       { name: 'originDatePrecision', type: 'select', options: ['day', 'month', 'year', 'decade', 'century', 'approx'] },
       { name: 'originPlace', type: 'text' } ] },
-    { name: 'credits', type: 'array', fields: [
+    { name: 'creditType', type: 'select', defaultValue: 'unknown', options: ['single', 'shared', 'disputed', 'unknown'],
+      admin: { description: 'Shared = several originators credited by sources. Disputed = sources disagree; say so, do not pick a side.' } },
+    { name: 'credits', type: 'array', admin: { description: 'Each originator needs an official or primary source. Credits without a source URL are never shown publicly.' }, fields: [
       { name: 'name', type: 'text', required: true },
-      { name: 'role', type: 'select', options: ['inventor', 'founder', 'team', 'discoverer', 'organisation'] },
-      { name: 'sourceUrl', type: 'text' } ] },
+      { name: 'role', type: 'select', options: ['inventor', 'co-inventor', 'founder', 'team', 'discoverer', 'organisation', 'contributor'] },
+      { name: 'contribution', type: 'text', maxLength: 200, admin: { description: 'What the source says they did, in our own words.' } },
+      { name: 'sourceUrl', type: 'text' },
+      { name: 'sourceTitle', type: 'text' },
+      { name: 'checkedOn', type: 'date' } ] },
     { name: 'wikidataQid', type: 'text' },
     { name: 'status', type: 'select', defaultValue: 'draft', required: true, options: ['draft', 'verified', 'published', 'hidden'] },
     { name: 'submission', type: 'relationship', relationTo: 'submissions', admin: { description: 'If promoted from a user submission.' } },
