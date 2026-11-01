@@ -5,29 +5,18 @@ import pg from 'pg'
 import assert from 'node:assert/strict'
 const BASE = 'http://localhost:3210', UA = 'thebigideas-e2e-bot/1.0'
 const db = new pg.Client({ connectionString: fs.readFileSync('.env', 'utf8').match(/DATABASE_URL=(.*)/)[1] }); await db.connect()
+if (process.env.NODE_ENV === 'production') { console.error('Refusing to run e2e with NODE_ENV=production'); process.exit(1) }
 const EMAIL = 'example-member@example.test', MINOR = 'example-minor@example.test'
-async function cleanup() {
-  for (const em of [EMAIL, MINOR]) {
-  const u = await db.query('select id from users where email=$1', [em])
-  if (u.rows[0]) {
-    const id = u.rows[0].id
-    const subs = (await db.query('select id from submissions where submitter_id=$1', [id])).rows.map((r) => r.id)
-    await db.query("delete from ideas_rels where parent_id in (select id from ideas where submission_id = any($1))", [subs])
-    await db.query('delete from ideas where submission_id = any($1)', [subs])
-    await db.query('delete from votes where user_id=$1', [id]); await db.query('delete from comments where user_id=$1', [id])
-    await db.query('delete from submissions where submitter_id=$1', [id]); await db.query('delete from reports where details like $1', ['EXAMPLE%'])
-    await db.query("delete from users_sessions where _parent_id=$1", [id]).catch(() => {})
-    await db.query('delete from users where id=$1', [id])
-  }
-  }
-  await db.query('delete from moderation_log'); await db.query('delete from page_hits'); await db.query('delete from rate_limit_events')
-}
+import { cleanupTestData } from './test-cleanup.mjs'
+const DBURL = fs.readFileSync('.env', 'utf8').match(/DATABASE_URL=(.*)/)[1]
+const cleanup = async () => console.log('cleanup:', JSON.stringify(await cleanupTestData(db, DBURL)))
 if (process.argv.includes('--cleanup')) { await cleanup(); console.log('cleaned'); process.exit(0) }
 await cleanup()
+const HITS0 = (await db.query('select coalesce(sum(count),0)::int n from page_hits')).rows[0].n
 fs.rmSync('.mail', { recursive: true, force: true })
 const jar = {}
 const req = async (path, { method = 'POST', body, form, cookie = jar } = {}) => {
-  const headers = { 'user-agent': UA, origin: BASE, cookie: Object.entries(cookie).map(([k, v]) => `${k}=${v}`).join('; ') }
+  const headers = { 'user-agent': UA, origin: BASE, 'cf-connecting-ip': '10.0.0.1', cookie: Object.entries(cookie).map(([k, v]) => `${k}=${v}`).join('; ') }
   if (body) headers['content-type'] = 'application/json'
   const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : form, redirect: 'manual' })
   for (const c of r.headers.getSetCookie?.() ?? []) { const [kv] = c.split(';'); const [k, ...v] = kv.split('='); cookie[k] = v.join('=') }
@@ -114,7 +103,7 @@ r = await fetch(BASE + '/actions/moderate', { method: 'POST', headers: { 'user-a
 assert.equal(r.status, 303)
 assert.equal((await db.query('select count(*)::int n from ideas where submission_id=$1', [sub])).rows[0].n, 1, 'published submission becomes a New Idea')
 assert.ok((await db.query('select count(*)::int n from moderation_log')).rows[0].n >= 1, 'moderation logged')
-assert.equal((await db.query('select count(*)::int n from page_hits')).rows[0].n, 0, 'bot UA never counted')
+assert.equal((await db.query('select coalesce(sum(count),0)::int n from page_hits')).rows[0].n, HITS0, 'bot UA never counted')
 r = await req('/search?q=exampel%20scord', { method: 'GET', cookie: {} }); assert.match(await r.text(), /example-scored-idea/, 'fuzzy search')
 r = await req('/actions/similar?q=exampel%20scored', { method: 'GET', cookie: {} }); assert.equal(r.status, 200); assert.ok((await r.json()).hits.some((h) => h.slug === 'example-scored-idea'), 'similar ideas')
 r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); { const t = await r.text()

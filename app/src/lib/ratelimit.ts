@@ -28,16 +28,34 @@ export function pgStore(pool: Pool): LimitStore {
   } }
 }
 
-let current: LimitStore | null = null
+/** Longest window in use (siteConfig limits are 1 hour; hit throttle 10 min). Anything older is dead weight. */
+export const PRUNE_AFTER_SEC = 24 * 3600
+type Q = { query(sql: string, args?: unknown[]): Promise<{ rowCount?: number | null }> }
+/** Scheduled clean-up of idle keys: deletes events older than `maxAgeSec` for ALL keys (pgStore only trims the key it checks). */
+export async function pruneRateLimits(db: Q, maxAgeSec = PRUNE_AFTER_SEC, now = Date.now()) {
+  if (maxAgeSec < 3600) throw new Error('maxAgeSec must be at least the longest window (1 hour)')
+  const r = await db.query('DELETE FROM rate_limit_events WHERE at < $1', [new Date(now - maxAgeSec * 1000)])
+  return r.rowCount ?? 0
+}
+let lastPrune = 0
+/** In-process schedule: at most once an hour per server process, piggy-backed on normal traffic (no extra timers). */
+export async function maybePrune(db: Q, now = Date.now(), everyMs = 3600_000) {
+  if (now - lastPrune < everyMs) return null
+  lastPrune = now
+  return pruneRateLimits(db, PRUNE_AFTER_SEC, now).catch(() => null)
+}
+let current: LimitStore | null = null, pgCurrent: LimitStore | null = null
 export const setLimitStore = (s: LimitStore) => { current = s }
 async function store(): Promise<LimitStore> {
   if (current) return current
   const { db } = await import('./payload')
-  current = pgStore(((await db()).db as any).pool as Pool)
+  current = pgCurrent = pgStore(((await db()).db as any).pool as Pool)
   return current
 }
 export async function limit(key: string, max: number, windowSec: number, now = Date.now()) {
-  return (await store()).hit(key, max, windowSec, now)
+  const st = await store()
+  if (st === pgCurrent) { const { db } = await import('./payload'); void maybePrune(((await db()).db as any).pool, now) }
+  return st.hit(key, max, windowSec, now)
 }
 
 /** Trust ONLY the configured client-IP header (default CF-Connecting-IP, set by Cloudflare).

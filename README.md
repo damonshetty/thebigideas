@@ -19,7 +19,8 @@ Postgres is a private cluster in .pgdata (port 5544), standing in for Supabase. 
 - Report button on ideas, comments, submission-origin ideas -> reports queue.
 - Votes fade (half-life 365 days), need accounts >= 24h old, People's rank shows after 5 ballots, anomaly flags in the queue. Rate limits per user/IP in src/lib/siteConfig.ts.
 - Turnstile: stub, off unless TBI_TURNSTILE=on and TURNSTILE_SECRET set.
-- Tests: npm test (unit), node scripts/e2e.mjs (full flow; leaves EXAMPLE items; --cleanup removes them), node scripts/screenshots.mjs.
+- Tests (run from `app/`): `npm test` (unit), `node scripts/e2e.mjs` (full flow against the local server; leaves EXAMPLE items for screenshots), `node scripts/e2e.mjs --cleanup` (removes only test-tagged rows: test users `example-member/minor@example.test` and `[x]example-acct-*@example.test` and what they created, EXAMPLE reports, matching moderation-log rows, rate-limit keys for 10.x test IPs; never page_hits or other audit rows; refuses NODE_ENV=production or a non-local DB), `node scripts/screenshots.mjs`.
+- Rate-limit clean-up: idle keys older than 24 h are pruned automatically at most once an hour per server process; for a fixed schedule run `npm run prune:ratelimits` from cron, e.g. `17 * * * * cd /path/app && npm run prune:ratelimits`.
 
 ## Bot check (Cloudflare Turnstile)
 Off locally. To try it with Cloudflare's public **test keys** (no account needed):

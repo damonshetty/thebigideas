@@ -25,3 +25,15 @@ test('Postgres store: shared, atomic under concurrency, window expires', { skip:
     await pool.query('DELETE FROM rate_limit_events WHERE key = $1', [key])
   } finally { await pool.end() }
 })
+import { pruneRateLimits, maybePrune } from '../src/lib/ratelimit.ts'
+test('scheduled prune deletes only events older than 24h and runs at most hourly', async () => {
+  const calls: any[] = []
+  const db = { async query(sql: string, a?: unknown[]) { calls.push([sql, a]); return { rowCount: 3 } } }
+  const now = Date.parse('2026-11-01T12:00:00Z')
+  assert.equal(await pruneRateLimits(db, 24 * 3600, now), 3)
+  assert.equal((calls[0][1][0] as Date).toISOString(), '2026-10-31T12:00:00.000Z')
+  await assert.rejects(pruneRateLimits(db, 60, now), /longest window/)
+  calls.length = 0
+  await maybePrune(db, now); await maybePrune(db, now + 1000); assert.equal(calls.length, 1)
+  await maybePrune(db, now + 3600_001); assert.equal(calls.length, 2)
+})
