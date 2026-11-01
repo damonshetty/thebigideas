@@ -37,7 +37,7 @@ ol.rank li::before{content:counter(r);font:700 22px var(--serif);color:var(--mut
 .score,.card .score{font-family:var(--serif);font-weight:700;font-size:48px;line-height:1;margin:8px 0}.muted{color:var(--muted)}.small{font-size:14px}
 .empty{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;background:#fff}
 form.stack label{display:block;font-weight:600;margin:18px 0 6px}
-form.stack input[type=text],form.stack input[type=url],form.stack input[type=email],form.stack input[type=password],form.stack textarea,form.stack select{width:100%;padding:11px 12px;border:1.5px solid #c9c6bd;border-radius:8px;font:inherit;background:#fff}
+form.stack input:not([type]),form.stack input[type=text],form.stack input[type=url],form.stack input[type=email],form.stack input[type=password],form.stack textarea,form.stack select{width:100%;padding:11px 12px;border:1.5px solid #c9c6bd;border-radius:8px;font:inherit;background:#fff}
 form.stack .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
 form.stack .check input{margin-top:5px;width:18px;height:18px}
 .prose{max-width:720px}.prose blockquote{margin:0 0 1em;padding:12px 16px;background:var(--warn-bg);border-left:4px solid #e0b43a;color:var(--warn)}
