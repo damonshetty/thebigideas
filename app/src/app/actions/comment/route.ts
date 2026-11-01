@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { publicName } from '@/lib/access'
 import { guard } from '@/lib/guard'
 import { isStaff } from '@/lib/access'
 import { commentMode } from '@/lib/moderation'
@@ -19,6 +18,6 @@ export async function POST(req: NextRequest) {
   const mode = commentMode(user, approved, isStaff(user))
   const status = mode === 'post' ? 'published' : 'pending'
   await p.create({ collection: 'comments', overrideAccess: true, data: { user: user.id, idea: idea.id, parent: parentId || undefined,
-    body: text, authorName: publicName(user), moderationMode: mode, status } as any })
+    body: text, moderationMode: mode, status } as any })
   return NextResponse.json({ ok: true, status })
 }

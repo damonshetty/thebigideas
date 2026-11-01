@@ -15,6 +15,7 @@ export default async function DataQuality({ searchParams }: any) {
   const ideas = (await pool.query(`select id, title, slug, status, coalesce(is_example,false) "isExample" from ideas where type <> 'user_submitted' ${showEx ? '' : 'and not coalesce(is_example,false)'}`)).rows
   const facts = (await pool.query(`select idea_id "ideaId", supports, kind, status, checked_on "checkedOn" from facts`)).rows
   const leads = new Map<number, number>((await pool.query(`select idea_id, count(*)::int n from leads where outcome <> 'confirmed' and idea_id is not null group by 1`)).rows.map((r: any) => [r.idea_id, r.n]))
+  const noReviewer = (await pool.query(`select f.id, f.field, f.confirmed_at "confirmedAt", i.title, i.slug from facts f join ideas i on i.id = f.idea_id where f.status = 'confirmed' and f.confirmed_by_id is null ${showEx ? '' : 'and not coalesce(i.is_example,false)'} order by f.id`)).rows
   const all = quality(ideas, facts, leads), totals = gapTotals(all)
   const rows = gap ? all.filter((r) => r.missing.includes(gap)) : all
   return (<article>
@@ -30,5 +31,10 @@ export default async function DataQuality({ searchParams }: any) {
         {CRITERIA_KEYS.map((k) => <td key={k} className={r.counts[k] ? '' : 'gap'}>{r.counts[k] || <span>missing</span>}</td>)}
         <td>{r.downsides}</td><td>{r.openLeads}</td><td>{r.stale}</td></tr>)}
     </tbody></table></TableWrap>
+    <h2 id="no-reviewer">Confirmed with no reviewer</h2>
+    <p className="small muted">Confirmed facts with no recorded reviewer (confirmedBy). Each needs re-checking and confirming by a named staff member.</p>
+    {noReviewer.length ? <TableWrap label="Confirmed facts with no reviewer"><table className="dq-table"><thead><tr><th>Fact</th><th>Idea</th><th>Edit</th></tr></thead><tbody>
+      {noReviewer.map((f: any) => <tr key={f.id}><td>{f.field}</td><td><Link href={`/idea/${f.slug}?preview=1`}>{f.title}</Link></td><td><Link href={`/admin/collections/facts/${f.id}`}>{`Fact ${f.id}`}</Link></td></tr>)}
+    </tbody></table></TableWrap> : <p>None. Every confirmed fact has a named reviewer.</p>}
   </article>)
 }

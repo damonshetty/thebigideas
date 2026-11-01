@@ -48,15 +48,16 @@ await ex({ title: 'EXAMPLE: Idea with missing data (layout only)', slug: 'exampl
 await ex({ title: 'EXAMPLE: Member-submitted idea (layout only)', slug: 'example-new-idea', type: 'user_submitted', categories: [catIds['new-ideas']],
   summary: 'EXAMPLE placeholder for the New Ideas section. Not a real submission.' })
 const b = await exists('ideas', { slug: { equals: 'example-missing-data' } })
+const seedAdmin = await exists('users', { email: { equals: email } })
 if (!(await exists('scores', { idea: { equals: a.id } }))) {
   await p.create({ collection: 'scores', data: { idea: a.id, methodVersion: mv.id, isExample: true, computedAt: new Date().toISOString(),
     subScores: [['reach', 70], ['depth', 60], ['longevity', 50], ['enabling', 40], ['recognition', 30], ['originality', 20]].map(([key, value]) => ({ key, value })) } as any })
   await p.create({ collection: 'scores', data: { idea: b.id, methodVersion: mv.id, isExample: true, computedAt: new Date().toISOString(),
     subScores: [{ key: 'reach', value: 50 }, { key: 'longevity', value: 50 }] } as any })
   await p.create({ collection: 'facts', data: { idea: a.id, field: 'EXAMPLE fact (not real)', supports: 'reach', value: '0', unit: 'example units',
-    sourceUrl: 'https://example.org/', sourceType: 'official', checkedOn: new Date().toISOString(), status: 'confirmed', verifiedBy: 'seed (example)' } as any })
+    sourceUrl: 'https://example.org/', sourceType: 'official', checkedOn: new Date().toISOString(), status: 'confirmed', verifiedBy: 'seed (example)', confirmedBy: seedAdmin?.id, confirmNote: 'EXAMPLE seed fact, confirmed by the seed admin' } as any })
   await p.create({ collection: 'facts', data: { idea: a.id, kind: 'downside', field: 'EXAMPLE downside (not real)',
-    sourceUrl: 'https://example.org/', sourceType: 'official', checkedOn: new Date().toISOString(), status: 'confirmed', verifiedBy: 'seed (example)' } as any })
+    sourceUrl: 'https://example.org/', sourceType: 'official', checkedOn: new Date().toISOString(), status: 'confirmed', verifiedBy: 'seed (example)', confirmedBy: seedAdmin?.id, confirmNote: 'EXAMPLE seed fact, confirmed by the seed admin' } as any })
 }
 // EXAMPLE-only layout data for shared credit, origin dates (timeline) and score history. Not real.
 const exA: any = await p.findByID({ collection: 'ideas', id: a.id })

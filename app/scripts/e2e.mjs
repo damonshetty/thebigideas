@@ -58,9 +58,18 @@ r = await req('/moderation', { method: 'GET' }); assert.equal(r.status, 404, 'me
   r = await req('/actions/comment', { cookie: mj, body: { ideaId: idea, body: 'EXAMPLE comment from a young test member (not real).' } })
   assert.equal((await r.json()).status, 'pending', 'under-18 comments always pre-moderated, even after approvals')
   await db.query("delete from comments where user_id=$1 and body='EXAMPLE approved (test)'", [u.id])
-  assert.equal((await db.query("select author_name from comments where user_id=$1 and body like 'EXAMPLE comment from a young%'", [u.id])).rows[0].author_name, 'Member', 'under-18 shown as Member')
+  assert.equal((await db.query("select author_name from comments where user_id=$1 and body like 'EXAMPLE comment from a young%'", [u.id])).rows[0].author_name, null, 'no name stored at post time')
+  { // public name is computed at render time from the member's CURRENT age group
+    const slug = (await db.query('select slug from ideas where id=$1', [idea])).rows[0].slug
+    await db.query("update comments set status='published' where user_id=$1 and body like 'EXAMPLE comment from a young%'", [u.id])
+    const label = async () => { const t = (await (await req(`/idea/${slug}`, { method: "GET", cookie: {} })).text()).replace(/<!-- -->/g, ""); const m = t.match(/<p class="small muted">([^<]*?) · [^<]*<\/p><p>EXAMPLE comment from a young/); return m?.[1] }
+    assert.equal(await label(), 'Member', 'minor shown as Member')
+    await db.query("update users set age_band='18+' where id=$1", [u.id]); assert.equal(await label(), 'EXAMPLE young member', 'adult now: real display name')
+    await db.query('update users set age_band=null where id=$1', [u.id]); assert.equal(await label(), 'Member', 'unknown age group shown as Member')
+    await db.query("update users set age_band='13-17' where id=$1", [u.id])
+    await db.query("update comments set status='pending' where user_id=$1 and body like 'EXAMPLE comment from a young%'", [u.id]) }
   r = await req('/actions/argument', { cookie: mj, body: { ideaId: idea, side: 'for', text: 'EXAMPLE point from a young test member.' } }); assert.equal(r.status, 200)
-  assert.equal((await db.query("select author_name from arguments where user_id=$1", [u.id])).rows[0].author_name, 'Member', 'under-18 argument shown as Member')
+  assert.equal((await db.query("select author_name from arguments where user_id=$1", [u.id])).rows[0].author_name, null, 'no name stored on arguments')
   // safety fields cannot be self-edited through the REST API
   r = await req(`/api/users/${u.id}`, { method: 'PATCH', cookie: mj, body: { ageBand: '18+', roles: ['admin'], ageConfirmedMin: 99, termsVersion: 'x', status: 'active', privacy: { publicProfile: true, directMessages: true } } })
   const after = (await db.query('select age_band, age_confirmed_min, terms_version, privacy_public_profile, privacy_direct_messages, (select array_agg(value::text) from users_roles where parent_id=users.id) roles from users where id=$1', [u.id])).rows[0]
@@ -177,10 +186,18 @@ r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); asser
 }
 r = await req('/data-quality', { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'data quality staff-only')
 r = await req('/data-quality', { method: 'GET' }); assert.equal(r.status, 404, 'data quality not for members')
-r = await req('/data-quality?missing=reach', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /Data quality/); assert.match(t, /Missing Reach/) }
+r = await req('/data-quality?missing=reach', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /Data quality/); assert.match(t, /Missing Reach/); assert.match(t, /Confirmed with no reviewer/) }
+r = await req('/data-quality?examples=1', { method: 'GET', cookie: admin }); assert.match(await r.text(), /None. Every confirmed fact has a named reviewer/, 'seed facts have a reviewer')
 { // CSRF: cross-site and origin-less POSTs to /actions are refused before any handler
   for (const o of ['https://evil.example', null]) { const h = { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }; if (o) h.origin = o
     const x = await fetch(BASE + '/actions/vote', { method: 'POST', headers: h, body: 'idea=1', redirect: 'manual' }); assert.equal(x.status, 403, `csrf ${o}`) } }
+{ // page titles: under 60 chars, no doubled tokens such as "(draft) (draft)"
+  for (const u of ['/', '/ranking', '/method', '/search', '/submit', '/new-ideas', '/peoples-rank', '/signup', '/login', '/no-such-page', '/category/medicine-and-health', '/idea/example-scored-idea',
+    '/legal/terms-of-service', '/legal/submission-licence', '/legal/privacy-policy', '/legal/cookie-notice', '/legal/community-guidelines', '/legal/copyright-takedown', '/legal/online-safety-risk-assessment', '/legal/disclaimer', '/legal/complaints', '/legal/young-people', '/legal/childrens-code-assessment', '/legal/dpia']) {
+    const t = (await (await req(u, { method: 'GET', cookie: {} })).text()).match(/<title>([^<]*)<\/title>/)?.[1].replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'") ?? ''
+    assert.ok(t && t.length < 60, `${u} title length ${t.length}: ${t}`)
+    const toks = t.toLowerCase().split(/\s+/); for (let k = 1; k < toks.length; k++) assert.notEqual(toks[k], toks[k - 1], `${u} repeated token in title: ${t}`)
+    assert.ok(!/(\(draft\)).*\1/i.test(t), `${u} doubled (draft): ${t}`) } }
 r = await req('/legal/dpia', { method: 'GET', cookie: {} }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /DRAFT/); assert.match(t, /OPERATOR NAME AND ADDRESS, TODO/) }
 r = await req('/legal/privacy-policy', { method: 'GET', cookie: {} }); assert.match(await r.text(), /href="\/legal\/dpia"/)
 r = await req('/no-such-page', { method: 'GET', cookie: {} }); assert.equal(r.status, 404); assert.match(await r.text(), /We could not find that page/)

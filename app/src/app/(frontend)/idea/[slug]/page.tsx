@@ -1,3 +1,4 @@
+import { authorLabeller } from '@/lib/authors'
 import { isStaff } from '@/lib/access'
 import { splitFacts } from '@/lib/facts'
 import { notFound } from 'next/navigation'
@@ -56,7 +57,9 @@ export default async function Idea({ params, searchParams }: any) {
   const others = otherIds.length ? (await p.find({ collection: 'ideas', where: { and: [{ id: { in: otherIds } }, { status: { equals: 'published' } }] }, depth: 0, limit: 100, overrideAccess: false })).docs as any[] : []
   const byId = new Map(others.map((o) => [String(o.id), o]))
   const tree = familyTree(i.id, rawLinks, new Set(byId.keys()))
-  const fa = forAgainst((await p.find({ collection: 'arguments', where: { idea: { equals: i.id } }, depth: 1, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any)
+  const argDocs = (await p.find({ collection: 'arguments', where: { idea: { equals: i.id } }, depth: 1, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any[]
+  const fa = forAgainst(argDocs as any)
+  const who = await authorLabeller(p, [...comments, ...argDocs])
   const treeRows = [...tree.parents, ...tree.children]
   const gNodes = [{ id: String(i.id), label: i.title, slug: i.slug, self: true }, ...treeRows.map((r) => { const o = byId.get(String(r.other))!; return { id: String(o.id), label: o.title, slug: o.slug } })]
   const gEdges = treeRows.map((r) => ({ from: String(r.link.to), to: String(r.link.from), label: r.label.toLowerCase() }))
@@ -137,12 +140,12 @@ export default async function Idea({ params, searchParams }: any) {
       <section className="fa-col" aria-labelledby="fa-for"><h3 id="fa-for">For</h3>
         {fa.for.length ? <ul className="fa-list">{fa.for.map((a: any) => <li key={a.id}>
           {a.kind === 'sourced' ? <><span className="tag">Sourced</span> {a.text} <span className="small">(<a href={a.fact?.sourceUrl || a.sourceUrl} rel="nofollow noopener" target="_blank">{a.sourceTitle || a.fact?.sourceType || 'source'}</a>{a.checkedOn ? `, checked ${fmt(a.checkedOn)}` : ''})</span></>
-            : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${a.authorName || 'Member'}`}</span></>}
+            : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${who(a)}`}</span></>}
           {a.kind === 'opinion' && !isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
       <section className="fa-col" aria-labelledby="fa-against"><h3 id="fa-against">Against</h3>
         {fa.against.length ? <ul className="fa-list">{fa.against.map((a: any) => <li key={a.id}>
           {a.kind === 'sourced' ? <><span className="tag">Sourced</span> {a.text} <span className="small">(<a href={a.fact?.sourceUrl || a.sourceUrl} rel="nofollow noopener" target="_blank">{a.sourceTitle || a.fact?.sourceType || 'source'}</a>{a.checkedOn ? `, checked ${fmt(a.checkedOn)}` : ''})</span></>
-            : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${a.authorName || 'Member'}`}</span></>}
+            : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${who(a)}`}</span></>}
           {a.kind === 'opinion' && !isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
     </div>
     {!isDraft && <ArgumentForm ideaId={i.id} signedIn={!!me} />}
@@ -161,9 +164,9 @@ export default async function Idea({ params, searchParams }: any) {
     </details>
     <h2>Comments <span className="tag opinion">Opinion</span></h2>
     {top.length ? <ul className="comments">{top.map((c) => <li key={c.id}>
-        <p className="small muted">{c.authorName || 'Member'} · {fmt(c.createdAt)}</p><p>{c.body}</p>
+        <p className="small muted">{who(c)} · {fmt(c.createdAt)}</p><p>{c.body}</p>
         {!isDraft && <div className="row"><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={c.id} /><details className="reply"><summary className="btn small-btn ghost">Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>}
-        {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{r.authorName || 'Member'} · {fmt(r.createdAt)}</p><p>{r.body}</p>{!isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={r.id} />}</li>)}</ul>}
+        {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{who(r)} · {fmt(r.createdAt)}</p><p>{r.body}</p>{!isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={r.id} />}</li>)}</ul>}
       </li>)}</ul> : <Empty>No comments yet.</Empty>}
     {isDraft ? <p className="small muted">Comments, reports and For / Against points are switched off in draft preview. They open when the idea is published.</p> : <>
     <CommentForm ideaId={i.id} signedIn={!!me} />

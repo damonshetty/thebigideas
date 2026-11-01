@@ -1,3 +1,4 @@
+import * as migration_20261101_033000_reviewer_and_names from './20261101_033000_reviewer_and_names';
 import * as migration_20261101_022700_data_fixes from './20261101_022700_data_fixes';
 import * as migration_20261101_012713_baseline from './20261101_012713_baseline';
 import * as migration_20261101_013000_rate_limits from './20261101_013000_rate_limits';
@@ -54,4 +55,5 @@ export const migrations = [
     down: migration_20261101_022700_data_fixes.down,
     name: '20261101_022700_data_fixes'
   },
+  { up: migration_20261101_033000_reviewer_and_names.up, down: migration_20261101_033000_reviewer_and_names.down, name: '20261101_033000_reviewer_and_names' },
 ];

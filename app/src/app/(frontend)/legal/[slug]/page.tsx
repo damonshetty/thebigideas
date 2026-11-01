@@ -5,7 +5,7 @@ import { marked } from 'marked'
 const DIR = path.join(process.cwd(), 'content/legal')
 import { legalTitles as titles } from '@/lib/legal'
 export function generateStaticParams() { return Object.keys(titles).map((slug) => ({ slug })) }
-export async function generateMetadata({ params }: any) { return { title: `${titles[(await params).slug] ?? 'Legal'} (draft)` } }
+export async function generateMetadata({ params }: any) { const t = titles[(await params).slug] ?? 'Legal'; return { title: /\(draft\)/i.test(t) ? t : `${t} (draft)` } }
 export default async function Legal({ params }: any) {
   const { slug } = await params; if (!titles[slug]) notFound()
   const md = await fs.readFile(path.join(DIR, `${slug}.md`), 'utf8')
