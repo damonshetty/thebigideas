@@ -8,7 +8,11 @@ test('rankBy: higher first, ties share a rank', () => {
 test('underrated: only ideas in both ranks, gap at least minGap, biggest gap first', () => {
   const score = [{ id: 'a', rank: 1 }, { id: 'b', rank: 2 }, { id: 'c', rank: 3 }, { id: 'x', rank: 4 }]
   const crowd = [{ id: 'c', rank: 1 }, { id: 'b', rank: 4 }, { id: 'a', rank: 9 }]
-  assert.deepEqual(underrated(score, crowd), [{ id: 'a', scoreRank: 1, crowdRank: 9, gap: 8 }])
+  // Re-ranked within the shared ideas (a, b, c): a is 1st by score, 3rd by crowd.
+  assert.deepEqual(underrated(score, crowd, 2), [{ id: 'a', scoreRank: 1, crowdRank: 3, gap: 2 }])
+  assert.deepEqual(underrated(score, crowd), [], 'a gap of 2 is under the default 3')
+  const padded = [...crowd, ...['p', 'q', 'r', 's'].map((id, n) => ({ id, rank: 2 + n }))]
+  assert.deepEqual(underrated(score, padded, 2), [{ id: 'a', scoreRank: 1, crowdRank: 3, gap: 2 }], 'ideas only in one list do not inflate the gap')
   assert.deepEqual(underrated(score, []), [], 'no crowd data, nothing claimed')
 })
 test('movers: compares the rank 30 days ago (ballots cast by then) with now; needs enough ballots at both times', () => {

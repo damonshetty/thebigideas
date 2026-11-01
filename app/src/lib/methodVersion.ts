@@ -14,3 +14,11 @@ export function nextVersion(v: string, taken: string[] = []) {
   return `${major}.${minor}`
 }
 export const methodPath = (version: string) => `/method/v/${encodeURIComponent(version)}`
+/** What changed between two versions' criteria: added, removed and re-weighted criteria. */
+export function methodDiff(prev: Crit[] = [], cur: Crit[] = []) {
+  const p = new Map(prev.map((c) => [c.key, c])), c = new Map(cur.map((x) => [x.key, x]))
+  const out: { key: string; label: string; from: number | null; to: number | null }[] = []
+  for (const x of cur) { const o = p.get(x.key); if (!o || Number(o.weight) !== Number(x.weight)) out.push({ key: x.key, label: x.label ?? x.key, from: o ? Number(o.weight) : null, to: Number(x.weight) }) }
+  for (const o of prev) if (!c.has(o.key)) out.push({ key: o.key, label: o.label ?? o.key, from: Number(o.weight), to: null })
+  return out
+}

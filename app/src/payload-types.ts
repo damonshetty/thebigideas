@@ -249,6 +249,23 @@ export interface Idea {
       }[]
     | null;
   wikidataQid?: string | null;
+  /**
+   * Staff only. Add a chart only if it measures exactly this idea's impact (no near matches). Link must be https://ourworldindata.org/grapher/<chart>. Shown with the CC BY credit and a click-to-load button.
+   */
+  owidCharts?:
+    | {
+        url: string;
+        /**
+         * The chart title exactly as OWID shows it.
+         */
+        title: string;
+        /**
+         * Why this chart is an exact match for the idea.
+         */
+        why?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   status: 'draft' | 'verified' | 'published' | 'hidden';
   /**
    * If promoted from a user submission.
@@ -782,6 +799,14 @@ export interface IdeasSelect<T extends boolean = true> {
         id?: T;
       };
   wikidataQid?: T;
+  owidCharts?:
+    | T
+    | {
+        url?: T;
+        title?: T;
+        why?: T;
+        id?: T;
+      };
   status?: T;
   submission?: T;
   updatedAt?: T;

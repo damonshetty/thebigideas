@@ -55,3 +55,9 @@ Schema auto-push is off. After changing collections: `npx payload migrate:create
 - `node scripts/perf.mjs` — Lighthouse. `node scripts/jsbudget.mjs` — compressed JS per page on first view, budget 150 KB (Next+React baseline is ~140 KB, so new client code must stay small or lazy).
 - Observable Plot is only downloaded when a reader clicks "Show as a chart" on a category timeline; the text list is the accessible version.
 - Shared credit: `ideas.creditType` + `credits[]` (name, role, contribution, sourceUrl, sourceTitle, checkedOn). Credits without an http(s) source are never shown.
+
+## Round 8 notes
+- **Run the app:** `app/scripts/serve.sh [restart|stop|status]` restarts only this app on :3210, detached (`setsid`), plus a keep-alive that restarts it within about 15 s if another process kills it. It only kills PIDs whose cwd is `app/`, never :3100 or :4317. Run `serve.sh stop` before a long build if you don't want the keep-alive to restart the app mid-build.
+- **Weekly freshness + link check (not scheduled; Damon to schedule):** `cd app && node scripts/linkcheck.mjs`. It writes `docs/reports/linkcheck-YYYYMMDD.md/.csv` and stores per-URL results in `source_checks`. Staff see dead or redirected links and facts older than 12 months on `/data-quality`. It's read-only towards content. Options: `--no-net`, `--only <url-prefix>`, `--no-files`.
+- **Our World in Data charts:** a staff-only `owidCharts` field on Ideas. Links must be `https://ourworldindata.org/grapher/<chart>`. The chart shows a click-to-load facade (nothing loads from OWID before the click) with a CC BY 4.0 credit and a source link. Add one only when the chart is an exact match for the idea.
+- **Teachers' pack:** `/teachers` is public and printable. It uses only published ideas and confirmed, sourced facts, and falls back to clearly labelled EXAMPLE cards.

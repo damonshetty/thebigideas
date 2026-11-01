@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
 import { db } from '@/lib/payload'
 import { publishedIdeas } from '@/lib/data'
-import { whoInvented } from '@/lib/whoInvented'
+import { whoInvented, whoInventedIndexable } from '@/lib/whoInvented'
+import { clip } from '@/lib/seo'
 import { Breadcrumbs } from '../../seo-ui'
 import { Empty, ExampleBanner } from '../../components'
 export const dynamic = 'force-dynamic'
@@ -12,7 +13,8 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numer
 export async function generateMetadata({ params }: any) {
   const { slug } = await params; const i = await find(slug)
   if (!i) return pageMeta({ path: '/ranking', title: 'Not found', description: 'This idea does not exist or is not published.', alwaysNoindex: true })
-  return pageMeta({ path: `/who-invented/${i.slug}`, title: `Who invented ${i.title}?`, description: `Who is credited with ${i.title}, from sourced credits and staff-confirmed facts only.`, alwaysNoindex: !!i.isExample })
+  // Noindex until there is at least one sourced credit (and never for EXAMPLE ideas); the sitemap uses the same rule.
+  return pageMeta({ path: `/who-invented/${i.slug}`, title: `Who invented ${clip(i.title, 40)}?`, description: `Who is credited with ${clip(i.title, 60)}, from sourced credits and staff-confirmed facts only.`, alwaysNoindex: !whoInventedIndexable(i) })
 }
 export default async function WhoInvented({ params }: any) {
   const { slug } = await params
@@ -24,9 +26,9 @@ export default async function WhoInvented({ params }: any) {
   const v = whoInvented(i, raw)
   const c = v.credits
   return (<div className="prose" style={{ maxWidth: 860 }}>
-    <Breadcrumbs crumbs={[{ name: i.title, path: `/idea/${i.slug}` }, { name: 'Who invented it?' }]} here={`/who-invented/${i.slug}`} />
+    <Breadcrumbs crumbs={[{ name: clip(i.title, 40), path: `/idea/${i.slug}` }, { name: 'Who invented it?' }]} here={`/who-invented/${i.slug}`} />
     {i.isExample && <ExampleBanner />}
-    <h1>Who invented {i.title}?</h1>
+    <h1 className="wrap-long">Who invented {i.title}?</h1>
     <h2>Credit {c.kind === 'shared' && <span className="tag">Shared credit</span>}{c.kind === 'disputed' && <span className="tag draft">Disputed</span>}</h2>
     {c.list.length ? <>
       <p className="small muted">{c.kind === 'disputed' ? 'Sources disagree about who should be credited. We list each sourced claim and do not pick a side.' : c.kind === 'shared' ? 'Sources credit more than one originator. Listed in no order of importance.' : 'Credited by the source below.'}</p>

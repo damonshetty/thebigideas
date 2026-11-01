@@ -1,5 +1,6 @@
 import Link from 'next/link'
-export const metadata = { title: 'Page not found', description: 'This page does not exist on The Big Ideas. Try the ranking, search or the method page.' }
+// robots: null drops the layout's robots tag here; Next.js already adds its own noindex tag to 404s (one tag, still noindex; X-Robots-Tag also set).
+export const metadata = { robots: null, title: 'Page not found', description: 'This page does not exist on The Big Ideas. Try the ranking, search or the method page.' }
 export default function NotFound() {
   return (<article className="error-page">
     <h1>We could not find that page</h1>

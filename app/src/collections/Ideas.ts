@@ -1,3 +1,5 @@
+import { validateOwidUrl } from '../lib/owid'
+import { staffField } from '../lib/access'
 import { APIError, type CollectionConfig } from 'payload'
 import { lockIdeas } from '../lib/locks'
 import { adminField, adminOnly, publishedOrStaff, staffOnly } from '../lib/access'
@@ -22,10 +24,16 @@ export const Ideas: CollectionConfig = {
       }
       return data
     }],
-    // Keep each score's EXAMPLE flag in step with its idea.
+    // Keep each score's EXAMPLE flag in step with its idea. This runs in the same transaction as the idea save, and each score
+    // update re-runs the Scores evidence check: when an idea is unticked, any score without confirmed official/primary evidence
+    // throws and rolls the WHOLE save back. That is why the untick block above only needs to count EXAMPLE scores (tested in e2e).
     afterChange: [async ({ doc, previousDoc, req }) => {
       if (previousDoc && !!previousDoc.isExample !== !!doc.isExample)
-        await req.payload.update({ collection: 'scores', where: { idea: { equals: doc.id } }, data: { isExample: !!doc.isExample }, overrideAccess: true, req })
+      {
+        // Bulk update does NOT throw on a per-doc hook error; it returns them in `errors`. Re-throw so the idea save rolls back.
+        const r: any = await req.payload.update({ collection: 'scores', where: { idea: { equals: doc.id } }, data: { isExample: !!doc.isExample }, overrideAccess: true, req })
+        if (r?.errors?.length) throw new APIError(`Cannot change EXAMPLE: ${r.errors.map((e: any) => `score ${e.id}: ${e.message}`).join(' ')}`, 400, undefined, true)
+      }
       return doc
     }],
   },
@@ -51,6 +59,12 @@ export const Ideas: CollectionConfig = {
       { name: 'sourceTitle', type: 'text' },
       { name: 'checkedOn', type: 'date' } ] },
     { name: 'wikidataQid', type: 'text' },
+    { name: 'owidCharts', type: 'array', label: 'Our World in Data charts', maxRows: 3, access: { create: staffField, update: staffField },
+      admin: { description: 'Staff only. Add a chart only if it measures exactly this idea\'s impact (no near matches). Link must be https://ourworldindata.org/grapher/<chart>. Shown with the CC BY credit and a click-to-load button.' },
+      fields: [
+        { name: 'url', type: 'text', required: true, validate: validateOwidUrl },
+        { name: 'title', type: 'text', required: true, admin: { description: 'The chart title exactly as OWID shows it.' } },
+        { name: 'why', type: 'text', maxLength: 200, admin: { description: 'Why this chart is an exact match for the idea.' } } ] },
     { name: 'status', type: 'select', defaultValue: 'draft', required: true, options: ['draft', 'verified', 'published', 'hidden'] },
     { name: 'submission', type: 'relationship', relationTo: 'submissions', admin: { description: 'If promoted from a user submission.' } },
   ],

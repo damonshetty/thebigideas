@@ -2,7 +2,7 @@
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 const BASE = 'http://localhost:3210'
-const pages = ['/', '/ranking', '/peoples-rank', '/new-ideas', '/method', '/method/v/0.1', '/score-vs-crowd', '/who-invented/example-scored-idea', '/search?q=example', '/idea/example-scored-idea', '/idea/example-missing-data',
+const pages = ['/', '/ranking', '/peoples-rank', '/new-ideas', '/method', '/method/v/0.1', '/score-vs-crowd', '/teachers', '/who-invented/example-scored-idea', '/search?q=example', '/idea/example-scored-idea', '/idea/example-missing-data',
   '/category/medicine-and-health', '/submit', '/signup', '/login', '/forgot-password', '/legal/privacy-policy', '/legal/online-safety-risk-assessment', '/legal/complaints', '/legal/young-people', '/legal/childrens-code-assessment', '/legal/dpia', '/no-such-page']
 const b = await chromium.launch(); const ctx = await b.newContext({ userAgent: 'thebigideas-a11y-bot/1.0' })
 let total = 0

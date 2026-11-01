@@ -174,6 +174,13 @@ assert.equal((await db.query('select count(*)::int n from ideas where submission
     assert.equal((await db.query('select is_example from scores where id=$1', [sc])).rows[0].is_example, true, 'score EXAMPLE flag re-synced from idea (afterChange)')
     r = await req(`/api/ideas/${ideaE}`, { method: 'PATCH', cookie: admin, body: { isExample: false } }); assert.equal(r.status, 400, 'untick blocked while EXAMPLE scores exist'); assert.match(await r.text(), /Cannot untick EXAMPLE/)
     assert.equal((await db.query('select is_example from ideas where id=$1', [ideaE])).rows[0].is_example, true)
+    // Narrowed block: a NON-example score (flag drift) on an EXAMPLE idea does not block the untick, but the afterChange
+    // re-sync re-runs its evidence check in the same transaction, so a score with no evidence rolls the untick back.
+    await db.query('update scores set is_example=false where id=$1', [sc]); await db.query("update scores_sub_scores set value=50 where _parent_id=$1 and key='reach'", [sc])
+    r = await req(`/api/ideas/${ideaE}`, { method: 'PATCH', cookie: admin, body: { isExample: false } }); assert.equal(r.status, 400, 'untick rolled back by the evidence re-check')
+    assert.doesNotMatch(await r.text(), /Cannot untick EXAMPLE/, 'it was the evidence check, not the EXAMPLE-score block')
+    assert.equal((await db.query('select is_example from ideas where id=$1', [ideaE])).rows[0].is_example, true, 'idea still EXAMPLE after rollback')
+    assert.equal((await db.query('select is_example from scores where id=$1', [sc])).rows[0].is_example, false, 'score unchanged after rollback')
   } finally { if (sc) await db.query('delete from scores where id=$1', [sc]) } }
 assert.ok((await db.query('select count(*)::int n from moderation_log')).rows[0].n >= 1, 'moderation logged')
 assert.equal((await db.query('select coalesce(sum(count),0)::int n from page_hits')).rows[0].n, HITS0, 'bot UA never counted')
@@ -297,7 +304,7 @@ r = await req('/data-quality?examples=1', { method: 'GET', cookie: admin }); ass
   for (const u of ['/method', '/legal/privacy-policy']) { const t = await (await req(u, { method: 'GET', cookie: {} })).text(); assert.equal((t.match(/<table/g) || []).length, (t.match(/<caption/g) || []).length, `${u} captions`) } }
 r = await req('/legal/dpia', { method: 'GET', cookie: {} }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /DRAFT/); assert.match(t, /OPERATOR NAME AND ADDRESS, TODO/) }
 r = await req('/legal/privacy-policy', { method: 'GET', cookie: {} }); assert.match(await r.text(), /href="\/legal\/dpia"/)
-r = await req('/no-such-page', { method: 'GET', cookie: {} }); assert.equal(r.status, 404); assert.match(await r.text(), /We could not find that page/)
+r = await req('/no-such-page', { method: 'GET', cookie: {} }); assert.equal(r.status, 404); { const t = await r.text(); assert.match(t, /We could not find that page/); assert.equal((t.match(/<meta name="robots"/g) || []).length, 1, 'one robots tag on 404'); assert.match(t, /<meta name="robots" content="noindex/) }
 r = await req('/moderation', { method: 'GET', cookie: admin }); assert.match(await r.text(), /EXAMPLE e2e opinion point/, 'in moderation queue')
 r = await req('/', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Top \d+ by Big Ideas Score/)
 r = await req('/category/medicine-and-health', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Timeline/)
@@ -321,6 +328,10 @@ r = await req('/legal/online-safety-risk-assessment', { method: 'GET', cookie: {
     const nw = (await db.query('select weight from method_versions_criteria where _parent_id=$1 order by _order', [nv.id])).rows.map((x) => Number(x.weight))
     assert.deepEqual(nw, crit.map((c) => Number(c.weight)), 'new version has the new weights')
     r = await req(`/method/v/${nv.version}`, { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'draft version not public')
+    r = await req(`/api/method-versions/${nv.id}`, { method: 'GET', cookie: {} }); assert.ok([403, 404].includes(r.status), 'draft hidden from the public API')
+    r = await req('/api/method-versions?limit=100', { method: 'GET', cookie: {} }); assert.ok(!(await r.json()).docs.some((d) => d.status === 'draft'), 'no drafts in the public API list')
+    r = await req(`/api/method-versions/${nv.id}`, { method: 'GET', cookie: admin }); assert.equal(r.status, 200, 'staff can read drafts')
+    r = await req(`/api/method-versions/${mv.id}`, { method: 'PATCH', cookie: admin, body: { status: 'draft' } }); assert.equal(r.status, 400, 'published version cannot go back to draft'); assert.match(await r.text(), /cannot go back to draft/)
     r = await req('/method', { method: 'GET', cookie: {} }); assert.doesNotMatch(await r.text(), new RegExp(`>v${nv.version.replace('.', '\\.')}<`), 'draft not in public changelog')
   } finally { if (newId) await db.query('delete from method_versions where id=$1', [newId]) }
 }
@@ -333,5 +344,29 @@ r = await req('/legal/online-safety-risk-assessment', { method: 'GET', cookie: {
 r = await req('/score-vs-crowd', { method: 'GET', cookie: {} }); assert.equal(r.status, 200)
 { const t = (await r.text()).replace(/<!-- -->/g, ''); assert.match(t, /People’s rank: top 50 <span class="tag opinion">Opinion<\/span>/); assert.match(t, /Underrated by the crowd/)
   assert.doesNotMatch(t, /EXAMPLE|example-scored-idea/, 'example ideas left out') }
+// Freshness + link check: a seeded dead URL is reported on /data-quality.
+{ const http = await import('node:http'), { execFile } = await import('node:child_process'), { promisify } = await import('node:util')
+  const srv = http.createServer((q, s) => { s.writeHead(q.url.startsWith('/dead') ? 404 : 200); s.end('x') }); await new Promise((ok) => srv.listen(0, '127.0.0.1', ok))
+  const base = `http://127.0.0.1:${srv.address().port}/`, dead = `${base}dead-e2e`
+  const ex = (await db.query("select id from ideas where slug='example-scored-idea'")).rows[0]
+  const f = (await db.query("insert into facts (idea_id, field, value, source_url, source_type, checked_on, status, updated_at, created_at) values ($1, 'e2e_dead_link', 'EXAMPLE', $2, 'official', now() - interval '400 days', 'unconfirmed', now(), now()) returning id", [ex.id, dead])).rows[0].id
+  try {
+    // async on purpose: a sync call would block this process's test server and the check would time out.
+    const { stdout: out } = await promisify(execFile)(process.execPath, ['scripts/linkcheck.mjs', '--only', base, '--no-files'], { encoding: 'utf8' }); assert.match(out, /1 need a manual check/)
+    r = await req('/data-quality?examples=1', { method: 'GET', cookie: admin }); const t = (await r.text()).replace(/<!-- -->/g, '')
+    assert.ok(t.includes(dead), 'dead URL listed'); assert.match(t, /Dead or error \(404\)/); assert.match(t, /e2e_dead_link \(fact \d+\)<\/a><\/td><td><a[^>]*>[^<]*<\/a><\/td><td>\d/, 'stale fact listed')
+    r = await req('/data-quality', { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'report is staff only')
+  } finally { await db.query('delete from facts where id=$1', [f]); await db.query('delete from source_checks where url like $1', [base + '%']); srv.close() }
+}
+// OWID embed: staff-only field, allow-listed host, CC BY credit, click-to-load (no iframe in the HTML).
+{ const ex = (await db.query("select id from ideas where slug='example-scored-idea'")).rows[0]
+  r = await req(`/api/ideas/${ex.id}`, { method: 'PATCH', cookie: admin, body: { owidCharts: [{ url: 'https://evil.test/grapher/x', title: 'Bad' }] } }); assert.equal(r.status, 400, 'non-OWID host refused')
+  r = await req(`/api/ideas/${ex.id}`, { method: 'PATCH', cookie: admin, body: { owidCharts: [{ url: 'https://ourworldindata.org/grapher/e2e-example-chart', title: 'EXAMPLE e2e chart' }] } }); assert.equal(r.status, 200)
+  try { r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); const t = (await r.text()).replace(/<!-- -->/g, '')
+    assert.match(t, /Our World in Data, licensed under <a href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/"/); assert.match(t, /Load chart: EXAMPLE e2e chart/); assert.doesNotMatch(t, /<iframe/, 'nothing loads before the click')
+  } finally { await req(`/api/ideas/${ex.id}`, { method: 'PATCH', cookie: admin, body: { owidCharts: [] } }) } }
+// Teachers' pack: public, printable, published ideas only.
+r = await req('/teachers', { method: 'GET', cookie: {} }); assert.equal(r.status, 200); { const t = await r.text(); assert.match(t, /Rank the inventions/); assert.match(t, /Print this pack/); assert.match(t, /EXAMPLE/) }
+r = await req('/peoples-rank', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Movers in the last 30 days/)
 console.log('e2e: all checks passed')
 await db.end()

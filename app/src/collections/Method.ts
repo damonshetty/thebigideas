@@ -7,7 +7,8 @@ import { CRITERIA } from './Ideas'
 export const MethodVersions: CollectionConfig = {
   slug: 'method-versions',
   admin: { useAsTitle: 'version', group: 'Method', defaultColumns: ['version', 'scope', 'status', 'approvedAt'] },
-  access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
+  // The public may read only published (trial, approved, retired) versions; drafts are staff-only, including via the API.
+  access: { read: ({ req }) => (isStaff(req.user as any) ? true : { status: { in: ['trial', 'approved', 'retired'] } }), create: adminOnly, update: adminOnly, delete: adminOnly },
   fields: [
     { name: 'version', type: 'text', required: true, unique: true, admin: { description: 'Trial, approved and retired versions are frozen: changing their criteria or weights saves the change as a NEW draft version (this one stays as it was).' } },
     { name: 'previousVersion', type: 'text', admin: { readOnly: true, description: 'Set automatically when a version is created from another.' } },
@@ -32,6 +33,8 @@ export const MethodVersions: CollectionConfig = {
   hooks: {
     // Changing the weights of a version that is in use creates a new draft version; the original stays frozen.
     beforeChange: [async ({ data, originalDoc, operation, req }) => {
+      if (operation === 'update' && originalDoc && isPublicMethod(originalDoc.status) && data?.status === 'draft')
+        throw new APIError(`Method v${originalDoc.version} is already published (${originalDoc.status}); it cannot go back to draft. Create a new version instead.`, 400, undefined, true)
       if (operation !== 'update' || !originalDoc || !isPublicMethod(originalDoc.status) || !weightsChanged(originalDoc.criteria, data?.criteria)) return data
       const taken = (await req.payload.find({ collection: 'method-versions', depth: 0, pagination: false, overrideAccess: true, req })).docs.map((d: any) => d.version)
       const v = nextVersion(originalDoc.version, taken)

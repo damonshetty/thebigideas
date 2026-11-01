@@ -10,8 +10,11 @@ export function rankBy<T>(items: T[], id: (t: T) => string, value: (t: T) => num
 }
 /** Ideas ranked much higher by evidence than by the crowd. Only ideas present in BOTH ranks; gap = crowd rank − score rank ≥ minGap. */
 export function underrated(score: Ranked[], crowd: Ranked[], minGap = 3, n = 10) {
-  const c = new Map(crowd.map((r) => [r.id, r.rank]))
-  return score.filter((r) => c.has(r.id)).map((r) => ({ id: r.id, scoreRank: r.rank, crowdRank: c.get(r.id)!, gap: c.get(r.id)! - r.rank }))
+  // Re-rank BOTH lists within the ideas they share, so an idea is not "underrated" just because the other list has more ideas.
+  const shared = new Set(score.map((r) => r.id).filter((id) => crowd.some((x) => x.id === id)))
+  const rerank = (l: Ranked[]) => rankBy(l.filter((r) => shared.has(r.id)), (r) => r.id, (r) => -r.rank)
+  const s = rerank(score), c = new Map(rerank(crowd).map((r) => [r.id, r.rank]))
+  return s.map((r) => ({ id: r.id, scoreRank: r.rank, crowdRank: c.get(r.id)!, gap: c.get(r.id)! - r.rank }))
     .filter((r) => r.gap >= minGap).sort((a, b) => b.gap - a.gap || a.scoreRank - b.scoreRank).slice(0, n)
 }
 /** People's rank as it stood `days` ago vs now, using only ballots cast by then. Only ideas shown (enough ballots) at BOTH times. */

@@ -1,3 +1,5 @@
+import OwidEmbed from '../../OwidEmbed'
+import { owidChartUrl, OWID_LICENCE } from '@/lib/owid'
 import { methodPath } from '@/lib/methodVersion'
 import { authorLabeller } from '@/lib/authors'
 import { isStaff } from '@/lib/access'
@@ -59,6 +61,7 @@ export default async function Idea({ params, searchParams }: any) {
   const conf = s ? confidence(s.calc, facts.length) : null
   const lastChecked = facts.map((f) => f.checkedOn).filter(Boolean).sort().pop()
   const credits = publicCredits(i.credits, i.creditType)
+  const owid = ((i.owidCharts ?? []) as any[]).map((c) => ({ src: owidChartUrl(c.url), title: c.title })).filter((c): c is { src: string; title: string } => !!c.src && !!c.title)
   const leads = pu ? (await p.find({ collection: 'leads', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, user: pu })).docs as any[] : []
   const url = `${SITE}/idea/${i.slug}`
   const cite = citations({ title: i.title, url, accessed: new Date(), version: s?.method.version })
@@ -109,6 +112,11 @@ export default async function Idea({ params, searchParams }: any) {
         {isDraft ? <p className="small muted">Voting is off in draft preview.</p> : <VoteButton ideaId={i.id} signedIn={!!me} />}
       </section>
     </div>
+    {owid.length > 0 && <section aria-labelledby="h-owid"><h2 id="h-owid">Context from Our World in Data</h2>
+      {owid.map((c, n) => <figure key={n} className="owid">
+        <OwidEmbed src={c.src} title={c.title} />
+        <figcaption className="small muted">Chart: <a href={c.src} rel="noopener" target="_blank">{c.title}<span className="sr-only"> (opens in a new tab)</span></a>, Our World in Data, licensed under <a href={OWID_LICENCE.url} rel="license noopener" target="_blank">{OWID_LICENCE.name}<span className="sr-only"> (opens in a new tab)</span></a>. Context only: it does not feed the Big Ideas Score.</figcaption></figure>)}
+    </section>}
     {!isNew && <p className="small"><Link href={`/who-invented/${i.slug}`}>Who invented {i.title}?</Link></p>}
     {credits.kind !== 'none' && <><h2>Credit {credits.kind === 'shared' && <span className="tag">Shared credit</span>}{credits.kind === 'disputed' && <span className="tag draft">Disputed</span>}</h2>
       <p className="small muted">{credits.kind === 'shared' ? 'Sources credit more than one originator. Listed in no order of importance.' : credits.kind === 'disputed' ? 'Sources disagree about who should be credited. We list each sourced claim and do not pick a side.' : 'Credited by the source below.'} Only credits with an official or primary source are shown.</p>
