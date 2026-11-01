@@ -25,7 +25,7 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL || '' }, push: true }),
+  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL || '' }, push: false, migrationDir: path.resolve(dirname, 'migrations') }),
   sharp,
   email: devMailAdapter as any,
   plugins: [],

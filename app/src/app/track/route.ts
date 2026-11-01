@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { allowHit, isBotUA } from '@/lib/hits'
 import { db } from '@/lib/payload'
+import { clientIp } from '@/lib/ratelimit'
 export async function POST(req: NextRequest) {
   const ua = req.headers.get('user-agent')
   if (isBotUA(ua)) return new NextResponse(null, { status: 204 })
-  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local'
-  if (!allowHit(ip)) return new NextResponse('Too many', { status: 429 })
+  const ip = clientIp(req.headers)
+  if (!(await allowHit(ip))) return new NextResponse('Too many', { status: 429 })
   let path = '/'
   try { path = String((await req.json()).path || '/').slice(0, 200) } catch {}
   if (path.startsWith('/admin')) return new NextResponse(null, { status: 204 })

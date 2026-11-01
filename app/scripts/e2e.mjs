@@ -20,7 +20,7 @@ async function cleanup() {
     await db.query('delete from users where id=$1', [id])
   }
   }
-  await db.query('delete from moderation_log'); await db.query('delete from page_hits')
+  await db.query('delete from moderation_log'); await db.query('delete from page_hits'); await db.query('delete from rate_limit_events')
 }
 if (process.argv.includes('--cleanup')) { await cleanup(); console.log('cleaned'); process.exit(0) }
 await cleanup()
@@ -78,8 +78,12 @@ r = await req('/api/users/reset-password', { body: { token: rmail.html.match(/to
 r = await req('/api/users/login', { body: { email: EMAIL, password: PW2 }, cookie: {} }); assert.equal(r.status, 200, 'login with new password')
 // signup rate limit: 5/hour/IP
 const ipjar = {}; let codes = []
-for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', 'x-forwarded-for': '10.1.2.3' }, body: '{}' })).status)
+for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', 'cf-connecting-ip': '10.1.2.3' }, body: '{}' })).status)
 assert.equal(codes.at(-1), 429, 'signup rate limit')
+// forged X-Forwarded-For must not open new buckets (only CF-Connecting-IP is trusted)
+codes.length = 0
+for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', 'cf-connecting-ip': '10.9.9.9', 'x-forwarded-for': `1.1.1.${i}` }, body: '{}' })).status)
+assert.equal(codes.at(-1), 429, 'XFF spoofing ignored')
 // admin moderation
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
 const admin = {}

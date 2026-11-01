@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { voteWeight, peoplesScore, anomaly, accountOldEnough } from '../src/lib/votes.ts'
-import { limit } from '../src/lib/ratelimit.ts'
+import { memoryStore } from '../src/lib/ratelimit.ts'
 import { isBotUA } from '../src/lib/hits.ts'
 const now = Date.parse('2026-10-31T12:00:00Z'), DAY = 86400000
 test('vote weight halves each half-life', () => {
@@ -27,10 +27,11 @@ test('minimum account age', () => {
   assert.equal(accountOldEnough(new Date(now - 3600000), 24, now), false)
   assert.equal(accountOldEnough(new Date(now - 25 * 3600000), 24, now), true)
 })
-test('rate limiter', () => {
-  for (let i = 0; i < 3; i++) assert.equal(limit('t', 3, 60, now), true)
-  assert.equal(limit('t', 3, 60, now), false)
-  assert.equal(limit('t', 3, 60, now + 61000), true)
+test('rate limiter (memory store)', async () => {
+  const s = memoryStore()
+  for (let i = 0; i < 3; i++) assert.equal(await s.hit('t', 3, 60, now), true)
+  assert.equal(await s.hit('t', 3, 60, now), false)
+  assert.equal(await s.hit('t', 3, 60, now + 61000), true)
 })
 test('bot user agents excluded from stats', () => {
   assert.equal(isBotUA('Mozilla/5.0 thebigideas-screenshot-bot/1.0'), true)
