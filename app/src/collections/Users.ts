@@ -18,6 +18,14 @@ export const Users: CollectionConfig = {
     tokenExpiration: 60 * 60 * 24 * 14,
     cookies: { sameSite: 'Lax', secure: process.env.NODE_ENV === 'production' && !SITE.startsWith('http://localhost') },
   },
+  hooks: {
+    beforeChange: [({ req, operation, data, originalDoc }) => {
+      // Members cannot change their email through the API (it would skip re-verification). Staff can, on request.
+      if (operation === 'update' && req.user && !isStaff(req.user as any) && data?.email && originalDoc?.email && String(data.email).toLowerCase() !== String(originalDoc.email).toLowerCase())
+        throw new Error('To change your email address, please contact us.')
+      return data
+    }],
+  },
   access: {
     read: ({ req }) => (isStaff(req.user as any) ? true : req.user ? { id: { equals: req.user.id } } : false),
     create: ({ req }) => isStaff(req.user as any), // public sign-up goes through /actions/signup (age tick, limits)
@@ -25,7 +33,7 @@ export const Users: CollectionConfig = {
     delete: ({ req }) => isStaff(req.user as any),
   },
   fields: [
-    { name: 'displayName', type: 'text' },
+    { name: 'displayName', type: 'text', maxLength: 40 },
     { name: 'roles', type: 'select', hasMany: true, defaultValue: ['member'], saveToJWT: true,
       options: ['admin', 'moderator', 'member'], access: { create: adminField, update: adminField } },
     { name: 'ageBand', type: 'select', options: ['13-17', '18+'], saveToJWT: true, access: lockedForMembers,

@@ -74,6 +74,9 @@ r = await req('/moderation', { method: 'GET' }); assert.equal(r.status, 404, 'me
   const after = (await db.query('select age_band, age_confirmed_min, terms_version, privacy_public_profile, privacy_direct_messages, (select array_agg(value::text) from users_roles where parent_id=users.id) roles from users where id=$1', [u.id])).rows[0]
   assert.equal(after.age_band, '13-17', 'minor cannot change own age band'); assert.deepEqual(after.roles, ['member'], 'cannot self-promote')
   assert.equal(Number(after.age_confirmed_min), 13); assert.equal(after.terms_version, 'draft-0.1'); assert.ok(!after.privacy_public_profile && !after.privacy_direct_messages)
+  r = await req(`/api/users/${u.id}`, { method: 'PATCH', cookie: mj, body: { email: 'example-hijack@example.test' } })
+  assert.notEqual(r.status, 200, 'member cannot change own email via API')
+  assert.equal((await db.query('select email from users where id=$1', [u.id])).rows[0].email, MINOR)
   r = await req('/actions/comment', { cookie: mj, body: { ideaId: idea, body: 'EXAMPLE second comment from a young test member (not real).' } })
   assert.equal((await r.json()).status, 'pending', 'still pre-moderated after PATCH attempt')
   // GDPR: export and self-service delete

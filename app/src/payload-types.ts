@@ -280,7 +280,7 @@ export interface User {
     personalisedAds?: boolean | null;
   };
   /**
-   * Minimum age the member confirmed at sign-up (site minimum is PENDING Damon, default 18).
+   * Minimum age the member confirmed at sign-up (site minimum: 13).
    */
   ageConfirmedMin?: number | null;
   ageConfirmedAt?: string | null;

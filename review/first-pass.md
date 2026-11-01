@@ -64,7 +64,7 @@ No real idea/fact is displayed; every idea is labelled EXAMPLE and the idea page
 ## Screenshots
 screenshots/desk_*.png (1280px) and screenshots/m375_*.png (375px) for: home, ranking, peoples-rank, method, new-ideas, submit, signup, login, idea/example-new-idea, legal/privacy-policy, category/medicine-and-health; plus screenshots/signup_form.png.
 
-## Responses (executor, 1 Nov 2026, ~01:40–02:05 UK)
+## Responses (executor, 1 Nov 2026, ~01:38–01:45 UK)
 All local, committed; verified by `check.sh` (tsc, 32 unit tests, build, e2e), `scripts/a11y.mjs` (axe WCAG 2.2 AA + best-practice on 18 pages incl. signed-in, plus 375px reflow: **0 violations**) and `scripts/perf.mjs` (Lighthouse mobile, 7 key pages: **perf 100 / a11y 100 / best practices 100**).
 - **H1, fixed.** `ageBand`, `ageConfirmedMin`, `ageConfirmedAt`, `termsVersion`, `deletionRequestedAt` are staff-only for create/update (`lockedForMembers`); privacy flags are locked for everyone; `roles`/`status` stay admin-only. The server sets them at sign-up with overrideAccess. e2e proves a 13–17 member's `PATCH /api/users/<own id>` with `ageBand: '18+'`, `roles: ['admin']`, privacy flags etc. changes nothing, and their next comment is still pre-moderated.
 - **H2, addressed (docs + links).** New child-friendly page `/legal/young-people`; new `/legal/childrens-code-assessment` mapping all 15 ICO standards to what the build does and what is left; both linked from the footer ("Under 18?"), privacy policy, sign-up and OSA page. DPIA itself is still TODO (needs the operator). Under-18 functional differences remain: pre-moderation of every comment, display-name only for all; members can now download and delete their data (/account).
