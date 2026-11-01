@@ -1,3 +1,13 @@
 .node/
 .pgdata/
 backups/
+
+# secrets & local data (defence in depth; app/.gitignore also covers these)
+.env
+.env.*
+!.env.example
+*.credentials
+.local-admin-credentials
+.mail/
+*.dump
+*.dump.sha256
