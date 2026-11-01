@@ -132,6 +132,12 @@ r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); asser
     r = await req('/search?q=public-key', { method: 'GET', cookie: {} }); assert.ok(!(await r.text()).includes('/idea/public-key-cryptography'), 'draft not searchable')
     r = await req('/idea/public-key-cryptography?preview=1', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.equal(r.status, 200)
       assert.match(t, /Draft preview \(staff only\)/); assert.match(t, /Shared credit/); assert.match(t, /GCHQ/); assert.match(t, /Not yet scored/); assert.match(t, /Research leads/) }
+    { const t = await (await req('/idea/public-key-cryptography?preview=1', { method: 'GET', cookie: admin })).text()
+      assert.ok(!/Vote for this idea|Post comment|Report this idea|Add your view/.test(t), 'no forms on draft preview'); assert.match(t, /switched off in draft preview/) }
+    for (const [path, body] of [['/actions/vote', { ideaId: d.id }], ['/actions/comment', { ideaId: d.id, body: 'EXAMPLE draft comment' }], ['/actions/argument', { ideaId: d.id, side: 'for', text: 'EXAMPLE draft point text' }],
+      ['/actions/report', { targetCollection: 'ideas', targetId: d.id, reason: 'other', details: 'EXAMPLE draft report' }]]) {
+      for (const who of [jar, admin]) { r = await req(path, { body, cookie: who }); assert.ok([403, 404].includes(r.status), `${path} refused for draft (${r.status})`) } }
+    assert.equal((await db.query('select count(*)::int n from reports where target_collection=$1 and target_id=$2', ['ideas', String(d.id)])).rows[0].n, 0)
     r = await req('/idea/nuclear-fission?preview=1', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.ok(!t.includes('15.16%</strong>'), 'flagged conflict not a fact'); assert.match(t, /contradicted/) }
   } else console.log('note: research import not loaded; draft checks skipped')
 }

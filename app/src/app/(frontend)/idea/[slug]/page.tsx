@@ -90,7 +90,7 @@ export default async function Idea({ params, searchParams }: any) {
         <p><PeoplesBadge p={pr} /></p>
         <p className="small muted">Votes fade with age and never change the Big Ideas Score. Shown after {siteConfig.minBallots} ballots.</p>
         <p className="small muted">{pr.ballots} member{pr.ballots === 1 ? '' : 's'} voted.</p>
-        <VoteButton ideaId={i.id} signedIn={!!me} />
+        {isDraft ? <p className="small muted">Voting is off in draft preview.</p> : <VoteButton ideaId={i.id} signedIn={!!me} />}
       </section>
     </div>
     {credits.kind !== 'none' && <><h2>Credit {credits.kind === 'shared' && <span className="tag">Shared credit</span>}{credits.kind === 'disputed' && <span className="tag draft">Disputed</span>}</h2>
@@ -128,14 +128,14 @@ export default async function Idea({ params, searchParams }: any) {
         {fa.for.length ? <ul className="fa-list">{fa.for.map((a: any) => <li key={a.id}>
           {a.kind === 'sourced' ? <><span className="tag">Sourced</span> {a.text} <span className="small">(<a href={a.fact?.sourceUrl || a.sourceUrl} rel="nofollow noopener" target="_blank">{a.sourceTitle || a.fact?.sourceType || 'source'}</a>{a.checkedOn ? `, checked ${fmt(a.checkedOn)}` : ''})</span></>
             : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${a.authorName || 'Member'}`}</span></>}
-          {a.kind === 'opinion' && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
+          {a.kind === 'opinion' && !isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
       <section className="fa-col" aria-labelledby="fa-against"><h3 id="fa-against">Against</h3>
         {fa.against.length ? <ul className="fa-list">{fa.against.map((a: any) => <li key={a.id}>
           {a.kind === 'sourced' ? <><span className="tag">Sourced</span> {a.text} <span className="small">(<a href={a.fact?.sourceUrl || a.sourceUrl} rel="nofollow noopener" target="_blank">{a.sourceTitle || a.fact?.sourceType || 'source'}</a>{a.checkedOn ? `, checked ${fmt(a.checkedOn)}` : ''})</span></>
             : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${a.authorName || 'Member'}`}</span></>}
-          {a.kind === 'opinion' && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
+          {a.kind === 'opinion' && !isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
     </div>
-    <ArgumentForm ideaId={i.id} signedIn={!!me} />
+    {!isDraft && <ArgumentForm ideaId={i.id} signedIn={!!me} />}
     {hist.length > 0 && <><h2>Score history</h2>
       <p className="small muted">Every recalculation is kept. “Why it moved” is worked out from the stored inputs, not written by hand.</p>
       <TableWrap label="Score history"><table><thead><tr><th>Date</th><th>Method</th><th>Score</th><th>Change</th><th>Why it moved</th></tr></thead><tbody>
@@ -152,11 +152,12 @@ export default async function Idea({ params, searchParams }: any) {
     <h2>Comments <span className="tag opinion">Opinion</span></h2>
     {top.length ? <ul className="comments">{top.map((c) => <li key={c.id}>
         <p className="small muted">{c.authorName || 'Member'} · {fmt(c.createdAt)}</p><p>{c.body}</p>
-        <div className="row"><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={c.id} /><details className="reply"><summary className="btn small-btn ghost">Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>
-        {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{r.authorName || 'Member'} · {fmt(r.createdAt)}</p><p>{r.body}</p><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={r.id} /></li>)}</ul>}
+        {!isDraft && <div className="row"><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={c.id} /><details className="reply"><summary className="btn small-btn ghost">Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>}
+        {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{r.authorName || 'Member'} · {fmt(r.createdAt)}</p><p>{r.body}</p>{!isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={r.id} />}</li>)}</ul>}
       </li>)}</ul> : <Empty>No comments yet.</Empty>}
+    {isDraft ? <p className="small muted">Comments, reports and For / Against points are switched off in draft preview. They open when the idea is published.</p> : <>
     <CommentForm ideaId={i.id} signedIn={!!me} />
-    <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="ideas" id={i.id} label="Report this idea" />
-    {i.submission && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="submissions" id={i.submission?.id ?? i.submission} label="Report this submission" />}
+    <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="ideas" id={i.id} label="Report this idea" /></>}
+    {i.submission && !isDraft && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="submissions" id={i.submission?.id ?? i.submission} label="Report this submission" />}
   </article>)
 }

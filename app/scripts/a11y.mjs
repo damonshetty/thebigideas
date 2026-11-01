@@ -35,7 +35,7 @@ const fs = await import('node:fs')
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
 const lp = await ctx.newPage(); await lp.goto(BASE + '/login'); await lp.fill('[name=email]', cred.email); await lp.fill('[name=password]', cred.password)
 await lp.click('button:has-text("Sign in")'); await lp.waitForTimeout(1500); await lp.close()
-for (const u of ['/account', '/moderation', '/idea/example-scored-idea']) {
+for (const u of ['/account', '/moderation', '/idea/example-scored-idea', '/idea/public-key-cryptography?preview=1', '/idea/penicillin?preview=1']) {
   const p = await ctx.newPage(); await p.goto(BASE + u, { waitUntil: 'networkidle' })
   const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
   total += r.violations.length; console.log(`${r.violations.length ? 'FAIL' : 'ok  '} ${u} (signed in)`)
