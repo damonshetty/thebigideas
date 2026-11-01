@@ -1,8 +1,9 @@
 'use client'
+import Turnstile from './Turnstile'
 import { useState } from 'react'
 type Field = { name: string; label: string; type?: string; autoComplete?: string; minLength?: number; hint?: string }
-export default function AuthForm({ endpoint, fields, checks = [], radios, submit, success, redirect, extra = {} }:
-  { endpoint: string; fields: Field[]; checks?: { name: string; label: React.ReactNode }[]; radios?: { name: string; legend: string; hint?: string; options: { value: string; label: string }[] }; submit: string; success: string; redirect?: string; extra?: Record<string, string> }) {
+export default function AuthForm({ endpoint, fields, checks = [], radios, submit, success, redirect, extra = {}, botCheck = false }:
+  { endpoint: string; fields: Field[]; checks?: { name: string; label: React.ReactNode }[]; radios?: { name: string; legend: string; hint?: string; options: { value: string; label: string }[] }; submit: string; success: string; redirect?: string; extra?: Record<string, string>; botCheck?: boolean }) {
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null); const [busy, setBusy] = useState(false)
   async function go(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true)
@@ -21,6 +22,7 @@ export default function AuthForm({ endpoint, fields, checks = [], radios, submit
       {radios.hint && <p className="small muted" style={{ margin: '4px 0' }}>{radios.hint}</p>}
       {radios.options.map((o) => <label key={o.value} className="check"><input type="radio" name={radios.name} value={o.value} required /> {o.label}</label>)}</fieldset>}
     {checks.map((c) => <label key={c.name} className="check"><input type="checkbox" name={c.name} required /> <span>{c.label}</span></label>)}
+    {botCheck && <Turnstile />}
     <p style={{ marginTop: 20 }}><button className="btn" disabled={busy}>{submit}</button></p>
     {msg && <p role="status" className={msg.ok ? 'ok' : 'err'}>{msg.t}</p>}
   </form>)

@@ -1,0 +1,5 @@
+# Content research (draft) - checked 1 Nov 2026
+Live scored categories (app/src/seed.ts): medicine-and-health, communication-and-computing, energy-and-transport, scientific-breakthroughs.
+Method: facts taken only from official/primary pages fetched this session (nobelprize.org prize summaries, WHO pages, RFC Editor, patent full texts via Google Patents). Quotes copied verbatim; nothing estimated; no scores assigned. Wikipedia used only as leads (leads.csv).
+Files: candidates.csv (40 ideas), facts.csv (47 rows incl. 7 MISSING placeholders), leads.csv (11 leads: 4 confirmed, 7 unconfirmed).
+Gaps: most facts are Recognition/Originality only. Reach, Depth, Longevity and Enabling evidence is largely missing (only WHO context figures for insulin/diabetes, malaria, smallpox). Downsides: only penicillin/AMR. No primary source yet for WWW (CERN page JS), public-key crypto (ACM page), Watt steam engine, Benz car, Darwin, general relativity, solar PV (IEA chart JS). Patent texts are via the Google Patents mirror - recheck on USPTO/Espacenet. Some Nobel prizes were shared with unrelated work (marked "half").

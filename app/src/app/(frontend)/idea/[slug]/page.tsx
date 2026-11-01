@@ -73,11 +73,11 @@ export default async function Idea({ params }: any) {
     <h2>Comments <span className="tag opinion">Opinion</span></h2>
     {top.length ? <ul className="comments">{top.map((c) => <li key={c.id}>
         <p className="small muted">{c.authorName || 'Member'} · {fmt(c.createdAt)}</p><p>{c.body}</p>
-        <div className="row"><ReportButton target="comments" id={c.id} /><details className="report"><summary>Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>
-        {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{r.authorName || 'Member'} · {fmt(r.createdAt)}</p><p>{r.body}</p><ReportButton target="comments" id={r.id} /></li>)}</ul>}
+        <div className="row"><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={c.id} /><details className="report"><summary>Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>
+        {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{r.authorName || 'Member'} · {fmt(r.createdAt)}</p><p>{r.body}</p><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={r.id} /></li>)}</ul>}
       </li>)}</ul> : <Empty>No comments yet.</Empty>}
     <CommentForm ideaId={i.id} signedIn={!!me} />
-    <ReportButton target="ideas" id={i.id} label="Report this idea" />
-    {i.submission && <ReportButton target="submissions" id={i.submission?.id ?? i.submission} label="Report this submission" />}
+    <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="ideas" id={i.id} label="Report this idea" />
+    {i.submission && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="submissions" id={i.submission?.id ?? i.submission} label="Report this submission" />}
   </article>)
 }

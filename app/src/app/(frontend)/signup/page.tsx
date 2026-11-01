@@ -12,8 +12,9 @@ export default function Signup() {
         { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
         { name: 'password', label: 'Password', type: 'password', autoComplete: 'new-password', minLength: 10, hint: 'At least 10 characters.' }]}
       radios={{ name: 'ageBand', legend: 'How old are you?', hint: 'We only keep your age group, not your date of birth.', options: AGE_BANDS }}
+      botCheck={siteConfig.turnstileEnabled}
       checks={[{ name: 'ageConfirmed', label: <>I confirm I am <strong>{siteConfig.minAge} or older</strong>.</> },
         { name: 'termsAccepted', label: <>I accept the <Link href="/legal/terms-of-service">Terms</Link> and have read the <Link href="/legal/privacy-policy">Privacy policy</Link> (there is a short version for young people at the top).</> }]} />
-    {siteConfig.turnstileEnabled ? <div className="cf-turnstile" /> : <p className="small muted">Bot check (Cloudflare Turnstile) is switched off in this local preview.</p>}
+    {siteConfig.turnstileEnabled ? null : <p className="small muted">Bot check (Cloudflare Turnstile) is switched off in this local preview.</p>}
     <p>Already a member? <Link href="/login">Sign in</Link></p></div>)
 }

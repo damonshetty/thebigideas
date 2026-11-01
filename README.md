@@ -20,3 +20,14 @@ Postgres is a private cluster in .pgdata (port 5544), standing in for Supabase. 
 - Votes fade (half-life 365 days), need accounts >= 24h old, People's rank shows after 5 ballots, anomaly flags in the queue. Rate limits per user/IP in src/lib/siteConfig.ts.
 - Turnstile: stub, off unless TBI_TURNSTILE=on and TURNSTILE_SECRET set.
 - Tests: npm test (unit), node scripts/e2e.mjs (full flow; leaves EXAMPLE items; --cleanup removes them), node scripts/screenshots.mjs.
+
+## Bot check (Cloudflare Turnstile)
+Off locally. To try it with Cloudflare's public **test keys** (no account needed):
+```
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build
+TBI_TURNSTILE=on TURNSTILE_SECRET=1x0000000000000000000000000000000AA npm start
+```
+Secret `2x0000000000000000000000000000000AA` always fails (use it to test rejection). Real keys go in the host's environment only, never in git. The widget appears on sign-up and, for signed-out visitors, inside Report forms. Verification fails closed.
+
+## Client IP
+Only the header named in `TBI_CLIENT_IP_HEADER` (default `cf-connecting-ip`) is trusted for rate limits and the hit throttle. `X-Forwarded-For` is ignored because clients can forge it. Without the header, all requests share one `unknown` bucket, so the site must sit behind Cloudflare in production.

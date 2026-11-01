@@ -1,0 +1,12 @@
+idea,lead_claim,lead_url,status,checked_against / note,checked_on
+World Wide Web,Tim Berners-Lee proposed the WWW at CERN in 1989,https://en.wikipedia.org/wiki/World_Wide_Web,unconfirmed,CERN page https://home.cern/science/computing/birth-web fetched but phrase not extracted (JS page) - recheck in browser,2026-11-01
+Public-key cryptography,Diffie & Hellman 2015 ACM Turing Award,https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange,unconfirmed,ACM page https://amturing.acm.org/award_winners/diffie_8371646.cfm did not return text,2026-11-01
+Steam engine (separate condenser),James Watt patent 1769,https://en.wikipedia.org/wiki/Watt_steam_engine,unconfirmed,need UK IPO/National Archives record,2026-11-01
+Petrol-engine motor car,Benz DRP 37435 (1886),https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen,unconfirmed,need DPMA record,2026-11-01
+Evolution by natural selection,On the Origin of Species published 1859,https://en.wikipedia.org/wiki/On_the_Origin_of_Species,unconfirmed,Darwin Online primary text fetch failed,2026-11-01
+General relativity,Einstein field equations 1915,https://en.wikipedia.org/wiki/General_relativity,unconfirmed,need Einstein Papers Project / Prussian Academy text,2026-11-01
+Solar photovoltaic electricity,Bell Labs silicon solar cell 1954,https://en.wikipedia.org/wiki/Solar_cell,unconfirmed,IEA solar PV page is JS chart; values not extracted,2026-11-01
+Smallpox vaccination and eradication,WHO declared eradication 1980,https://en.wikipedia.org/wiki/Smallpox,confirmed,WHO health topic page,2026-11-01
+Internet Protocol / TCP,IPv4 defined in RFC 791 (1981),https://en.wikipedia.org/wiki/Internet_Protocol_version_4,confirmed,rfc-editor.org,2026-11-01
+Jet engine,Whittle patented turbojet 1930,https://en.wikipedia.org/wiki/Frank_Whittle,confirmed,GB347206 filed 1930-01-16,2026-11-01
+Telephone,Bell telephone patent 1876,https://en.wikipedia.org/wiki/Invention_of_the_telephone,confirmed,US174465 issued 1876-03-07,2026-11-01

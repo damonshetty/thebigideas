@@ -26,6 +26,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL || '' }, push: false, migrationDir: path.resolve(dirname, 'migrations') }),
+  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3210',
   sharp,
   email: devMailAdapter as any,
   plugins: [],

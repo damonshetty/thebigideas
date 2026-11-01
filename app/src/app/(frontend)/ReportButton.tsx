@@ -1,21 +1,23 @@
 'use client'
 import { useState } from 'react'
+import Turnstile from './Turnstile'
 const reasons: [string, string][] = [['illegal', 'Illegal content'], ['ip', 'Copyright or confidential material'], ['defamation', 'Defamation'], ['personal_data', 'Personal information'], ['spam', 'Spam'], ['other', 'Something else']]
-export default function ReportButton({ target, id, label = 'Report' }: { target: 'ideas' | 'comments' | 'submissions'; id: number | string; label?: string }) {
-  const [msg, setMsg] = useState('')
+export default function ReportButton({ target, id, label = 'Report', botCheck = true }: { target: 'ideas' | 'comments' | 'submissions'; id: number | string; label?: string; botCheck?: boolean }) {
+  const [msg, setMsg] = useState(''), [open, setOpen] = useState(false)
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = Object.fromEntries(new FormData(e.currentTarget).entries())
     const r = await fetch('/actions/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...f, targetCollection: target, targetId: String(id) }) })
     setMsg(r.ok ? 'Thank you. A moderator will review this.' : r.status === 429 ? 'Too many reports. Please try later.' : 'Sorry, that did not send.')
   }
-  return (<details className="report"><summary>{label}</summary>
+  return (<details className="report" onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}><summary>{label}</summary>
     {msg ? <p role="status" className="small">{msg}</p> :
     <form className="stack" onSubmit={send}>
       <label htmlFor={`r-${target}-${id}`}>Why are you reporting this?</label>
       <select id={`r-${target}-${id}`} name="reason" required defaultValue=""><option value="" disabled>Choose a reason</option>{reasons.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
       <label htmlFor={`rd-${target}-${id}`}>Details (optional)</label>
       <textarea id={`rd-${target}-${id}`} name="details" rows={3} maxLength={2000} />
+      {botCheck && open && <Turnstile />}
       <p><button className="btn">Send report</button></p>
     </form>}
   </details>)
