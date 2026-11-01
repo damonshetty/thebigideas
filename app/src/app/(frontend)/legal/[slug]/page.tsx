@@ -9,5 +9,8 @@ export async function generateMetadata({ params }: any) { return { title: `${tit
 export default async function Legal({ params }: any) {
   const { slug } = await params; if (!titles[slug]) notFound()
   const md = await fs.readFile(path.join(DIR, `${slug}.md`), 'utf8')
-  return <div className="prose"><span className="tag draft">Draft</span><div dangerouslySetInnerHTML={{ __html: await marked.parse(md) }} /></div>
+  let n = 0
+  // Wrap every table in a keyboard-focusable, labelled scroll region (WCAG 2.1.1).
+  const html = (await marked.parse(md)).replace(/<table>/g, () => `<div class="table-scroll" role="region" aria-label="Table ${++n}" tabindex="0"><table>`).replace(/<\/table>/g, '</table></div>')
+  return <div className="prose"><span className="tag draft">Draft</span><div dangerouslySetInnerHTML={{ __html: html }} /></div>
 }

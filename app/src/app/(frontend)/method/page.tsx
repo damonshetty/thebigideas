@@ -11,10 +11,10 @@ export default async function Method() {
     {!cur ? <Empty>No method published yet.</Empty> : <>
       {isProvisional(cur.status) && <DraftMethodBanner version={cur.version} />}
       <h2>Method v{cur.version} <span className={`tag ${isProvisional(cur.status) ? 'draft' : ''}`}>{methodLabel(cur.status)}</span></h2>
-      <div className="table-scroll" role="region" aria-label="Method criteria" tabIndex={0}><table><thead><tr><th>Criterion</th><th>What it measures</th><th>Evidence (primary sources only)</th><th>Weight</th></tr></thead><tbody>
-        {cur.criteria.map((c: any) => <tr key={c.key}><td><strong>{c.label}</strong></td><td>{c.measures}</td><td>{c.evidence}</td>
-          <td style={{ minWidth: 110 }}>{c.weight}%{isProvisional(cur.status) && <span className="tag draft" style={{ marginLeft: 6 }}>trial</span>}<div className="bar" aria-hidden><i style={{ width: `${c.weight * 2}%` }} /></div></td></tr>)}
-      </tbody></table></div>
+      <table className="stack"><caption className="sr-only">Method criteria and weights</caption><thead><tr><th>Criterion</th><th>What it measures</th><th>Evidence (primary sources only)</th><th>Weight</th></tr></thead><tbody>
+        {cur.criteria.map((c: any) => <tr key={c.key} id={`c-${c.key}`}><th scope="row"><strong>{c.label}</strong></th><td data-label="What it measures">{c.measures}</td><td data-label="Evidence">{c.evidence}</td>
+          <td data-label="Weight" style={{ minWidth: 110 }}>{c.weight}%{isProvisional(cur.status) && <span className="tag draft" style={{ marginLeft: 6 }}>trial</span>}<div className="bar" aria-hidden><i style={{ width: `${c.weight * 2}%` }} /></div></td></tr>)}
+      </tbody></table>
       <h2>Rules</h2>
       <ul>
         <li>Only facts confirmed from official or primary sources count. Aggregators and Wikipedia are leads only, never published.</li>

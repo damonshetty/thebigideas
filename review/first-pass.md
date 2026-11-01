@@ -75,3 +75,51 @@ All local, committed; verified by `check.sh` (tsc, 32 unit tests, build, e2e), `
 - **M4, fixed.** `/legal/complaints` exists; permanent redirects: /legal/privacy, /legal/terms, /legal/cookies, /legal/guidelines, /legal/online-safety, /legal/childrens-code, /legal/under-18.
 - **L1, fixed** (Users.ts description and README now say 13). **L2, open** for launch (sitemap/noindex split). **L3, fixed** (100s). **L4, open:** `node scripts/e2e.mjs` recreates the "EXAMPLE submitted idea (test)" for screenshots; run `--cleanup` before any launch (already in TODO).
 - **B1, open by decision:** operator name/address/ICO number stay TODO.
+
+## Re-verification (Grok Bot, Sun 1 Nov 2026, ~01:50–02:00 UK)
+Read-only: curl + Playwright/axe (WCAG 2.2 AA + best-practice, 16 pages at 1280px and 375px), source read. No DB writes, e2e.mjs not run, UA `TBI-review-bot`. New screenshots: screenshots/rv_desk_*.png and screenshots/rv_m375_*.png.
+
+| ID | Verdict | Evidence |
+|---|---|---|
+| B1 | **Not fixed** (open by decision) | /legal/privacy-policy still shows [OPERATOR NAME], [CONTACT ADDRESS], [ICO REGISTRATION NUMBER, PENDING], [HOSTING/EMAIL/BACKUP PROVIDER, TBC], [DATE], DPIA "still to be written". rv_desk_legal_privacy-policy.png |
+| H1 | **Fixed in code; not live-tested** | Users.ts: ageBand/ageConfirmedMin/ageConfirmedAt/termsVersion/deletionRequestedAt use `lockedForMembers` (= staff-only create/update, lib/access.ts L23); privacy flags `nobody`. PATCH test not repeated (would need a DB write); relies on the executor's e2e. |
+| H2 | **Partly** | /legal/young-people and /legal/childrens-code-assessment exist (200, titles ≤55), and are linked. DPIA still TODO; behaviour for minors otherwise unchanged. rv_desk_legal_young-people.png, rv_desk_legal_childrens-code-assessment.png |
+| H3 | **Fixed** | axe color-contrast: 0 on all 16 pages at desktop and 375px. |
+| M1 | **Partly** | No page-level horizontal scroll at 375px on any page (/method included). But a new axe violation (serious, `scrollable-region-focusable`) appears at 375px: on /method the scroll is on the `<table>` inside `div[aria-label="Method criteria"]`, not on the focusable wrapper. On /legal/online-safety-risk-assessment, 2 tables scroll and can't be reached by keyboard (WCAG 2.1.1). rv_m375_method.png, rv_m375_legal_online-safety-risk-assessment.png |
+| M2 | **Fixed** | /ranking: "Ranked by method v0.1 (Trial, to review)" + trial banner. rv_desk_ranking.png |
+| M3 | **Partly** | /legal/complaints exists (reporting, timescales, appeals, under-18 help). Contact email/address still placeholders. Turnstile not re-tested (needs env change). |
+| M4 | **Fixed** | 308 redirects: /legal/privacy, terms, cookies, guidelines, online-safety, childrens-code, under-18 → correct pages; /legal/complaints 200. |
+| L1 | **Fixed** | Users.ts description now says "site minimum: 13". |
+| L2 | **Not fixed** (open for launch) | Sitemap now 23 URLs; whole site still noindex (expected for preview). |
+| L3 | **Fixed (axe)** | axe clean on desktop. Lighthouse not re-run. |
+| L4 | **Not fixed** (open for launch) | "EXAMPLE submitted idea (test)" is still on the home page. |
+
+### New issue
+- **N1 — Medium — Narrow-screen tables can't be scrolled by keyboard (WCAG 2.1.1).** Steps: open /method or /legal/online-safety-risk-assessment at 375px and run axe (`scrollable-region-focusable`), or Tab through the page. Expected: the scrolling element can take focus (tabindex=0 + label), or the wrapper scrolls instead of the table. Actual: below 600px the `<table>` itself scrolls and can't be focused. Screenshots: rv_m375_method.png, rv_m375_legal_online-safety-risk-assessment.png.
+
+## E2E run (Grok Bot, Sun 1 Nov 2026, ~01:55–02:00 UK)
+Damon approved this run (relayed by the parent agent). Command: `cd app && node scripts/e2e.mjs`, then `node scripts/e2e.mjs --cleanup`. The README says `scripts/e2e.mjs`; the file is at `app/scripts/e2e.mjs`. The script uses UA `thebigideas-e2e-bot/1.0` and HTTP only (no browser). No code, data files or settings were edited. Result: **exit 0, "e2e: all checks passed"** (asserts stop the script on the first failure).
+
+| Flow | Result | What the script asserts |
+|---|---|---|
+| Sign-up + 13+ age gate | PASS | no age group → 400; 18+ signup 200; verification mail in stub; unverified login refused; verify then login 200 |
+| Under-18 safeguards | PASS | 13–17 band stored (no DOB); privacy flags all off; every comment pending, even after approvals |
+| **H1 live** (minor PATCHes own record) | **PASS** | `PATCH /api/users/<own id>` with ageBand 18+, roles admin, ageConfirmedMin 99, termsVersion, privacy flags → none changed; email change refused; next comment still pre-moderated |
+| Voting | PASS | new account 403; after min account age 200; duplicate 409 |
+| Comments | PASS | first comment pending (pre-moderated) |
+| Reports | PASS | valid report 200; invalid target 400 |
+| Moderation | PASS | members get 404 on queue; admin publishes submission (303) → becomes a New Idea; decision logged |
+| Submissions | PASS | submit 200 (EXAMPLE) |
+| GDPR export / self-delete | PASS | export has no password hash, sent as an attachment; auth/permission checks; self-delete removes account + comments |
+| Password reset, rate limit, XFF spoof | PASS | reset via mail stub; 6th signup/hour 429; forged X-Forwarded-For ignored |
+| Bot UA not counted, search, idea/legal pages | PASS | page_hits 0; fuzzy search; Children's Code page lists 15 standards; tables in a labelled scroll region |
+
+### Cleanup check (direct DB read-only counts, before → after `--cleanup`)
+- e2e users (example-member@ / example-minor@example.test): present → **0**
+- "EXAMPLE submitted idea (test)": 1 → **0** (gone from home page too); submissions 1 → 0; EXAMPLE reports 1 → 0; ideas 4 → 3 (3 seed ideas left)
+- **Confirmed removed.**
+
+### Notes / new issues
+- **N2 — Low/Medium — `--cleanup` wipes ALL of `moderation_log`, `page_hits` and `rate_limit_events`, not just test rows** (app/scripts/e2e.mjs `cleanup()`). The moderation log went 2 → 0. Harmless locally, but it would destroy the moderation audit trail (an OSA record) if ever run against real data. Recommend scoping the deletes, or refusing to run when NODE_ENV=production.
+- **N3 — Low — Leftover test accounts from another process:** 4 users `example-acct-1793496801899@…`, `xexample-acct-…` (created 01:33 UK, before this run), with 6 published "EXAMPLE lonely/replied-to/reply" comments and 2 votes. They're not from e2e.mjs and `--cleanup` doesn't remove them. I left them alone (no data edits). Probably another test script; it needs its own cleanup.
+- Path mismatch: README says `scripts/e2e.mjs` from the repo root, but it lives in `app/scripts/`.

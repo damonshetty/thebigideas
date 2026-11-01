@@ -2,12 +2,15 @@ import { splitFacts } from '@/lib/facts'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { db } from '@/lib/payload'
-import { currentUser, peoples, scoreFor } from '@/lib/data'
+import { currentUser, peoples, scoreFor, scoreHistory } from '@/lib/data'
+import { badgeHtml, citations, confidence, publicCredits, scoreChanges, uncertaintyText } from '@/lib/insights'
+import { SITE } from '@/lib/payload'
+import CopyBox from '../../CopyBox'
 import { siteConfig } from '@/lib/siteConfig'
 import PeoplesBadge from '../../PeoplesBadge'
 import ReportButton from '../../ReportButton'
 import CommentForm from './CommentForm'
-import { DraftMethodBanner, Empty, ExampleBanner, isProvisional } from '../../components'
+import { ConfidenceMeter, DraftMethodBanner, Empty, ExampleBanner, TableWrap, isProvisional } from '../../components'
 import VoteButton from './VoteButton'
 export const dynamic = 'force-dynamic'
 async function get(slug: string) {
@@ -28,6 +31,13 @@ export default async function Idea({ params }: any) {
   const s = isNew ? null : await scoreFor(i.id)
   const pr = (await peoples([i.id])).get(String(i.id))!
   const me = await currentUser()
+  const hist = s ? scoreChanges(await scoreHistory(i.id)) : []
+  const conf = s ? confidence(s.calc, facts.length) : null
+  const lastChecked = facts.map((f) => f.checkedOn).filter(Boolean).sort().pop()
+  const credits = publicCredits(i.credits, i.creditType)
+  const url = `${SITE}/idea/${i.slug}`
+  const cite = citations({ title: i.title, url, accessed: new Date(), version: s?.method.version })
+  const badge = s ? badgeHtml({ title: i.title, url, score: s.calc.total, version: s.method.version, asOf: new Date(s.doc.computedAt ?? Date.now()), isExample: i.isExample || s.doc.isExample }) : null
   const top = comments.filter((c) => !c.parent), replies = (id: any) => comments.filter((c) => (c.parent?.id ?? c.parent) === id)
   return (<article>
     <p className="small"><Link href="/">Home</Link>{i.categories?.[0] && <> / <Link href={`/category/${i.categories[0].slug}`}>{i.categories[0].name}</Link></>}</p>
@@ -44,11 +54,12 @@ export default async function Idea({ params }: any) {
           {isProvisional(s.method.status) && <DraftMethodBanner version={s.method.version} />}
           {s.doc.isExample && <p><span className="tag example">Example numbers, not real</span></p>}
           <p className="score">{s.calc.total ?? '—'}<span className="muted" style={{ fontSize: 18 }}> / 100</span></p>
-          <p className="small muted">Range {s.calc.low}–{s.calc.high} (wider when data is missing). Method <Link href="/method">v{s.method.version}</Link>.</p>
-          <table><thead><tr><th>Criterion</th><th>Weight</th><th>Sub-score</th></tr></thead><tbody>
-            {s.method.criteria.map((c: any) => { const v = s.doc.subScores?.find((x: any) => x.key === c.key)?.value
-              return <tr key={c.key}><td>{c.label}</td><td>{c.weight}%</td><td>{v ?? <span className="muted">Missing</span>}</td></tr> })}
-          </tbody></table></>
+          <p className="small">{uncertaintyText(s.calc)} Method <Link href="/method">v{s.method.version}</Link>.</p>
+          <ConfidenceMeter c={conf!} />
+          <h3 className="small-h">Sub-scores</h3>
+          <ul className="subbars">{s.method.criteria.map((c: any) => { const v = s.doc.subScores?.find((x: any) => x.key === c.key)?.value
+            return <li key={c.key}><span className="sb-l">{c.label} <span className="muted small">({c.weight}% weight)</span></span>
+              {v == null ? <span className="sb-v muted">Missing data</span> : <><span className="bar sb-b" aria-hidden><i style={{ width: `${v}%` }} /></span><span className="sb-v"><strong>{v}</strong><span className="sr-only"> out of 100</span></span></>}</li> })}</ul></>
         : <p className="muted">Not yet scored.</p>}
       </section>
       <section className="card" aria-labelledby="pr">
@@ -56,24 +67,44 @@ export default async function Idea({ params }: any) {
         <h2 id="pr" style={{ marginTop: 10, fontSize: 22 }}>People’s rank</h2>
         <p><PeoplesBadge p={pr} /></p>
         <p className="small muted">Votes fade with age and never change the Big Ideas Score. Shown after {siteConfig.minBallots} ballots.</p>
+        <p className="small muted">{pr.ballots} member{pr.ballots === 1 ? '' : 's'} voted.</p>
         <VoteButton ideaId={i.id} signedIn={!!me} />
       </section>
     </div>
+    {credits.kind !== 'none' && <><h2>Credit {credits.kind === 'shared' && <span className="tag">Shared credit</span>}{credits.kind === 'disputed' && <span className="tag draft">Disputed</span>}</h2>
+      <p className="small muted">{credits.kind === 'shared' ? 'Sources credit more than one originator. Listed in no order of importance.' : credits.kind === 'disputed' ? 'Sources disagree about who should be credited. We list each sourced claim and do not pick a side.' : 'Credited by the source below.'} Only credits with an official or primary source are shown.</p>
+      <ul className="credits">{credits.list.map((c, n) => <li key={n}><strong>{c.name}</strong>{c.role && <span className="muted small"> · {c.role}</span>}
+        {c.contribution && <p className="small" style={{ margin: '2px 0' }}>{c.contribution}</p>}
+        <p className="small muted" style={{ margin: 0 }}>Source: <a href={c.sourceUrl!} rel="nofollow noopener" target="_blank">{c.sourceTitle || 'source'}</a>{c.checkedOn && <> · checked {fmt(c.checkedOn)}</>}</p></li>)}</ul></>}
     <h2>Sourced facts</h2>
-    {facts.length ? <table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
-      {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ?? '—'}</td>
+    {lastChecked && <p className="small muted">Facts last checked {fmt(lastChecked)}.</p>}
+    {facts.length ? <TableWrap label="Sourced facts"><table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
+      {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ? <Link href={`/method#c-${f.supports}`}>{f.supports}</Link> : '—'}</td>
         <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
-    </tbody></table> : <Empty>No confirmed facts yet. Only facts confirmed from official or primary sources appear here.</Empty>}
+    </tbody></table></TableWrap> : <Empty>No confirmed facts yet. Only facts confirmed from official or primary sources appear here.</Empty>}
     <h2>Downsides</h2>
     <p className="small muted">Harms and negative effects, from official or primary sources. Shown for balance; they are not part of the Big Ideas Score.</p>
-    {downsides.length ? <table><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
+    {downsides.length ? <TableWrap label="Downsides"><table><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {downsides.map((f) => <tr key={f.id}><td>{f.field}{f.value ? <>: <strong>{f.value}</strong> {f.unit}</> : null}</td>
         <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
-    </tbody></table> : <Empty>No sourced downsides recorded yet.</Empty>}
+    </tbody></table></TableWrap> : <Empty>No sourced downsides recorded yet.</Empty>}
+    {hist.length > 0 && <><h2>Score history</h2>
+      <p className="small muted">Every recalculation is kept. “Why it moved” is worked out from the stored inputs, not written by hand.</p>
+      <TableWrap label="Score history"><table><thead><tr><th>Date</th><th>Method</th><th>Score</th><th>Change</th><th>Why it moved</th></tr></thead><tbody>
+        {hist.map((h, n) => <tr key={n}><td>{h.date ? fmt(h.date) : '—'}</td><td>v{h.version}</td><td>{h.score ?? `${h.low}–${h.high}`}</td>
+          <td>{h.delta == null ? '—' : h.delta > 0 ? `+${h.delta}` : h.delta}</td><td className="small">{h.why.join('; ')}</td></tr>)}
+      </tbody></table></TableWrap></>}
+    <h2>Cite or link to this page</h2>
+    <details className="cite"><summary>Show citation and link snippet</summary>
+      <p className="small muted">The snippet is a plain text link. It has no image, script or tracking pixel, and it freezes the score and date shown today.{i.isExample && ' This is an EXAMPLE page; do not cite it.'}</p>
+      <CopyBox id="cite-apa" label="APA-style citation" text={cite.apa} />
+      <CopyBox id="cite-bib" label="BibTeX" text={cite.bibtex} />
+      {badge && <CopyBox id="cite-badge" label="Link snippet (HTML)" text={badge} />}
+    </details>
     <h2>Comments <span className="tag opinion">Opinion</span></h2>
     {top.length ? <ul className="comments">{top.map((c) => <li key={c.id}>
         <p className="small muted">{c.authorName || 'Member'} · {fmt(c.createdAt)}</p><p>{c.body}</p>
-        <div className="row"><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={c.id} /><details className="report"><summary>Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>
+        <div className="row"><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={c.id} /><details className="reply"><summary className="btn small-btn ghost">Reply</summary><CommentForm ideaId={i.id} parentId={c.id} signedIn={!!me} /></details></div>
         {replies(c.id).length > 0 && <ul className="comments">{replies(c.id).map((r) => <li key={r.id}><p className="small muted">{r.authorName || 'Member'} · {fmt(r.createdAt)}</p><p>{r.body}</p><ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="comments" id={r.id} /></li>)}</ul>}
       </li>)}</ul> : <Empty>No comments yet.</Empty>}
     <CommentForm ideaId={i.id} signedIn={!!me} />

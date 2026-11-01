@@ -216,11 +216,24 @@ export interface Idea {
   originDate?: string | null;
   originDatePrecision?: ('day' | 'month' | 'year' | 'decade' | 'century' | 'approx') | null;
   originPlace?: string | null;
+  /**
+   * Shared = several originators credited by sources. Disputed = sources disagree; say so, do not pick a side.
+   */
+  creditType?: ('single' | 'shared' | 'disputed' | 'unknown') | null;
+  /**
+   * Each originator needs an official or primary source. Credits without a source URL are never shown publicly.
+   */
   credits?:
     | {
         name: string;
-        role?: ('inventor' | 'founder' | 'team' | 'discoverer' | 'organisation') | null;
+        role?: ('inventor' | 'co-inventor' | 'founder' | 'team' | 'discoverer' | 'organisation' | 'contributor') | null;
+        /**
+         * What the source says they did, in our own words.
+         */
+        contribution?: string | null;
         sourceUrl?: string | null;
+        sourceTitle?: string | null;
+        checkedOn?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -651,12 +664,16 @@ export interface IdeasSelect<T extends boolean = true> {
   originDate?: T;
   originDatePrecision?: T;
   originPlace?: T;
+  creditType?: T;
   credits?:
     | T
     | {
         name?: T;
         role?: T;
+        contribution?: T;
         sourceUrl?: T;
+        sourceTitle?: T;
+        checkedOn?: T;
         id?: T;
       };
   wikidataQid?: T;

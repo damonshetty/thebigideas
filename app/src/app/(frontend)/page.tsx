@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { liveCategories, peoples, publishedIdeas, sortPeoples } from '@/lib/data'
+import { currentMethod, factStats, liveCategories, peoples, publishedIdeas, sortPeoples, topScored } from '@/lib/data'
+import { confidence } from '@/lib/insights'
 import PeoplesBadge from './PeoplesBadge'
-import { Empty, IdeaRow } from './components'
+import { ConfidenceMeter, Empty, IdeaRow, methodLabel } from './components'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: { absolute: 'The Big Ideas: the best ideas, ranked' } }
 export default async function Home() {
@@ -10,14 +11,28 @@ export default async function Home() {
   const newCat = cats.find((c: any) => c.kind === 'new-ideas')
   const fresh = newCat ? await publishedIdeas({ type: { equals: 'user_submitted' } }) : []
   const pm = await peoples(fresh.map((i: any) => i.id)); sortPeoples(fresh, pm)
+  const top = await topScored(10)
+  const fs = await factStats(top.map((r) => r.i.id))
+  const mv: any = await currentMethod()
   return (<>
     <section className="hero">
       <span className="tag">Preview</span>
       <h1>The best ideas humanity has had, ranked on evidence.</h1>
       <p className="lede">Every Big Ideas Score comes from a published, versioned method and sourced facts with checked-on dates. The People’s rank is kept separate, and always labelled opinion.</p>
-      <p><Link className="btn" href="/ranking">See the ranking</Link> <Link className="btn ghost" href="/method">How we score</Link></p>
+      <p className="cta-row"><Link className="btn" href="/ranking">See the ranking</Link> <Link className="btn ghost" href="/method">How we score</Link></p>
+      <form role="search" action="/search" className="searchbar"><label htmlFor="hq" className="sr-only">Search ideas</label>
+        <input id="hq" name="q" type="search" placeholder="Search ideas, nicknames, rough spellings" maxLength={80} /><button className="btn">Search</button></form>
     </section>
+    <h2>{`Top ${top.length || 10} by Big Ideas Score`}</h2>
+    {mv && <p className="small muted">Method v{mv.version} ({methodLabel(mv.status)}). Confidence shows how much of the score rests on sourced data.</p>}
+    {top.length ? <ol className="rank">{top.map(({ i, s }) => <IdeaRow key={i.id} idea={i} right={<span className="small" style={{ textAlign: 'right', minWidth: 130 }}>
+        <strong className="mini-score">{s!.calc.total ?? `${s!.calc.low}–${s!.calc.high}`}</strong>{s!.doc.isExample && <> <span className="tag example">Example</span></>}<br />
+        <ConfidenceMeter compact c={confidence(s!.calc, fs.get(String(i.id))?.n ?? 0)} />
+        {i.categories?.[0]?.name && <><br /><span className="muted">{i.categories[0].name}</span></>}</span>} />)}</ol>
+      : <Empty>No scored ideas yet.</Empty>}
+    <p><Link href="/ranking">Full ranking</Link></p>
     <h2>Categories</h2>
+    <p className="small"><Link href="/ranking">All categories and the full ranking</Link></p>
     {scored.length ? <div className="grid">{scored.map((c: any) => (
       <Link key={c.id} className="card" href={`/category/${c.slug}`}><h3>{c.name}</h3>{c.description && <p>{c.description}</p>}</Link>))}</div>
       : <Empty>No live categories yet. Add them in the admin panel.</Empty>}

@@ -20,6 +20,7 @@
     "seed": "payload run src/seed.ts"
   },
   "dependencies": {
+    "@observablehq/plot": "^0.6.17",
     "@payloadcms/db-postgres": "3.92.0",
     "@payloadcms/next": "3.92.0",
     "@payloadcms/richtext-lexical": "3.92.0",

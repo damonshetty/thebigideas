@@ -7,6 +7,7 @@ import { SITE } from '@/lib/payload'
 import { currentUser } from '@/lib/data'
 import { isStaff } from '@/lib/access'
 import SignOut from './SignOut'
+import MenuToggle from './MenuToggle'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -15,18 +16,24 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 
-const legal = [['terms-of-service','Terms'],['submission-licence','Submission Licence'],['privacy-policy','Privacy'],['cookie-notice','Cookies'],['community-guidelines','Community guidelines'],['copyright-takedown','Copyright & takedown'],['complaints','Complaints'],['young-people','Under 18?'],['online-safety-risk-assessment','Online safety'],['disclaimer','Disclaimer']]
+const legalGroups: [string, [string, string][]][] = [
+  ['Using the site', [['terms-of-service', 'Terms'], ['community-guidelines', 'Community guidelines'], ['submission-licence', 'Submission Licence'], ['disclaimer', 'Disclaimer']]],
+  ['Privacy', [['privacy-policy', 'Privacy'], ['young-people', 'Under 18?'], ['cookie-notice', 'Cookies'], ['childrens-code-assessment', 'Children’s Code']]],
+  ['Safety and complaints', [['complaints', 'Complaints'], ['copyright-takedown', 'Copyright & takedown'], ['online-safety-risk-assessment', 'Online safety']]],
+]
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const me = await currentUser()
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-menu')" }} /></head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <aside className="preview-bar" aria-label="Preview notice">Private local preview: not indexed, not live. Method weights are a trial, to review.</aside>
         <header className="site"><div className="wrap">
           <Link href="/" className="brand">The Big <span>Ideas</span></Link>
-          <nav className="main" aria-label="Main"><ul>
+          <MenuToggle />
+          <nav className="main" id="main-nav" aria-label="Main"><ul>
             <li><Link href="/ranking">Big Ideas Score</Link></li>
             <li><Link href="/peoples-rank">People’s rank</Link></li>
             <li><Link href="/new-ideas">New Ideas</Link></li>
@@ -39,7 +46,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div></header>
         <main id="main" className="wrap">{children}</main>
         <footer className="site"><div className="wrap">
-          <nav aria-label="Legal"><ul>{legal.map(([s, l]) => <li key={s}><Link href={`/legal/${s}`}>{l}</Link></li>)}</ul></nav>
+          <nav aria-label="Legal" className="foot-groups">{legalGroups.map(([g, links]) => <div key={g}><h2 className="foot-h">{g}</h2>
+            <ul>{links.map(([s, l]) => <li key={s}><Link href={`/legal/${s}`}>{l}</Link></li>)}</ul></div>)}</nav>
           <p>thebigideas.org is an unofficial, independent listing. People’s rank is opinion. Legal pages are drafts, not legal advice.</p>
         </div></footer>
         <HitPing />

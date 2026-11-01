@@ -116,5 +116,14 @@ assert.equal((await db.query('select count(*)::int n from ideas where submission
 assert.ok((await db.query('select count(*)::int n from moderation_log')).rows[0].n >= 1, 'moderation logged')
 assert.equal((await db.query('select count(*)::int n from page_hits')).rows[0].n, 0, 'bot UA never counted')
 r = await req('/search?q=exampel%20scord', { method: 'GET', cookie: {} }); assert.match(await r.text(), /example-scored-idea/, 'fuzzy search')
+r = await req('/actions/similar?q=exampel%20scored', { method: 'GET', cookie: {} }); assert.equal(r.status, 200); assert.ok((await r.json()).hits.some((h) => h.slug === 'example-scored-idea'), 'similar ideas')
+r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); { const t = await r.text()
+  assert.ok(!/Range \d+(\.\d+)?–\d/.test(t), 'no Range X–Y wording'); assert.match(t, /Uncertainty:/); assert.match(t, /confidence:/)
+  assert.match(t, /Shared credit/); assert.ok(!t.includes('unsourced claim (never shown)'), 'unsourced credit hidden')
+  assert.match(t, /Score history/); assert.match(t, /Why it moved/); assert.match(t, /BibTeX/); assert.ok(!/<img[^>]+example\.org/.test(t)) }
+r = await req('/', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Top \d+ by Big Ideas Score/)
+r = await req('/category/medicine-and-health', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Timeline/)
+r = await req('/legal/childrens-code-assessment', { method: 'GET', cookie: {} }); { const t = await r.text(); for (let n = 1; n <= 15; n++) assert.match(t, new RegExp(`<h2[^>]*>${n}\\. `), `standard ${n}`) }
+r = await req('/legal/online-safety-risk-assessment', { method: 'GET', cookie: {} }); assert.match(await r.text(), /class="table-scroll" role="region" aria-label="Table 1" tabindex="0"/)
 console.log('e2e: all checks passed')
 await db.end()

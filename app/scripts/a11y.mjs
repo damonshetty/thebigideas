@@ -20,9 +20,16 @@ for (const u of pages) {
   const p = await mctx.newPage(); await p.goto(BASE + u, { waitUntil: 'networkidle' })
   const w = await p.evaluate(() => document.documentElement.scrollWidth)
   if (w > 375) { total++; console.log(`FAIL ${u} reflow: page is ${w}px wide at 375px`) }
+  const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
+  total += r.violations.length
+  for (const v of r.violations) console.log(`FAIL ${u} @375 [${v.impact}] ${v.id} (${v.nodes.length}) e.g. ${v.nodes[0].target.join(' ')}`)
+  if (u === '/') { // mobile menu opens, is keyboard reachable, and has no violations when open
+    await p.click('.menu-btn'); const vis = await p.isVisible('#main-nav a[href="/method"]'); if (!vis) { total++; console.log('FAIL mobile menu does not open') }
+    const r2 = await new AxeBuilder({ page: p }).analyze(); total += r2.violations.length; for (const v of r2.violations) console.log(`FAIL menu-open ${v.id}`)
+  }
   await p.close()
 }
-console.log('reflow 375px checked')
+console.log('reflow + axe at 375px checked')
 // signed-in pages (local admin; credentials read from the gitignored file, never printed)
 const fs = await import('node:fs')
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))

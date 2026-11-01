@@ -12,3 +12,12 @@ export function IdeaRow({ idea, right }: { idea: any; right?: React.ReactNode })
   </div>{right}</li>)
 }
 export const Empty = ({ children }: { children: React.ReactNode }) => <div className="empty">{children}</div>
+export function ConfidenceMeter({ c, compact }: { c: { pct: number; level: string; label: string; text: string }; compact?: boolean }) {
+  return (<span className={`conf conf-${c.level}${compact ? ' compact' : ''}`} title={c.text}>
+    <span className="conf-bar" aria-hidden><i style={{ width: `${c.pct}%` }} /></span>
+    <span className={compact ? 'small' : ''}>{compact ? `${c.label} confidence` : c.text}</span>
+    {compact && <span className="sr-only">: {c.text}</span>}
+  </span>)
+}
+export const TableWrap = ({ label, children }: { label: string; children: React.ReactNode }) =>
+  <div className="table-scroll" role="region" aria-label={label} tabIndex={0}>{children}</div>
