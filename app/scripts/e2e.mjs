@@ -109,6 +109,17 @@ assert.equal(codes.at(-1), 429, 'XFF spoofing ignored')
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
 const admin = {}
 r = await req('/api/users/login', { body: { email: cred.email, password: cred.password }, cookie: admin }); assert.equal(r.status, 200)
+// Secondary facts do not count towards the Score (Damon, 1 Nov 2026): a real (non-example) sub-score must cite a confirmed official/primary fact.
+{ const mv = (await db.query("select id from method_versions order by id limit 1")).rows[0].id
+  const sec = (await db.query("select id, idea_id from facts where source_type='secondary' order by id limit 1")).rows[0]
+  const before = (await db.query('select count(*)::int n from scores')).rows[0].n
+  const post = (subs) => req('/api/scores', { cookie: admin, body: { idea: sec.idea_id, methodVersion: mv, subScores: subs } })
+  r = await post([{ key: 'reach', value: 70 }]); assert.equal(r.status, 400, 'sub-score with no evidence blocked'); assert.match(await r.text(), /cites no fact/)
+  r = await post([{ key: 'recognition', value: 70, evidence: [sec.id] }]); assert.equal(r.status, 400, 'secondary-only evidence blocked'); assert.match(await r.text(), /official or primary/)
+  r = await post([{ key: 'reach', value: null }]); assert.equal(r.status, 201, 'blank sub-score allowed'); const made = (await r.json()).doc.id
+  r = await req(`/api/scores/${made}`, { method: 'PATCH', cookie: admin, body: { subScores: [{ key: 'reach', value: 50, evidence: [sec.id] }] } }); assert.equal(r.status, 400, 'update with secondary-only evidence blocked')
+  await db.query('delete from scores where id=$1', [made]); assert.equal((await db.query('select count(*)::int n from scores')).rows[0].n, before)
+  { const t = await (await req('/data-quality', { method: 'GET', cookie: admin })).text(); assert.match(t, /Scores without official or primary evidence/) } }
 const sub = (await db.query("select s.id from submissions s join users u on u.id=s.submitter_id where u.email=$1", [EMAIL])).rows[0].id
 const fd = new URLSearchParams({ collection: 'submissions', id: String(sub), value: 'published', note: 'EXAMPLE moderation decision' })
 r = await fetch(BASE + '/actions/moderate', { method: 'POST', headers: { 'user-agent': UA, origin: BASE, 'content-type': 'application/x-www-form-urlencoded', cookie: Object.entries(admin).map(([k, v]) => `${k}=${v}`).join('; ') }, body: fd, redirect: 'manual' })

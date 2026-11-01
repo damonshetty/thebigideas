@@ -28,7 +28,7 @@ Updated 1 Nov 2026. Nothing is deployed.
 
 ## Fact source links (before these facts are confirmed)
 - [x] Fact 66 (Penzias & Wilson 1965, ApJ 142:419): DOI 10.1086/148307 resolves to a dead ADS address (HTTP 500). Replaced on 1 Nov 2026 with the NASA ADS page scan https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..419P (title and authors checked). Still needs staff confirmation.
-- [ ] Fact 75 (Hahn & Strassmann 1939, Naturwissenschaften 27:11-15): DOI 10.1007/BF01488241 is registered (Crossref metadata matches), but Springer returned HTTP 500 or a bot challenge, so the link is unverified. Logged as a lead on 1 Nov 2026. Open it in a browser and update the fact if it works.
+- [ ] Fact 75 (Hahn & Strassmann 1939, Naturwissenschaften 27:11-15): the link is unverified (DOI target returns 500 or a bot challenge). On 1 Nov 2026 it was moved to a staff-only lead: the DB source_type is 'lead', the row moved from facts.csv to research/leads.csv, and the lead import key matches. Once a working official or primary link is verified, re-add it as a fact.
 
 ## Decided 1 Nov 2026 (Damon)
 - [x] A missing score input shows "No sourced data"; optional descriptive fields stay hidden when empty.

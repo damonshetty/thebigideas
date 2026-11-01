@@ -380,11 +380,11 @@ export interface Fact {
   value?: string | null;
   unit?: string | null;
   /**
-   * Official or primary page (not Wikipedia). Must start with https://
+   * Official, primary or reliable secondary page (not Wikipedia). Must start with https://
    */
   sourceUrl: string;
   /**
-   * official = the responsible body; primary = the original document; secondary = a reliable summary of either (e.g. IEEE History Center wiki at ethw.org); lead = pointer only (never confirmed).
+   * official = the responsible body; primary = the original document; secondary = a reliable summary of either (e.g. IEEE History Center wiki at ethw.org); shown publicly with a Secondary source label; lead = pointer only (never confirmed or shown).
    */
   sourceType: 'official' | 'primary' | 'secondary' | 'lead';
   /**
@@ -439,6 +439,10 @@ export interface Score {
          * Blank = no sourced data (shown as "No sourced data", never guessed). Base values on confirmed official or primary facts only; secondary facts do not count (Damon, 1 Nov 2026).
          */
         value?: number | null;
+        /**
+         * Required when a value is entered: at least one confirmed official or primary fact on this idea that supports this criterion. Secondary facts do not count.
+         */
+        evidence?: (number | Fact)[] | null;
         id?: string | null;
       }[]
     | null;
@@ -869,6 +873,7 @@ export interface ScoresSelect<T extends boolean = true> {
     | {
         key?: T;
         value?: T;
+        evidence?: T;
         id?: T;
       };
   total?: T;

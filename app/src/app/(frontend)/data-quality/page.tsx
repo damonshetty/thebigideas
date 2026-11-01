@@ -7,6 +7,7 @@ import { currentUser } from '@/lib/data'
 import { isStaff } from '@/lib/access'
 import { CRITERIA_KEYS, gapTotals, quality } from '@/lib/quality'
 import { TableWrap } from '../components'
+import { scoreEvidenceProblems } from '@/lib/scoreEvidence'
 export const dynamic = 'force-dynamic'
 export const metadata = pageMeta({ path: '/data-quality', title: 'Data quality (staff)', description: 'Staff view of missing criteria, unconfirmed facts and evidence gaps for each idea.', alwaysNoindex: true })
 const LABEL: Record<string, string> = { reach: 'Reach', depth: 'Depth', longevity: 'Longevity', enabling: 'Enabling', recognition: 'Recognition', originality: 'Originality' }
@@ -18,6 +19,13 @@ export default async function DataQuality({ searchParams }: any) {
   const facts = (await pool.query(`select idea_id "ideaId", supports, kind, status, checked_on "checkedOn" from facts`)).rows
   const leads = new Map<number, number>((await pool.query(`select idea_id, count(*)::int n from leads where outcome <> 'confirmed' and idea_id is not null group by 1`)).rows.map((r: any) => [r.idea_id, r.n]))
   const noReviewer = (await pool.query(`select f.id, f.field, f.confirmed_at "confirmedAt", i.title, i.slug from facts f join ideas i on i.id = f.idea_id where f.status = 'confirmed' and f.confirmed_by_id is null ${showEx ? '' : 'and not coalesce(i.is_example,false)'} order by f.id`)).rows
+  // Scores whose sub-scores no longer cite a confirmed official/primary fact (e.g. a cited fact was later unconfirmed or relabelled secondary).
+  const p = await db()
+  const scoreDocs = (await p.find({ collection: 'scores', where: { isExample: { not_equals: true } }, depth: 0, limit: 500, overrideAccess: true })).docs as any[]
+  const evIds = [...new Set(scoreDocs.flatMap((d) => (d.subScores ?? []).flatMap((x: any) => x.evidence ?? [])))]
+  const evFacts = evIds.length ? (await p.find({ collection: 'facts', where: { id: { in: evIds } }, depth: 0, limit: evIds.length, overrideAccess: true })).docs as any[] : []
+  const titles = new Map<number, any>(ideas.map((i: any) => [i.id, i]))
+  const badScores = scoreDocs.map((d) => ({ d, idea: titles.get(d.idea), problems: scoreEvidenceProblems(d.idea, d.subScores ?? [], evFacts) })).filter((x) => x.problems.length)
   const all = quality(ideas, facts, leads), totals = gapTotals(all)
   const rows = gap ? all.filter((r) => r.missing.includes(gap)) : all
   return (<article>
@@ -33,6 +41,11 @@ export default async function DataQuality({ searchParams }: any) {
         {CRITERIA_KEYS.map((k) => <td key={k} className={r.counts[k] ? '' : 'gap'}>{r.counts[k] || <span>missing</span>}</td>)}
         <td>{r.downsides}</td><td>{r.openLeads}</td><td>{r.stale}</td></tr>)}
     </tbody></table></TableWrap>
+    <h2 id="score-evidence">Scores without official or primary evidence</h2>
+    <p className="small muted">Every entered sub-score must cite at least one confirmed official or primary fact for that criterion. Secondary facts do not count (Damon, 1 Nov 2026). New saves that break this are blocked; this list catches scores whose cited facts changed later.</p>
+    {badScores.length ? <TableWrap label="Scores without qualifying evidence"><table className="dq-table"><caption>Scores without qualifying evidence</caption><thead><tr><th>Idea</th><th>Problem</th><th>Edit</th></tr></thead><tbody>
+      {badScores.map(({ d, idea, problems }) => <tr key={d.id}><td>{idea ? <Link href={`/idea/${idea.slug}?preview=1`}>{idea.title}</Link> : `Idea ${d.idea}`}</td><td className="small">{problems.join(' ')}</td><td><Link href={`/admin/collections/scores/${d.id}`}>{`Score ${d.id}`}</Link></td></tr>)}
+    </tbody></table></TableWrap> : <p>None. Every entered sub-score cites a confirmed official or primary fact.</p>}
     <h2 id="no-reviewer">Confirmed with no reviewer</h2>
     <p className="small muted">Confirmed facts with no recorded reviewer (confirmedBy). Each needs re-checking and confirming by a named staff member.</p>
     {noReviewer.length ? <TableWrap label="Confirmed facts with no reviewer"><table className="dq-table"><caption>Confirmed facts with no reviewer</caption><thead><tr><th>Fact</th><th>Idea</th><th>Edit</th></tr></thead><tbody>

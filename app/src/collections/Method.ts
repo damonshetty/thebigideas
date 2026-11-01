@@ -1,4 +1,5 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
+import { evidenceIds, scoreEvidenceProblems } from '../lib/scoreEvidence'
 import { adminOnly, isStaff, staffOnly } from '../lib/access'
 import { CRITERIA } from './Ideas'
 export const MethodVersions: CollectionConfig = {
@@ -43,11 +44,26 @@ export const Scores: CollectionConfig = {
     { name: 'isExample', type: 'checkbox', defaultValue: false },
     { name: 'subScores', type: 'array', fields: [
       { name: 'key', type: 'text', required: true },
-      { name: 'value', type: 'number', min: 0, max: 100, admin: { description: 'Blank = no sourced data (shown as \"No sourced data\", never guessed). Base values on confirmed official or primary facts only; secondary facts do not count (Damon, 1 Nov 2026).' } } ] },
+      { name: 'value', type: 'number', min: 0, max: 100, admin: { description: 'Blank = no sourced data (shown as \"No sourced data\", never guessed). Base values on confirmed official or primary facts only; secondary facts do not count (Damon, 1 Nov 2026).' } },
+      { name: 'evidence', type: 'relationship', relationTo: 'facts', hasMany: true, admin: { description: 'Required when a value is entered: at least one confirmed official or primary fact on this idea that supports this criterion. Secondary facts do not count.' } } ] },
     { name: 'total', type: 'number' },
     { name: 'uncertaintyLow', type: 'number' },
     { name: 'uncertaintyHigh', type: 'number' },
     { name: 'inputsHash', type: 'text' },
     { name: 'computedAt', type: 'date' },
   ],
+  hooks: {
+    // Enforced, not just policy: block saving a sub-score with no confirmed official/primary evidence. EXAMPLE scores (layout only) are exempt.
+    beforeChange: [async ({ data, originalDoc, req }) => {
+      const isExample = data?.isExample ?? originalDoc?.isExample
+      if (isExample) return data
+      const idea = data?.idea ?? originalDoc?.idea; const ideaId = typeof idea === 'object' && idea ? idea.id : idea
+      const subs = (data?.subScores ?? originalDoc?.subScores ?? []) as any[]
+      const ids = [...new Set(subs.flatMap((x) => evidenceIds(x)))]
+      const facts = ids.length ? (await req.payload.find({ collection: 'facts', where: { id: { in: ids } }, limit: ids.length, depth: 0, overrideAccess: true, req })).docs : []
+      const problems = scoreEvidenceProblems(ideaId, subs, facts.map((f: any) => ({ ...f, idea: typeof f.idea === 'object' ? f.idea?.id : f.idea })))
+      if (problems.length) throw new APIError(problems.join(' '), 400, undefined, true)
+      return data
+    }],
+  },
 }
