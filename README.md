@@ -1,6 +1,13 @@
 # thebigideas.org: LOCAL build (private preview, not deployed)
 Plan: PLAN.md. App: app/. Screenshots: screenshots/.
 
+## After a box restart
+    bash scripts/start-local.sh      # reinstalls Postgres 17 server if missing, starts the cluster on :5544,
+                                     # npm ci, Playwright, migrations, build, server on :3210, then checks the DB
+                                     # against the newest backup (sha256 + row counts). --no-verify skips the check.
+A restart can drop the server binaries, node_modules, .next and the empty Postgres directories; .pgdata/data survives.
+The script is idempotent; logs go to /tmp/tbi-*.log.
+
 ## Run (on the box)
     cd /workspace/thebigideas
     export PATH=$PWD/.node/bin:$PATH            # Node 24 (Payload needs >=22), local to this folder
