@@ -18,7 +18,8 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "ci": "payload migrate && pnpm build",
     "seed": "payload run src/seed.ts",
-    "prune:ratelimits": "node scripts/prune-ratelimits.mjs"
+    "prune:ratelimits": "node scripts/prune-ratelimits.mjs",
+    "import:research": "payload run src/import-research.ts"
   },
   "dependencies": {
     "@observablehq/plot": "^0.6.17",

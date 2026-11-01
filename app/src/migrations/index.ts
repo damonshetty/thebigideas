@@ -4,6 +4,7 @@ import * as migration_20261101_013335_member_deletion from './20261101_013335_me
 import * as migration_20261101_014000_search from './20261101_014000_search';
 import * as migration_20261101_015020_shared_credit from './20261101_015020_shared_credit';
 import * as migration_20261101_020514_built_on_for_against from './20261101_020514_built_on_for_against';
+import * as migration_20261101_021538_research_import from './20261101_021538_research_import';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261101_020514_built_on_for_against.up,
     down: migration_20261101_020514_built_on_for_against.down,
-    name: '20261101_020514_built_on_for_against'
+    name: '20261101_020514_built_on_for_against',
+  },
+  {
+    up: migration_20261101_021538_research_import.up,
+    down: migration_20261101_021538_research_import.down,
+    name: '20261101_021538_research_import'
   },
 ];

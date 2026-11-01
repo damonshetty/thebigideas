@@ -19,6 +19,9 @@ const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf
 await pg.fill('input[name="email"]', cred.email); await pg.fill('input[name="password"]', cred.password)
 await pg.click('button[type="submit"]'); await pg.waitForURL(/\/admin(?!\/login)/); await pg.waitForLoadState('networkidle')
 await shot(pg, '07-admin-dashboard')
+// Draft previews of real research imports (staff only; not public)
+for (const [n, slug] of [['35-draft-public-key-cryptography', 'public-key-cryptography'], ['36-draft-ac-electrical-power-transmission', 'ac-electrical-power-transmission'], ['37-draft-penicillin', 'penicillin']]) {
+  const r = await pg.goto(`${BASE}/idea/${slug}?preview=1`, { waitUntil: 'networkidle' }); if (r.ok()) await shot(pg, n) }
 await go(pg, '/account'); await shot(pg, '27-account')
 await go(pg, '/admin/collections/method-versions/1'); await shot(pg, '08-admin-method-version')
 await go(pg, '/admin/collections/categories'); await shot(pg, '09-admin-categories')

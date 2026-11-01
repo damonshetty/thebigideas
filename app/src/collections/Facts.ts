@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Where } from 'payload'
 import { isStaff, staffOnly, adminOnly } from '../lib/access'
 import { CRITERIA } from './Ideas'
 export const Facts: CollectionConfig = {
@@ -6,7 +6,8 @@ export const Facts: CollectionConfig = {
   admin: { useAsTitle: 'field', group: 'Evidence', defaultColumns: ['idea', 'field', 'value', 'status', 'checkedOn'] },
   access: {
     // Only confirmed facts are public
-    read: ({ req }) => (isStaff(req.user as any) ? true : { status: { equals: 'confirmed' } }),
+    // Public: confirmed facts on published ideas only. Facts on draft ideas (e.g. research imports) are staff-only.
+    read: ({ req }) => (isStaff(req.user as any) ? true : ({ and: [{ status: { equals: 'confirmed' } }, { 'idea.status': { equals: 'published' } }] } as Where)),
     create: staffOnly, update: staffOnly, delete: adminOnly,
   },
   fields: [
@@ -20,6 +21,8 @@ export const Facts: CollectionConfig = {
     { name: 'sourceType', type: 'select', required: true, options: ['official', 'primary', 'lead'] },
     { name: 'checkedOn', type: 'date', required: true },
     { name: 'verifiedBy', type: 'text' },
+    { name: 'sourceNote', type: 'text', admin: { description: 'Researcher caveat on the source, kept verbatim (e.g. "not jet-specific").' } },
+    { name: 'importKey', type: 'text', unique: true, index: true, admin: { readOnly: true, description: 'Set by the research importer so re-runs do not duplicate.' } },
     { name: 'status', type: 'select', required: true, defaultValue: 'unconfirmed', options: ['confirmed', 'contradicted', 'unconfirmed'] },
   ],
   hooks: {
@@ -40,5 +43,8 @@ export const Leads: CollectionConfig = {
     { name: 'note', type: 'text', required: true },
     { name: 'url', type: 'text' },
     { name: 'outcome', type: 'select', defaultValue: 'unconfirmed', options: ['confirmed', 'contradicted', 'unconfirmed'] },
+    { name: 'checkedAgainst', type: 'textarea' },
+    { name: 'checkedOn', type: 'date' },
+    { name: 'importKey', type: 'text', unique: true, index: true, admin: { readOnly: true } },
   ],
 }

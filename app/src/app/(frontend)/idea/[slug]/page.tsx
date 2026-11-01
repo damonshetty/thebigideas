@@ -1,3 +1,4 @@
+import { isStaff } from '@/lib/access'
 import { splitFacts } from '@/lib/facts'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -16,19 +17,26 @@ import ArgumentForm from './ArgumentForm'
 import FamilyGraph from './FamilyGraph'
 import { familyTree, forAgainst } from '@/lib/relations'
 export const dynamic = 'force-dynamic'
-async function get(slug: string) {
+async function get(slug: string, user?: any) {
   const p = await db()
-  return (await p.find({ collection: 'ideas', where: { slug: { equals: slug } }, limit: 1, depth: 1, overrideAccess: false })).docs[0] as any
+  return (await p.find({ collection: 'ideas', where: { slug: { equals: slug } }, limit: 1, depth: 1, overrideAccess: false, user })).docs[0] as any
 }
-export async function generateMetadata({ params }: any) {
-  const i = await get((await params).slug); return { title: i ? i.title.slice(0, 40) : 'Idea' }
+/** Staff-only draft preview: /idea/<slug>?preview=1. Everyone else gets the public view (drafts 404). */
+async function previewUser(sp: any) {
+  if (!(await sp)?.preview) return undefined
+  const me = await currentUser(); return me && isStaff(me as any) ? me : undefined
+}
+export async function generateMetadata({ params, searchParams }: any) {
+  const i = await get((await params).slug, await previewUser(searchParams)); return { title: i ? i.title.slice(0, 40) : 'Idea' }
 }
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-export default async function Idea({ params }: any) {
-  const i = await get((await params).slug); if (!i) notFound()
+export default async function Idea({ params, searchParams }: any) {
+  const pu = await previewUser(searchParams)
+  const i = await get((await params).slug, pu); if (!i) notFound()
+  const isDraft = i.status !== 'published'
   const p = await db()
   const isNew = i.type === 'user_submitted'
-  const all = (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'confirmed' } }] }, limit: 200, overrideAccess: false })).docs as any[]
+  const all = (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'confirmed' } }] }, limit: 200, overrideAccess: false, user: pu })).docs as any[]
   const { facts, downsides } = splitFacts(all)
   const comments = (await p.find({ collection: 'comments', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any[]
   const s = isNew ? null : await scoreFor(i.id)
@@ -38,6 +46,7 @@ export default async function Idea({ params }: any) {
   const conf = s ? confidence(s.calc, facts.length) : null
   const lastChecked = facts.map((f) => f.checkedOn).filter(Boolean).sort().pop()
   const credits = publicCredits(i.credits, i.creditType)
+  const leads = pu ? (await p.find({ collection: 'leads', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, user: pu })).docs as any[] : []
   const url = `${SITE}/idea/${i.slug}`
   const cite = citations({ title: i.title, url, accessed: new Date(), version: s?.method.version })
   const badge = s ? badgeHtml({ title: i.title, url, score: s.calc.total, version: s.method.version, asOf: new Date(s.doc.computedAt ?? Date.now()), isExample: i.isExample || s.doc.isExample }) : null
@@ -54,6 +63,7 @@ export default async function Idea({ params }: any) {
   return (<article>
     <p className="small"><Link href="/">Home</Link>{i.categories?.[0] && <> / <Link href={`/category/${i.categories[0].slug}`}>{i.categories[0].name}</Link></>}</p>
     {i.isExample && <ExampleBanner />}
+    {isDraft && <aside className="draft-banner" role="note"><strong>Draft preview (staff only).</strong> This idea is <strong>{i.status}</strong> and not public. It has no score: the scoring rubric is awaiting review. <Link href={`/admin/collections/ideas/${i.id}`}>Edit in admin</Link></aside>}
     <h1>{i.title}</h1>
     {i.summary && <p className="lede">{i.summary}</p>}
     <p className="small muted">{[i.type?.replace('_', ' '), i.originDate, i.originPlace].filter(Boolean).join(' · ')}</p>
@@ -92,14 +102,19 @@ export default async function Idea({ params }: any) {
     {lastChecked && <p className="small muted">Facts last checked {fmt(lastChecked)}.</p>}
     {facts.length ? <TableWrap label="Sourced facts"><table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ? <Link href={`/method#c-${f.supports}`}>{f.supports}</Link> : '—'}</td>
-        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
+        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a>{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No confirmed facts yet. Only facts confirmed from official or primary sources appear here.</Empty>}
     <h2>Downsides</h2>
     <p className="small muted">Harms and negative effects, from official or primary sources. Shown for balance; they are not part of the Big Ideas Score.</p>
     {downsides.length ? <TableWrap label="Downsides"><table><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {downsides.map((f) => <tr key={f.id}><td>{f.field}{f.value ? <>: <strong>{f.value}</strong> {f.unit}</> : null}</td>
-        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
+        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a>{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No sourced downsides recorded yet.</Empty>}
+    {isDraft && <><h2>Research leads <span className="tag draft">Staff only</span></h2>
+      <p className="small muted">Leads are pointers (often Wikipedia), not evidence. They are never shown publicly.</p>
+      {leads.length ? <TableWrap label="Research leads"><table><thead><tr><th>Lead</th><th>Outcome</th><th>Checked against</th><th>Checked on</th></tr></thead><tbody>
+        {leads.map((l) => <tr key={l.id}><td>{l.url ? <a href={l.url} rel="nofollow noopener" target="_blank">{l.note}</a> : l.note}</td><td><span className={`tag ${l.outcome === 'contradicted' ? 'draft' : ''}`}>{l.outcome}</span></td><td className="small">{l.checkedAgainst}</td><td>{l.checkedOn ? fmt(l.checkedOn) : '—'}</td></tr>)}
+      </tbody></table></TableWrap> : <Empty>No leads.</Empty>}</>}
     <h2 id="built-on">Built on</h2>
     <p className="small muted">How this idea connects to earlier and later ideas. Only links with a source we have checked are shown.</p>
     {treeRows.length ? <><ul className="family">{treeRows.map((r) => { const o = byId.get(String(r.other))!; return <li key={r.link.id}>

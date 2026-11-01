@@ -121,6 +121,20 @@ r = await req('/actions/argument', { body: { ideaId: idea, side: 'for', text: 'E
 { const a = (await db.query("select kind, status from arguments where text='EXAMPLE e2e opinion point from a member.'")).rows[0]; assert.equal(a.kind, 'opinion'); assert.equal(a.status, 'pending') }
 r = await req('/actions/argument', { body: { ideaId: idea, side: 'sideways', text: 'EXAMPLE bad side value here' } }); assert.equal(r.status, 400)
 r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); assert.ok(!(await r.text()).includes('EXAMPLE e2e opinion point'), 'member point not public before moderation')
+// Research drafts: invisible publicly (page, API facts, search); staff preview works
+{ const d = (await db.query("select slug, id from ideas where slug='public-key-cryptography' and status='draft'")).rows[0]
+  if (d) {
+    r = await req('/idea/public-key-cryptography', { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'draft idea not public')
+    r = await req('/idea/public-key-cryptography?preview=1', { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'preview needs staff')
+    r = await req('/idea/public-key-cryptography?preview=1', { method: 'GET' }); assert.equal(r.status, 404, 'preview not for members')
+    r = await req(`/api/facts?where[idea][equals]=${d.id}`, { method: 'GET', cookie: {} }); assert.equal((await r.json()).totalDocs, 0, 'draft facts not in public API')
+    r = await req('/api/leads', { method: 'GET', cookie: {} }); assert.notEqual(r.status, 200, 'leads staff-only')
+    r = await req('/search?q=public-key', { method: 'GET', cookie: {} }); assert.ok(!(await r.text()).includes('/idea/public-key-cryptography'), 'draft not searchable')
+    r = await req('/idea/public-key-cryptography?preview=1', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.equal(r.status, 200)
+      assert.match(t, /Draft preview \(staff only\)/); assert.match(t, /Shared credit/); assert.match(t, /GCHQ/); assert.match(t, /Not yet scored/); assert.match(t, /Research leads/) }
+    r = await req('/idea/nuclear-fission?preview=1', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.ok(!t.includes('15.16%</strong>'), 'flagged conflict not a fact'); assert.match(t, /contradicted/) }
+  } else console.log('note: research import not loaded; draft checks skipped')
+}
 r = await req('/moderation', { method: 'GET', cookie: admin }); assert.match(await r.text(), /EXAMPLE e2e opinion point/, 'in moderation queue')
 r = await req('/', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Top \d+ by Big Ideas Score/)
 r = await req('/category/medicine-and-health', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Timeline/)

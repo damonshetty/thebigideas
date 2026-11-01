@@ -3,7 +3,8 @@ import { adminOnly, publishedOrStaff, staffOnly } from '../lib/access'
 export const CRITERIA = ['reach', 'depth', 'longevity', 'enabling', 'recognition', 'originality'] as const
 export const Ideas: CollectionConfig = {
   slug: 'ideas',
-  admin: { useAsTitle: 'title', group: 'Catalogue', defaultColumns: ['title', 'type', 'status', 'isExample'] },
+  admin: { useAsTitle: 'title', group: 'Catalogue', defaultColumns: ['title', 'type', 'status', 'isExample'],
+    preview: (doc: any) => (doc?.slug ? `/idea/${doc.slug}?preview=1` : null) },
   access: { read: publishedOrStaff(), create: staffOnly, update: staffOnly, delete: adminOnly },
   fields: [
     { name: 'title', type: 'text', required: true },

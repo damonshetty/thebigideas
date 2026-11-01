@@ -381,6 +381,14 @@ export interface Fact {
   sourceType: 'official' | 'primary' | 'lead';
   checkedOn: string;
   verifiedBy?: string | null;
+  /**
+   * Researcher caveat on the source, kept verbatim (e.g. "not jet-specific").
+   */
+  sourceNote?: string | null;
+  /**
+   * Set by the research importer so re-runs do not duplicate.
+   */
+  importKey?: string | null;
   status: 'confirmed' | 'contradicted' | 'unconfirmed';
   updatedAt: string;
   createdAt: string;
@@ -395,6 +403,9 @@ export interface Lead {
   note: string;
   url?: string | null;
   outcome?: ('confirmed' | 'contradicted' | 'unconfirmed') | null;
+  checkedAgainst?: string | null;
+  checkedOn?: string | null;
+  importKey?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -781,6 +792,8 @@ export interface FactsSelect<T extends boolean = true> {
   sourceType?: T;
   checkedOn?: T;
   verifiedBy?: T;
+  sourceNote?: T;
+  importKey?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -794,6 +807,9 @@ export interface LeadsSelect<T extends boolean = true> {
   note?: T;
   url?: T;
   outcome?: T;
+  checkedAgainst?: T;
+  checkedOn?: T;
+  importKey?: T;
   updatedAt?: T;
   createdAt?: T;
 }
