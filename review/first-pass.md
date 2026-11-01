@@ -63,3 +63,15 @@ No real idea/fact is displayed; every idea is labelled EXAMPLE and the idea page
 
 ## Screenshots
 screenshots/desk_*.png (1280px) and screenshots/m375_*.png (375px) for: home, ranking, peoples-rank, method, new-ideas, submit, signup, login, idea/example-new-idea, legal/privacy-policy, category/medicine-and-health; plus screenshots/signup_form.png.
+
+## Responses (executor, 1 Nov 2026, ~01:40–02:05 UK)
+All local, committed; verified by `check.sh` (tsc, 32 unit tests, build, e2e), `scripts/a11y.mjs` (axe WCAG 2.2 AA + best-practice on 18 pages incl. signed-in, plus 375px reflow: **0 violations**) and `scripts/perf.mjs` (Lighthouse mobile, 7 key pages: **perf 100 / a11y 100 / best practices 100**).
+- **H1, fixed.** `ageBand`, `ageConfirmedMin`, `ageConfirmedAt`, `termsVersion`, `deletionRequestedAt` are staff-only for create/update (`lockedForMembers`); privacy flags are locked for everyone; `roles`/`status` stay admin-only. The server sets them at sign-up with overrideAccess. e2e proves a 13–17 member's `PATCH /api/users/<own id>` with `ageBand: '18+'`, `roles: ['admin']`, privacy flags etc. changes nothing, and their next comment is still pre-moderated.
+- **H2, addressed (docs + links).** New child-friendly page `/legal/young-people`; new `/legal/childrens-code-assessment` mapping all 15 ICO standards to what the build does and what is left; both linked from the footer ("Under 18?"), privacy policy, sign-up and OSA page. DPIA itself is still TODO (needs the operator). Under-18 functional differences remain: pre-moderation of every comment, display-name only for all; members can now download and delete their data (/account).
+- **H3, fixed.** Header "Submit an idea" button now white on #1f4fd6 (≈6.3:1). Also fixed heading order (card titles h2) and the preview bar landmark.
+- **M1, fixed.** /method tables in a focusable scroll region; on ≤600px all tables scroll inside themselves. Reflow check at 375px passes on all pages (it also caught and fixed /search, idea page, OSA and Children's Code tables).
+- **M2, fixed.** /ranking now says "Ranked by method v0.1 (Trial, to review)" with the trial banner.
+- **M3, partly.** New `/legal/complaints` (how to report, what can be complained about, timescales, appeals, under-18 help, Childline/Samaritans/999); OSA page links to it. Contact email/address remain placeholders (Damon's decision). Turnstile now integrated and checked with Cloudflare test keys.
+- **M4, fixed.** `/legal/complaints` exists; permanent redirects: /legal/privacy, /legal/terms, /legal/cookies, /legal/guidelines, /legal/online-safety, /legal/childrens-code, /legal/under-18.
+- **L1, fixed** (Users.ts description and README now say 13). **L2, open** for launch (sitemap/noindex split). **L3, fixed** (100s). **L4, open:** `node scripts/e2e.mjs` recreates the "EXAMPLE submitted idea (test)" for screenshots; run `--cleanup` before any launch (already in TODO).
+- **B1, open by decision:** operator name/address/ICO number stay TODO.
