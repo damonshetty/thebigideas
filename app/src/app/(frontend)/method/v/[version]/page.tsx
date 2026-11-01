@@ -1,3 +1,4 @@
+import { NOT_FOUND_META } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
@@ -11,7 +12,7 @@ import { db } from '@/lib/payload'
 export const dynamic = 'force-dynamic'
 export async function generateMetadata({ params }: any) {
   const { version } = await params; const m: any = await methodByVersion(decodeURIComponent(version))
-  if (!m) return pageMeta({ path: '/method', title: 'Method version not found', description: 'This method version does not exist or is not published.', alwaysNoindex: true })
+  if (!m) return NOT_FOUND_META
   return pageMeta({ path: methodPath(m.version), title: `Method v${m.version}`, description: `The Big Ideas Score method, version ${m.version} (${methodLabel(m.status)}): its criteria, weights and changelog note.` })
 }
 export default async function MethodVersionPage({ params }: any) {

@@ -1,3 +1,4 @@
+import { NOT_FOUND_META } from '@/lib/seo'
 import OwidEmbed from '../../OwidEmbed'
 import { owidChartUrl, OWID_LICENCE } from '@/lib/owid'
 import { methodPath } from '@/lib/methodVersion'
@@ -33,7 +34,7 @@ async function previewUser(sp: any) {
   const me = await currentUser(); return me && isStaff(me as any) ? me : undefined
 }
 export async function generateMetadata({ params, searchParams }: any) {
-  const i = await get((await params).slug, await previewUser(searchParams)); if (!i) return { title: 'Idea' }
+  const i = await get((await params).slug, await previewUser(searchParams)); if (!i) return NOT_FOUND_META
   return pageMeta({ path: `/idea/${i.slug}`, type: 'article', title: clip(i.title), description: i.summary || `${i.title}: sourced facts, the evidence-based Big Ideas Score and the People’s rank on The Big Ideas.` })
 }
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })

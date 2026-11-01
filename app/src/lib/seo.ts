@@ -41,3 +41,6 @@ export function ideaArticleLd(i: { title: string; slug: string; createdAt?: stri
 }
 /** JSON for <script type="application/ld+json">, with "<" escaped so content can never close the tag. */
 export const ldJson = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c')
+
+/** Metadata for anything that renders the 404 page (missing ideas, staff pages for non-staff). robots: null leaves only Next.js's own noindex tag. */
+export const NOT_FOUND_META: Metadata = { title: 'Page not found', description: 'This page does not exist on The Big Ideas.', robots: null }

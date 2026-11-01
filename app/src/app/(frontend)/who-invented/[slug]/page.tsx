@@ -1,3 +1,4 @@
+import { NOT_FOUND_META } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
@@ -12,7 +13,7 @@ const find = async (slug: string) => ((await publishedIdeas({ and: [{ slug: { eq
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 export async function generateMetadata({ params }: any) {
   const { slug } = await params; const i = await find(slug)
-  if (!i) return pageMeta({ path: '/ranking', title: 'Not found', description: 'This idea does not exist or is not published.', alwaysNoindex: true })
+  if (!i) return NOT_FOUND_META
   // Noindex until there is at least one sourced credit (and never for EXAMPLE ideas); the sitemap uses the same rule.
   return pageMeta({ path: `/who-invented/${i.slug}`, title: whoInventedTitle(i.title), description: `Who is credited with ${clip(i.title, 60)}, from sourced credits and staff-confirmed facts only.`, alwaysNoindex: !whoInventedIndexable(i) })
 }

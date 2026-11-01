@@ -1,3 +1,4 @@
+import { NOT_FOUND_META } from '@/lib/seo'
 import { pageMeta } from '@/lib/seo'
 import { Breadcrumbs } from '../seo-ui'
 import Link from 'next/link'
@@ -7,7 +8,8 @@ import { currentUser, peoples } from '@/lib/data'
 import { isStaff } from '@/lib/access'
 import { Empty } from '../components'
 export const dynamic = 'force-dynamic'
-export const metadata = pageMeta({ path: '/moderation', title: 'Moderation queue', description: 'Staff moderation queue for comments, points, submissions and reports.', alwaysNoindex: true })
+// Non-staff get the generic 404 metadata (the page itself calls notFound()).
+export async function generateMetadata() { const me = await currentUser(); return me && isStaff(me) ? pageMeta({ path: '/moderation', title: 'Moderation queue', description: 'Staff moderation queue for comments, points, submissions and reports.', alwaysNoindex: true }) : NOT_FOUND_META }
 const fmt = (d: string) => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
 function Act({ c, id, opts }: { c: string; id: any; opts: [string, string][] }) {
   return (<form method="post" action="/actions/moderate" className="row">

@@ -1,3 +1,4 @@
+import { NOT_FOUND_META } from '@/lib/seo'
 // @ts-ignore plain JS module shared with scripts/linkcheck.mjs
 import { VERDICT_TEXT } from '../../../../scripts/source-verdict.mjs'
 import { pageMeta } from '@/lib/seo'
@@ -11,7 +12,8 @@ import { CRITERIA_KEYS, gapTotals, quality } from '@/lib/quality'
 import { TableWrap } from '../components'
 import { scoreEvidenceProblems } from '@/lib/scoreEvidence'
 export const dynamic = 'force-dynamic'
-export const metadata = pageMeta({ path: '/data-quality', title: 'Data quality (staff)', description: 'Staff view of missing criteria, unconfirmed facts and evidence gaps for each idea.', alwaysNoindex: true })
+// Non-staff get the generic 404 metadata (the page itself calls notFound()).
+export async function generateMetadata() { const me = await currentUser(); return me && isStaff(me) ? pageMeta({ path: '/data-quality', title: 'Data quality (staff)', description: 'Staff view of missing criteria, unconfirmed facts and evidence gaps for each idea.', alwaysNoindex: true }) : NOT_FOUND_META }
 const LABEL: Record<string, string> = { reach: 'Reach', depth: 'Depth', longevity: 'Longevity', enabling: 'Enabling', recognition: 'Recognition', originality: 'Originality' }
 export default async function DataQuality({ searchParams }: any) {
   const me = await currentUser(); if (!me || !isStaff(me)) notFound()

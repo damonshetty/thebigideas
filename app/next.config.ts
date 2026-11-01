@@ -7,6 +7,9 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // Put all metadata in <head> before the body for every client (no streamed metadata). Streaming made the 404 page pick up
+  // the home title and a second robots tag after hydration.
+  htmlLimitedBots: /.*/,
   // Private preview: sitewide noindex header (pages, admin, API). Remove only when Damon says go.
   async rewrites() { return [{ source: '/favicon.ico', destination: '/favicon.svg' }] },
   async redirects() {

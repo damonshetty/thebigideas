@@ -12,7 +12,7 @@ The script is idempotent; logs go to /tmp/tbi-*.log.
     cd /workspace/thebigideas
     export PATH=$PWD/.node/bin:$PATH            # Node 24 (Payload needs >=22), local to this folder
     /usr/lib/postgresql/17/bin/pg_ctl -D .pgdata/data -o "-p 5544 -k /tmp -c listen_addresses=127.0.0.1" -l .pgdata/log start
-    cd app && npm run build && npx next start -p 3210     # or: npm run dev -- -p 3210
+    cd app && scripts/serve.sh build && scripts/serve.sh restart   # always build with serve.sh build (pauses the keep-alive); a rebuild only goes live after serve.sh restart
     open http://localhost:3210  (admin: /admin, credentials in app/.local-admin-credentials, chmod 600)
     npm test                 # scoring engine tests
     npm run seed             # idempotent: admin, 10 categories, method v0.1 (draft), 3 EXAMPLE ideas
@@ -49,7 +49,8 @@ Schema auto-push is off. After changing collections: `npx payload migrate:create
 ## Front-end checks
 - `node scripts/a11y.mjs` — axe (WCAG 2.2 AA) on 18 pages at desktop and 375px, plus signed-in pages and the mobile menu open.
 - `node scripts/taptargets.mjs` — every link/button/control at least 44px tall at 375px on 13 public pages.
-- `node scripts/linkcheck.mjs [--no-net]` — read-only: checks every fact/credit/link/lead URL and lists facts with checkedOn older than 12 months; writes docs/reports/linkcheck-YYYYMMDD.md and .csv for a manual check. Never edits data.
+- `node scripts/linkcheck.mjs [--no-net] [--only <url-prefix>] [--no-files]`: reads the external source sites (HEAD, or GET if refused) for every fact, credit, idea link and lead URL, and lists facts with checkedOn older than 12 months. It writes the results to the local DB (`source_checks`, shown to staff on /data-quality) and to docs/reports/linkcheck-YYYYMMDD.md and .csv. It never edits content and sends nothing.
+- `node scripts/notfound-meta.mjs`: checks that 404 pages (and staff pages for non-staff) have the generic title and one noindex robots tag after hydration.
 - `node scripts/apply-aliases.mjs` — adds search aliases from app/content/aliases.json (well-known abbreviations/other names only; idempotent, local DB only).
 - SEO/indexing switch-on: docs/LAUNCH-INDEXING.md (not active; site stays noindex until Damon approves).
 - `node scripts/perf.mjs` — Lighthouse. `node scripts/jsbudget.mjs` — compressed JS per page on first view, budget 150 KB (Next+React baseline is ~140 KB, so new client code must stay small or lazy).
@@ -57,7 +58,7 @@ Schema auto-push is off. After changing collections: `npx payload migrate:create
 - Shared credit: `ideas.creditType` + `credits[]` (name, role, contribution, sourceUrl, sourceTitle, checkedOn). Credits without an http(s) source are never shown.
 
 ## Round 8 notes
-- **Run the app:** `app/scripts/serve.sh [restart|start|stop|status|build]` runs only this app on :3210, detached (`setsid`), and is used by `scripts/start-local.sh`. A keep-alive health-checks every 15 s and restarts the app only after 3 failed checks in a row. It is paused while `serve.sh build` holds `/tmp/tbi-build.lock`, so always build with `serve.sh build`. It only kills PIDs whose cwd is `app/`, never :3100 or :4317. The log `/tmp/tbi-server.log` is appended to, never wiped.
+- **Run the app:** `app/scripts/serve.sh [restart|start|stop|status|build]` runs only this app on :3210, detached (`setsid`), and is used by `scripts/start-local.sh`. A keep-alive health-checks every 15 s and restarts the app only after 3 failed checks in a row. It is paused while `serve.sh build` holds `/tmp/tbi-build.lock`, so always build with `serve.sh build`, then run `serve.sh restart` to serve the new build (the running server keeps the old one). It only kills PIDs whose cwd is `app/`, never :3100 or :4317. The log `/tmp/tbi-server.log` is appended to, never wiped.
 - **Weekly freshness and link check:** a routine runs on Mondays at 09:00 UK time with the command `cd /workspace/thebigideas/app && node scripts/linkcheck.mjs`. It reads only (HEAD, or GET if refused) the external source URLs in facts, credits, idea links and leads, and never edits content. It writes each URL's result to the `source_checks` table in the local DB, which staff see on `/data-quality` with facts checked over 12 months ago. It also writes `docs/reports/linkcheck-YYYYMMDD.md/.csv`. It sends nothing anywhere. Options: `--no-net` (stale list only), `--only <url-prefix>`, `--no-files` (DB only).
 - **Our World in Data charts:** a staff-only `owidCharts` field on Ideas. Links must be `https://ourworldindata.org/grapher/<chart>`. The chart shows a click-to-load facade (nothing loads from OWID before the click) with a CC BY 4.0 credit and a source link. Add one only when the chart is an exact match for the idea.
 - **Teachers' pack:** `/teachers` is public and printable. It uses only published ideas and confirmed, sourced facts, and falls back to clearly labelled EXAMPLE cards.
