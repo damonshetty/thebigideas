@@ -8,7 +8,7 @@ thebigideas.org is a place to discover, debate and rank the best ideas in histor
 
 1. **Be respectful.** Argue about ideas, not people. No personal attacks, harassment, bigotry or slurs, whether about race, religion, nationality, sex, sexuality, disability or anything else.
 2. **Political, religious and social ideas are fair topics.** Debate them on their merits and evidence, keep it civil and factual, and never attack people for who they are.
-3. **Cite your sources.** When you post figures or claims about an idea's impact, link the official or primary source (for example an official statistics body, a patent office or a peer-reviewed paper).
+3. **Cite your sources.** When you post figures or claims about an idea's impact, link the official or primary source (for example an official statistics body, a patent office or a peer-reviewed paper). A reliable secondary summary is acceptable when it is clearly labelled as one.
 4. **Respect copyright and confidentiality.** Don't post text, images, papers or patent documents you don't have the rights to, or anyone else's confidential ideas. Linking to official sources is fine. Credit authors.
 5. **Stay on topic.** Use the right category. Search before you start a new thread.
 6. **No spam or selling** outside the Memorabilia rules. Don't post affiliate links you haven't declared. Flag fakes. Never share payment details publicly. Deals between members are at your own risk.

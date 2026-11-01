@@ -8,7 +8,7 @@ Only official/primary pages fetched this session, quoted verbatim, checked_on = 
 - patent offices: USPTO image PDFs (only the patent numbers could be checked, because the PDFs are images), DPMA DEPATISnet (Benz DE37435); patent dates came from the Google Patents copies of the patent texts
 - archives: UK National Archives Discovery API (Watt draft, about 1769); W3C/CERN archive of the 1989 Web proposal
 - statistics: WHO fact sheets, ITU press release, IEA report executive summaries, World Bank data API (ITU/ICAO-sourced indicators), WHO-ONT transplant observatory
-Wikipedia used only as leads (leads.csv). Context stats that are not specific to an idea are flagged in source_type (e.g. "not jet-specific").
+Wikipedia used only as leads (leads.csv). IEEE History Center wiki (ethw.org) facts are imported as **secondary**: since 1 Nov 2026 (Damon's decision) they can be confirmed by staff and shown publicly with a "Secondary source" label; leads stay staff-only. Context stats that are not specific to an idea are flagged in source_type (e.g. "not jet-specific").
 
 Pass 3 added: IEEE History Center Milestone citations (ethw.org), BIPM SI defining constants, NHM, NASA, CERN, ESA, NHGRI, FDA, CDC, WHO e-waste, IEA supply-chain pages, more National Archives Discovery records. Ember yearly CSV used only as a lead (independent, not official).
 

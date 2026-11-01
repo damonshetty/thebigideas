@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   if (!/^\d+$/.test(id)) return new NextResponse('Invalid', { status: 400 })
   const fact: any = await p.findByID({ collection: 'facts', id, overrideAccess: true, disableErrors: true })
   if (!fact) return new NextResponse('Not found', { status: 404 })
-  if (fact.sourceType !== 'official' && fact.sourceType !== 'primary') return new NextResponse('Only official or primary sources can be confirmed. Secondary sources and leads stay staff-only.', { status: 400 })
+  if (!['official', 'primary', 'secondary'].includes(fact.sourceType)) return new NextResponse('Leads cannot be confirmed. Only official, primary or secondary sources can be confirmed; leads stay staff-only.', { status: 400 })
   if (fact.status !== 'confirmed') await p.update({ collection: 'facts', id, user, overrideAccess: false, data: {
     status: 'confirmed', confirmedBy: user.id, confirmedAt: new Date().toISOString(), confirmNote: note || 'Source opened and checked'} as any })
   return NextResponse.redirect(new URL(back.startsWith('/') && !back.startsWith('//') ? back : '/data-quality', req.url), 303)

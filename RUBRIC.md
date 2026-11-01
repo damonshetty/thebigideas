@@ -4,7 +4,7 @@ Status: **DRAFT v0.1, not approved.** Nothing in this file is stored in the data
 The worked examples are **illustrative, not published**. No sub-scores have been entered for any real idea.
 
 ## Principles
-1. **Only confirmed facts score.** A fact must come from an official or primary source, with a source URL and a checked-on date. Leads (Wikipedia, aggregators) never score.
+1. **Only confirmed facts score.** A fact must come from an official or primary source, or a reliable secondary source (e.g. the IEEE History Center wiki at ethw.org) shown with a visible "Secondary source" label (Damon's decision, 1 Nov 2026). Every fact needs a source URL, a checked-on date and staff confirmation (confirmedBy/confirmedAt). Leads (Wikipedia, aggregators) never score and are never shown.
 2. **Each fact places an idea in a band, not on an exact number.** The reviewer records the band. If a precise number is needed later, use the band midpoint and say so.
 3. **No fact means missing, not zero.** A missing criterion counts anywhere from 0 to 100, so the published range widens (see "Missing data").
 4. **Downsides are shown, never scored.** They stay in their own section for balance, as now.

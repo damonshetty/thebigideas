@@ -47,7 +47,7 @@ The Site lets people aged 13 and over create an account, vote, comment, add opin
 | Harmful or bullying content | Possible / significant | Moderation queue, reports, hiding, audit log | Low–medium |
 | Account takeover | Possible / moderate | Hashed passwords, login rate limits, email confirmation, reset tokens | Low |
 | Over-retention | Possible / minimal | Rate-limit pruning, account deletion, aggregate-only page counts | Low (retention periods TODO) |
-| Misleading information presented as fact | Possible / moderate | Only staff-confirmed facts from official or primary sources are shown; opinions labelled | Low |
+| Misleading information presented as fact | Possible / moderate | Only staff-confirmed facts are shown, each with a source link, checked-on date and named reviewer. Sources are official or primary, or reliable secondary sources shown with a visible “Secondary source” label (Damon's decision, 1 Nov 2026); leads are never shown; opinions labelled | Low |
 
 ## 6. Sign-off and outcomes
 

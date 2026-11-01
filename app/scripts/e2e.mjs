@@ -165,12 +165,21 @@ r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); asser
       assert.equal(String((await db.query('select checked_on from facts where id=$1', [fid])).rows[0].checked_on), String(before), 'researcher checkedOn kept')
       assert.equal((await db.query("select count(*)::int n from moderation_log where target_collection='facts' and target_id=$1 and reason='EXAMPLE e2e confirmation'", [String(fid)])).rows[0].n, 1, 'confirmation logged')
       r = await req(`/api/facts/${fid}`, { method: 'GET', cookie: {} }); assert.notEqual(r.status, 200, 'confirmed fact on a draft idea still not public')
-      // Secondary sources are staff-only: neither the Confirm action nor admin can confirm them
+      // Secondary sources (Damon, 1 Nov 2026) can be confirmed by staff and are shown with a 'Secondary source' label; leads cannot
       { const sid = (await db.query("select id from facts where source_type='secondary' and status='unconfirmed' order by id limit 1")).rows[0]?.id
-        if (sid) { const sf = (who) => fetch(BASE + '/actions/confirm-fact', { method: 'POST', redirect: 'manual', headers: { 'user-agent': UA, origin: BASE, cookie: Object.entries(who).map(([k, v]) => `${k}=${v}`).join('; ') }, body: new URLSearchParams({ id: String(sid) }) })
-          r = await sf(admin); assert.equal(r.status, 400, 'secondary cannot be confirmed')
-          r = await req(`/api/facts/${sid}`, { method: 'PATCH', cookie: admin, body: { status: 'confirmed' } }); assert.equal(r.status, 400, 'admin cannot confirm secondary')
-          assert.equal((await db.query('select status from facts where id=$1', [sid])).rows[0].status, 'unconfirmed') } }
+        if (sid) { const sf = (who) => fetch(BASE + '/actions/confirm-fact', { method: 'POST', redirect: 'manual', headers: { 'user-agent': UA, origin: BASE, cookie: Object.entries(who).map(([k, v]) => `${k}=${v}`).join('; ') }, body: new URLSearchParams({ id: String(sid), note: 'EXAMPLE e2e secondary' }) })
+          r = await sf(jar); assert.equal(r.status, 404, 'members cannot confirm secondary')
+          r = await sf(admin); assert.equal(r.status, 303, 'staff can confirm secondary')
+          const sr = (await db.query('select status, confirmed_by_id, confirmed_at from facts where id=$1', [sid])).rows[0]
+          assert.equal(sr.status, 'confirmed'); assert.ok(sr.confirmed_by_id && sr.confirmed_at, 'secondary confirmation records who/when')
+          const slug = (await db.query('select i.slug from facts f join ideas i on i.id=f.idea_id where f.id=$1', [sid])).rows[0].slug
+          const pt = await (await req(`/idea/${slug}?preview=1`, { method: 'GET', cookie: admin })).text()
+          assert.match(pt, /Secondary source/, 'secondary label shown'); assert.match(pt, /\/method#secondary-sources/, 'label explained')
+          await db.query("update facts set status='unconfirmed', confirmed_by_id=null, confirmed_at=null, confirm_note=null where id=$1", [sid])
+          await db.query("delete from moderation_log where target_collection='facts' and target_id=$1", [String(sid)]) } }
+      { const lid = (await db.query("select id from facts where source_type='lead' order by id limit 1")).rows[0]?.id
+        if (lid) { r = await req(`/api/facts/${lid}`, { method: 'PATCH', cookie: admin, body: { status: 'confirmed' } }); assert.equal(r.status, 400, 'lead facts cannot be confirmed') } }
+      { const mt = await (await fetch(BASE + '/method', { headers: { 'user-agent': UA } })).text(); assert.match(mt, /id="secondary-sources"/); assert.match(mt, /Secondary sources are labelled/) }
       // Cross-site confirm is refused
       { const x = await fetch(BASE + '/actions/confirm-fact', { method: 'POST', redirect: 'manual', headers: { 'user-agent': UA, origin: 'https://evil.example', cookie: Object.entries(admin).map(([k, v]) => `${k}=${v}`).join('; ') }, body: new URLSearchParams({ id: String(fid) }) }); assert.equal(x.status, 403) }
       // restore research state (e2e must not confirm real facts)

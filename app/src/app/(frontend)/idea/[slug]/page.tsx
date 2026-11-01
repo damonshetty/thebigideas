@@ -31,13 +31,20 @@ export async function generateMetadata({ params, searchParams }: any) {
   const i = await get((await params).slug, await previewUser(searchParams)); return { title: i ? i.title.slice(0, 40) : 'Idea' }
 }
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const SECONDARY_TIP = 'A reliable summary of an official or primary source (for example the IEEE History Center wiki), not the original. Checked and confirmed by staff.'
+function SourceLink({ f }: { f: any }) {
+  const link = <a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType === 'secondary' ? 'source' : `${f.sourceType} source`}</a>
+  if (f.sourceType !== 'secondary') return link
+  return <>{link} <span className="tag secondary" title={SECONDARY_TIP}>Secondary source</span> <Link href="/method#secondary-sources" className="small">What is this?<span className="sr-only"> (secondary sources explained)</span></Link></>
+}
+
 export default async function Idea({ params, searchParams }: any) {
   const pu = await previewUser(searchParams)
   const i = await get((await params).slug, pu); if (!i) notFound()
   const isDraft = i.status !== 'published'
   const p = await db()
   const isNew = i.type === 'user_submitted'
-  const all = (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'confirmed' } }, { sourceType: { in: ['official', 'primary'] } }] }, limit: 200, overrideAccess: false, user: pu })).docs as any[]
+  const all = (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'confirmed' } }, { sourceType: { in: ['official', 'primary', 'secondary'] } }] }, limit: 200, overrideAccess: false, user: pu })).docs as any[]
   const { facts, downsides } = splitFacts(all)
   const pending = pu ? (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'unconfirmed' } }] }, limit: 200, overrideAccess: false, user: pu, sort: 'supports' })).docs as any[] : []
   const comments = (await p.find({ collection: 'comments', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any[]
@@ -106,20 +113,20 @@ export default async function Idea({ params, searchParams }: any) {
     {lastChecked && <p className="small muted">Facts last checked {fmt(lastChecked)}.</p>}
     {facts.length ? <TableWrap label="Sourced facts"><table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ? <Link href={`/method#c-${f.supports}`}>{f.supports}</Link> : '—'}</td>
-        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a>{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
-    </tbody></table></TableWrap> : <Empty>No confirmed facts yet. Only facts confirmed from official or primary sources appear here.</Empty>}
+        <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
+    </tbody></table></TableWrap> : <Empty>No confirmed facts yet. Only staff-confirmed facts from official, primary or clearly labelled secondary sources appear here.</Empty>}
     <h2>Downsides</h2>
-    <p className="small muted">Harms and negative effects, from official or primary sources. Shown for balance; they are not part of the Big Ideas Score.</p>
+    <p className="small muted">Harms and negative effects, from official, primary or labelled secondary sources. Shown for balance; they are not part of the Big Ideas Score.</p>
     {downsides.length ? <TableWrap label="Downsides"><table><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {downsides.map((f) => <tr key={f.id}><td>{f.field}{f.value ? <>: <strong>{f.value}</strong> {f.unit}</> : null}</td>
-        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a>{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
+        <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No sourced downsides recorded yet.</Empty>}
     {pu && <><h2 id="pending-facts">Facts awaiting confirmation <span className="tag draft">Staff only</span></h2>
-      <p className="small muted">{`${pending.length} unconfirmed. Open each source, check the wording and figure match exactly, then confirm. Your name, the time and your note are recorded in the moderation log. Only official or primary sources can be confirmed; secondary sources and leads stay staff-only. This idea cannot be published while any official or primary fact is unconfirmed.`}</p>
+      <p className="small muted">{`${pending.length} unconfirmed. Open each source, check the wording and figure match exactly, then confirm. Your name, the time and your note are recorded in the moderation log. Official, primary and secondary sources can be confirmed (secondary facts show publicly with a Secondary source label); leads stay staff-only. This idea cannot be published while any official, primary or secondary fact is unconfirmed.`}</p>
       {pending.length ? <TableWrap label="Facts awaiting confirmation"><table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Confirm</th></tr></thead><tbody>
         {pending.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong>{f.kind === 'downside' && <> <span className="tag">Downside</span></>}</td><td>{f.supports || '—'}</td>
-          <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{`${f.sourceType} source`}</a>{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td>
-          <td>{f.sourceType !== 'official' && f.sourceType !== 'primary' ? <span className="small muted">Staff only: {f.sourceType} sources cannot be confirmed. Find an official or primary source.</span> : <form method="post" action="/actions/confirm-fact" className="confirm-fact"><input type="hidden" name="id" value={f.id} /><input type="hidden" name="back" value={`/idea/${i.slug}?preview=1#pending-facts`} />
+          <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td>
+          <td>{!['official', 'primary', 'secondary'].includes(f.sourceType) ? <span className="small muted">Staff only: leads cannot be confirmed. Find an official, primary or secondary source.</span> : <form method="post" action="/actions/confirm-fact" className="confirm-fact"><input type="hidden" name="id" value={f.id} /><input type="hidden" name="back" value={`/idea/${i.slug}?preview=1#pending-facts`} />
             <label className="sr-only" htmlFor={`cn-${f.id}`}>Note for fact {f.id}</label><input id={`cn-${f.id}`} name="note" placeholder="Note (optional)" maxLength={300} />
             <button className="btn small-btn">Confirm</button></form>}</td></tr>)}
       </tbody></table></TableWrap> : <Empty>All facts confirmed.</Empty>}</>}
@@ -135,7 +142,7 @@ export default async function Idea({ params, searchParams }: any) {
       <span className="small"> (<a href={r.link.sourceUrl!} rel="nofollow noopener" target="_blank">{r.link.sourceTitle || 'source'}</a>, checked {fmt(r.link.checkedOn!)})</span></li> })}</ul>
       <FamilyGraph nodes={gNodes} edges={gEdges} /></> : <Empty>No sourced links to other ideas yet.</Empty>}
     <h2 id="for-against">For and against</h2>
-    <p className="small muted">Sourced points come from checked official or primary sources. Points marked Opinion are members’ views, approved by a moderator; they are not facts and do not affect any score.</p>
+    <p className="small muted">Sourced points come from checked official, primary or labelled secondary sources. Points marked Opinion are members’ views, approved by a moderator; they are not facts and do not affect any score.</p>
     <div className="fa">
       <section className="fa-col" aria-labelledby="fa-for"><h3 id="fa-for">For</h3>
         {fa.for.length ? <ul className="fa-list">{fa.for.map((a: any) => <li key={a.id}>

@@ -38,7 +38,7 @@ export default async function Home() {
       : <Empty>No live categories yet. Add them in the admin panel.</Empty>}
     <div className="two" style={{ marginTop: 32 }}>
       <section className="card"><span className="tag">Big Ideas Score</span><h3 style={{ marginTop: 10 }}>Evidence first</h3>
-        <p>Scores use only confirmed facts from official or primary sources. Missing data is shown as missing, never guessed.</p></section>
+        <p>Scores use only staff-confirmed facts from official or primary sources, or reliable secondary sources that we label clearly. Missing data is shown as missing, never guessed.</p></section>
       <section className="card"><span className="tag opinion">Opinion</span><h3 style={{ marginTop: 10 }}>People’s rank</h3>
         <p>Signed-in members vote. Votes never change the Big Ideas Score. <Link href="/peoples-rank">See the People’s rank</Link>.</p></section>
     </div>

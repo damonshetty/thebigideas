@@ -13,7 +13,7 @@ User-submitted new ideas have no track record, so they sit in a separate **New I
 - `ideas`: id (never reused), slug, title, type (invention/concept/business/social/scientific/user_submitted), category_ids, summary (own words), origin_date (+precision), origin_place, status (draft/verified/published/hidden), wikidata_qid and other cross-ref IDs.
 - `idea_aliases`: alternative names and spellings (searchable).
 - `people_orgs` + `idea_credits`: who is credited (inventor, founder, team), role, source.
-- `facts`: idea_id, field, value, unit, **source_url, source_type (official/primary/lead), checked_on, verified_by, status (confirmed/contradicted/unconfirmed)**. Only confirmed facts reach pages or scores.
+- `facts`: idea_id, field, value, unit, **source_url, source_type (official/primary/secondary/lead; secondary shown with a visible label, leads never), checked_on, verified_by, status (confirmed/contradicted/unconfirmed)**. Only staff-confirmed facts (confirmedBy/confirmedAt) reach pages or scores.
 - `leads`: aggregator/Wikipedia pointers, logged confirmed/contradicted/unconfirmed (never published).
 - `method_versions`: category or global, criteria, weights, parameters, version number, status (draft/approved), approved_by, approved_at, changelog note.
 - `scores` / `score_snapshots`: idea_id, method_version_id, per-criterion sub-scores, total, uncertainty range, inputs hash, computed_at.
