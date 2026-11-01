@@ -81,7 +81,7 @@ This assessment is recorded here and reviewed annually or when there is a signif
 4. Report button on every idea, comment and submission; moderation queue and log; response target [48 hours].
 5. Rate limits and vote anti-rigging checks; Turnstile bot check before launch.
 6. Age-appropriate privacy information (short version for young people in the Privacy Policy).
-7. ICO Children's Code standards considered: best interests, DPIA [to do], age-appropriate application, transparency, detrimental use of data, policies and community standards, default settings, data minimisation, data sharing, geolocation, parental controls (n/a), profiling (off), nudge techniques (none), connected toys (n/a), online tools (report, delete account [to do]).
+7. ICO Children's Code standards considered: best interests, DPIA [to do], age-appropriate application, transparency, detrimental use of data, policies and community standards, default settings, data minimisation, data sharing, geolocation, parental controls (n/a), profiling (off), nudge techniques (none), connected toys (n/a), online tools (report, data download, delete account).
 
 ## D. Review
 Named person responsible: **[NAME, TODO]**. Review at least annually, before any significant change (for example adding DMs, images or profiles), and when Ofcom updates its codes.
