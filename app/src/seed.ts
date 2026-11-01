@@ -9,11 +9,11 @@ const email = 'admin@thebigideas.local'
 if (!(await exists('users', { email: { equals: email } }))) {
   const password = crypto.randomBytes(18).toString('base64url')
   fs.writeFileSync('.local-admin-credentials', `email=${email}\npassword=${password}\n`, { mode: 0o600 })
-  await p.create({ collection: 'users', data: { email, password, roles: ['admin'], displayName: 'Local admin', _verified: true } as any })
+  await p.create({ collection: 'users', data: { email, password, roles: ['admin'], displayName: 'Local admin', _verified: true, ageBand: '18+' } as any })
 }
 const mv = (await exists('method-versions', { version: { equals: '0.1' } })) ?? await p.create({ collection: 'method-versions', data: {
-  version: '0.1', scope: 'global', status: 'draft', harmsHandling: 'undecided',
-  changelog: 'First draft criteria and placeholder weights, awaiting Damon’s approval.',
+  version: '0.1', scope: 'global', status: 'trial', harmsHandling: 'note',
+  changelog: 'v0.1 criteria and weights accepted by Damon as a trial, to review. Harms shown as a sourced Downsides note, not scored.',
   criteria: [
     { key: 'reach', label: 'Reach', measures: 'How many people use or benefit', evidence: 'Official statistics bodies, company filings, UN/WHO/ITU data', weight: 25 },
     { key: 'depth', label: 'Depth of impact', measures: 'Size of benefit per person', evidence: 'Peer-reviewed studies, official health/economic data', weight: 25 },
@@ -54,6 +54,8 @@ if (!(await exists('scores', { idea: { equals: a.id } }))) {
   await p.create({ collection: 'scores', data: { idea: b.id, methodVersion: mv.id, isExample: true, computedAt: new Date().toISOString(),
     subScores: [{ key: 'reach', value: 50 }, { key: 'longevity', value: 50 }] } as any })
   await p.create({ collection: 'facts', data: { idea: a.id, field: 'EXAMPLE fact (not real)', supports: 'reach', value: '0', unit: 'example units',
+    sourceUrl: 'https://example.org/', sourceType: 'official', checkedOn: new Date().toISOString(), status: 'confirmed', verifiedBy: 'seed (example)' } as any })
+  await p.create({ collection: 'facts', data: { idea: a.id, kind: 'downside', field: 'EXAMPLE downside (not real)',
     sourceUrl: 'https://example.org/', sourceType: 'official', checkedOn: new Date().toISOString(), status: 'confirmed', verifiedBy: 'seed (example)' } as any })
 }
 console.log('seed complete')

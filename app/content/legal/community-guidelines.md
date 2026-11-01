@@ -14,7 +14,8 @@ thebigideas.org is a place to discover, debate and rank the best ideas in histor
 6. **No spam or selling** outside the Memorabilia rules. Don't post affiliate links you haven't declared. Flag fakes. Never share payment details publicly. Deals between members are at your own risk.
 7. **Protect privacy.** Don't post anyone's personal information. Be careful with family photos of private people.
 8. **Nothing illegal or unsafe.** Never post content involving child abuse, terrorism, threats, fraud or self-harm encouragement.
-9. **Report rather than retaliate.** Use the Report button; moderators will review it.
+9. **Remember some members are 13 to 17.** Keep everything suitable for a teenage audience. Never ask anyone for personal details, photos or to move to another app; doing so will get your account closed and may be reported to the police.
+10. **Report rather than retaliate.** Use the Report button; moderators will review it.
 10. **Moderators' decisions** can be appealed through the Reporting & Complaints procedure.
 
 Breaking these guidelines can lead to your posts being edited or removed, a warning, a silence, or a suspension or ban.

@@ -1,8 +1,10 @@
 /** Site rules. Values marked PENDING await Damon's decision. Override via env for local testing. */
 const n = (k: string, d: number) => (process.env[k] ? Number(process.env[k]) : d)
 export const siteConfig = {
-  minAge: n('TBI_MIN_AGE', 18), // PENDING Damon: 13 or 18
-  minAgePending: true,
+  minAge: n('TBI_MIN_AGE', 13), // Damon's decision: 13+ with safeguards for under-18s
+  minAgePending: false,
+  // Under-18s: every comment is pre-moderated (adults: only their first N)
+  preModerateAllMinorComments: true,
   turnstileEnabled: process.env.TBI_TURNSTILE === 'on', // stub: off locally, no keys
   minAccountAgeHours: n('TBI_MIN_ACCOUNT_AGE_HOURS', 24), // votes from younger accounts are refused
   minBallots: n('TBI_MIN_BALLOTS', 5), // People's rank for an idea shows only after this many ballots

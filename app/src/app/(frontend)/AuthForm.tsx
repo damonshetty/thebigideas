@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
 type Field = { name: string; label: string; type?: string; autoComplete?: string; minLength?: number; hint?: string }
-export default function AuthForm({ endpoint, fields, checks = [], submit, success, redirect, extra = {} }:
-  { endpoint: string; fields: Field[]; checks?: { name: string; label: React.ReactNode }[]; submit: string; success: string; redirect?: string; extra?: Record<string, string> }) {
+export default function AuthForm({ endpoint, fields, checks = [], radios, submit, success, redirect, extra = {} }:
+  { endpoint: string; fields: Field[]; checks?: { name: string; label: React.ReactNode }[]; radios?: { name: string; legend: string; hint?: string; options: { value: string; label: string }[] }; submit: string; success: string; redirect?: string; extra?: Record<string, string> }) {
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null); const [busy, setBusy] = useState(false)
   async function go(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true)
@@ -17,6 +17,9 @@ export default function AuthForm({ endpoint, fields, checks = [], submit, succes
     {fields.map((f) => <div key={f.name}><label htmlFor={f.name}>{f.label}</label>
       <input id={f.name} name={f.name} type={f.type || 'text'} required autoComplete={f.autoComplete} minLength={f.minLength} aria-describedby={f.hint ? `${f.name}-h` : undefined} />
       {f.hint && <p id={`${f.name}-h`} className="small muted" style={{ margin: '4px 0 0' }}>{f.hint}</p>}</div>)}
+    {radios && <fieldset style={{ border: 0, padding: 0, margin: '18px 0 0' }}><legend style={{ fontWeight: 600 }}>{radios.legend}</legend>
+      {radios.hint && <p className="small muted" style={{ margin: '4px 0' }}>{radios.hint}</p>}
+      {radios.options.map((o) => <label key={o.value} className="check"><input type="radio" name={radios.name} value={o.value} required /> {o.label}</label>)}</fieldset>}
     {checks.map((c) => <label key={c.name} className="check"><input type="checkbox" name={c.name} required /> <span>{c.label}</span></label>)}
     <p style={{ marginTop: 20 }}><button className="btn" disabled={busy}>{submit}</button></p>
     {msg && <p role="status" className={msg.ok ? 'ok' : 'err'}>{msg.t}</p>}

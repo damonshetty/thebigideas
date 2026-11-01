@@ -10,7 +10,7 @@ export const MethodVersions: CollectionConfig = {
     { name: 'scope', type: 'select', defaultValue: 'global', options: ['global', 'category'] },
     { name: 'category', type: 'relationship', relationTo: 'categories', admin: { condition: (d) => d?.scope === 'category' } },
     { name: 'status', type: 'select', required: true, defaultValue: 'draft', options: [
-      { label: 'Draft, awaiting approval', value: 'draft' }, { label: 'Approved', value: 'approved' }, { label: 'Retired', value: 'retired' } ] },
+      { label: 'Draft', value: 'draft' }, { label: 'Trial, to review', value: 'trial' }, { label: 'Approved', value: 'approved' }, { label: 'Retired', value: 'retired' } ] },
     { name: 'criteria', type: 'array', required: true, fields: [
       { name: 'key', type: 'select', options: [...CRITERIA], required: true },
       { name: 'label', type: 'text', required: true },
@@ -18,9 +18,9 @@ export const MethodVersions: CollectionConfig = {
       { name: 'evidence', type: 'text' },
       { name: 'weight', type: 'number', required: true, min: 0, max: 100 } ] },
     { name: 'harmsHandling', type: 'select', defaultValue: 'undecided', options: [
-      { label: 'Undecided (Damon to choose)', value: 'undecided' },
-      { label: 'Published downsides note', value: 'note' },
-      { label: 'Net-impact deduction', value: 'deduction' } ] },
+      { label: 'Undecided', value: 'undecided' },
+      { label: 'Sourced Downsides note, not scored (Damon’s decision)', value: 'note' },
+      { label: 'Net-impact deduction (not used)', value: 'deduction' } ] },
     { name: 'approvedBy', type: 'text' },
     { name: 'approvedAt', type: 'date' },
     { name: 'changelog', type: 'textarea' },

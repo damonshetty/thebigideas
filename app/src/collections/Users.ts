@@ -28,6 +28,13 @@ export const Users: CollectionConfig = {
     { name: 'displayName', type: 'text' },
     { name: 'roles', type: 'select', hasMany: true, defaultValue: ['member'], saveToJWT: true,
       options: ['admin', 'moderator', 'member'], access: { create: adminField, update: adminField } },
+    { name: 'ageBand', type: 'select', options: ['13-17', '18+'], saveToJWT: true,
+      admin: { description: 'Data minimisation: we store only the age band, not date of birth. Under-18s get high-privacy defaults and all comments pre-moderated.' } },
+    { name: 'privacy', type: 'group', admin: { description: 'High-privacy defaults. The site has no public profiles, DMs, location or ad profiling for anyone; these flags record that and stay locked off for under-18s.' }, fields: [
+      { name: 'publicProfile', type: 'checkbox', defaultValue: false, admin: { readOnly: true } },
+      { name: 'directMessages', type: 'checkbox', defaultValue: false, admin: { readOnly: true } },
+      { name: 'shareLocation', type: 'checkbox', defaultValue: false, admin: { readOnly: true } },
+      { name: 'personalisedAds', type: 'checkbox', defaultValue: false, admin: { readOnly: true } } ] },
     { name: 'ageConfirmedMin', type: 'number', admin: { description: 'Minimum age the member confirmed at sign-up (site minimum is PENDING Damon, default 18).' } },
     { name: 'ageConfirmedAt', type: 'date' },
     { name: 'termsVersion', type: 'text' },

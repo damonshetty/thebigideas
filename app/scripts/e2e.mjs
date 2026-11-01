@@ -5,9 +5,10 @@ import pg from 'pg'
 import assert from 'node:assert/strict'
 const BASE = 'http://localhost:3210', UA = 'thebigideas-e2e-bot/1.0'
 const db = new pg.Client({ connectionString: fs.readFileSync('.env', 'utf8').match(/DATABASE_URL=(.*)/)[1] }); await db.connect()
-const EMAIL = 'example-member@example.test'
+const EMAIL = 'example-member@example.test', MINOR = 'example-minor@example.test'
 async function cleanup() {
-  const u = await db.query('select id from users where email=$1', [EMAIL])
+  for (const em of [EMAIL, MINOR]) {
+  const u = await db.query('select id from users where email=$1', [em])
   if (u.rows[0]) {
     const id = u.rows[0].id
     const subs = (await db.query('select id from submissions where submitter_id=$1', [id])).rows.map((r) => r.id)
@@ -17,6 +18,7 @@ async function cleanup() {
     await db.query('delete from submissions where submitter_id=$1', [id]); await db.query('delete from reports where details like $1', ['EXAMPLE%'])
     await db.query("delete from users_sessions where _parent_id=$1", [id]).catch(() => {})
     await db.query('delete from users where id=$1', [id])
+  }
   }
   await db.query('delete from moderation_log'); await db.query('delete from page_hits')
 }
@@ -36,6 +38,8 @@ const PW = 'Example-pass-' + Math.random().toString(36).slice(2)
 let r = await req('/actions/signup', { body: { displayName: 'EXAMPLE member', email: EMAIL, password: PW, termsAccepted: 'on' } })
 assert.equal(r.status, 400, 'signup without age tick must fail')
 r = await req('/actions/signup', { body: { displayName: 'EXAMPLE member', email: EMAIL, password: PW, ageConfirmed: 'on', termsAccepted: 'on' } })
+assert.equal(r.status, 400, 'signup without age group must fail')
+r = await req('/actions/signup', { body: { displayName: 'EXAMPLE member', email: EMAIL, password: PW, ageBand: '18+', ageConfirmed: 'on', termsAccepted: 'on' } })
 assert.equal(r.status, 200)
 const vmail = mail().find((m) => /Confirm/.test(m.subject)); assert.ok(vmail, 'verification email in dev stub')
 r = await req('/api/users/login', { body: { email: EMAIL, password: PW } }); assert.notEqual(r.status, 200, 'unverified cannot log in')
@@ -54,6 +58,17 @@ r = await req('/actions/report', { body: { targetCollection: 'ideas', targetId: 
 r = await req('/actions/report', { body: { targetCollection: 'nope', targetId: '1', reason: 'other' } }); assert.equal(r.status, 400)
 r = await req('/actions/submit', { body: { title: 'EXAMPLE submitted idea (test)', description: 'EXAMPLE description from the end-to-end test. Not a real idea.', declOriginator: 'on', declNoConfidential: 'on', declLicence: 'on', ipWarningAcknowledged: 'on' } }); assert.equal(r.status, 200)
 r = await req('/moderation', { method: 'GET' }); assert.equal(r.status, 404, 'members cannot see the queue')
+// under-18 member: age band stored (no DOB), privacy defaults off, every comment pre-moderated
+{ const mj = {}
+  r = await req('/actions/signup', { cookie: mj, body: { displayName: 'EXAMPLE young member', email: MINOR, password: PW, ageBand: '13-17', ageConfirmed: 'on', termsAccepted: 'on' } }); assert.equal(r.status, 200)
+  const u = (await db.query('select id, age_band, privacy_public_profile, privacy_direct_messages, privacy_share_location, privacy_personalised_ads from users where email=$1', [MINOR])).rows[0]
+  assert.equal(u.age_band, '13-17'); assert.ok(!u.privacy_public_profile && !u.privacy_direct_messages && !u.privacy_share_location && !u.privacy_personalised_ads, 'high-privacy defaults')
+  await db.query('update users set _verified=true where id=$1', [u.id])
+  for (let i = 0; i < 5; i++) await db.query("insert into comments (idea_id, user_id, author_name, body, status, moderation_mode, updated_at, created_at) values ($1,$2,'EXAMPLE young member','EXAMPLE approved (test)','published','pre',now(),now())", [idea, u.id])
+  r = await req('/api/users/login', { cookie: mj, body: { email: MINOR, password: PW } }); assert.equal(r.status, 200)
+  r = await req('/actions/comment', { cookie: mj, body: { ideaId: idea, body: 'EXAMPLE comment from a young test member (not real).' } })
+  assert.equal((await r.json()).status, 'pending', 'under-18 comments always pre-moderated, even after approvals')
+  await db.query("delete from comments where user_id=$1 and body='EXAMPLE approved (test)'", [u.id]) }
 // logout + password reset via dev mail stub
 r = await req('/api/users/logout'); assert.equal(r.status, 200)
 r = await req('/actions/forgot-password', { body: { email: EMAIL } }); assert.equal(r.status, 200)

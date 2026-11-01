@@ -31,7 +31,7 @@ export default async function Moderation() {
     <p className="muted">Staff only. Every decision is written to the moderation log. Full records are in the <Link href="/admin">admin panel</Link>.</p>
     <h2>Comments awaiting approval ({comments.totalDocs})</h2>
     {comments.docs.length ? <table><thead><tr><th>Comment</th><th>On</th><th>When</th><th>Action</th></tr></thead><tbody>
-      {comments.docs.map((c: any) => <tr key={c.id}><td><strong>{c.authorName}</strong>: {c.body}<br /><span className="small muted">{c.moderationMode === 'pre' ? 'Pre-moderated (new member)' : 'Post-moderated'}</span></td>
+      {comments.docs.map((c: any) => <tr key={c.id}><td><strong>{c.authorName}</strong>: {c.body}<br /><span className="small muted">{c.moderationMode === 'pre' ? 'Pre-moderated (new or under-18 member)' : 'Post-moderated'}</span></td>
         <td><Link href={`/idea/${c.idea?.slug}`}>{c.idea?.title}</Link></td><td className="small">{fmt(c.createdAt)}</td>
         <td><Act c="comments" id={c.id} opts={[['published', 'Approve'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
     <h2>Submissions awaiting review ({subs.totalDocs})</h2>

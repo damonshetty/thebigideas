@@ -7,7 +7,7 @@
 These terms apply when you use thebigideas.org (thebigideas.org, "the Site"). The Site is run by **[OPERATOR NAME: placeholder, Damon to supply]** ("we", "us"), of **[CONTACT ADDRESS: placeholder]**, contact legal@thebigideas.org. We are an individual or partnership, not a company. By creating an account or posting, you agree to these terms.
 
 ## 1. Eligibility
-You must be **[MINIMUM AGE: 18 by default, pending Damon] or older** to create an account. We will close any account we believe belongs to someone under the minimum age.
+You must be **13 or older** to create an account. If you are 13 to 17, please make sure a parent or guardian is happy for you to take part. Members aged 13 to 17 have extra protections: high-privacy settings that cannot be changed, and every comment is checked by a moderator before it appears. We will close any account we believe belongs to someone under 13.
 
 ## 2. Your account
 Keep your login details safe. You are responsible for anything done through your account. Give us accurate information and do not pretend to be someone else.

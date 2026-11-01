@@ -10,11 +10,14 @@ ICO registration: [ICO REGISTRATION NUMBER, PENDING]
 
 ## What we collect
 - **Account data:** username, email address, password (stored as a hash only), and optional name, avatar, bio, location and website.
-- **Content:** posts, private messages, likes, reactions, bookmarks, uploads, flags and poll votes.
-- **Technical data:** IP addresses (at sign-up, at login and for each post), browser or user agent, login and session times, and the pages you read. We record these for security and anti-spam. Page counts are cookieless and aggregated.
+- **Content:** comments, votes, idea submissions (with the licence version you accepted) and reports you send. There are no private messages, public profiles, image uploads or location data.
+- **Technical data:** IP addresses (at sign-up, at login and for each post), browser or user agent, login and session times, and the pages you read. We record these for security and anti-spam. We do not use them for advertising or profiling. Page counts are cookieless and aggregated.
 - **Emails:** records of the emails we send you (for example confirmations and notifications).
 - **Cookies:** see the Cookie Notice.
 - **Moderation records:** reports, warnings, suspensions and our correspondence with you.
+
+## Your age: what we keep and why (data minimisation)
+At sign-up we ask you to tick that you are 13 or older and to choose an **age group**: "13 to 17" or "18 or over". **We do not ask for or keep your date of birth.** We keep the age group only because we need it to apply the protections for under-18s described below; a birth year or date would tell us more than we need. If you do not choose an age group, we treat you as under 18.
 
 ## Why we use it and our lawful bases
 | Purpose | Lawful basis |
@@ -44,7 +47,17 @@ If data is transferred outside the UK, we will use appropriate safeguards (UK ad
 You have the right to access, correct, erase, restrict or object to the use of your data, and the right to data portability. You can also withdraw your consent at any time. You can download your own data from your profile (Activity, then Download). For any other request, email legal@thebigideas.org. We will reply within one month.
 
 ## Children
-The Site is for people aged 13 and over. We aim to follow the ICO Children's Code where it applies.
+The Site is for people aged **13 and over**. See "Young people (13 to 17)" below.
+
+## Young people (13 to 17): the short version
+- We only show your **display name**. There are no public profiles, private messages or location sharing on the Site.
+- Your settings are **high-privacy by default** and cannot be loosened.
+- **Every comment you post is checked by a moderator** before anyone else can see it.
+- We **never** use your information for adverts, profiling or personalised recommendations, and we do not sell it.
+- You can ask us to delete your account at any time.
+- If something on the Site worries you, use the Report button or email us. You can also talk to a trusted adult, or contact Childline (0800 1111, childline.org.uk).
+
+We have designed these protections with the **ICO Age Appropriate Design Code (Children's Code)** in mind, including its standards on best interests of the child, age-appropriate application, transparency, data minimisation, default settings, geolocation, profiling, nudge techniques and online tools. [DRAFT: a Data Protection Impact Assessment (DPIA) covering children's data is still to be written.]
 
 ## Complaints
 Please contact us first. You also have the right to complain to the Information Commissioner's Office: ico.org.uk/make-a-complaint, 0303 123 1113.

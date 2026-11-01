@@ -173,7 +173,7 @@ export interface MethodVersion {
   version: string;
   scope?: ('global' | 'category') | null;
   category?: (number | null) | Category;
-  status: 'draft' | 'approved' | 'retired';
+  status: 'draft' | 'trial' | 'approved' | 'retired';
   criteria: {
     key: 'reach' | 'depth' | 'longevity' | 'enabling' | 'recognition' | 'originality';
     label: string;
@@ -264,6 +264,19 @@ export interface User {
   displayName?: string | null;
   roles?: ('admin' | 'moderator' | 'member')[] | null;
   /**
+   * Data minimisation: we store only the age band, not date of birth. Under-18s get high-privacy defaults and all comments pre-moderated.
+   */
+  ageBand?: ('13-17' | '18+') | null;
+  /**
+   * High-privacy defaults. The site has no public profiles, DMs, location or ad profiling for anyone; these flags record that and stay locked off for under-18s.
+   */
+  privacy?: {
+    publicProfile?: boolean | null;
+    directMessages?: boolean | null;
+    shareLocation?: boolean | null;
+    personalisedAds?: boolean | null;
+  };
+  /**
    * Minimum age the member confirmed at sign-up (site minimum is PENDING Damon, default 18).
    */
   ageConfirmedMin?: number | null;
@@ -304,11 +317,12 @@ export interface Fact {
    * What this fact states, e.g. "users_worldwide".
    */
   field: string;
+  kind: 'impact' | 'downside';
   /**
-   * Which scoring criterion this fact supports.
+   * Which scoring criterion this fact supports. Not allowed for downsides.
    */
   supports?: ('reach' | 'depth' | 'longevity' | 'enabling' | 'recognition' | 'originality') | null;
-  value: string;
+  value?: string | null;
   unit?: string | null;
   sourceUrl: string;
   sourceType: 'official' | 'primary' | 'lead';
@@ -652,6 +666,7 @@ export interface IdeasSelect<T extends boolean = true> {
 export interface FactsSelect<T extends boolean = true> {
   idea?: T;
   field?: T;
+  kind?: T;
   supports?: T;
   value?: T;
   unit?: T;
@@ -829,6 +844,15 @@ export interface PageHitsSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   displayName?: T;
   roles?: T;
+  ageBand?: T;
+  privacy?:
+    | T
+    | {
+        publicProfile?: T;
+        directMessages?: T;
+        shareLocation?: T;
+        personalisedAds?: T;
+      };
   ageConfirmedMin?: T;
   ageConfirmedAt?: T;
   termsVersion?: T;

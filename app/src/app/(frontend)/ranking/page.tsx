@@ -1,5 +1,5 @@
 import { publishedIdeas, scoreFor } from '@/lib/data'
-import { DraftMethodBanner, Empty, IdeaRow } from '../components'
+import { DraftMethodBanner, Empty, IdeaRow, isProvisional } from '../components'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Big Ideas Score ranking' }
 export default async function Ranking() {
@@ -9,7 +9,7 @@ export default async function Ranking() {
   return (<>
     <h1>Big Ideas Score ranking</h1>
     <p className="lede">Ranked by the published method. New Ideas and People’s votes are kept out of this list.</p>
-    {rows.some((r) => r.s!.method.status === 'draft') && <DraftMethodBanner />}
+    {rows.some((r) => isProvisional(r.s!.method.status)) && <DraftMethodBanner />}
     {rows.length ? <ol className="rank">{rows.map(({ i, s }) => <IdeaRow key={i.id} idea={i} right={<span><strong>{s!.calc.total ?? `${s!.calc.low}–${s!.calc.high}`}</strong></span>} />)}</ol> : <Empty>No scored ideas yet.</Empty>}
   </>)
 }

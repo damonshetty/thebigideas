@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { guard } from '@/lib/guard'
-import { siteConfig } from '@/lib/siteConfig'
 import { isStaff } from '@/lib/access'
+import { commentMode } from '@/lib/moderation'
 export async function POST(req: NextRequest) {
   const { p, user, res } = await guard(req, 'comment'); if (res) return res
   const { ideaId, parentId, body } = await req.json()
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   }
   // Pre-moderate a member's first N comments; after that, post-moderate (publish now, still reviewable/reportable).
   const approved = (await p.count({ collection: 'comments', where: { and: [{ user: { equals: user.id } }, { status: { equals: 'published' } }] } })).totalDocs
-  const mode = isStaff(user) || approved >= siteConfig.preModerateFirstComments ? 'post' : 'pre'
+  const mode = commentMode(user, approved, isStaff(user))
   const status = mode === 'post' ? 'published' : 'pending'
   await p.create({ collection: 'comments', overrideAccess: true, data: { user: user.id, idea: idea.id, parent: parentId || undefined,
     body: text, authorName: user.displayName || 'Member', moderationMode: mode, status } as any })

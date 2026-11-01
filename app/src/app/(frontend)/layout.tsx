@@ -23,7 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en-GB">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <div className="preview-bar" role="note">Private local preview: not indexed, not live. All weights are drafts.</div>
+        <div className="preview-bar" role="note">Private local preview: not indexed, not live. Method weights are a trial, to review.</div>
         <header className="site"><div className="wrap">
           <Link href="/" className="brand">The Big <span>Ideas</span></Link>
           <nav className="main" aria-label="Main"><ul>

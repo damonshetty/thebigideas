@@ -1,3 +1,4 @@
+import { splitFacts } from '@/lib/facts'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { db } from '@/lib/payload'
@@ -6,7 +7,7 @@ import { siteConfig } from '@/lib/siteConfig'
 import PeoplesBadge from '../../PeoplesBadge'
 import ReportButton from '../../ReportButton'
 import CommentForm from './CommentForm'
-import { DraftMethodBanner, Empty, ExampleBanner } from '../../components'
+import { DraftMethodBanner, Empty, ExampleBanner, isProvisional } from '../../components'
 import VoteButton from './VoteButton'
 export const dynamic = 'force-dynamic'
 async function get(slug: string) {
@@ -21,7 +22,8 @@ export default async function Idea({ params }: any) {
   const i = await get((await params).slug); if (!i) notFound()
   const p = await db()
   const isNew = i.type === 'user_submitted'
-  const facts = (await p.find({ collection: 'facts', where: { idea: { equals: i.id } }, limit: 200, overrideAccess: false })).docs as any[]
+  const all = (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'confirmed' } }] }, limit: 200, overrideAccess: false })).docs as any[]
+  const { facts, downsides } = splitFacts(all)
   const comments = (await p.find({ collection: 'comments', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any[]
   const s = isNew ? null : await scoreFor(i.id)
   const pr = (await peoples([i.id])).get(String(i.id))!
@@ -39,7 +41,7 @@ export default async function Idea({ params }: any) {
         <h2 id="bis" style={{ marginTop: 10, fontSize: 22 }}>Evidence-based score</h2>
         {isNew ? <p className="muted">New Ideas are not scored. They are ranked by People’s votes only until they have verifiable impact facts.</p>
         : s ? <>
-          {s.method.status === 'draft' && <DraftMethodBanner version={s.method.version} />}
+          {isProvisional(s.method.status) && <DraftMethodBanner version={s.method.version} />}
           {s.doc.isExample && <p><span className="tag example">Example numbers, not real</span></p>}
           <p className="score">{s.calc.total ?? '—'}<span className="muted" style={{ fontSize: 18 }}> / 100</span></p>
           <p className="small muted">Range {s.calc.low}–{s.calc.high} (wider when data is missing). Method <Link href="/method">v{s.method.version}</Link>.</p>
@@ -62,6 +64,12 @@ export default async function Idea({ params }: any) {
       {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ?? '—'}</td>
         <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table> : <Empty>No confirmed facts yet. Only facts confirmed from official or primary sources appear here.</Empty>}
+    <h2>Downsides</h2>
+    <p className="small muted">Harms and negative effects, from official or primary sources. Shown for balance; they are not part of the Big Ideas Score.</p>
+    {downsides.length ? <table><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
+      {downsides.map((f) => <tr key={f.id}><td>{f.field}{f.value ? <>: <strong>{f.value}</strong> {f.unit}</> : null}</td>
+        <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
+    </tbody></table> : <Empty>No sourced downsides recorded yet.</Empty>}
     <h2>Comments <span className="tag opinion">Opinion</span></h2>
     {top.length ? <ul className="comments">{top.map((c) => <li key={c.id}>
         <p className="small muted">{c.authorName || 'Member'} · {fmt(c.createdAt)}</p><p>{c.body}</p>
