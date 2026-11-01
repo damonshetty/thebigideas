@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { pageMeta, websiteLd, organizationLd } from '@/lib/seo'
+import { JsonLd } from './seo-ui'
 import { currentMethod, factStats, liveCategories, peoples, publishedIdeas, sortPeoples, topScored } from '@/lib/data'
 import { confidence } from '@/lib/insights'
 import PeoplesBadge from './PeoplesBadge'
 import { ConfidenceMeter, Empty, IdeaRow, methodLabel } from './components'
 export const dynamic = 'force-dynamic'
-export const metadata = { title: { absolute: 'The Big Ideas: the best ideas, ranked' } }
+export const metadata = pageMeta({ path: '/', title: { absolute: 'The Big Ideas: the best ideas, ranked' }, description: 'The best ideas humanity has had, ranked on evidence: a published, versioned scoring method built on sourced, staff-checked facts, with a separate People’s rank.' })
 export default async function Home() {
   const cats = await liveCategories()
   const scored = cats.filter((c: any) => c.kind === 'scored')
@@ -15,6 +17,7 @@ export default async function Home() {
   const fs = await factStats(top.map((r) => r.i.id))
   const mv: any = await currentMethod()
   return (<>
+    <JsonLd data={websiteLd()} /><JsonLd data={organizationLd()} />
     <section className="hero">
       <span className="tag">Preview</span>
       <h1>The best ideas humanity has had, ranked on evidence.</h1>

@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/seo'
+import { Breadcrumbs } from '../seo-ui'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/payload'
@@ -6,7 +8,7 @@ import { isStaff } from '@/lib/access'
 import { CRITERIA_KEYS, gapTotals, quality } from '@/lib/quality'
 import { TableWrap } from '../components'
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Data quality (staff)' }
+export const metadata = pageMeta({ path: '/data-quality', title: 'Data quality (staff)', description: 'Staff view of missing criteria, unconfirmed facts and evidence gaps for each idea.', alwaysNoindex: true })
 const LABEL: Record<string, string> = { reach: 'Reach', depth: 'Depth', longevity: 'Longevity', enabling: 'Enabling', recognition: 'Recognition', originality: 'Originality' }
 export default async function DataQuality({ searchParams }: any) {
   const me = await currentUser(); if (!me || !isStaff(me)) notFound()
@@ -19,13 +21,13 @@ export default async function DataQuality({ searchParams }: any) {
   const all = quality(ideas, facts, leads), totals = gapTotals(all)
   const rows = gap ? all.filter((r) => r.missing.includes(gap)) : all
   return (<article>
-    <h1>Data quality</h1>
+    <Breadcrumbs crumbs={[{ name: 'Data quality' }]} here='/data-quality' /><h1>Data quality</h1>
     <p className="small muted">Staff only. Counts confirmed facts per scoring criterion for every idea{showEx ? '' : ' (EXAMPLE records hidden)'}. Sorted by fewest criteria covered. Nothing here is scored.</p>
     <nav aria-label="Filter by missing criterion"><ul className="chips">
       <li><Link href="/data-quality" aria-current={!gap ? 'page' : undefined}>All ({all.length})</Link></li>
       {CRITERIA_KEYS.map((k) => <li key={k}><Link href={`/data-quality?missing=${k}`} aria-current={gap === k ? 'page' : undefined}>{`Missing ${LABEL[k]} (${totals[k]})`}</Link></li>)}
     </ul></nav>
-    <TableWrap label="Ideas by missing criteria"><table className="dq-table"><thead><tr><th>Idea</th><th>Status</th><th>Covered</th>{CRITERIA_KEYS.map((k) => <th key={k}>{LABEL[k]}</th>)}<th>Downsides</th><th>Open leads</th><th>Stale (&gt;1y)</th></tr></thead><tbody>
+    <TableWrap label="Ideas by missing criteria"><table className="dq-table"><caption>Ideas by missing criteria</caption><thead><tr><th>Idea</th><th>Status</th><th>Covered</th>{CRITERIA_KEYS.map((k) => <th key={k}>{LABEL[k]}</th>)}<th>Downsides</th><th>Open leads</th><th>Stale (&gt;1y)</th></tr></thead><tbody>
       {rows.map((r) => <tr key={r.id}><td><Link href={`/idea/${r.slug}?preview=1`}>{r.title}</Link> <Link className="small" href={`/admin/collections/ideas/${r.id}`}>edit</Link></td>
         <td><span className={`tag ${r.status === 'published' ? '' : 'draft'}`}>{r.status}</span></td><td>{`${r.covered} of 6`}</td>
         {CRITERIA_KEYS.map((k) => <td key={k} className={r.counts[k] ? '' : 'gap'}>{r.counts[k] || <span>missing</span>}</td>)}
@@ -33,7 +35,7 @@ export default async function DataQuality({ searchParams }: any) {
     </tbody></table></TableWrap>
     <h2 id="no-reviewer">Confirmed with no reviewer</h2>
     <p className="small muted">Confirmed facts with no recorded reviewer (confirmedBy). Each needs re-checking and confirming by a named staff member.</p>
-    {noReviewer.length ? <TableWrap label="Confirmed facts with no reviewer"><table className="dq-table"><thead><tr><th>Fact</th><th>Idea</th><th>Edit</th></tr></thead><tbody>
+    {noReviewer.length ? <TableWrap label="Confirmed facts with no reviewer"><table className="dq-table"><caption>Confirmed facts with no reviewer</caption><thead><tr><th>Fact</th><th>Idea</th><th>Edit</th></tr></thead><tbody>
       {noReviewer.map((f: any) => <tr key={f.id}><td>{f.field}</td><td><Link href={`/idea/${f.slug}?preview=1`}>{f.title}</Link></td><td><Link href={`/admin/collections/facts/${f.id}`}>{`Fact ${f.id}`}</Link></td></tr>)}
     </tbody></table></TableWrap> : <p>None. Every confirmed fact has a named reviewer.</p>}
   </article>)

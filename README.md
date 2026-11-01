@@ -48,6 +48,10 @@ Schema auto-push is off. After changing collections: `npx payload migrate:create
 
 ## Front-end checks
 - `node scripts/a11y.mjs` — axe (WCAG 2.2 AA) on 18 pages at desktop and 375px, plus signed-in pages and the mobile menu open.
+- `node scripts/taptargets.mjs` — every link/button/control at least 44px tall at 375px on 13 public pages.
+- `node scripts/linkcheck.mjs [--no-net]` — read-only: checks every fact/credit/link/lead URL and lists facts with checkedOn older than 12 months; writes docs/reports/linkcheck-YYYYMMDD.md and .csv for a manual check. Never edits data.
+- `node scripts/apply-aliases.mjs` — adds search aliases from app/content/aliases.json (well-known abbreviations/other names only; idempotent, local DB only).
+- SEO/indexing switch-on: docs/LAUNCH-INDEXING.md (not active; site stays noindex until Damon approves).
 - `node scripts/perf.mjs` — Lighthouse. `node scripts/jsbudget.mjs` — compressed JS per page on first view, budget 150 KB (Next+React baseline is ~140 KB, so new client code must stay small or lazy).
 - Observable Plot is only downloaded when a reader clicks "Show as a chart" on a category timeline; the text list is the accessible version.
 - Shared credit: `ideas.creditType` + `credits[]` (name, role, contribution, sourceUrl, sourceTitle, checkedOn). Credits without an http(s) source are never shown.

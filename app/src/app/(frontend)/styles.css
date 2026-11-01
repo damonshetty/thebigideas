@@ -123,3 +123,12 @@ td.gap{color:#8a1c1c;background:#fff1f1}
 
 .dq-table td a { display: inline-block; min-height: 24px; min-width: 24px; padding: 3px 4px; }
 .tag.secondary{background:#fdf1e3;color:#7a3e00;cursor:help}
+.crumbs ol{list-style:none;margin:0 0 .5em;padding:0;display:flex;flex-wrap:wrap;gap:0 .4em;font-size:14px}.crumbs li+li::before{content:"/";margin-right:.4em;color:var(--muted,#666)}
+/* Tap targets: at least 44px tall on small screens (Carp rule; WCAG 2.5.8 needs 24px) */
+@media (max-width:760px){
+  header.site a,header.site button,footer.site a,.crumbs a,.btn,button,input:not([type=hidden]),select,summary,.results a,.rank a,.timeline a,.family a,.table-scroll a,nav a{min-height:44px;display:inline-flex;align-items:center}
+  main p a,main li a,main td a,main dd a,main label a,main form a,main small a,main span a{display:inline-flex;align-items:center;min-height:44px}
+  footer.site li{margin:0}
+}
+caption{text-align:left;font-weight:600;padding:.4em 0;caption-side:top}
+@media (min-width:761px){.crumbs a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}}

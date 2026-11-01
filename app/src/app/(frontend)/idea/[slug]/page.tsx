@@ -3,6 +3,8 @@ import { isStaff } from '@/lib/access'
 import { splitFacts } from '@/lib/facts'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { pageMeta, ideaArticleLd } from '@/lib/seo'
+import { Breadcrumbs, JsonLd } from '../../seo-ui'
 import { db } from '@/lib/payload'
 import { currentUser, peoples, scoreFor, scoreHistory } from '@/lib/data'
 import { badgeHtml, citations, confidence, publicCredits, scoreChanges, uncertaintyText } from '@/lib/insights'
@@ -28,7 +30,8 @@ async function previewUser(sp: any) {
   const me = await currentUser(); return me && isStaff(me as any) ? me : undefined
 }
 export async function generateMetadata({ params, searchParams }: any) {
-  const i = await get((await params).slug, await previewUser(searchParams)); return { title: i ? i.title.slice(0, 40) : 'Idea' }
+  const i = await get((await params).slug, await previewUser(searchParams)); if (!i) return { title: 'Idea' }
+  return pageMeta({ path: `/idea/${i.slug}`, type: 'article', title: i.title.slice(0, 40), description: i.summary || `${i.title}: sourced facts, the evidence-based Big Ideas Score and the People’s rank on The Big Ideas.` })
 }
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 const SECONDARY_TIP = 'A reliable summary of an official or primary source (for example the IEEE History Center wiki), not the original. Checked and confirmed by staff.'
@@ -72,7 +75,8 @@ export default async function Idea({ params, searchParams }: any) {
   const gEdges = treeRows.map((r) => ({ from: String(r.link.to), to: String(r.link.from), label: r.label.toLowerCase() }))
   const top = comments.filter((c) => !c.parent), replies = (id: any) => comments.filter((c) => (c.parent?.id ?? c.parent) === id)
   return (<article>
-    <p className="small"><Link href="/">Home</Link>{i.categories?.[0] && <> / <Link href={`/category/${i.categories[0].slug}`}>{i.categories[0].name}</Link></>}</p>
+    <Breadcrumbs crumbs={[...(i.categories?.[0] ? [{ name: i.categories[0].name, path: `/category/${i.categories[0].slug}` }] : []), { name: i.title }]} here={`/idea/${i.slug}`} />
+    {!isDraft && <JsonLd data={ideaArticleLd(i, [...facts, ...downsides])} />}
     {i.isExample && <ExampleBanner />}
     {isDraft && <aside className="draft-banner" role="note"><strong>Draft preview (staff only).</strong> This idea is <strong>{i.status}</strong> and not public. It has no score: the scoring rubric is awaiting review. <Link href={`/admin/collections/ideas/${i.id}`}>Edit in admin</Link></aside>}
     <h1>{i.title}</h1>
@@ -111,19 +115,19 @@ export default async function Idea({ params, searchParams }: any) {
         <p className="small muted" style={{ margin: 0 }}>Source: <a href={c.sourceUrl!} rel="nofollow noopener" target="_blank">{c.sourceTitle || 'source'}</a>{c.checkedOn && <> · checked {fmt(c.checkedOn)}</>}</p></li>)}</ul></>}
     <h2>Sourced facts</h2>
     {lastChecked && <p className="small muted">Facts last checked {fmt(lastChecked)}.</p>}
-    {facts.length ? <TableWrap label="Sourced facts"><table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
+    {facts.length ? <TableWrap label="Sourced facts"><table><caption>Sourced facts</caption><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ? <Link href={`/method#c-${f.supports}`}>{f.supports}</Link> : '—'}</td>
         <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No confirmed facts yet. Only staff-confirmed facts from official, primary or clearly labelled secondary sources appear here.</Empty>}
     <h2>Downsides</h2>
     <p className="small muted">Harms and negative effects, from official, primary or labelled secondary sources. Shown for balance; they are not part of the Big Ideas Score.</p>
-    {downsides.length ? <TableWrap label="Downsides"><table><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
+    {downsides.length ? <TableWrap label="Downsides"><table><caption>Downsides</caption><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {downsides.map((f) => <tr key={f.id}><td>{f.field}{f.value ? <>: <strong>{f.value}</strong> {f.unit}</> : null}</td>
         <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No sourced downsides recorded yet.</Empty>}
     {pu && <><h2 id="pending-facts">Facts awaiting confirmation <span className="tag draft">Staff only</span></h2>
       <p className="small muted">{`${pending.length} unconfirmed. Open each source, check the wording and figure match exactly, then confirm. Your name, the time and your note are recorded in the moderation log. Official, primary and secondary sources can be confirmed (secondary facts show publicly with a Secondary source label); leads stay staff-only. This idea cannot be published while any official, primary or secondary fact is unconfirmed.`}</p>
-      {pending.length ? <TableWrap label="Facts awaiting confirmation"><table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Confirm</th></tr></thead><tbody>
+      {pending.length ? <TableWrap label="Facts awaiting confirmation"><table><caption>Facts awaiting confirmation</caption><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Confirm</th></tr></thead><tbody>
         {pending.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong>{f.kind === 'downside' && <> <span className="tag">Downside</span></>}</td><td>{f.supports || '—'}</td>
           <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td>
           <td>{!['official', 'primary', 'secondary'].includes(f.sourceType) ? <span className="small muted">Staff only: leads cannot be confirmed. Find an official, primary or secondary source.</span> : <form method="post" action="/actions/confirm-fact" className="confirm-fact"><input type="hidden" name="id" value={f.id} /><input type="hidden" name="back" value={`/idea/${i.slug}?preview=1#pending-facts`} />
@@ -132,7 +136,7 @@ export default async function Idea({ params, searchParams }: any) {
       </tbody></table></TableWrap> : <Empty>All facts confirmed.</Empty>}</>}
     {isDraft && <><h2>Research leads <span className="tag draft">Staff only</span></h2>
       <p className="small muted">Leads are pointers (often Wikipedia), not evidence. They are never shown publicly.</p>
-      {leads.length ? <TableWrap label="Research leads"><table><thead><tr><th>Lead</th><th>Outcome</th><th>Checked against</th><th>Checked on</th></tr></thead><tbody>
+      {leads.length ? <TableWrap label="Research leads"><table><caption>Research leads</caption><thead><tr><th>Lead</th><th>Outcome</th><th>Checked against</th><th>Checked on</th></tr></thead><tbody>
         {leads.map((l) => <tr key={l.id}><td>{l.url ? <a href={l.url} rel="nofollow noopener" target="_blank">{l.note}</a> : l.note}</td><td><span className={`tag ${l.outcome === 'contradicted' ? 'draft' : ''}`}>{l.outcome}</span></td><td className="small">{l.checkedAgainst}</td><td>{l.checkedOn ? fmt(l.checkedOn) : '—'}</td></tr>)}
       </tbody></table></TableWrap> : <Empty>No leads.</Empty>}</>}
     <h2 id="built-on">Built on</h2>
@@ -158,7 +162,7 @@ export default async function Idea({ params, searchParams }: any) {
     {!isDraft && <ArgumentForm ideaId={i.id} signedIn={!!me} />}
     {hist.length > 0 && <><h2>Score history</h2>
       <p className="small muted">Every recalculation is kept. “Why it moved” is worked out from the stored inputs, not written by hand.</p>
-      <TableWrap label="Score history"><table><thead><tr><th>Date</th><th>Method</th><th>Score</th><th>Change</th><th>Why it moved</th></tr></thead><tbody>
+      <TableWrap label="Score history"><table><caption>Score history</caption><thead><tr><th>Date</th><th>Method</th><th>Score</th><th>Change</th><th>Why it moved</th></tr></thead><tbody>
         {hist.map((h, n) => <tr key={n}><td>{h.date ? fmt(h.date) : '—'}</td><td>v{h.version}</td><td>{h.score ?? `${h.low}–${h.high}`}</td>
           <td>{h.delta == null ? '—' : h.delta > 0 ? `+${h.delta}` : h.delta}</td><td className="small">{h.why.join('; ')}</td></tr>)}
       </tbody></table></TableWrap></>}

@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { pageMeta } from '@/lib/seo'
+import { Breadcrumbs } from '../../seo-ui'
 import { db } from '@/lib/payload'
 import { factStats, peoples, publishedIdeas, scoreFor } from '@/lib/data'
 import { confidence, timeline } from '@/lib/insights'
@@ -12,7 +14,8 @@ async function get(slug: string) {
   return (await p.find({ collection: 'categories', where: { slug: { equals: slug } }, limit: 1, overrideAccess: false })).docs[0] as any
 }
 export async function generateMetadata({ params }: any) {
-  const c = await get((await params).slug); return { title: c ? c.name.slice(0, 40) : 'Category' }
+  const c = await get((await params).slug); if (!c) return { title: 'Category' }
+  return pageMeta({ path: `/category/${c.slug}`, title: c.name.slice(0, 40), description: c.description || `${c.name}: ideas in this category on The Big Ideas, ${c.kind === 'new-ideas' ? 'ranked by People’s votes only' : 'ranked by the evidence-based Big Ideas Score'}.` })
 }
 export default async function Cat({ params }: any) {
   const c = await get((await params).slug); if (!c) notFound()
@@ -24,7 +27,7 @@ export default async function Cat({ params }: any) {
   const fs = await factStats(ideas.map((i: any) => i.id))
   const tl = timeline(ideas as any[])
   return (<>
-    <p className="small"><Link href="/">Home</Link> / {c.name}</p>
+    <Breadcrumbs crumbs={[{ name: c.name }]} here={`/category/${c.slug}`} />
     <h1>{c.name}</h1>{c.description && <p className="lede">{c.description}</p>}
     <p>{isNew ? <span className="tag opinion">Ranked by People’s votes only</span> : <span className="tag">Ranked by Big Ideas Score</span>}</p>
     {rows.length ? <ol className="rank">{rows.map(({ i, s }) => <IdeaRow key={i.id} idea={i} right={

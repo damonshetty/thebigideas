@@ -8,6 +8,20 @@ Updated 1 Nov 2026. Nothing is deployed.
 - [ ] Review the trial method weights (v0.1, labelled "Trial, to review").
 - [ ] Submission Licence withdrawal period ([X] days) and IP terms sign-off.
 
+## Email authentication (needs a domain decision first)
+- [ ] **Decide** the sending domain (e.g. thebigideas.org vs a subdomain such as mail.thebigideas.org) and the email provider. Nothing below can be set until then.
+- [ ] SPF: one TXT record on the sending domain, e.g. `v=spf1 include:<provider> -all` (the provider gives the include). Only one SPF record per name.
+- [ ] DKIM: add the provider's DKIM CNAME/TXT records in Cloudflare DNS; confirm the provider shows "verified".
+- [ ] DMARC: start with `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:<reports address>`; move to `p=quarantine` then `p=reject` once reports are clean.
+- [ ] Set these up as soon as the domain is on Cloudflare, before the first real confirmation email. Test with a mail-tester service and the test inbox.
+
+## SEO (local build done, switch-on waits for Damon)
+- [x] Per-page meta descriptions, self-canonicals, Open Graph/Twitter, share image, JSON-LD (WebSite, Organization, BreadcrumbList, Article), /about.
+- [x] Sitemap with lastmod; /submit and EXAMPLE-only categories removed.
+- [x] Link checker + stale-fact report (`node app/scripts/linkcheck.mjs` -> docs/reports/).
+- [ ] Indexing switch-on: follow docs/LAUNCH-INDEXING.md only after Damon approves.
+- [ ] Decide the "No sourced data" wording for unknowns (on hold for Damon).
+
 ## Build before any launch
 - [x] Search across ideas: close spellings, accents, aliases (pg_trgm + unaccent), /search.
 - [ ] Cloudflare Turnstile real keys (integration done and checked with Cloudflare test keys; `TBI_TURNSTILE=on`).

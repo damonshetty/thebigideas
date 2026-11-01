@@ -12,13 +12,15 @@ import MenuToggle from './MenuToggle'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'The Big Ideas: the best ideas, ranked', template: '%s · The Big Ideas' },
+  title: { default: 'The Big Ideas: the best ideas, ranked', template: '%s | The Big Ideas' },
   description: 'The best ideas in history, ranked by a published, sourced method, with a separate People’s rank.',
+  openGraph: { siteName: 'The Big Ideas', locale: 'en_GB', type: 'website', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'The Big Ideas: the best ideas, ranked' }] },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 
 const legalGroups: [string, [string, string][]][] = [
-  ['Using the site', [['terms-of-service', 'Terms'], ['community-guidelines', 'Community guidelines'], ['submission-licence', 'Submission Licence'], ['disclaimer', 'Disclaimer']]],
+  ['Using the site', [['../about', 'About us'], ['terms-of-service', 'Terms'], ['community-guidelines', 'Community guidelines'], ['submission-licence', 'Submission Licence'], ['disclaimer', 'Disclaimer']]],
   ['Privacy', [['privacy-policy', 'Privacy'], ['young-people', 'Under 18?'], ['cookie-notice', 'Cookies'], ['childrens-code-assessment', 'Children’s Code'], ['dpia', 'DPIA (draft)']]],
   ['Safety and complaints', [['complaints', 'Complaints'], ['copyright-takedown', 'Copyright & takedown'], ['online-safety-risk-assessment', 'Online safety']]],
 ]
@@ -40,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <li><Link href="/peoples-rank">People’s rank</Link></li>
             <li><Link href="/new-ideas">New Ideas</Link></li>
             <li><Link href="/method">Method</Link></li>
+            <li><Link href="/about">About</Link></li>
             <li><Link href="/search">Search</Link></li>
             {me && isStaff(me) && <li><Link href="/moderation">Moderation</Link></li>}
             {me && isStaff(me) && <li><Link href="/data-quality">Data quality</Link></li>}
@@ -50,7 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main" className="wrap">{children}</main>
         <footer className="site"><div className="wrap">
           <nav aria-label="Legal" className="foot-groups">{legalGroups.map(([g, links]) => <div key={g}><h2 className="foot-h">{g}</h2>
-            <ul>{links.map(([s, l]) => <li key={s}><Link href={`/legal/${s}`}>{l}</Link></li>)}</ul></div>)}</nav>
+            <ul>{links.map(([s, l]) => <li key={s}><Link href={s.startsWith('../') ? `/${s.slice(3)}` : `/legal/${s}`}>{l}</Link></li>)}</ul></div>)}</nav>
           <p>thebigideas.org is an unofficial, independent listing. People’s rank is opinion. Legal pages are drafts, not legal advice.</p>
         </div></footer>
         <HitPing />

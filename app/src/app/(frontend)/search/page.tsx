@@ -1,9 +1,11 @@
+import { pageMeta } from '@/lib/seo'
+import { Breadcrumbs } from '../seo-ui'
 import Link from 'next/link'
 import { headers } from 'next/headers'
 import { db } from '@/lib/payload'
 import { searchIdeas, normaliseQuery, type Hit } from '@/lib/search'
 import { limit, clientIp } from '@/lib/ratelimit'
-export const metadata = { title: 'Search ideas' }
+export const metadata = pageMeta({ path: '/search', title: 'Search ideas', description: 'Search The Big Ideas by name, other names or a rough spelling.', alwaysNoindex: true })
 export const dynamic = 'force-dynamic'
 export default async function Search({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = normaliseQuery((await searchParams).q)
@@ -12,7 +14,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
     limited = !(await limit(`search:${clientIp(await headers())}`, 60, 60))
     if (!limited) hits = await searchIdeas(((await db()).db as any).pool, q)
   }
-  return (<div><h1>Search ideas</h1>
+  return (<div><Breadcrumbs crumbs={[{ name: 'Search' }]} here='/search' /><h1>Search ideas</h1>
     <form role="search" action="/search" className="searchbar">
       <label htmlFor="q" className="sr-only">Search ideas</label>
       <input id="q" name="q" type="search" defaultValue={q} placeholder="Try a name, a nickname or a rough spelling" maxLength={80} />

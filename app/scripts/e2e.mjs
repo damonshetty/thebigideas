@@ -207,6 +207,32 @@ r = await req('/data-quality?examples=1', { method: 'GET', cookie: admin }); ass
     assert.ok(t && t.length < 60, `${u} title length ${t.length}: ${t}`)
     const toks = t.toLowerCase().split(/\s+/); for (let k = 1; k < toks.length; k++) assert.notEqual(toks[k], toks[k - 1], `${u} repeated token in title: ${t}`)
     assert.ok(!/(\(draft\)).*\1/i.test(t), `${u} doubled (draft): ${t}`) } }
+{ // SEO: unique descriptions, self-canonicals, OG/Twitter, one ' | ' separator, noindex everywhere, JSON-LD without ratings
+  const pages = ['/', '/ranking', '/method', '/about', '/search', '/submit', '/new-ideas', '/peoples-rank', '/signup', '/login', '/category/medicine-and-health', '/idea/example-scored-idea', '/legal/privacy-policy', '/legal/terms-of-service']
+  const descs = new Map(), attr = (t, re) => t.match(re)?.[1]?.replace(/&amp;/g, '&')
+  for (const u of pages) { const x = await req(u, { method: 'GET', cookie: {} }), t = await x.text()
+    assert.equal(x.status, 200, u); assert.match(x.headers.get('x-robots-tag') || '', /noindex/, `${u} header noindex`)
+    assert.match(t, /<meta name="robots" content="noindex/, `${u} meta noindex`)
+    const d = attr(t, /<meta name="description" content="([^"]*)"/); assert.ok(d && d.length > 40 && d.length <= 160, `${u} description: ${d}`)
+    assert.ok(!descs.has(d), `${u} duplicate description with ${descs.get(d)}`); descs.set(d, u)
+    const c = attr(t, /<link rel="canonical" href="([^"]*)"/); assert.ok(c && new URL(c).pathname === u && !new URL(c).search, `${u} canonical ${c}`)
+    assert.match(t, /<meta property="og:title"/); assert.match(t, /<meta property="og:image" content="[^"]*\/og\.png"/); assert.match(t, /<meta name="twitter:card" content="summary_large_image"/)
+    const title = t.match(/<title>([^<]*)<\/title>/)[1]; assert.ok(!title.includes('·'), `${u} old separator`); assert.ok((title.match(/ \| /g) || []).length <= 1, `${u} one separator`)
+    assert.ok(!/AggregateRating|"@type":"Rating"/.test(t), `${u} no rating markup`)
+    if (u !== '/') assert.match(t, /"@type":"BreadcrumbList"/, `${u} breadcrumbs`) }
+  for (const [u, clean] of [['/ranking?sort=peoples', '/ranking'], ['/search?q=example', '/search']]) {
+    const t = await (await req(u, { method: 'GET', cookie: {} })).text(); assert.equal(new URL(attr(t, /<link rel="canonical" href="([^"]*)"/)).pathname + new URL(attr(t, /<link rel="canonical" href="([^"]*)"/)).search, clean, `${u} canonical clean`) }
+  { const t = await (await req('/search?q=example', { method: 'GET', cookie: {} })).text(); assert.match(t, /<meta name="robots" content="noindex, follow"/, 'search stays noindex after launch') }
+  { const t = await (await req('/', { method: 'GET', cookie: {} })).text(); assert.match(t, /"@type":"WebSite"/); assert.match(t, /"@type":"Organization"/) }
+  { const t = await (await req('/idea/example-scored-idea', { method: 'GET', cookie: {} })).text(); assert.match(t, /"@type":"Article"/) }
+  { const t = await (await req('/about', { method: 'GET', cookie: {} })).text(); assert.match(t, /\[Operator name to be confirmed\]/) }
+  { const t = await (await req('/method', { method: 'GET', cookie: {} })).text(); assert.match(t, /Do secondary facts count towards the Score\? Not decided yet/) }
+  { const x = await req('/robots.txt', { method: 'GET', cookie: {} }); assert.match(await x.text(), /Disallow: \/\s*$/m, 'robots still blocks all') }
+  { const t = await (await req('/sitemap.xml', { method: 'GET', cookie: {} })).text(); assert.ok(!t.includes('/submit<'), 'no /submit in sitemap')
+    assert.ok(!t.includes('/category/medicine-and-health<'), 'example-only category not in sitemap'); for (const m of t.matchAll(/<url>([\s\S]*?)<\/url>/g)) assert.match(m[1], /<lastmod>/, 'lastmod on every url') }
+  { const x = await req('/og.png', { method: 'GET', cookie: {} }); assert.equal(x.status, 200); assert.match(x.headers.get('content-type') || '', /image\/png/) } }
+{ // tables have captions
+  for (const u of ['/method', '/legal/privacy-policy']) { const t = await (await req(u, { method: 'GET', cookie: {} })).text(); assert.equal((t.match(/<table/g) || []).length, (t.match(/<caption/g) || []).length, `${u} captions`) } }
 r = await req('/legal/dpia', { method: 'GET', cookie: {} }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /DRAFT/); assert.match(t, /OPERATOR NAME AND ADDRESS, TODO/) }
 r = await req('/legal/privacy-policy', { method: 'GET', cookie: {} }); assert.match(await r.text(), /href="\/legal\/dpia"/)
 r = await req('/no-such-page', { method: 'GET', cookie: {} }); assert.equal(r.status, 404); assert.match(await r.text(), /We could not find that page/)
@@ -214,6 +240,6 @@ r = await req('/moderation', { method: 'GET', cookie: admin }); assert.match(awa
 r = await req('/', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Top \d+ by Big Ideas Score/)
 r = await req('/category/medicine-and-health', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Timeline/)
 r = await req('/legal/childrens-code-assessment', { method: 'GET', cookie: {} }); { const t = await r.text(); for (let n = 1; n <= 15; n++) assert.match(t, new RegExp(`<h2[^>]*>${n}\\. `), `standard ${n}`) }
-r = await req('/legal/online-safety-risk-assessment', { method: 'GET', cookie: {} }); assert.match(await r.text(), /class="table-scroll" role="region" aria-label="Table 1" tabindex="0"/)
+r = await req('/legal/online-safety-risk-assessment', { method: 'GET', cookie: {} }); assert.match(await r.text(), /class="table-scroll" role="region" aria-label="Online safety risk assessment table 1" tabindex="0"><table><caption>Online safety risk assessment: table 1<\/caption>/)
 console.log('e2e: all checks passed')
 await db.end()

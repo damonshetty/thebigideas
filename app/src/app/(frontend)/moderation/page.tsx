@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/seo'
+import { Breadcrumbs } from '../seo-ui'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/payload'
@@ -5,7 +7,7 @@ import { currentUser, peoples } from '@/lib/data'
 import { isStaff } from '@/lib/access'
 import { Empty } from '../components'
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Moderation queue' }
+export const metadata = pageMeta({ path: '/moderation', title: 'Moderation queue', description: 'Staff moderation queue for comments, points, submissions and reports.', alwaysNoindex: true })
 const fmt = (d: string) => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
 function Act({ c, id, opts }: { c: string; id: any; opts: [string, string][] }) {
   return (<form method="post" action="/actions/moderate" className="row">
@@ -28,31 +30,31 @@ export default async function Moderation() {
   const pm = await peoples(ideas.docs.map((i: any) => i.id))
   const flagged = ideas.docs.filter((i: any) => pm.get(String(i.id))?.anomaly.flagged)
   return (<div className="queue">
-    <h1>Moderation queue</h1>
+    <Breadcrumbs crumbs={[{ name: 'Moderation' }]} here='/moderation' /><h1>Moderation queue</h1>
     <p className="muted">Staff only. Every decision is written to the moderation log. Full records are in the <Link href="/admin">admin panel</Link>.</p>
     <h2>Comments awaiting approval ({comments.totalDocs})</h2>
-    {comments.docs.length ? <table><thead><tr><th>Comment</th><th>On</th><th>When</th><th>Action</th></tr></thead><tbody>
+    {comments.docs.length ? <table><caption>Comments awaiting review</caption><thead><tr><th>Comment</th><th>On</th><th>When</th><th>Action</th></tr></thead><tbody>
       {comments.docs.map((c: any) => <tr key={c.id}><td><strong>{c.authorName}</strong>: {c.body}<br /><span className="small muted">{c.moderationMode === 'pre' ? 'Pre-moderated (new or under-18 member)' : 'Post-moderated'}</span></td>
         <td><Link href={`/idea/${c.idea?.slug}`}>{c.idea?.title}</Link></td><td className="small">{fmt(c.createdAt)}</td>
         <td><Act c="comments" id={c.id} opts={[['published', 'Approve'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
     <h2>For / Against points awaiting approval ({args.totalDocs})</h2>
-    {args.docs.length ? <table><thead><tr><th>Point (opinion)</th><th>On</th><th>When</th><th>Action</th></tr></thead><tbody>
+    {args.docs.length ? <table><caption>Points awaiting review</caption><thead><tr><th>Point (opinion)</th><th>On</th><th>When</th><th>Action</th></tr></thead><tbody>
       {args.docs.map((a: any) => <tr key={a.id}><td><span className="tag opinion">{a.side === 'for' ? 'For' : 'Against'}</span> <strong>{a.authorName}</strong>: {a.text}</td>
         <td><Link href={`/idea/${a.idea?.slug}`}>{a.idea?.title}</Link></td><td className="small">{fmt(a.createdAt)}</td>
         <td><Act c="arguments" id={a.id} opts={[['published', 'Approve'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
     <h2>Submissions awaiting review ({subs.totalDocs})</h2>
-    {subs.docs.length ? <table><thead><tr><th>Idea</th><th>Licence</th><th>When</th><th>Action</th></tr></thead><tbody>
+    {subs.docs.length ? <table><caption>Submissions awaiting review</caption><thead><tr><th>Idea</th><th>Licence</th><th>When</th><th>Action</th></tr></thead><tbody>
       {subs.docs.map((s: any) => <tr key={s.id}><td><strong>{s.title}</strong><br /><span className="small">{s.description}</span></td>
         <td className="small">{s.licenceVersion}<br />declarations ✓</td><td className="small">{fmt(s.createdAt)}</td>
         <td><Act c="submissions" id={s.id} opts={[['published', 'Publish to New Ideas'], ['changes_requested', 'Ask for changes'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
     <h2>Open reports ({reports.totalDocs})</h2>
-    {reports.docs.length ? <table><thead><tr><th>Target</th><th>Reason</th><th>Details</th><th>Action</th></tr></thead><tbody>
+    {reports.docs.length ? <table><caption>Open reports</caption><thead><tr><th>Target</th><th>Reason</th><th>Details</th><th>Action</th></tr></thead><tbody>
       {reports.docs.map((r: any) => <tr key={r.id}><td className="small">{r.targetCollection} #{r.targetId}</td><td>{r.reason}</td><td className="small">{r.details || '—'}</td>
         <td><Act c="reports" id={r.id} opts={[['actioned', 'Mark actioned'], ['dismissed', 'Dismiss']]} /></td></tr>)}</tbody></table> : <Empty>No open reports.</Empty>}
     <h2>Vote anomaly flags ({flagged.length})</h2>
     {flagged.length ? <ul>{flagged.map((i: any) => <li key={i.id}><Link href={`/idea/${i.slug}`}>{i.title}</Link>: {pm.get(String(i.id))!.anomaly.reasons.join('; ')}</li>)}</ul> : <Empty>No unusual voting detected.</Empty>}
     <h2>Recent moderation log</h2>
-    {log.docs.length ? <table><thead><tr><th>When</th><th>Target</th><th>Action</th><th>Note</th></tr></thead><tbody>
+    {log.docs.length ? <table><caption>Moderation log</caption><thead><tr><th>When</th><th>Target</th><th>Action</th><th>Note</th></tr></thead><tbody>
       {log.docs.map((l: any) => <tr key={l.id}><td className="small">{fmt(l.createdAt)}</td><td className="small">{l.targetCollection} #{l.targetId}</td><td className="small">{l.action}</td><td className="small">{l.reason || '—'}</td></tr>)}</tbody></table> : <Empty>No decisions yet.</Empty>}
   </div>)
 }

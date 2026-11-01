@@ -1,13 +1,15 @@
+import { pageMeta } from '@/lib/seo'
+import { Breadcrumbs } from '../seo-ui'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { currentUser } from '@/lib/data'
 import DeleteAccount from './DeleteAccount'
-export const metadata = { title: 'Your account' }
+export const metadata = pageMeta({ path: '/account', title: 'Your account', description: 'Manage your The Big Ideas account: display name, privacy settings, data export and deletion.', alwaysNoindex: true })
 export const dynamic = 'force-dynamic'
 export default async function Account() {
   const me: any = await currentUser()
   if (!me) redirect('/login')
-  return (<div className="auth"><h1>Your account</h1>
+  return (<div className="auth"><Breadcrumbs crumbs={[{ name: 'Your account' }]} here='/account' /><h1>Your account</h1>
     <dl className="kv"><dt>Display name</dt><dd>{me.displayName}</dd><dt>Email</dt><dd>{me.email}</dd>
       <dt>Age group</dt><dd>{me.ageBand === '18+' ? '18 or over' : '13 to 17'}</dd></dl>
     <p className="small muted">Profile, messages, location and ad personalisation are always off on this site.</p>
