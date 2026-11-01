@@ -1,0 +1,47 @@
+# Deploy checklist
+
+Work through this in order before **every** deploy, migration or bulk data import. If any step fails, stop. Do not deploy.
+
+## 0. Required first step: backup, restore test, off-box copy, push
+
+All four must be done and ticked before anything else happens.
+
+- [ ] **Backup:** `scripts/backup.sh`
+  - This writes `backups/thebigideas-YYYYMMDD-HHMMSS.dump` with a `.sha256` file beside it.
+  - It keeps the newest 14 dumps; set `KEEP=n` to change that.
+  - Note the dump name and sha256 that it prints.
+- [ ] **Restore test:** `scripts/restore-test.sh`, which tests the newest dump by default.
+  - The script runs unattended.
+  - It must exit `0` and print `sha256: OK` and `restore: OK`.
+  - Any non-zero exit means the backup can't be trusted. Fix that before you go on.
+- [ ] **Off-box copy:** copy the new `.dump` and its `.sha256` to Damon's PC at `Documents\thebigideas-backup`.
+  - Then check the sha256 there. In PowerShell: `Get-FileHash <file> -Algorithm SHA256`.
+  - **Never put dumps on GitHub or any other shared or public place.** Dumps contain user emails and password hashes. `backups/` is git-ignored; keep it that way.
+- [ ] **Git push:** `git status` is clean apart from `review/`, which is never committed. `git push` to `master` has succeeded.
+  - Note the commit hash you are deploying.
+
+## 1. Checks (all must pass)
+
+- [ ] `npm test` runs the unit tests, and `npx tsc --noEmit` checks types.
+- [ ] `npm run build`
+- [ ] `npm run test:e2e`, plus the a11y checks, the JS budget and the tap-target check (`scripts/taptargets.mjs`).
+- [ ] Noindex is still on everywhere until Damon approves indexing: the meta robots tag, the `X-Robots-Tag` header and `robots.txt`. See `docs/LAUNCH-INDEXING.md`.
+
+## 2. Deploy
+
+- [ ] Run migrations against the target database, but only after step 0 has been done for **that** database.
+- [ ] Deploy the commit you noted. Smoke test the home page, one idea page, sign-in and `/robots.txt`.
+- [ ] Record what was deployed and when: the commit, the dump name, its sha256 and the time (UK).
+
+## 3. Rollback
+
+- Code: redeploy the previous commit.
+- Data: restore from the dump taken in step 0 with `pg_restore --clean --no-owner`. Rehearse on a scratch database first; `restore-test.sh` does exactly that.
+
+## Supabase (when we move there)
+
+- [ ] Turn on **daily backups** as soon as the project is created. They come with Pro and above; check the retention days on the plan.
+- [ ] Turn on **Point-in-Time Recovery (PITR)** if the plan allows it. Damon decides this, because PITR is a paid add-on.
+- [ ] Keep running step 0 anyway. Our own `pg_dump` plus the off-box copy is the backup we control. Supabase backups are an extra layer, not a replacement.
+- [ ] Point `DATABASE_URL` at the Supabase connection string (use the session pooler or a direct connection for `pg_dump`). Never commit that string.
+- [ ] Do a test restore of a Supabase backup into a scratch project once, and write down how long it took.

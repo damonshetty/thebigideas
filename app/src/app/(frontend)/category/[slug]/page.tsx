@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { pageMeta } from '@/lib/seo'
+import { clip, pageMeta } from '@/lib/seo'
 import { Breadcrumbs } from '../../seo-ui'
 import { db } from '@/lib/payload'
 import { factStats, peoples, publishedIdeas, scoreFor } from '@/lib/data'
@@ -15,7 +15,7 @@ async function get(slug: string) {
 }
 export async function generateMetadata({ params }: any) {
   const c = await get((await params).slug); if (!c) return { title: 'Category' }
-  return pageMeta({ path: `/category/${c.slug}`, title: c.name.slice(0, 40), description: c.description || `${c.name}: ideas in this category on The Big Ideas, ${c.kind === 'new-ideas' ? 'ranked by People’s votes only' : 'ranked by the evidence-based Big Ideas Score'}.` })
+  return pageMeta({ path: `/category/${c.slug}`, title: clip(c.name), description: c.description || `${c.name}: ideas in this category on The Big Ideas, ${c.kind === 'new-ideas' ? 'ranked by People’s votes only' : 'ranked by the evidence-based Big Ideas Score'}.` })
 }
 export default async function Cat({ params }: any) {
   const c = await get((await params).slug); if (!c) notFound()

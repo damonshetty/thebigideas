@@ -4,7 +4,7 @@ Status: **DRAFT v0.1, not approved.** Nothing in this file is stored in the data
 The worked examples are **illustrative, not published**. No sub-scores have been entered for any real idea.
 
 ## Principles
-1. **Only confirmed facts score.** A fact must come from an official or primary source. Reliable secondary sources (e.g. the IEEE History Center wiki at ethw.org) may be confirmed and **shown** with a visible "Secondary source" label (Damon's decision, 1 Nov 2026); **whether they count towards the Score is not decided** (Question 6). Until then they are evidence on the page only, and no score has used one (no real scores are stored). Every fact needs a source URL, a checked-on date and staff confirmation (confirmedBy/confirmedAt). Leads (Wikipedia, aggregators) never score and are never shown.
+1. **Only confirmed official or primary facts score.** A fact must come from an official or primary source to count towards the Score. Reliable secondary sources (e.g. the IEEE History Center wiki at ethw.org) may be confirmed and **shown** with a visible "Secondary source" label, but they **do not count towards the Score** (Damon's decision, 1 Nov 2026; may be revisited, see Question 6). Every fact needs a source URL, a checked-on date and staff confirmation (confirmedBy/confirmedAt). Leads (Wikipedia, aggregators) never score and are never shown.
 2. **Each fact places an idea in a band, not on an exact number.** The reviewer records the band. If a precise number is needed later, use the band midpoint and say so.
 3. **No fact means missing, not zero.** A missing criterion counts anywhere from 0 to 100, so the published range widens (see "Missing data").
 4. **Downsides are shown, never scored.** They stay in their own section for balance, as now.
@@ -73,6 +73,7 @@ Unconfirmed leads, such as the 2015 Turing Award (ACM page blocked), do not coun
 | 0-20 | A re-application of an existing idea, with no documented novelty. |
 
 ## Missing data
+- Public wording: a score input with no value is shown as **"No sourced data"** (Damon, 1 Nov 2026). Optional descriptive fields (origin date, place, etc.) are simply hidden when empty.
 - The engine (`computeScore`) already does this: a criterion with no value adds 0 to the low end and its full weight to the high end. The site then shows "Uncertainty" and a confidence level, never a single number.
 - With bands, the low end uses each band's lower bound and the high end uses its upper bound. Missing criteria still count as 0-100.
 - **No idea gets a single headline score until all six criteria have a band.** Until then the page shows the range.
@@ -123,4 +124,4 @@ The examples show that recognition and originality are well covered, while Reach
 3. What is the publication bar (suggested above: 4 of 6 criteria, including Reach or Depth)?
 4. Should an IEEE Milestone count as Recognition, Enabling or both? (One fact can currently support only one criterion.)
 5. How should context statistics that aren't specific to the idea be handled (suggested: one band lower)?
-6. **Secondary facts and the Score:** should a confirmed secondary-source fact (e.g. an IEEE Milestone citation on ethw.org) count fully, count one band lower / at lower confidence, or not count until an official or primary source is found? /method currently says this is not decided.
+6. **Secondary facts and the Score: DECIDED 1 Nov 2026 (Damon).** Confirmed secondary-source facts are shown publicly with their label but do **not** count towards the Score for now. A sub-score may only rest on official or primary facts. This may be revisited later (options then: count fully, or count one band lower / at lower confidence).

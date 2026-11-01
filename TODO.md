@@ -22,6 +22,22 @@ Updated 1 Nov 2026. Nothing is deployed.
 - [ ] Indexing switch-on: follow docs/LAUNCH-INDEXING.md only after Damon approves.
 - [ ] Decide the "No sourced data" wording for unknowns (on hold for Damon).
 
+## LAUNCH BLOCKERS (Damon only)
+- [ ] Operator name: Damon alone, or with a partner. Also a contact email and a postal address (a PO box or registered-office service is fine). These go on the About, privacy, terms and complaints pages.
+- [ ] ICO registration: Damon registers with the ICO. The fee is said to be £52/yr; check it on ico.org.uk. Put the registration number on the privacy page.
+
+## Fact source links (before these facts are confirmed)
+- [x] Fact 66 (Penzias & Wilson 1965, ApJ 142:419): DOI 10.1086/148307 resolves to a dead ADS address (HTTP 500). Replaced on 1 Nov 2026 with the NASA ADS page scan https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..419P (title and authors checked). Still needs staff confirmation.
+- [ ] Fact 75 (Hahn & Strassmann 1939, Naturwissenschaften 27:11-15): DOI 10.1007/BF01488241 is registered (Crossref metadata matches), but Springer returned HTTP 500 or a bot challenge, so the link is unverified. Logged as a lead on 1 Nov 2026. Open it in a browser and update the fact if it works.
+
+## Decided 1 Nov 2026 (Damon)
+- [x] A missing score input shows "No sourced data"; optional descriptive fields stay hidden when empty.
+- [x] Secondary facts are shown with their label but do not count towards the Score for now (RUBRIC rule 1 and Q6, /method). Revisit later.
+
+## Before every deploy
+- [ ] Work through [docs/DEPLOY-CHECKLIST.md](docs/DEPLOY-CHECKLIST.md). Step 0 is backup, restore test, off-box copy to Damon's PC (`Documents\thebigideas-backup`) and git push.
+- [ ] Supabase move: turn on daily backups or PITR (see the checklist).
+
 ## Build before any launch
 - [x] Search across ideas: close spellings, accents, aliases (pg_trgm + unaccent), /search.
 - [ ] Cloudflare Turnstile real keys (integration done and checked with Cloudflare test keys; `TBI_TURNSTILE=on`).

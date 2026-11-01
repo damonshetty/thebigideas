@@ -436,7 +436,7 @@ export interface Score {
     | {
         key: string;
         /**
-         * Blank = missing data (never guessed).
+         * Blank = no sourced data (shown as "No sourced data", never guessed). Base values on confirmed official or primary facts only; secondary facts do not count (Damon, 1 Nov 2026).
          */
         value?: number | null;
         id?: string | null;

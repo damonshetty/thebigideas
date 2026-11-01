@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cats = (await p.find({ collection: 'categories', where: { status: { equals: 'live' } }, limit: 500, overrideAccess: false })).docs as any[]
   const ideas = (await p.find({ collection: 'ideas', where: { and: [{ status: { equals: 'published' } }, { isExample: { not_equals: true } }] }, limit: 5000, depth: 0, overrideAccess: false })).docs as any[]
   const methods = (await p.find({ collection: 'method-versions', limit: 50, depth: 0, overrideAccess: false })).docs as any[]
-  const u = (x: string, d?: string) => ({ url: `${SITE}${x}`, ...(d ? { lastModified: d } : {}) })
+  const u = (x: string, d?: string) => ({ url: x === '/' ? SITE.replace(/\/$/, '') : `${SITE.replace(/\/$/, '')}${x}`, ...(d ? { lastModified: d } : {}) })
   const catIdeas = (c: any) => ideas.filter((i) => (i.categories ?? []).map((x: any) => String(x?.id ?? x)).includes(String(c.id)))
   const realCats = cats.filter((c) => catIdeas(c).length > 0)
   const methodMod = latest(methods.map((m) => m.updatedAt))

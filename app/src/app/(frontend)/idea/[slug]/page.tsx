@@ -3,7 +3,7 @@ import { isStaff } from '@/lib/access'
 import { splitFacts } from '@/lib/facts'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { pageMeta, ideaArticleLd } from '@/lib/seo'
+import { pageMeta, ideaArticleLd, clip } from '@/lib/seo'
 import { Breadcrumbs, JsonLd } from '../../seo-ui'
 import { db } from '@/lib/payload'
 import { currentUser, peoples, scoreFor, scoreHistory } from '@/lib/data'
@@ -31,7 +31,7 @@ async function previewUser(sp: any) {
 }
 export async function generateMetadata({ params, searchParams }: any) {
   const i = await get((await params).slug, await previewUser(searchParams)); if (!i) return { title: 'Idea' }
-  return pageMeta({ path: `/idea/${i.slug}`, type: 'article', title: i.title.slice(0, 40), description: i.summary || `${i.title}: sourced facts, the evidence-based Big Ideas Score and the People’s rank on The Big Ideas.` })
+  return pageMeta({ path: `/idea/${i.slug}`, type: 'article', title: clip(i.title), description: i.summary || `${i.title}: sourced facts, the evidence-based Big Ideas Score and the People’s rank on The Big Ideas.` })
 }
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 const SECONDARY_TIP = 'A reliable summary of an official or primary source (for example the IEEE History Center wiki), not the original. Checked and confirmed by staff.'
@@ -76,7 +76,7 @@ export default async function Idea({ params, searchParams }: any) {
   const top = comments.filter((c) => !c.parent), replies = (id: any) => comments.filter((c) => (c.parent?.id ?? c.parent) === id)
   return (<article>
     <Breadcrumbs crumbs={[...(i.categories?.[0] ? [{ name: i.categories[0].name, path: `/category/${i.categories[0].slug}` }] : []), { name: i.title }]} here={`/idea/${i.slug}`} />
-    {!isDraft && <JsonLd data={ideaArticleLd(i, [...facts, ...downsides])} />}
+    {!isDraft && <JsonLd data={ideaArticleLd(i, [...facts, ...downsides], lastChecked)} />}
     {i.isExample && <ExampleBanner />}
     {isDraft && <aside className="draft-banner" role="note"><strong>Draft preview (staff only).</strong> This idea is <strong>{i.status}</strong> and not public. It has no score: the scoring rubric is awaiting review. <Link href={`/admin/collections/ideas/${i.id}`}>Edit in admin</Link></aside>}
     <h1>{i.title}</h1>
@@ -96,7 +96,7 @@ export default async function Idea({ params, searchParams }: any) {
           <h3 className="small-h">Sub-scores</h3>
           <ul className="subbars">{s.method.criteria.map((c: any) => { const v = s.doc.subScores?.find((x: any) => x.key === c.key)?.value
             return <li key={c.key}><span className="sb-l">{c.label} <span className="muted small">({c.weight}% weight)</span></span>
-              {v == null ? <span className="sb-v muted">Missing data</span> : <><span className="bar sb-b" aria-hidden><i style={{ width: `${v}%` }} /></span><span className="sb-v"><strong>{v}</strong><span className="sr-only"> out of 100</span></span></>}</li> })}</ul></>
+              {v == null ? <span className="sb-v muted">No sourced data</span> : <><span className="bar sb-b" aria-hidden><i style={{ width: `${v}%` }} /></span><span className="sb-v"><strong>{v}</strong><span className="sr-only"> out of 100</span></span></>}</li> })}</ul></>
         : <p className="muted">Not yet scored.</p>}
       </section>
       <section className="card" aria-labelledby="pr">

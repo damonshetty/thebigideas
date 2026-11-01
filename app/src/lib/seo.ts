@@ -19,7 +19,10 @@ export function pageMeta(o: { path: string; title: string | { absolute: string }
   if (o.alwaysNoindex) m.robots = { index: false, follow: true, googleBot: { index: false, follow: true } }
   return m
 }
-export const abs = (p: string) => new URL(p, SITE).toString()
+/** Absolute URL. The home page is always the bare origin with no trailing slash (matches Next's canonical/og:url and the sitemap). */
+export const abs = (p: string) => { const u = new URL(p, SITE).toString(); return p === '/' || p === '' ? u.replace(/\/$/, '') : u }
+/** Cut a title to at most n characters at a word boundary, adding an ellipsis when cut. */
+export const clip = (s: string, n = 40) => { const t = s.replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); const w = c.replace(/[\s,;:.\-–—]+\S*$/, ''); return (w.length >= n / 2 ? w : c).replace(/[\s,;:.\-–—]+$/, '') + '…' }
 export type Crumb = { name: string; path?: string }
 export const breadcrumbLd = (crumbs: Crumb[], here: string) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -29,10 +32,10 @@ export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'We
   potentialAction: { '@type': 'SearchAction', target: `${abs('/search')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } })
 export const organizationLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME, url: abs('/'), logo: abs('/favicon.svg') })
 /** Article for an idea page, from sourced fields only. Deliberately no Rating/AggregateRating: the People's rank is opinion. */
-export function ideaArticleLd(i: { title: string; slug: string; updatedAt?: string; createdAt?: string }, facts: { sourceUrl?: string }[]) {
+export function ideaArticleLd(i: { title: string; slug: string; createdAt?: string }, facts: { sourceUrl?: string }[], lastChecked?: string) {
   const cites = [...new Set(facts.map((f) => f.sourceUrl).filter((u): u is string => !!u && /^https?:\/\//.test(u)))]
-  return { '@context': 'https://schema.org', '@type': 'Article', headline: i.title.slice(0, 110), url: abs(`/idea/${i.slug}`), mainEntityOfPage: abs(`/idea/${i.slug}`),
-    ...(i.updatedAt ? { dateModified: i.updatedAt } : {}), ...(i.createdAt ? { datePublished: i.createdAt } : {}),
+  return { '@context': 'https://schema.org', '@type': 'Article', headline: clip(i.title, 110), url: abs(`/idea/${i.slug}`), mainEntityOfPage: abs(`/idea/${i.slug}`),
+    ...(lastChecked ? { dateModified: String(lastChecked).slice(0, 10) } : {}), ...(i.createdAt ? { datePublished: i.createdAt } : {}),
     publisher: { '@type': 'Organization', name: SITE_NAME, url: abs('/') }, isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: abs('/') },
     ...(cites.length ? { citation: cites } : {}) }
 }

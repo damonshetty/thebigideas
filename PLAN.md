@@ -13,7 +13,7 @@ User-submitted new ideas have no track record, so they sit in a separate **New I
 - `ideas`: id (never reused), slug, title, type (invention/concept/business/social/scientific/user_submitted), category_ids, summary (own words), origin_date (+precision), origin_place, status (draft/verified/published/hidden), wikidata_qid and other cross-ref IDs.
 - `idea_aliases`: alternative names and spellings (searchable).
 - `people_orgs` + `idea_credits`: who is credited (inventor, founder, team), role, source.
-- `facts`: idea_id, field, value, unit, **source_url, source_type (official/primary/secondary/lead; secondary shown with a visible label, leads never), checked_on, verified_by, status (confirmed/contradicted/unconfirmed)**. Only staff-confirmed facts (confirmedBy/confirmedAt) reach pages or scores.
+- `facts`: idea_id, field, value, unit, **source_url, source_type (official/primary/secondary/lead; secondary shown with a visible label but not scored (Damon, 1 Nov 2026), leads never), checked_on, verified_by, status (confirmed/contradicted/unconfirmed)**. Only staff-confirmed facts (confirmedBy/confirmedAt) reach pages or scores.
 - `leads`: aggregator/Wikipedia pointers, logged confirmed/contradicted/unconfirmed (never published).
 - `method_versions`: category or global, criteria, weights, parameters, version number, status (draft/approved), approved_by, approved_at, changelog note.
 - `scores` / `score_snapshots`: idea_id, method_version_id, per-criterion sub-scores, total, uncertainty range, inputs hash, computed_at.
@@ -53,6 +53,8 @@ Terms of service + Submission Licence; Privacy policy (UK GDPR: lawful bases, re
 
 ## 7. Stack (same as BOTP section 7)
 Next.js (TS) + Payload v3 inside the app + Supabase (Postgres, Auth, RLS); scoring engine as tested code; private GitHub repo; Cloudflare (DNS, CDN, WAF, Turnstile); transactional email with SPF/DKIM/DMARC; nightly off-server backups + rebuild guide; private preview with noindex.
+
+**Before any deploy:** follow [docs/DEPLOY-CHECKLIST.md](docs/DEPLOY-CHECKLIST.md). Its required first step is backup, restore test, off-box copy and git push.
 
 ## 8. Phases to a noindex launch (no dates promised; each needs its exit check)
 0. **Foundations**: repo, Supabase project, Payload admin with categories, schema + RLS, Cloudflare, backups, private preview, sitewide noindex + robots block. Exit: preview private, restore tested.

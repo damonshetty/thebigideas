@@ -14,7 +14,7 @@ export default function About() {
     <ul>
       <li>Every fact on an idea page links to its source and shows the date we checked it.</li>
       <li>We prefer official sources (the body responsible, such as a statistics office or prize committee) and primary sources (the original paper, patent or archive record).</li>
-      <li>Reliable secondary sources, such as the IEEE History Center wiki, may be used. Those facts carry a visible “Secondary source” label.</li>
+      <li>Reliable secondary sources, such as the IEEE History Center wiki, may be used. Those facts carry a visible “Secondary source” label and do not count towards the Score.</li>
       <li>Wikipedia and other aggregators are used only as leads for research. They are never shown as evidence.</li>
       <li>A member of staff confirms each fact before it appears. An idea cannot be published while any of its facts is unconfirmed.</li>
       <li>We never estimate or invent missing data. Where evidence is missing, the score shows a wider range instead.</li>

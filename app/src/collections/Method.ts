@@ -43,7 +43,7 @@ export const Scores: CollectionConfig = {
     { name: 'isExample', type: 'checkbox', defaultValue: false },
     { name: 'subScores', type: 'array', fields: [
       { name: 'key', type: 'text', required: true },
-      { name: 'value', type: 'number', min: 0, max: 100, admin: { description: 'Blank = missing data (never guessed).' } } ] },
+      { name: 'value', type: 'number', min: 0, max: 100, admin: { description: 'Blank = no sourced data (shown as \"No sourced data\", never guessed). Base values on confirmed official or primary facts only; secondary facts do not count (Damon, 1 Nov 2026).' } } ] },
     { name: 'total', type: 'number' },
     { name: 'uncertaintyLow', type: 'number' },
     { name: 'uncertaintyHigh', type: 'number' },

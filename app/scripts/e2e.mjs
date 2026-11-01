@@ -226,7 +226,8 @@ r = await req('/data-quality?examples=1', { method: 'GET', cookie: admin }); ass
   { const t = await (await req('/', { method: 'GET', cookie: {} })).text(); assert.match(t, /"@type":"WebSite"/); assert.match(t, /"@type":"Organization"/) }
   { const t = await (await req('/idea/example-scored-idea', { method: 'GET', cookie: {} })).text(); assert.match(t, /"@type":"Article"/) }
   { const t = await (await req('/about', { method: 'GET', cookie: {} })).text(); assert.match(t, /\[Operator name to be confirmed\]/) }
-  { const t = await (await req('/method', { method: 'GET', cookie: {} })).text(); assert.match(t, /Do secondary facts count towards the Score\? Not decided yet/) }
+  { const t = await (await req('/method', { method: 'GET', cookie: {} })).text(); assert.match(t, /Secondary facts do not count towards the Score, for now/); assert.match(t, /No sourced data/); assert.doesNotMatch(t, /Not decided yet/) }
+  { const t = await (await req('/idea/example-missing-data', { method: 'GET', cookie: {} })).text(); if (!/Not yet scored/.test(t)) { assert.match(t, /No sourced data/); assert.doesNotMatch(t, />Missing data</) } }
   { const x = await req('/robots.txt', { method: 'GET', cookie: {} }); assert.match(await x.text(), /Disallow: \/\s*$/m, 'robots still blocks all') }
   { const t = await (await req('/sitemap.xml', { method: 'GET', cookie: {} })).text(); assert.ok(!t.includes('/submit<'), 'no /submit in sitemap')
     assert.ok(!t.includes('/category/medicine-and-health<'), 'example-only category not in sitemap'); for (const m of t.matchAll(/<url>([\s\S]*?)<\/url>/g)) assert.match(m[1], /<lastmod>/, 'lastmod on every url') }
