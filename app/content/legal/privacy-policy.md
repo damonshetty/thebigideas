@@ -44,7 +44,7 @@ If data is transferred outside the UK, we will use appropriate safeguards (UK ad
 - Moderation and legal records: up to [2] years, or longer if needed for a legal claim.
 
 ## Your rights
-You have the right to access, correct, erase, restrict or object to the use of your data, and the right to data portability. You can also withdraw your consent at any time. You can download your own data from your profile (Activity, then Download). For any other request, email legal@thebigideas.org. We will reply within one month.
+You have the right to access, correct, erase, restrict or object to the use of your data, and the right to data portability. You can also withdraw your consent at any time. You can download your data and delete your account yourself on the **Your account** page (click your name when signed in). When you delete your account we remove your votes, comments and unpublished submissions. Comments that others replied to are kept with your words removed and shown as "Former member". Ideas already published from your submissions stay up under the Submission Licence without your name. For any other request, email legal@thebigideas.org. We will reply within one month.
 
 ## Children
 The Site is for people aged **13 and over**. See "Young people (13 to 17)" below.

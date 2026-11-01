@@ -9,11 +9,11 @@ Updated 1 Nov 2026. Nothing is deployed.
 - [ ] Submission Licence withdrawal period ([X] days) and IP terms sign-off.
 
 ## Build before any launch
-- [ ] Cloudflare Turnstile: real site key + secret (stub off locally; `TBI_TURNSTILE=on`).
-- [ ] Email provider for confirm/reset emails, with SPF/DKIM/DMARC (local dev stub writes to app/.mail).
-- [ ] Shared rate-limit / hit-throttle store (Postgres or Redis); in-memory now.
-- [ ] Payload migrations (schema is auto-pushed locally); never overwrite the live DB.
-- [ ] Member account delete and data export (UK GDPR; Children's Code online tools).
+- [ ] Cloudflare Turnstile real keys (integration done and checked with Cloudflare test keys; `TBI_TURNSTILE=on`).
+- [ ] Email provider account (adapter interface done: file stub default, Resend ready) for confirm/reset emails, with SPF/DKIM/DMARC (local dev stub writes to app/.mail).
+- [x] Shared rate-limit / hit-throttle store in Postgres; only CF-Connecting-IP trusted (configurable).
+- [x] Payload migrations (push off; baseline + incremental in app/src/migrations). Never overwrite the live DB.
+- [x] Member account delete and data export (/account; JSON export; anonymises replied-to comments).
 - [ ] Children's DPIA; check against Ofcom Protection of Children Codes and ICO Children's Code.
 - [ ] Supabase project (Postgres/Auth) decision: keep Payload auth or move to Supabase Auth.
 - [ ] Backups before every deploy, copied to Damon's PC with hash check; push to GitHub first.

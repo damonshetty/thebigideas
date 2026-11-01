@@ -1,41 +1,43 @@
 category_slug,idea,status,notes
-medicine-and-health,Penicillin,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,Insulin,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,X-ray imaging,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,mRNA vaccines,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,CT scanning,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,MRI,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,In vitro fertilisation (IVF),draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,Artemisinin malaria therapy,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,Organ transplantation,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,Blood groups and safe transfusion,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,Transistor,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,Integrated circuit,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,Optical fibre communication,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,Wireless telegraphy (radio),draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Blue LED / efficient LED lighting,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Lithium-ion battery,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Nuclear fission,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Photoelectric effect (basis of solar cells),draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,DNA double helix,draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Quantum theory (energy quanta),draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Germ theory (tuberculosis bacillus),draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Cosmic microwave background (Big Bang evidence),draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Gravitational waves detection,draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Higgs mechanism,draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Radioactivity,draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Discovery of the electron,draft candidate,not scored; reach/depth/longevity facts mostly missing
-medicine-and-health,Smallpox vaccination and eradication,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,CCD image sensor (digital imaging),draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,Internet Protocol / TCP,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,Telephone,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,World Wide Web,draft candidate,not scored; reach/depth/longevity facts mostly missing
-communication-and-computing,Public-key cryptography,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Powered aeroplane flight,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,AC electrical power transmission,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Jet engine,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Steam engine (separate condenser),draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Petrol-engine motor car,draft candidate,not scored; reach/depth/longevity facts mostly missing
-energy-and-transport,Solar photovoltaic electricity,draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,Evolution by natural selection,draft candidate,not scored; reach/depth/longevity facts mostly missing
-scientific-breakthroughs,General relativity,draft candidate,not scored; reach/depth/longevity facts mostly missing
+medicine-and-health,Penicillin,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,Insulin,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,X-ray imaging,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,mRNA vaccines,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,CT scanning,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,MRI,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,In vitro fertilisation (IVF),draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,Artemisinin malaria therapy,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,Organ transplantation,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,Blood groups and safe transfusion,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Transistor,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Integrated circuit,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Optical fibre communication,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Wireless telegraphy (radio),draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Blue LED / efficient LED lighting,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Lithium-ion battery,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Nuclear fission,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Photoelectric effect (basis of solar cells),draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,DNA double helix,draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Quantum theory (energy quanta),draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Germ theory (tuberculosis bacillus),draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Cosmic microwave background (Big Bang evidence),draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Gravitational waves detection,draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Higgs mechanism,draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Radioactivity,draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Discovery of the electron,draft candidate,not scored; see facts.csv for coverage
+medicine-and-health,Smallpox vaccination and eradication,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,CCD image sensor (digital imaging),draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Internet Protocol / TCP,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Telephone,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,World Wide Web,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Public-key cryptography,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Powered aeroplane flight,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,AC electrical power transmission,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Jet engine,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Steam engine (separate condenser),draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Petrol-engine motor car,draft candidate,not scored; see facts.csv for coverage
+energy-and-transport,Solar photovoltaic electricity,draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,Evolution by natural selection,draft candidate,not scored; see facts.csv for coverage
+scientific-breakthroughs,General relativity,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Mobile cellular telephony,draft candidate,not scored; see facts.csv for coverage
+communication-and-computing,Information theory,draft candidate,not scored; see facts.csv for coverage

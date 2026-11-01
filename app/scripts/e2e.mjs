@@ -68,7 +68,17 @@ r = await req('/moderation', { method: 'GET' }); assert.equal(r.status, 404, 'me
   r = await req('/api/users/login', { cookie: mj, body: { email: MINOR, password: PW } }); assert.equal(r.status, 200)
   r = await req('/actions/comment', { cookie: mj, body: { ideaId: idea, body: 'EXAMPLE comment from a young test member (not real).' } })
   assert.equal((await r.json()).status, 'pending', 'under-18 comments always pre-moderated, even after approvals')
-  await db.query("delete from comments where user_id=$1 and body='EXAMPLE approved (test)'", [u.id]) }
+  await db.query("delete from comments where user_id=$1 and body='EXAMPLE approved (test)'", [u.id])
+  // GDPR: export and self-service delete
+  r = await req('/actions/account/export', { method: 'GET', cookie: mj }); assert.equal(r.status, 200)
+  const ex = await r.json(); assert.equal(ex.account.email, MINOR); assert.ok(!JSON.stringify(ex).includes('"hash"'), 'no hash in export')
+  assert.match(r.headers.get('content-disposition') || '', /attachment/)
+  r = await req('/actions/account/export', { method: 'GET', cookie: {} }); assert.equal(r.status, 401)
+  r = await req('/actions/account/delete', { cookie: mj, body: { password: 'wrong-password-x', confirm: 'DELETE' } }); assert.equal(r.status, 403)
+  r = await req('/actions/account/delete', { cookie: mj, body: { password: PW, confirm: 'nope' } }); assert.equal(r.status, 400)
+  r = await req('/actions/account/delete', { cookie: mj, body: { password: PW, confirm: 'DELETE' } }); assert.equal(r.status, 200, 'self-delete')
+  assert.equal((await db.query('select count(*)::int n from users where email=$1', [MINOR])).rows[0].n, 0, 'account gone')
+  assert.equal((await db.query("select count(*)::int n from comments where body like 'EXAMPLE comment from a young%'")).rows[0].n, 0, 'comments gone') }
 // logout + password reset via dev mail stub
 r = await req('/api/users/logout'); assert.equal(r.status, 200)
 r = await req('/actions/forgot-password', { body: { email: EMAIL } }); assert.equal(r.status, 200)

@@ -1,7 +1,21 @@
 import * as migration_20261101_012713_baseline from './20261101_012713_baseline';
 import * as migration_20261101_013000_rate_limits from './20261101_013000_rate_limits';
+import * as migration_20261101_013335_member_deletion from './20261101_013335_member_deletion';
 
 export const migrations = [
-  { up: migration_20261101_012713_baseline.up, down: migration_20261101_012713_baseline.down, name: '20261101_012713_baseline' },
-  { up: migration_20261101_013000_rate_limits.up, down: migration_20261101_013000_rate_limits.down, name: '20261101_013000_rate_limits' },
+  {
+    up: migration_20261101_012713_baseline.up,
+    down: migration_20261101_012713_baseline.down,
+    name: '20261101_012713_baseline',
+  },
+  {
+    up: migration_20261101_013000_rate_limits.up,
+    down: migration_20261101_013000_rate_limits.down,
+    name: '20261101_013000_rate_limits',
+  },
+  {
+    up: migration_20261101_013335_member_deletion.up,
+    down: migration_20261101_013335_member_deletion.down,
+    name: '20261101_013335_member_deletion'
+  },
 ];

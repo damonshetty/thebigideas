@@ -55,3 +55,6 @@ ul.comments ul.comments{margin-left:24px}ul.comments li p{margin:.3em 0}
 .err{color:#a0102b}.ok{color:#1d6b2f}
 .queue h2{font-size:22px}.queue td form{display:inline}
 .queue button{margin:2px}
+.btn.danger { background: #b42318; border-color: #b42318; color: #fff; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; }
+.kv dt { font-weight: 600; } .kv dd { margin: 0; }

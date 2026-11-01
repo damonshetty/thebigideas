@@ -30,7 +30,7 @@ export const Comments: CollectionConfig = {
     create: signedIn, update: staffOnly, delete: staffOnly,
   },
   fields: [
-    { name: 'user', type: 'relationship', relationTo: 'users', required: true },
+    { name: 'user', type: 'relationship', relationTo: 'users', admin: { description: 'Empty only when the member deleted their account (comment anonymised).' } },
     { name: 'idea', type: 'relationship', relationTo: 'ideas', required: true },
     { name: 'parent', type: 'relationship', relationTo: 'comments' },
     { name: 'authorName', type: 'text', admin: { description: 'Display name snapshot shown publicly.' } },
@@ -46,7 +46,7 @@ export const Submissions: CollectionConfig = {
   admin: { group: 'People’s layer', useAsTitle: 'title', defaultColumns: ['title', 'moderationStatus', 'createdAt'] },
   access: { read: ownOrStaff('submitter'), create: signedIn, update: staffOnly, delete: adminOnly },
   fields: [
-    { name: 'submitter', type: 'relationship', relationTo: 'users', required: true },
+    { name: 'submitter', type: 'relationship', relationTo: 'users', admin: { description: 'Empty only when the member deleted their account; published ideas stay under the Submission Licence.' } },
     { name: 'title', type: 'text', required: true, maxLength: 120 },
     { name: 'description', type: 'textarea', required: true, maxLength: 5000 },
     { name: 'category', type: 'relationship', relationTo: 'categories' },

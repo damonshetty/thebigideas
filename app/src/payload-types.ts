@@ -239,7 +239,10 @@ export interface Idea {
  */
 export interface Submission {
   id: number;
-  submitter: number | User;
+  /**
+   * Empty only when the member deleted their account; published ideas stay under the Submission Licence.
+   */
+  submitter?: (number | null) | User;
   title: string;
   description: string;
   category?: (number | null) | Category;
@@ -389,7 +392,10 @@ export interface Vote {
  */
 export interface Comment {
   id: number;
-  user: number | User;
+  /**
+   * Empty only when the member deleted their account (comment anonymised).
+   */
+  user?: (number | null) | User;
   idea: number | Idea;
   parent?: (number | null) | Comment;
   /**
