@@ -1,4 +1,5 @@
 import { APIError, type CollectionConfig } from 'payload'
+import { lockIdeas } from '../lib/locks'
 import { adminField, adminOnly, publishedOrStaff, staffOnly } from '../lib/access'
 export const CRITERIA = ['reach', 'depth', 'longevity', 'enabling', 'recognition', 'originality'] as const
 export const Ideas: CollectionConfig = {
@@ -15,7 +16,8 @@ export const Ideas: CollectionConfig = {
       }
       // An idea can't stop being an EXAMPLE while it has EXAMPLE scores (they were saved without the evidence check).
       if (originalDoc?.id && originalDoc.isExample && data?.isExample === false) {
-        const n = (await req.payload.count({ collection: 'scores', req, overrideAccess: true, where: { idea: { equals: originalDoc.id } } })).totalDocs
+        await lockIdeas(req, [originalDoc.id], 'update') // waits for any in-flight score save on this idea (it holds FOR SHARE)
+        const n = (await req.payload.count({ collection: 'scores', req, overrideAccess: true, where: { and: [{ idea: { equals: originalDoc.id } }, { isExample: { equals: true } }] } })).totalDocs
         if (n) throw new APIError(`Cannot untick EXAMPLE: this idea has ${n} EXAMPLE score${n === 1 ? '' : 's'}, saved without the evidence check. Delete ${n === 1 ? 'it' : 'them'} first.`, 400, undefined, true)
       }
       return data

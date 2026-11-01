@@ -1,6 +1,7 @@
 import { APIError, type CollectionConfig } from 'payload'
 import { evidenceIds, scoreEvidenceProblems } from '../lib/scoreEvidence'
-import { lockFacts } from '../lib/locks'
+import { lockFacts, lockIdeas } from '../lib/locks'
+import { isPublicMethod, nextVersion, weightsChanged } from '../lib/methodVersion'
 import { adminOnly, isStaff, staffOnly } from '../lib/access'
 import { CRITERIA } from './Ideas'
 export const MethodVersions: CollectionConfig = {
@@ -8,7 +9,8 @@ export const MethodVersions: CollectionConfig = {
   admin: { useAsTitle: 'version', group: 'Method', defaultColumns: ['version', 'scope', 'status', 'approvedAt'] },
   access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
   fields: [
-    { name: 'version', type: 'text', required: true },
+    { name: 'version', type: 'text', required: true, unique: true, admin: { description: 'Trial, approved and retired versions are frozen: changing their criteria or weights saves the change as a NEW draft version (this one stays as it was).' } },
+    { name: 'previousVersion', type: 'text', admin: { readOnly: true, description: 'Set automatically when a version is created from another.' } },
     { name: 'scope', type: 'select', defaultValue: 'global', options: ['global', 'category'] },
     { name: 'category', type: 'relationship', relationTo: 'categories', admin: { condition: (d) => d?.scope === 'category' } },
     { name: 'status', type: 'select', required: true, defaultValue: 'draft', options: [
@@ -28,6 +30,18 @@ export const MethodVersions: CollectionConfig = {
     { name: 'changelog', type: 'textarea' },
   ],
   hooks: {
+    // Changing the weights of a version that is in use creates a new draft version; the original stays frozen.
+    beforeChange: [async ({ data, originalDoc, operation, req }) => {
+      if (operation !== 'update' || !originalDoc || !isPublicMethod(originalDoc.status) || !weightsChanged(originalDoc.criteria, data?.criteria)) return data
+      const taken = (await req.payload.find({ collection: 'method-versions', depth: 0, pagination: false, overrideAccess: true, req })).docs.map((d: any) => d.version)
+      const v = nextVersion(originalDoc.version, taken)
+      await req.payload.create({ collection: 'method-versions', overrideAccess: true, req, data: {
+        version: v, previousVersion: originalDoc.version, scope: data.scope ?? originalDoc.scope, category: data.category ?? originalDoc.category, status: 'draft',
+        criteria: data.criteria.map(({ id, ...c }: any) => c), harmsHandling: data.harmsHandling ?? originalDoc.harmsHandling,
+        changelog: `Draft created from v${originalDoc.version} because its criteria or weights were changed on ${new Date().toISOString().slice(0, 10)}. Not in use until approved.` } as any })
+      req.context = { ...(req.context || {}), newMethodVersion: v }
+      return { ...data, criteria: originalDoc.criteria } // keep the in-use version unchanged
+    }],
     beforeValidate: [({ data }) => {
       const sum = (data?.criteria ?? []).reduce((s: number, c: any) => s + (Number(c.weight) || 0), 0)
       if (data?.criteria?.length && sum !== 100) throw new Error(`Weights must total 100 (currently ${sum}).`)
@@ -58,6 +72,7 @@ export const Scores: CollectionConfig = {
     beforeChange: [async ({ data, originalDoc, req }) => {
       // The exemption follows the IDEA, never the score's own checkbox (which is derived here and read-only in admin).
       const idea = data?.idea ?? originalDoc?.idea; const ideaId = typeof idea === 'object' && idea ? idea.id : idea
+      if (ideaId != null) await lockIdeas(req, [ideaId], 'share') // idea first, then facts (consistent lock order)
       const ideaDoc: any = ideaId != null ? await req.payload.findByID({ collection: 'ideas', id: ideaId, depth: 0, overrideAccess: true, req, disableErrors: true }) : null
       if (!ideaDoc) throw new APIError('A score must belong to an existing idea.', 400, undefined, true)
       data.isExample = !!ideaDoc.isExample

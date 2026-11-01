@@ -174,7 +174,14 @@ export interface Category {
  */
 export interface MethodVersion {
   id: number;
+  /**
+   * Trial, approved and retired versions are frozen: changing their criteria or weights saves the change as a NEW draft version (this one stays as it was).
+   */
   version: string;
+  /**
+   * Set automatically when a version is created from another.
+   */
+  previousVersion?: string | null;
   scope?: ('global' | 'category') | null;
   category?: (number | null) | Category;
   status: 'draft' | 'trial' | 'approved' | 'retired';
@@ -202,7 +209,7 @@ export interface Idea {
   title: string;
   slug: string;
   /**
-   * EXAMPLE layout entry: not real data. Shown with a warning banner.
+   * EXAMPLE layout entry: not real data. Shown with a warning banner. Admins only; scores on an EXAMPLE idea skip the evidence check, so it cannot be unticked while EXAMPLE scores exist.
    */
   isExample?: boolean | null;
   type: 'invention' | 'concept' | 'business' | 'social' | 'scientific' | 'user_submitted';
@@ -843,6 +850,7 @@ export interface LeadsSelect<T extends boolean = true> {
  */
 export interface MethodVersionsSelect<T extends boolean = true> {
   version?: T;
+  previousVersion?: T;
   scope?: T;
   category?: T;
   status?: T;

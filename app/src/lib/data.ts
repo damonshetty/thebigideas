@@ -7,12 +7,17 @@ export async function liveCategories() {
 }
 export async function currentMethod() {
   const p = await db()
-  const r = await p.find({ collection: 'method-versions', where: { scope: { equals: 'global' }, status: { not_equals: 'retired' } }, sort: '-createdAt', limit: 1 })
+  const r = await p.find({ collection: 'method-versions', where: { scope: { equals: 'global' }, status: { in: ['trial', 'approved'] } }, sort: '-createdAt', limit: 1 })
   return r.docs[0] ?? null
 }
 export async function allMethods() {
   const p = await db()
-  return (await p.find({ collection: 'method-versions', sort: '-createdAt', limit: 50 })).docs
+  return (await p.find({ collection: 'method-versions', where: { status: { in: ['trial', 'approved', 'retired'] } }, sort: '-createdAt', limit: 200 })).docs
+}
+/** One public (non-draft) method version by its version string. */
+export async function methodByVersion(version: string) {
+  const p = await db()
+  return (await p.find({ collection: 'method-versions', where: { and: [{ version: { equals: version } }, { status: { in: ['trial', 'approved', 'retired'] } }] }, limit: 1 })).docs[0] ?? null
 }
 export async function scoreFor(ideaId: number | string) {
   const p = await db()

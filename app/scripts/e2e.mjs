@@ -1,14 +1,16 @@
 // End-to-end check against the local server. UA contains "bot" so nothing is counted in stats.
-// Creates EXAMPLE-labelled test content (for screenshots). Run `node scripts/e2e.mjs --cleanup` to remove it.
+// Creates EXAMPLE-labelled test content (for screenshots). Run `E2E_ALLOW=1 node scripts/e2e.mjs --cleanup` to remove it.
 import fs from 'node:fs'
 import pg from 'pg'
 import assert from 'node:assert/strict'
+import { cleanupTestData, assertSafe } from './test-cleanup.mjs'
 const BASE = 'http://localhost:3210', UA = 'thebigideas-e2e-bot/1.0'
-const db = new pg.Client({ connectionString: fs.readFileSync('.env', 'utf8').match(/DATABASE_URL=(.*)/)[1] }); await db.connect()
-if (process.env.NODE_ENV === 'production') { console.error('Refusing to run e2e with NODE_ENV=production'); process.exit(1) }
-const EMAIL = 'example-member@example.test', MINOR = 'example-minor@example.test'
-import { cleanupTestData } from './test-cleanup.mjs'
 const DBURL = fs.readFileSync('.env', 'utf8').match(/DATABASE_URL=(.*)/)[1]
+// Safety first, before any DB connection: explicit opt-in, not production, local host AND the local-only ports
+// (DB 5544, app 3210), so an SSH tunnel to a remote database on another port can't pass.
+try { assertSafe(DBURL, process.env, { requireOptIn: true, dbPort: '5544', appUrl: BASE, appPort: '3210' }) } catch (e) { console.error(String(e.message || e)); process.exit(1) }
+const db = new pg.Client({ connectionString: DBURL }); await db.connect()
+const EMAIL = 'example-member@example.test', MINOR = 'example-minor@example.test'
 const cleanup = async () => console.log('cleanup:', JSON.stringify(await cleanupTestData(db, DBURL)))
 if (process.argv.includes('--cleanup')) { await cleanup(); console.log('cleaned'); process.exit(0) }
 await cleanup()
@@ -301,5 +303,35 @@ r = await req('/', { method: 'GET', cookie: {} }); assert.match(await r.text(), 
 r = await req('/category/medicine-and-health', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Timeline/)
 r = await req('/legal/childrens-code-assessment', { method: 'GET', cookie: {} }); { const t = await r.text(); for (let n = 1; n <= 15; n++) assert.match(t, new RegExp(`<h2[^>]*>${n}\\. `), `standard ${n}`) }
 r = await req('/legal/online-safety-risk-assessment', { method: 'GET', cookie: {} }); assert.match(await r.text(), /class="table-scroll" role="region" aria-label="Online safety risk assessment table 1" tabindex="0"><table><caption>Online safety risk assessment: table 1<\/caption>/)
+// Versioned method: every score links to its version; changing an in-use version's weights creates a NEW draft version and leaves it frozen.
+{ const mv = (await db.query("select id, version from method_versions where status in ('trial','approved') order by id limit 1")).rows[0]
+  r = await req(`/method/v/${mv.version}`, { method: 'GET', cookie: {} }); assert.equal(r.status, 200); assert.match(await r.text(), new RegExp(`Method v${mv.version.replace('.', '\\.')}`))
+  r = await req('/method/v/999.9', { method: 'GET', cookie: {} }); assert.equal(r.status, 404)
+  r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); assert.match(await r.text(), new RegExp(`href="/method/v/${mv.version}"`), 'score links to its method version')
+  const before = (await db.query('select key, weight from method_versions_criteria where _parent_id=$1 order by _order', [mv.id])).rows
+  const doc = await (await req(`/api/method-versions/${mv.id}?depth=0`, { method: 'GET', cookie: admin })).json()
+  const crit = doc.criteria.map((c, n) => ({ ...c, weight: n === 0 ? c.weight + 1 : n === 1 ? c.weight - 1 : c.weight }))
+  let newId
+  try {
+    r = await req(`/api/method-versions/${mv.id}`, { method: 'PATCH', cookie: admin, body: { criteria: crit } }); assert.equal(r.status, 200, 'weight change accepted (as a new version)')
+    const after = (await db.query('select key, weight from method_versions_criteria where _parent_id=$1 order by _order', [mv.id])).rows
+    assert.deepEqual(after, before, 'in-use version weights unchanged')
+    const nv = (await db.query('select id, version, status, previous_version from method_versions where previous_version=$1 order by id desc limit 1', [mv.version])).rows[0]
+    assert.ok(nv, 'new version created'); newId = nv.id; assert.equal(nv.status, 'draft')
+    const nw = (await db.query('select weight from method_versions_criteria where _parent_id=$1 order by _order', [nv.id])).rows.map((x) => Number(x.weight))
+    assert.deepEqual(nw, crit.map((c) => Number(c.weight)), 'new version has the new weights')
+    r = await req(`/method/v/${nv.version}`, { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'draft version not public')
+    r = await req('/method', { method: 'GET', cookie: {} }); assert.doesNotMatch(await r.text(), new RegExp(`>v${nv.version.replace('.', '\\.')}<`), 'draft not in public changelog')
+  } finally { if (newId) await db.query('delete from method_versions where id=$1', [newId]) }
+}
+// Who invented X: a seeded UNCONFIRMED fact must not render.
+{ const ex = (await db.query("select id from ideas where slug='example-scored-idea'")).rows[0]
+  const f = (await db.query("insert into facts (idea_id, field, value, source_url, source_type, checked_on, status, updated_at, created_at) values ($1, 'e2e_unconfirmed', 'EXAMPLE-UNCONFIRMED-MARKER', 'https://example.test/x', 'official', now(), 'unconfirmed', now(), now()) returning id", [ex.id])).rows[0].id
+  try { r = await req('/who-invented/example-scored-idea', { method: 'GET', cookie: {} }); assert.equal(r.status, 200); const t = await r.text()
+    assert.match(t, /Who invented/); assert.doesNotMatch(t, /EXAMPLE-UNCONFIRMED-MARKER/, 'unconfirmed fact hidden'); assert.match(t, /noindex/) } finally { await db.query('delete from facts where id=$1', [f]) } }
+// Score vs crowd: from the DB, People's rank labelled Opinion, honest empty states.
+r = await req('/score-vs-crowd', { method: 'GET', cookie: {} }); assert.equal(r.status, 200)
+{ const t = (await r.text()).replace(/<!-- -->/g, ''); assert.match(t, /People’s rank: top 50 <span class="tag opinion">Opinion<\/span>/); assert.match(t, /Underrated by the crowd/)
+  assert.doesNotMatch(t, /EXAMPLE|example-scored-idea/, 'example ideas left out') }
 console.log('e2e: all checks passed')
 await db.end()

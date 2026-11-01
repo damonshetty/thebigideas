@@ -30,3 +30,12 @@ test('cleanup removes only test-tagged rows (N2/N3)', { skip: !url }, async () =
     await c.query('DELETE FROM moderation_log WHERE id=$1', [keep]); await c.query("DELETE FROM rate_limit_events WHERE key='report:203.0.113.5'")
   } finally { await c.end() }
 })
+test('e2e safety: needs E2E_ALLOW=1, the local DB port 5544 and the local app on 3210', () => {
+  const o = { requireOptIn: true, dbPort: '5544', appUrl: 'http://localhost:3210', appPort: '3210' }
+  assert.throws(() => assertSafe('postgres://u@127.0.0.1:5544/db', {}, o), /E2E_ALLOW=1/)
+  assert.throws(() => assertSafe('postgres://u@127.0.0.1:5432/db', { E2E_ALLOW: '1' }, o), /not the local test port 5544/, 'tunnel on another port refused')
+  assert.throws(() => assertSafe('postgres://u@127.0.0.1/db', { E2E_ALLOW: '1' }, o), /port \(default\)/)
+  assert.throws(() => assertSafe('postgres://u@127.0.0.1:5544/db', { E2E_ALLOW: '1' }, { ...o, appUrl: 'https://thebigideas.org' }), /not the local app/)
+  assert.throws(() => assertSafe('postgres://u@127.0.0.1:5544/db', { E2E_ALLOW: '1', NODE_ENV: 'production' }, o), /production/)
+  assert.doesNotThrow(() => assertSafe('postgres://u@127.0.0.1:5544/db', { E2E_ALLOW: '1' }, o))
+})

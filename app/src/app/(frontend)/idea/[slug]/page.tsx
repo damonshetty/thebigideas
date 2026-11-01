@@ -1,3 +1,4 @@
+import { methodPath } from '@/lib/methodVersion'
 import { authorLabeller } from '@/lib/authors'
 import { isStaff } from '@/lib/access'
 import { splitFacts } from '@/lib/facts'
@@ -91,7 +92,7 @@ export default async function Idea({ params, searchParams }: any) {
           {isProvisional(s.method.status) && <DraftMethodBanner version={s.method.version} />}
           {s.doc.isExample && <p><span className="tag example">Example numbers, not real</span></p>}
           <p className="score">{s.calc.total ?? '—'}<span className="muted" style={{ fontSize: 18 }}> / 100</span></p>
-          <p className="small">{uncertaintyText(s.calc)} Method <Link href="/method">v{s.method.version}</Link>.</p>
+          <p className="small">{uncertaintyText(s.calc)} Method <Link href={methodPath(s.method.version)}>v{s.method.version}</Link>.</p>
           <ConfidenceMeter c={conf!} />
           <h3 className="small-h">Sub-scores</h3>
           <ul className="subbars">{s.method.criteria.map((c: any) => { const v = s.doc.subScores?.find((x: any) => x.key === c.key)?.value
@@ -108,6 +109,7 @@ export default async function Idea({ params, searchParams }: any) {
         {isDraft ? <p className="small muted">Voting is off in draft preview.</p> : <VoteButton ideaId={i.id} signedIn={!!me} />}
       </section>
     </div>
+    {!isNew && <p className="small"><Link href={`/who-invented/${i.slug}`}>Who invented {i.title}?</Link></p>}
     {credits.kind !== 'none' && <><h2>Credit {credits.kind === 'shared' && <span className="tag">Shared credit</span>}{credits.kind === 'disputed' && <span className="tag draft">Disputed</span>}</h2>
       <p className="small muted">{credits.kind === 'shared' ? 'Sources credit more than one originator. Listed in no order of importance.' : credits.kind === 'disputed' ? 'Sources disagree about who should be credited. We list each sourced claim and do not pick a side.' : 'Credited by the source below.'} Only credits with an official or primary source are shown.</p>
       <ul className="credits">{credits.list.map((c, n) => <li key={n}><strong>{c.name}</strong>{c.role && <span className="muted small"> · {c.role}</span>}
@@ -163,7 +165,7 @@ export default async function Idea({ params, searchParams }: any) {
     {hist.length > 0 && <><h2>Score history</h2>
       <p className="small muted">Every recalculation is kept. “Why it moved” is worked out from the stored inputs, not written by hand.</p>
       <TableWrap label="Score history"><table><caption>Score history</caption><thead><tr><th>Date</th><th>Method</th><th>Score</th><th>Change</th><th>Why it moved</th></tr></thead><tbody>
-        {hist.map((h, n) => <tr key={n}><td>{h.date ? fmt(h.date) : '—'}</td><td>v{h.version}</td><td>{h.score ?? `${h.low}–${h.high}`}</td>
+        {hist.map((h, n) => <tr key={n}><td>{h.date ? fmt(h.date) : '—'}</td><td>{h.version ? <Link href={methodPath(h.version)}>v{h.version}</Link> : '—'}</td><td>{h.score ?? `${h.low}–${h.high}`}</td>
           <td>{h.delta == null ? '—' : h.delta > 0 ? `+${h.delta}` : h.delta}</td><td className="small">{h.why.join('; ')}</td></tr>)}
       </tbody></table></TableWrap></>}
     <h2>Cite or link to this page</h2>

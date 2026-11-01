@@ -1,3 +1,4 @@
+import { methodPath } from '@/lib/methodVersion'
 import { pageMeta } from '@/lib/seo'
 import { Breadcrumbs } from '../seo-ui'
 import Link from 'next/link'
@@ -12,7 +13,7 @@ export default async function Ranking() {
   rows.sort((a, b) => (b.s!.calc.low) - (a.s!.calc.low))
   return (<>
     <Breadcrumbs crumbs={[{ name: 'Big Ideas Score ranking' }]} here='/ranking' /><h1>Big Ideas Score ranking</h1>
-    <p className="lede">Ranked by <Link href="/method">method {m ? `v${m.version}` : ''}</Link>{m ? ` (${methodLabel(m.status)})` : ''}. New Ideas and People’s votes are kept out of this list.</p>
+    <p className="lede">Ranked by <Link href={m ? methodPath(m.version) : '/method'}>method {m ? `v${m.version}` : ''}</Link>{m ? ` (${methodLabel(m.status)})` : ''}. New Ideas and People’s votes are kept out of this list. <Link href="/score-vs-crowd">Compare with the People’s rank</Link>.</p>
     {rows.some((r) => isProvisional(r.s!.method.status)) && <DraftMethodBanner version={m?.version} />}
     {rows.length ? <ol className="rank">{rows.map(({ i, s }) => <IdeaRow key={i.id} idea={i} right={<span><strong>{s!.calc.total ?? `${s!.calc.low}–${s!.calc.high}`}</strong></span>} />)}</ol> : <Empty>No scored ideas yet.</Empty>}
   </>)

@@ -1,3 +1,4 @@
+import { methodPath } from '@/lib/methodVersion'
 import type { MetadataRoute } from 'next'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -11,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const p = await db()
   const cats = (await p.find({ collection: 'categories', where: { status: { equals: 'live' } }, limit: 500, overrideAccess: false })).docs as any[]
   const ideas = (await p.find({ collection: 'ideas', where: { and: [{ status: { equals: 'published' } }, { isExample: { not_equals: true } }] }, limit: 5000, depth: 0, overrideAccess: false })).docs as any[]
-  const methods = (await p.find({ collection: 'method-versions', limit: 50, depth: 0, overrideAccess: false })).docs as any[]
+  const methods = (await p.find({ collection: 'method-versions', where: { status: { in: ['trial', 'approved', 'retired'] } }, limit: 200, depth: 0, overrideAccess: false })).docs as any[]
   const u = (x: string, d?: string) => ({ url: x === '/' ? SITE.replace(/\/$/, '') : `${SITE.replace(/\/$/, '')}${x}`, ...(d ? { lastModified: d } : {}) })
   const catIdeas = (c: any) => ideas.filter((i) => (i.categories ?? []).map((x: any) => String(x?.id ?? x)).includes(String(c.id)))
   const realCats = cats.filter((c) => catIdeas(c).length > 0)
@@ -20,8 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const ideasMod = latest([...ideas.map((i) => i.updatedAt), methodMod])
   const fileMod = async (f: string) => { try { return (await fs.stat(f)).mtime.toISOString() } catch { return undefined } }
   const legal = await Promise.all(Object.keys(titles).map(async (s) => u(`/legal/${s}`, await fileMod(path.join(process.cwd(), 'content/legal', `${s}.md`)))))
-  return [u('/', ideasMod), u('/ranking', ideasMod), u('/peoples-rank', ideasMod), u('/new-ideas', ideasMod), u('/method', methodMod),
+  return [u('/', ideasMod), u('/ranking', ideasMod), u('/peoples-rank', ideasMod), u('/score-vs-crowd', ideasMod), u('/new-ideas', ideasMod), u('/method', methodMod),
     u('/about', await fileMod(path.join(process.cwd(), 'src/app/(frontend)/about/page.tsx'))),
     ...realCats.map((c) => u(`/category/${c.slug}`, latest([c.updatedAt, ...catIdeas(c).map((i) => i.updatedAt)]))),
-    ...ideas.map((i) => u(`/idea/${i.slug}`, i.updatedAt)), ...legal]
+    ...methods.map((m) => u(methodPath(m.version), m.updatedAt)),
+    ...ideas.map((i) => u(`/idea/${i.slug}`, i.updatedAt)), ...ideas.filter((i) => i.type !== 'user_submitted').map((i) => u(`/who-invented/${i.slug}`, i.updatedAt)), ...legal]
 }

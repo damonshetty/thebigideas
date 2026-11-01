@@ -2,10 +2,15 @@
 // and what they created, EXAMPLE-tagged reports, and rate-limit keys for the test IP range (10.x) or test users.
 // Never touches page_hits or unrelated moderation_log rows. Refuses to run in production or against a non-local database.
 export const TEST_EMAIL_SQL = `(email IN ('example-member@example.test','example-minor@example.test') OR email ~ '^x?example-acct-[0-9]+@example\\.test$')`
-export function assertSafe(url, env = process.env) {
-  if (env.NODE_ENV === 'production') throw new Error('Refusing to run test cleanup with NODE_ENV=production')
-  const host = new URL(url).hostname
-  if (!['localhost', '127.0.0.1', '::1'].includes(host)) throw new Error(`Refusing to run test cleanup against non-local database host ${host}`)
+const LOCAL = ['localhost', '127.0.0.1', '::1', '[::1]']
+/** Throws unless this is clearly the local test setup. Options: requireOptIn (E2E_ALLOW=1), dbPort, appUrl + appPort. */
+export function assertSafe(url, env = process.env, o = {}) {
+  if (env.NODE_ENV === 'production') throw new Error('Refusing to run: NODE_ENV=production')
+  if (o.requireOptIn && env.E2E_ALLOW !== '1') throw new Error('Refusing to run: set E2E_ALLOW=1 to confirm this is the local test database')
+  const u = new URL(url)
+  if (!LOCAL.includes(u.hostname)) throw new Error(`Refusing to run against non-local database host ${u.hostname}`)
+  if (o.dbPort && u.port !== o.dbPort) throw new Error(`Refusing to run: database port ${u.port || '(default)'} is not the local test port ${o.dbPort}`)
+  if (o.appUrl) { const a = new URL(o.appUrl); if (!LOCAL.includes(a.hostname) || a.port !== o.appPort) throw new Error(`Refusing to run: app ${o.appUrl} is not the local app on port ${o.appPort}`) }
 }
 export async function cleanupTestData(db, url) {
   assertSafe(url)

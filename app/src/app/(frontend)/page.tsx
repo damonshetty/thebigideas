@@ -1,3 +1,4 @@
+import { methodPath } from '@/lib/methodVersion'
 import Link from 'next/link'
 import { pageMeta, websiteLd, organizationLd } from '@/lib/seo'
 import { JsonLd } from './seo-ui'
@@ -27,7 +28,7 @@ export default async function Home() {
         <input id="hq" name="q" type="search" placeholder="Search ideas, nicknames, rough spellings" maxLength={80} /><button className="btn">Search</button></form>
     </section>
     <h2>{`Top ${top.length || 10} by Big Ideas Score`}</h2>
-    {mv && <p className="small muted">Method v{mv.version} ({methodLabel(mv.status)}). Confidence shows how much of the score rests on sourced data.</p>}
+    {mv && <p className="small muted">Method <Link href={methodPath(mv.version)}>v{mv.version}</Link> ({methodLabel(mv.status)}). Confidence shows how much of the score rests on sourced data.</p>}
     {top.length ? <ol className="rank">{top.map(({ i, s }) => <IdeaRow key={i.id} idea={i} right={<span className="small" style={{ textAlign: 'right', minWidth: 130 }}>
         <strong className="mini-score">{s!.calc.total ?? `${s!.calc.low}–${s!.calc.high}`}</strong>{s!.doc.isExample && <> <span className="tag example">Example</span></>}<br />
         <ConfidenceMeter compact c={confidence(s!.calc, fs.get(String(i.id))?.n ?? 0)} />
