@@ -1,6 +1,6 @@
 #!/bin/bash
 # local: tsc, tests, build, restart server on :3210, e2e
-set -e
+set -eo pipefail
 cd /workspace/thebigideas/app && export PATH=/workspace/thebigideas/.node/bin:$PATH
 npx tsc --noEmit
 npm test 2>&1 | grep -E "^ℹ (pass|fail)|not ok"

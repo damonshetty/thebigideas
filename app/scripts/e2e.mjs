@@ -27,7 +27,7 @@ await cleanup()
 fs.rmSync('.mail', { recursive: true, force: true })
 const jar = {}
 const req = async (path, { method = 'POST', body, form, cookie = jar } = {}) => {
-  const headers = { 'user-agent': UA, cookie: Object.entries(cookie).map(([k, v]) => `${k}=${v}`).join('; ') }
+  const headers = { 'user-agent': UA, origin: BASE, cookie: Object.entries(cookie).map(([k, v]) => `${k}=${v}`).join('; ') }
   if (body) headers['content-type'] = 'application/json'
   const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : form, redirect: 'manual' })
   for (const c of r.headers.getSetCookie?.() ?? []) { const [kv] = c.split(';'); const [k, ...v] = kv.split('='); cookie[k] = v.join('=') }
@@ -90,7 +90,7 @@ const admin = {}
 r = await req('/api/users/login', { body: { email: cred.email, password: cred.password }, cookie: admin }); assert.equal(r.status, 200)
 const sub = (await db.query("select s.id from submissions s join users u on u.id=s.submitter_id where u.email=$1", [EMAIL])).rows[0].id
 const fd = new URLSearchParams({ collection: 'submissions', id: String(sub), value: 'published', note: 'EXAMPLE moderation decision' })
-r = await fetch(BASE + '/actions/moderate', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded', cookie: Object.entries(admin).map(([k, v]) => `${k}=${v}`).join('; ') }, body: fd, redirect: 'manual' })
+r = await fetch(BASE + '/actions/moderate', { method: 'POST', headers: { 'user-agent': UA, origin: BASE, 'content-type': 'application/x-www-form-urlencoded', cookie: Object.entries(admin).map(([k, v]) => `${k}=${v}`).join('; ') }, body: fd, redirect: 'manual' })
 assert.equal(r.status, 303)
 assert.equal((await db.query('select count(*)::int n from ideas where submission_id=$1', [sub])).rows[0].n, 1, 'published submission becomes a New Idea')
 assert.ok((await db.query('select count(*)::int n from moderation_log')).rows[0].n >= 1, 'moderation logged')
