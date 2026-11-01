@@ -109,6 +109,8 @@ assert.equal(codes.at(-1), 429, 'XFF spoofing ignored')
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
 const admin = {}
 r = await req('/api/users/login', { body: { email: cred.email, password: cred.password }, cookie: admin }); assert.equal(r.status, 200)
+// Repeated local e2e runs within an hour would trip the admin's own per-user rate limits; clear only the local admin's keys (local DB only, see assertSafe).
+{ const aid = (await db.query('select id from users where email=$1', [cred.email])).rows[0].id; await db.query("delete from rate_limit_events where key ~ (':u' || $1::text || '$')", [aid]) }
 // Secondary facts do not count towards the Score (Damon, 1 Nov 2026): a real (non-example) sub-score must cite a confirmed official/primary fact.
 { const mv = (await db.query("select id from method_versions order by id limit 1")).rows[0].id
   const sec = (await db.query("select f.id, f.idea_id from facts f join ideas i on i.id=f.idea_id where f.source_type='secondary' and not coalesce(i.is_example,false) order by f.id limit 1")).rows[0]
@@ -122,6 +124,11 @@ r = await req('/api/users/login', { body: { email: cred.email, password: cred.pa
   await db.query("update users_roles set value='moderator' where parent_id=$1", [modId])
   try {
     const mod = {}; r = await req('/api/users/login', { body: { email: EMAIL, password: PW2 }, cookie: mod }); assert.equal(r.status, 200)
+    // B-2: a moderator can't flip the IDEA's EXAMPLE flag (admin-only field access; the value is dropped, not saved)
+    r = await req(`/api/ideas/${sec.idea_id}`, { method: 'PATCH', cookie: mod, body: { isExample: true } }); assert.ok([200, 403].includes(r.status))
+    assert.equal((await db.query('select coalesce(is_example,false) e from ideas where id=$1', [sec.idea_id])).rows[0].e, false, 'moderator cannot tick idea EXAMPLE')
+    r = await req('/api/ideas', { cookie: mod, body: { title: 'EXAMPLE e2e moderator idea', slug: 'example-e2e-moderator-idea', type: 'concept', categories: [(await db.query('select id from categories limit 1')).rows[0].id], isExample: true } })
+    if (r.status === 201) { const d = (await r.json()).doc; assert.equal(d.isExample, false, 'moderator cannot create an EXAMPLE idea'); await db.query('delete from ideas_rels where parent_id=$1', [d.id]); await db.query('delete from ideas where id=$1', [d.id]) }
     r = await post([{ key: 'reach', value: 70 }], mod, { isExample: true }); assert.equal(r.status, 400, 'moderator: isExample bypass blocked'); assert.match(await r.text(), /cites no fact/)
     r = await post([{ key: 'reach', value: null }], mod, { isExample: true }); assert.equal(r.status, 201, 'moderator may save a blank score')
     const d = (await r.json()).doc; assert.equal(d.isExample, false, 'isExample follows the idea, not the request')
@@ -149,6 +156,23 @@ const fd = new URLSearchParams({ collection: 'submissions', id: String(sub), val
 r = await fetch(BASE + '/actions/moderate', { method: 'POST', headers: { 'user-agent': UA, origin: BASE, 'content-type': 'application/x-www-form-urlencoded', cookie: Object.entries(admin).map(([k, v]) => `${k}=${v}`).join('; ') }, body: fd, redirect: 'manual' })
 assert.equal(r.status, 303)
 assert.equal((await db.query('select count(*)::int n from ideas where submission_id=$1', [sub])).rows[0].n, 1, 'published submission becomes a New Idea')
+// The idea's EXAMPLE flag is admin-only; e2e test ideas are tagged EXAMPLE so they never look real (and New Ideas shows the tag).
+{ const ideaE = (await db.query('select id from ideas where submission_id=$1', [sub])).rows[0].id
+  r = await req(`/api/ideas/${ideaE}`, { method: 'PATCH', cookie: admin, body: { isExample: true } }); assert.equal(r.status, 200, 'admin can tick EXAMPLE')
+  assert.equal((await db.query('select is_example from ideas where id=$1', [ideaE])).rows[0].is_example, true)
+  { const t = (await (await req('/new-ideas', { method: 'GET', cookie: {} })).text()).replace(/<!-- -->/g, '')
+    assert.match(t, /EXAMPLE submitted idea \(test\)<\/a> <span class="tag example">Example<\/span>/, 'New Ideas tags the e2e idea as Example') }
+  const mv = (await db.query("select id from method_versions order by id limit 1")).rows[0].id
+  let sc
+  try {
+    r = await req(`/api/ideas/${ideaE}`, { method: 'PATCH', cookie: admin, body: { isExample: false } }); assert.equal(r.status, 200, 'untick allowed with no scores')
+    r = await req('/api/scores', { cookie: admin, body: { idea: ideaE, methodVersion: mv, subScores: [{ key: 'reach', value: null }] } }); assert.equal(r.status, 201); sc = (await r.json()).doc.id
+    assert.equal((await db.query('select is_example from scores where id=$1', [sc])).rows[0].is_example, false)
+    r = await req(`/api/ideas/${ideaE}`, { method: 'PATCH', cookie: admin, body: { isExample: true } }); assert.equal(r.status, 200)
+    assert.equal((await db.query('select is_example from scores where id=$1', [sc])).rows[0].is_example, true, 'score EXAMPLE flag re-synced from idea (afterChange)')
+    r = await req(`/api/ideas/${ideaE}`, { method: 'PATCH', cookie: admin, body: { isExample: false } }); assert.equal(r.status, 400, 'untick blocked while EXAMPLE scores exist'); assert.match(await r.text(), /Cannot untick EXAMPLE/)
+    assert.equal((await db.query('select is_example from ideas where id=$1', [ideaE])).rows[0].is_example, true)
+  } finally { if (sc) await db.query('delete from scores where id=$1', [sc]) } }
 assert.ok((await db.query('select count(*)::int n from moderation_log')).rows[0].n >= 1, 'moderation logged')
 assert.equal((await db.query('select coalesce(sum(count),0)::int n from page_hits')).rows[0].n, HITS0, 'bot UA never counted')
 r = await req('/search?q=exampel%20scord', { method: 'GET', cookie: {} }); assert.match(await r.text(), /example-scored-idea/, 'fuzzy search')

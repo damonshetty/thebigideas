@@ -21,13 +21,13 @@ export default async function DataQuality({ searchParams }: any) {
   const noReviewer = (await pool.query(`select f.id, f.field, f.confirmed_at "confirmedAt", i.title, i.slug from facts f join ideas i on i.id = f.idea_id where f.status = 'confirmed' and f.confirmed_by_id is null ${showEx ? '' : 'and not coalesce(i.is_example,false)'} order by f.id`)).rows
   // Scores whose sub-scores no longer cite a confirmed official/primary fact (e.g. a cited fact was later unconfirmed or relabelled secondary).
   const p = await db()
-  const allScores = (await p.find({ collection: 'scores', depth: 0, limit: 1000, overrideAccess: true })).docs as any[]
+  const allScores = (await p.find({ collection: 'scores', depth: 0, pagination: false, overrideAccess: true })).docs as any[]
   const exIdea = new Set<number>((await pool.query('select id from ideas where coalesce(is_example,false)')).rows.map((r: any) => r.id))
   // The exemption follows the idea: check every score on a non-example idea, whatever its own isExample flag says.
   const scoreDocs = allScores.filter((d) => !exIdea.has(d.idea))
   const allIdeas = new Map<number, any>((await pool.query('select id, title, slug from ideas')).rows.map((r: any) => [r.id, r]))
   const evIds = [...new Set(scoreDocs.flatMap((d) => (d.subScores ?? []).flatMap((x: any) => x.evidence ?? [])))]
-  const evFacts = evIds.length ? (await p.find({ collection: 'facts', where: { id: { in: evIds } }, depth: 0, limit: evIds.length, overrideAccess: true })).docs as any[] : []
+  const evFacts = evIds.length ? (await p.find({ collection: 'facts', where: { id: { in: evIds } }, depth: 0, pagination: false, overrideAccess: true })).docs as any[] : []
     const badScores = scoreDocs.map((d) => ({ d, idea: allIdeas.get(d.idea), problems: [...(d.isExample ? ['Marked EXAMPLE but its idea is not an EXAMPLE idea (the flag must follow the idea; re-save the score to fix).'] : []), ...scoreEvidenceProblems(d.idea, d.subScores ?? [], evFacts)] })).filter((x) => x.problems.length)
   const all = quality(ideas, facts, leads), totals = gapTotals(all)
   const rows = gap ? all.filter((r) => r.missing.includes(gap)) : all

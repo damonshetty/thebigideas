@@ -12,7 +12,9 @@ export async function cleanupTestData(db, url) {
   const ids = (sql, a) => db.query(sql, a).then((r) => r.rows.map((x) => x.id))
   const users = await ids(`select id from users where ${TEST_EMAIL_SQL}`)
   const subs = await ids('select id from submissions where submitter_id = any($1)', [users])
-  const ideas = await ids('select id from ideas where submission_id = any($1)', [subs])
+  // Also catches orphans from an interrupted run: e2e-titled user-submitted ideas whose submission is gone.
+  const ideas = await ids(`select id from ideas where submission_id = any($1) or (type = 'user_submitted' and title = 'EXAMPLE submitted idea (test)' and (submission_id is null or submission_id not in (select id from submissions))) or slug = 'example-e2e-moderator-idea'`, [subs])
+  await db.query('delete from scores where idea_id = any($1)', [ideas])
   const own = await ids('select id from comments where user_id = any($1)', [users])
   const comments = await ids('select id from comments where id = any($1) or parent_id = any($1)', [own])
   const reports = await ids(`select id from reports where details like 'EXAMPLE%' or reporter_id = any($1) or (target_collection='comments' and target_id = any($2::text[])) or (target_collection='submissions' and target_id = any($3::text[])) or (target_collection='arguments' and target_id in (select id::text from arguments where user_id = any($1)))`, [users, comments.map(String), subs.map(String)])

@@ -1,5 +1,6 @@
 import { APIError, type CollectionConfig } from 'payload'
 import { evidenceIds, scoreEvidenceProblems } from '../lib/scoreEvidence'
+import { lockFacts } from '../lib/locks'
 import { adminOnly, isStaff, staffOnly } from '../lib/access'
 import { CRITERIA } from './Ideas'
 export const MethodVersions: CollectionConfig = {
@@ -63,7 +64,8 @@ export const Scores: CollectionConfig = {
       if (data.isExample) return data
       const subs = (data?.subScores ?? originalDoc?.subScores ?? []) as any[]
       const ids = [...new Set(subs.flatMap((x) => evidenceIds(x)))]
-      const facts = ids.length ? (await req.payload.find({ collection: 'facts', where: { id: { in: ids } }, limit: ids.length, depth: 0, overrideAccess: true, req })).docs : []
+      await lockFacts(req, ids, 'share')
+      const facts = ids.length ? (await req.payload.find({ collection: 'facts', where: { id: { in: ids } }, depth: 0, pagination: false, overrideAccess: true, req })).docs : []
       const problems = scoreEvidenceProblems(ideaId, subs, facts.map((f: any) => ({ ...f, idea: typeof f.idea === 'object' ? f.idea?.id : f.idea })))
       if (problems.length) throw new APIError(problems.join(' '), 400, undefined, true)
       return data

@@ -19,6 +19,8 @@ export async function scoreFor(ideaId: number | string) {
   const r = await p.find({ collection: 'scores', where: { idea: { equals: ideaId } }, sort: '-computedAt', limit: 1, depth: 1 })
   const s: any = r.docs[0]
   if (!s) return null
+  // Never show an EXAMPLE score on a real idea (the /data-quality page flags these).
+  if (s.isExample && typeof s.idea === 'object' && s.idea && !s.idea.isExample) return null
   const mv: any = s.methodVersion
   const calc = computeScore(mv.criteria.map((c: any) => ({ key: c.key, weight: c.weight })), s.subScores ?? [])
   return { doc: s, method: mv, calc }

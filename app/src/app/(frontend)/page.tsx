@@ -32,7 +32,7 @@ export default async function Home() {
         <strong className="mini-score">{s!.calc.total ?? `${s!.calc.low}–${s!.calc.high}`}</strong>{s!.doc.isExample && <> <span className="tag example">Example</span></>}<br />
         <ConfidenceMeter compact c={confidence(s!.calc, fs.get(String(i.id))?.n ?? 0)} />
         {i.categories?.[0]?.name && <><br /><span className="muted">{i.categories[0].name}</span></>}</span>} />)}</ol>
-      : <Empty>No scored ideas yet.</Empty>}
+      : <><Empty>No scored ideas yet.</Empty><p className="small muted">First scores are being sourced and checked. <Link href="/method">How scoring works</Link></p></>}
     <p><Link href="/ranking">Full ranking</Link></p>
     <h2>Categories</h2>
     <p className="small"><Link href="/ranking">All categories and the full ranking</Link></p>
