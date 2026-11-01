@@ -9,6 +9,7 @@ Updated 1 Nov 2026. Nothing is deployed.
 - [ ] Submission Licence withdrawal period ([X] days) and IP terms sign-off.
 
 ## Build before any launch
+- [x] Search across ideas: close spellings, accents, aliases (pg_trgm + unaccent), /search.
 - [ ] Cloudflare Turnstile real keys (integration done and checked with Cloudflare test keys; `TBI_TURNSTILE=on`).
 - [ ] Email provider account (adapter interface done: file stub default, Resend ready) for confirm/reset emails, with SPF/DKIM/DMARC (local dev stub writes to app/.mail).
 - [x] Shared rate-limit / hit-throttle store in Postgres; only CF-Connecting-IP trusted (configurable).
