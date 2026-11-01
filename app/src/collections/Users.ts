@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { adminField, isStaff } from '../lib/access'
+import { adminField, isStaff, lockedForMembers, nobody } from '../lib/access'
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3210'
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -28,17 +28,17 @@ export const Users: CollectionConfig = {
     { name: 'displayName', type: 'text' },
     { name: 'roles', type: 'select', hasMany: true, defaultValue: ['member'], saveToJWT: true,
       options: ['admin', 'moderator', 'member'], access: { create: adminField, update: adminField } },
-    { name: 'ageBand', type: 'select', options: ['13-17', '18+'], saveToJWT: true,
+    { name: 'ageBand', type: 'select', options: ['13-17', '18+'], saveToJWT: true, access: lockedForMembers,
       admin: { description: 'Data minimisation: we store only the age band, not date of birth. Under-18s get high-privacy defaults and all comments pre-moderated.' } },
     { name: 'privacy', type: 'group', admin: { description: 'High-privacy defaults. The site has no public profiles, DMs, location or ad profiling for anyone; these flags record that and stay locked off for under-18s.' }, fields: [
-      { name: 'publicProfile', type: 'checkbox', defaultValue: false, admin: { readOnly: true } },
-      { name: 'directMessages', type: 'checkbox', defaultValue: false, admin: { readOnly: true } },
-      { name: 'shareLocation', type: 'checkbox', defaultValue: false, admin: { readOnly: true } },
-      { name: 'personalisedAds', type: 'checkbox', defaultValue: false, admin: { readOnly: true } } ] },
-    { name: 'ageConfirmedMin', type: 'number', admin: { description: 'Minimum age the member confirmed at sign-up (site minimum is PENDING Damon, default 18).' } },
-    { name: 'ageConfirmedAt', type: 'date' },
-    { name: 'termsVersion', type: 'text' },
+      { name: 'publicProfile', type: 'checkbox', defaultValue: false, access: { create: nobody, update: nobody }, admin: { readOnly: true } },
+      { name: 'directMessages', type: 'checkbox', defaultValue: false, access: { create: nobody, update: nobody }, admin: { readOnly: true } },
+      { name: 'shareLocation', type: 'checkbox', defaultValue: false, access: { create: nobody, update: nobody }, admin: { readOnly: true } },
+      { name: 'personalisedAds', type: 'checkbox', defaultValue: false, access: { create: nobody, update: nobody }, admin: { readOnly: true } } ] },
+    { name: 'ageConfirmedMin', type: 'number', access: lockedForMembers, admin: { description: 'Minimum age the member confirmed at sign-up (site minimum: 13).' } },
+    { name: 'ageConfirmedAt', type: 'date', access: lockedForMembers },
+    { name: 'termsVersion', type: 'text', access: lockedForMembers },
     { name: 'status', type: 'select', defaultValue: 'active', options: ['active', 'suspended'], access: { update: adminField, create: adminField } },
-    { name: 'deletionRequestedAt', type: 'date' },
+    { name: 'deletionRequestedAt', type: 'date', access: lockedForMembers },
   ],
 }

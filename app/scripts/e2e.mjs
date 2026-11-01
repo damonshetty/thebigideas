@@ -69,6 +69,13 @@ r = await req('/moderation', { method: 'GET' }); assert.equal(r.status, 404, 'me
   r = await req('/actions/comment', { cookie: mj, body: { ideaId: idea, body: 'EXAMPLE comment from a young test member (not real).' } })
   assert.equal((await r.json()).status, 'pending', 'under-18 comments always pre-moderated, even after approvals')
   await db.query("delete from comments where user_id=$1 and body='EXAMPLE approved (test)'", [u.id])
+  // safety fields cannot be self-edited through the REST API
+  r = await req(`/api/users/${u.id}`, { method: 'PATCH', cookie: mj, body: { ageBand: '18+', roles: ['admin'], ageConfirmedMin: 99, termsVersion: 'x', status: 'active', privacy: { publicProfile: true, directMessages: true } } })
+  const after = (await db.query('select age_band, age_confirmed_min, terms_version, privacy_public_profile, privacy_direct_messages, (select array_agg(value::text) from users_roles where parent_id=users.id) roles from users where id=$1', [u.id])).rows[0]
+  assert.equal(after.age_band, '13-17', 'minor cannot change own age band'); assert.deepEqual(after.roles, ['member'], 'cannot self-promote')
+  assert.equal(Number(after.age_confirmed_min), 13); assert.equal(after.terms_version, 'draft-0.1'); assert.ok(!after.privacy_public_profile && !after.privacy_direct_messages)
+  r = await req('/actions/comment', { cookie: mj, body: { ideaId: idea, body: 'EXAMPLE second comment from a young test member (not real).' } })
+  assert.equal((await r.json()).status, 'pending', 'still pre-moderated after PATCH attempt')
   // GDPR: export and self-service delete
   r = await req('/actions/account/export', { method: 'GET', cookie: mj }); assert.equal(r.status, 200)
   const ex = await r.json(); assert.equal(ex.account.email, MINOR); assert.ok(!JSON.stringify(ex).includes('"hash"'), 'no hash in export')

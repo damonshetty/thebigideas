@@ -13,7 +13,7 @@ Plan: PLAN.md. App: app/. Screenshots: screenshots/.
 Postgres is a private cluster in .pgdata (port 5544), standing in for Supabase. Schema is auto-pushed by Payload in dev; generate migrations before any real deploy.
 
 ## Members, moderation, anti-rigging (round 2)
-- Sign-up /signup (age tick, minimum age from TBI_MIN_AGE, default 18, PENDING Damon), email confirm /verify, /login, sign out, /forgot-password -> /reset-password.
+- Sign-up /signup (age tick, minimum age 13 from TBI_MIN_AGE; age band 13-17 or 18+), email confirm /verify, /login, sign out, /forgot-password -> /reset-password.
 - Email goes to a local stub: app/.mail/*.json (nothing is sent).
 - Comments: a member's first 3 comments are pre-moderated, then post-moderated. Staff queue at /moderation; every decision is logged in moderation-log.
 - Report button on ideas, comments, submission-origin ideas -> reports queue.

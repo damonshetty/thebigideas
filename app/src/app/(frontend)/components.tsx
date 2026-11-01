@@ -7,7 +7,7 @@ export const DraftMethodBanner = ({ version }: { version?: string }) => (
   <div className="banner warn" role="note"><strong>Trial, to review.</strong> Method {version ? `v${version} ` : ''}weights are being used as a trial and will be reviewed. Scores may change when the method is reviewed.</div>)
 export function IdeaRow({ idea, right }: { idea: any; right?: React.ReactNode }) {
   return (<li><div style={{ flex: 1 }}>
-    <h3><Link href={`/idea/${idea.slug}`}>{idea.title}</Link> {idea.isExample && <span className="tag example">Example</span>}</h3>
+    <h2 className="card-title"><Link href={`/idea/${idea.slug}`}>{idea.title}</Link> {idea.isExample && <span className="tag example">Example</span>}</h2>
     {idea.summary && <p className="muted small" style={{ margin: 0 }}>{idea.summary}</p>}
   </div>{right}</li>)
 }

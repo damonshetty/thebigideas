@@ -50,6 +50,8 @@ You have the right to access, correct, erase, restrict or object to the use of y
 The Site is for people aged **13 and over**. See "Young people (13 to 17)" below.
 
 ## Young people (13 to 17): the short version
+There is also a separate page written for you: [Privacy for young people](/legal/young-people).
+
 - We only show your **display name**. There are no public profiles, private messages or location sharing on the Site.
 - Your settings are **high-privacy by default** and cannot be loosened.
 - **Every comment you post is checked by a moderator** before anyone else can see it.
@@ -57,7 +59,7 @@ The Site is for people aged **13 and over**. See "Young people (13 to 17)" below
 - You can ask us to delete your account at any time.
 - If something on the Site worries you, use the Report button or email us. You can also talk to a trusted adult, or contact Childline (0800 1111, childline.org.uk).
 
-We have designed these protections with the **ICO Age Appropriate Design Code (Children's Code)** in mind, including its standards on best interests of the child, age-appropriate application, transparency, data minimisation, default settings, geolocation, profiling, nudge techniques and online tools. [DRAFT: a Data Protection Impact Assessment (DPIA) covering children's data is still to be written.]
+We have designed these protections with the **ICO Age Appropriate Design Code (Children's Code)** in mind, (see our [Children's Code assessment](/legal/childrens-code-assessment)), including its standards on best interests of the child, age-appropriate application, transparency, data minimisation, default settings, geolocation, profiling, nudge techniques and online tools. [DRAFT: a Data Protection Impact Assessment (DPIA) covering children's data is still to be written.]
 
 ## Complaints
 Please contact us first. You also have the right to complain to the Information Commissioner's Office: ico.org.uk/make-a-complaint, 0303 123 1113.

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 
-const legal = [['terms-of-service','Terms'],['submission-licence','Submission Licence'],['privacy-policy','Privacy'],['cookie-notice','Cookies'],['community-guidelines','Community guidelines'],['copyright-takedown','Copyright & takedown'],['online-safety-risk-assessment','Online safety'],['disclaimer','Disclaimer']]
+const legal = [['terms-of-service','Terms'],['submission-licence','Submission Licence'],['privacy-policy','Privacy'],['cookie-notice','Cookies'],['community-guidelines','Community guidelines'],['copyright-takedown','Copyright & takedown'],['complaints','Complaints'],['young-people','Under 18?'],['online-safety-risk-assessment','Online safety'],['disclaimer','Disclaimer']]
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const me = await currentUser()
@@ -23,7 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en-GB">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <div className="preview-bar" role="note">Private local preview: not indexed, not live. Method weights are a trial, to review.</div>
+        <aside className="preview-bar" aria-label="Preview notice">Private local preview: not indexed, not live. Method weights are a trial, to review.</aside>
         <header className="site"><div className="wrap">
           <Link href="/" className="brand">The Big <span>Ideas</span></Link>
           <nav className="main" aria-label="Main"><ul>

@@ -14,7 +14,7 @@ export default function Signup() {
       radios={{ name: 'ageBand', legend: 'How old are you?', hint: 'We only keep your age group, not your date of birth.', options: AGE_BANDS }}
       botCheck={siteConfig.turnstileEnabled}
       checks={[{ name: 'ageConfirmed', label: <>I confirm I am <strong>{siteConfig.minAge} or older</strong>.</> },
-        { name: 'termsAccepted', label: <>I accept the <Link href="/legal/terms-of-service">Terms</Link> and have read the <Link href="/legal/privacy-policy">Privacy policy</Link> (there is a short version for young people at the top).</> }]} />
+        { name: 'termsAccepted', label: <>I accept the <Link href="/legal/terms-of-service">Terms</Link> and have read the <Link href="/legal/privacy-policy">Privacy policy</Link> (under 18? read <Link href="/legal/young-people">the version for young people</Link>).</> }]} />
     {siteConfig.turnstileEnabled ? null : <p className="small muted">Bot check (Cloudflare Turnstile) is switched off in this local preview.</p>}
     <p>Already a member? <Link href="/login">Sign in</Link></p></div>)
 }

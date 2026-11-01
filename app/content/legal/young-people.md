@@ -1,0 +1,15 @@
+> **DRAFT, not legal advice, not approved. Operator name, address and contact details are placeholders until Damon supplies them. Review before launch.**
+
+# Privacy for young people (13 to 17)
+
+**The short version of our [Privacy policy](/legal/privacy-policy), written for you.**
+
+- **What we keep:** your display name, email, password (scrambled so nobody can read it), your age group (13 to 17), and the votes, comments and ideas you post. **We never ask for your date of birth, your address, your school or where you are.**
+- **What other people see:** only your display name next to your comments. No profile page, no photo, no private messages.
+- **Your comments:** every comment you post is checked by a moderator before anyone else can see it.
+- **Ads and tracking:** none. We never use your information for adverts, and we don't build a profile of you or sell your information.
+- **Your settings:** everything is set to the most private option, and nobody (not even you) can switch that off.
+- **You're in charge:** you can download everything we hold about you, or delete your account, on the **Your account** page.
+- **Worried about something?** Use the **Report** link, see [Reports and complaints](/legal/complaints), talk to an adult you trust, or call Childline on 0800 1111.
+
+How we designed this: [Children's Code assessment](/legal/childrens-code-assessment).

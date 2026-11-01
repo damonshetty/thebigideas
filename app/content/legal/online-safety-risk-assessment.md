@@ -88,18 +88,4 @@ Named person responsible: **[NAME, TODO]**. Review at least annually, before any
 
 # Reporting & Complaints Procedure
 
-**How to report**
-- Use the **flag** button on any post or PM, choosing "Illegal" or "Something else".
-- Or email legal@thebigideas.org. Non-users can do this too, and you don't need an account.
-
-**What you can complain about:** illegal content, content that breaks our terms, our moderation decisions (for example removal of your content or a suspension), age-assurance decisions, or our failure to comply with our online safety duties.
-
-**What we do**
-1. Acknowledge email reports within [2] working days. Flags go straight into the moderation queue.
-2. Review the content against the law and our terms, aiming to do so within [48 hours] for suspected illegal content and immediately for CSAM, terrorism or threats to life.
-3. Remove or restrict the content, take account action where appropriate, and report to the authorities where required.
-4. Tell the reporter, and the affected user where appropriate, what we decided.
-
-**Appeals:** if your content or account was actioned, reply to our message or email legal@thebigideas.org within [28] days. A different moderator, or the operator, will review the decision where possible and reply within [14] days. If we got it wrong, we will restore the content or account.
-
-**Emergencies:** if someone is in immediate danger, call 999.
+See the separate page: [Reports, complaints and appeals](/legal/complaints). Children's Code standards are assessed in the [Children's Code assessment](/legal/childrens-code-assessment).

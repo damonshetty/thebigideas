@@ -16,3 +16,8 @@ export const ownOrStaff =
   ({ req }) =>
     isStaff(req.user as U) ? true : req.user ? { [field]: { equals: req.user.id } } : false
 export const signedIn: Access = ({ req }) => !!req.user
+
+export const staffField: FieldAccess = ({ req }) => isStaff(req.user as U)
+export const nobody: FieldAccess = () => false
+/** Safety fields: set once by the server at sign-up (overrideAccess), changeable only by staff. */
+export const lockedForMembers = { create: staffField, update: staffField }
