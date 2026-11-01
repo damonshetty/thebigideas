@@ -18,6 +18,8 @@ test('facts map criteria and downsides, keep verbatim value, source and date; fl
 test('source kinds: papers/patents/archives primary, never lead', () => {
   assert.equal(sourceKind('patent office (USPTO)'), 'primary'); assert.equal(sourceKind('original paper (publisher DOI record)'), 'primary')
   assert.equal(sourceKind('official award body'), 'official')
+  assert.equal(sourceKind('official (IEEE History Center - IEEE Milestone citation)', 'https://ethw.org/Milestones:X'), 'secondary', 'IEEE wiki is secondary')
+  assert.equal((mapFact(F()) as any).data.status, 'unconfirmed', 'imports always need staff confirmation')
 })
 test('shared credit only when the sourced facts are present', () => {
   const facts = [F({ idea: 'AC electrical power transmission', source_url: 'https://ethw.org/Milestones:Alternating_Current_Electrification,_1886' }),

@@ -38,6 +38,7 @@ export default async function Idea({ params, searchParams }: any) {
   const isNew = i.type === 'user_submitted'
   const all = (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'confirmed' } }] }, limit: 200, overrideAccess: false, user: pu })).docs as any[]
   const { facts, downsides } = splitFacts(all)
+  const pending = pu ? (await p.find({ collection: 'facts', where: { and: [{ idea: { equals: i.id } }, { status: { equals: 'unconfirmed' } }] }, limit: 200, overrideAccess: false, user: pu, sort: 'supports' })).docs as any[] : []
   const comments = (await p.find({ collection: 'comments', where: { idea: { equals: i.id } }, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any[]
   const s = isNew ? null : await scoreFor(i.id)
   const pr = (await peoples([i.id])).get(String(i.id))!
@@ -110,6 +111,15 @@ export default async function Idea({ params, searchParams }: any) {
       {downsides.map((f) => <tr key={f.id}><td>{f.field}{f.value ? <>: <strong>{f.value}</strong> {f.unit}</> : null}</td>
         <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a>{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No sourced downsides recorded yet.</Empty>}
+    {pu && <><h2 id="pending-facts">Facts awaiting confirmation <span className="tag draft">Staff only</span></h2>
+      <p className="small muted">{`${pending.length} unconfirmed. Open each source, check the wording and figure match exactly, then confirm. Your name, the time and your note are recorded in the moderation log. This idea cannot be published while any fact is unconfirmed.`}</p>
+      {pending.length ? <TableWrap label="Facts awaiting confirmation"><table><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Confirm</th></tr></thead><tbody>
+        {pending.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong>{f.kind === 'downside' && <> <span className="tag">Downside</span></>}</td><td>{f.supports || '—'}</td>
+          <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{`${f.sourceType} source`}</a>{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td>
+          <td><form method="post" action="/actions/confirm-fact" className="confirm-fact"><input type="hidden" name="id" value={f.id} /><input type="hidden" name="back" value={`/idea/${i.slug}?preview=1#pending-facts`} />
+            <label className="sr-only" htmlFor={`cn-${f.id}`}>Note for fact {f.id}</label><input id={`cn-${f.id}`} name="note" placeholder="Note (optional)" maxLength={300} />
+            <button className="btn small-btn">Confirm</button></form></td></tr>)}
+      </tbody></table></TableWrap> : <Empty>All facts confirmed.</Empty>}</>}
     {isDraft && <><h2>Research leads <span className="tag draft">Staff only</span></h2>
       <p className="small muted">Leads are pointers (often Wikipedia), not evidence. They are never shown publicly.</p>
       {leads.length ? <TableWrap label="Research leads"><table><thead><tr><th>Lead</th><th>Outcome</th><th>Checked against</th><th>Checked on</th></tr></thead><tbody>

@@ -21,3 +21,5 @@ export const staffField: FieldAccess = ({ req }) => isStaff(req.user as U)
 export const nobody: FieldAccess = () => false
 /** Safety fields: set once by the server at sign-up (overrideAccess), changeable only by staff. */
 export const lockedForMembers = { create: staffField, update: staffField }
+/** Public author label. Members aged 13-17 are always shown as "Member" (Children's Code: no public profile by default). */
+export const publicName = (u: any) => (u?.ageBand === '13-17' ? 'Member' : u?.displayName || 'Member')

@@ -8,7 +8,7 @@ export const logStatus = (collection: string, field: string) => async ({ doc, pr
   if (operation === 'update' && previousDoc?.[field] !== doc[field]) {
     await req.payload.create({ collection: 'moderation-log', req, overrideAccess: true, data: {
       targetCollection: collection, targetId: String(doc.id), action: `${field}: ${previousDoc?.[field] ?? '-'} -> ${doc[field]}`,
-      reason: doc.moderatorNotes || doc.resolution || '', moderator: req.user?.id } as any })
+      reason: doc.moderatorNotes || doc.resolution || doc.confirmNote || '', moderator: req.user?.id } as any })
   }
 }
 export const Votes: CollectionConfig = {

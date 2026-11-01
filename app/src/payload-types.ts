@@ -360,6 +360,8 @@ export interface IdeaLink {
   createdAt: string;
 }
 /**
+ * Add one fact per row. Copy the wording or figure exactly as the source states it, and set the checked-on date.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "facts".
  */
@@ -377,10 +379,22 @@ export interface Fact {
   supports?: ('reach' | 'depth' | 'longevity' | 'enabling' | 'recognition' | 'originality') | null;
   value?: string | null;
   unit?: string | null;
+  /**
+   * Official or primary page (not Wikipedia). Must start with https://
+   */
   sourceUrl: string;
-  sourceType: 'official' | 'primary' | 'lead';
+  /**
+   * official = the responsible body; primary = the original document; secondary = a reliable summary of either (e.g. IEEE History Center wiki at ethw.org); lead = pointer only (never confirmed).
+   */
+  sourceType: 'official' | 'primary' | 'secondary' | 'lead';
+  /**
+   * The day you opened the source and saw this fact. Defaults to today; change it if you checked earlier.
+   */
   checkedOn: string;
   verifiedBy?: string | null;
+  confirmedBy?: (number | null) | User;
+  confirmedAt?: string | null;
+  confirmNote?: string | null;
   /**
    * Researcher caveat on the source, kept verbatim (e.g. "not jet-specific").
    */
@@ -792,6 +806,9 @@ export interface FactsSelect<T extends boolean = true> {
   sourceType?: T;
   checkedOn?: T;
   verifiedBy?: T;
+  confirmedBy?: T;
+  confirmedAt?: T;
+  confirmNote?: T;
   sourceNote?: T;
   importKey?: T;
   status?: T;

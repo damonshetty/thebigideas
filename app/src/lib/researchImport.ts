@@ -20,7 +20,8 @@ const CRIT = ['reach', 'depth', 'longevity', 'enabling', 'recognition', 'origina
 /** Facts flagged by the researcher as conflicting must not be imported as facts. */
 export const isFlagged = (r: Record<string, string>) => /\bFLAG\b|\bCONFLICT/i.test(r.source_type ?? '')
 /** Primary = the original document (paper, patent, archive record); everything else here is an official body. Never 'lead'. */
-export const sourceKind = (t: string): 'primary' | 'official' => /original paper|patent|archive|primary document/i.test(t) ? 'primary' : 'official'
+export const sourceKind = (t: string, url = ''): 'primary' | 'official' | 'secondary' =>
+  /^https?:\/\/(www\.)?ethw\.org\//i.test(url) ? 'secondary' : /original paper|patent|archive|primary document/i.test(t) ? 'primary' : 'official'
 const httpOk = (u: string) => /^https?:\/\//i.test(u)
 export type FactIn = { idea: string; claim: string; value: string; criterion: string; source_url: string; source_type: string; checked_on: string }
 export function mapFact(r: FactIn) {
@@ -30,8 +31,8 @@ export function mapFact(r: FactIn) {
   if (!downside && !CRIT.includes(r.criterion)) return { skip: 'unknown criterion' as const }
   return { data: {
     field: r.claim, value: r.value, kind: downside ? 'downside' : 'impact', supports: downside ? null : r.criterion,
-    sourceUrl: r.source_url, sourceType: sourceKind(r.source_type), sourceNote: r.source_type, checkedOn: r.checked_on,
-    status: 'confirmed', verifiedBy: 'Research pass 1 Nov 2026 (draft, awaiting review)', importKey: key('fact', r.idea, r.claim, r.source_url),
+    sourceUrl: r.source_url, sourceType: sourceKind(r.source_type, r.source_url), sourceNote: r.source_type, checkedOn: r.checked_on,
+    status: 'unconfirmed', verifiedBy: 'Research pass 1 Nov 2026 (awaiting staff confirmation)', importKey: key('fact', r.idea, r.claim, r.source_url),
   } }
 }
 export const typeFor = (category: string) => (category === 'scientific-breakthroughs' ? 'scientific' : 'invention')

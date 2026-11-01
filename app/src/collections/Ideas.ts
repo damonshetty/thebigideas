@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 import { adminOnly, publishedOrStaff, staffOnly } from '../lib/access'
 export const CRITERIA = ['reach', 'depth', 'longevity', 'enabling', 'recognition', 'originality'] as const
 export const Ideas: CollectionConfig = {
@@ -6,6 +6,16 @@ export const Ideas: CollectionConfig = {
   admin: { useAsTitle: 'title', group: 'Catalogue', defaultColumns: ['title', 'type', 'status', 'isExample'],
     preview: (doc: any) => (doc?.slug ? `/idea/${doc.slug}?preview=1` : null) },
   access: { read: publishedOrStaff(), create: staffOnly, update: staffOnly, delete: adminOnly },
+  hooks: {
+    // An idea can only be published when every fact it would display is confirmed by staff.
+    beforeChange: [async ({ data, originalDoc, req }) => {
+      if (data?.status === 'published' && originalDoc?.status !== 'published' && originalDoc?.id) {
+        const n = (await req.payload.count({ collection: 'facts', req, overrideAccess: true, where: { and: [{ idea: { equals: originalDoc.id } }, { status: { equals: 'unconfirmed' } }] } })).totalDocs
+        if (n) throw new APIError(`Cannot publish: ${n} fact${n === 1 ? ' is' : 's are'} still unconfirmed. Confirm or remove them first (Data quality page or draft preview).`, 400, undefined, true)
+      }
+      return data
+    }],
+  },
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },

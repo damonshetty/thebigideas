@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { publicName } from '@/lib/access'
 import { guard } from '@/lib/guard'
 /** Members add an Opinion point to an idea's For / Against panel. Always held for a moderator; never shown as fact. */
 export async function POST(req: NextRequest) {
@@ -10,6 +11,6 @@ export async function POST(req: NextRequest) {
   const idea = (await p.findByID({ collection: 'ideas', id: ideaId, overrideAccess: false, user, disableErrors: true })) as any
   if (!idea || idea.status !== 'published') return new NextResponse('Not found', { status: 404 })
   await p.create({ collection: 'arguments', overrideAccess: true, data: { idea: idea.id, side, kind: 'opinion', text: t, user: user.id,
-    authorName: user.displayName || 'Member', status: 'pending' } as any })
+    authorName: publicName(user), status: 'pending' } as any })
   return NextResponse.json({ ok: true, status: 'pending' })
 }
