@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-// CSRF: Payload only accepts the auth cookie from allowed origins (see payload.config csrf), so cross-site posts are unauthenticated.
+// CSRF: every /actions POST must come from this site's own origin (checked in src/proxy.ts), plus SameSite=Lax cookies.
 import { db } from '@/lib/payload'
 import { isStaff } from '@/lib/access'
 /** Staff confirm one fact after opening its source. Records who/when/note; the status change is written to the moderation log. */
@@ -11,8 +11,8 @@ export async function POST(req: NextRequest) {
   if (!/^\d+$/.test(id)) return new NextResponse('Invalid', { status: 400 })
   const fact: any = await p.findByID({ collection: 'facts', id, overrideAccess: true, disableErrors: true })
   if (!fact) return new NextResponse('Not found', { status: 404 })
-  if (fact.sourceType === 'lead') return new NextResponse('A lead cannot be confirmed. Find an official or primary source.', { status: 400 })
+  if (fact.sourceType !== 'official' && fact.sourceType !== 'primary') return new NextResponse('Only official or primary sources can be confirmed. Secondary sources and leads stay staff-only.', { status: 400 })
   if (fact.status !== 'confirmed') await p.update({ collection: 'facts', id, user, overrideAccess: false, data: {
-    status: 'confirmed', confirmedBy: user.id, confirmedAt: new Date().toISOString(), confirmNote: note || 'Source opened and checked', checkedOn: new Date().toISOString().slice(0, 10) } as any })
+    status: 'confirmed', confirmedBy: user.id, confirmedAt: new Date().toISOString(), confirmNote: note || 'Source opened and checked'} as any })
   return NextResponse.redirect(new URL(back.startsWith('/') && !back.startsWith('//') ? back : '/data-quality', req.url), 303)
 }

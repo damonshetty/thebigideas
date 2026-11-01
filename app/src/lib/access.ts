@@ -1,3 +1,4 @@
+import { isMinor } from './moderation'
 import type { Access, FieldAccess } from 'payload'
 type U = { roles?: string[] } | null | undefined
 export const isStaff = (u: U) => !!u?.roles?.some((r) => r === 'admin' || r === 'moderator')
@@ -22,4 +23,4 @@ export const nobody: FieldAccess = () => false
 /** Safety fields: set once by the server at sign-up (overrideAccess), changeable only by staff. */
 export const lockedForMembers = { create: staffField, update: staffField }
 /** Public author label. Members aged 13-17 are always shown as "Member" (Children's Code: no public profile by default). */
-export const publicName = (u: any) => (u?.ageBand === '13-17' ? 'Member' : u?.displayName || 'Member')
+export const publicName = (u: any) => (isMinor(u) ? 'Member' : u?.displayName || 'Member')

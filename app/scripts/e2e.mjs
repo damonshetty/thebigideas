@@ -90,11 +90,11 @@ r = await req('/api/users/reset-password', { body: { token: rmail.html.match(/to
 r = await req('/api/users/login', { body: { email: EMAIL, password: PW2 }, cookie: {} }); assert.equal(r.status, 200, 'login with new password')
 // signup rate limit: 5/hour/IP
 const ipjar = {}; let codes = []
-for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', 'cf-connecting-ip': '10.1.2.3' }, body: '{}' })).status)
+for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, origin: BASE, 'content-type': 'application/json', 'cf-connecting-ip': '10.1.2.3' }, body: '{}' })).status)
 assert.equal(codes.at(-1), 429, 'signup rate limit')
 // forged X-Forwarded-For must not open new buckets (only CF-Connecting-IP is trusted)
 codes.length = 0
-for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', 'cf-connecting-ip': '10.9.9.9', 'x-forwarded-for': `1.1.1.${i}` }, body: '{}' })).status)
+for (let i = 0; i < 6; i++) codes.push((await fetch(BASE + '/actions/signup', { method: 'POST', headers: { 'user-agent': UA, origin: BASE, 'content-type': 'application/json', 'cf-connecting-ip': '10.9.9.9', 'x-forwarded-for': `1.1.1.${i}` }, body: '{}' })).status)
 assert.equal(codes.at(-1), 429, 'XFF spoofing ignored')
 // admin moderation
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
@@ -143,7 +143,8 @@ r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); asser
     assert.equal((await db.query('select count(*)::int n from reports where target_collection=$1 and target_id=$2', ['ideas', String(d.id)])).rows[0].n, 0)
     // Fact confirmation + publish gate
     { const pid = (await db.query("select id from ideas where slug='penicillin'")).rows[0].id
-      const fid = (await db.query("select id from facts where idea_id=$1 and status='unconfirmed' order by id limit 1", [pid])).rows[0].id
+      const fid = (await db.query("select id from facts where idea_id=$1 and status='unconfirmed' and source_type in ('official','primary') order by id limit 1", [pid])).rows[0].id
+      const before = (await db.query('select checked_on from facts where id=$1', [fid])).rows[0].checked_on
       r = await req(`/api/ideas/${pid}`, { method: 'PATCH', cookie: admin, body: { status: 'published' } }); assert.equal(r.status, 400, 'publish blocked with unconfirmed facts')
       assert.match(JSON.stringify(await r.json()), /still unconfirmed/)
       assert.equal((await db.query('select status from ideas where id=$1', [pid])).rows[0].status, 'draft')
@@ -152,17 +153,34 @@ r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); asser
       r = await form(admin); assert.equal(r.status, 303)
       const f = (await db.query('select status, confirmed_by_id, confirmed_at, confirm_note from facts where id=$1', [fid])).rows[0]
       assert.equal(f.status, 'confirmed'); assert.ok(f.confirmed_by_id && f.confirmed_at); assert.equal(f.confirm_note, 'EXAMPLE e2e confirmation')
+      assert.equal(String((await db.query('select checked_on from facts where id=$1', [fid])).rows[0].checked_on), String(before), 'researcher checkedOn kept')
       assert.equal((await db.query("select count(*)::int n from moderation_log where target_collection='facts' and target_id=$1 and reason='EXAMPLE e2e confirmation'", [String(fid)])).rows[0].n, 1, 'confirmation logged')
       r = await req(`/api/facts/${fid}`, { method: 'GET', cookie: {} }); assert.notEqual(r.status, 200, 'confirmed fact on a draft idea still not public')
+      // Secondary sources are staff-only: neither the Confirm action nor admin can confirm them
+      { const sid = (await db.query("select id from facts where source_type='secondary' and status='unconfirmed' order by id limit 1")).rows[0]?.id
+        if (sid) { const sf = (who) => fetch(BASE + '/actions/confirm-fact', { method: 'POST', redirect: 'manual', headers: { 'user-agent': UA, origin: BASE, cookie: Object.entries(who).map(([k, v]) => `${k}=${v}`).join('; ') }, body: new URLSearchParams({ id: String(sid) }) })
+          r = await sf(admin); assert.equal(r.status, 400, 'secondary cannot be confirmed')
+          r = await req(`/api/facts/${sid}`, { method: 'PATCH', cookie: admin, body: { status: 'confirmed' } }); assert.equal(r.status, 400, 'admin cannot confirm secondary')
+          assert.equal((await db.query('select status from facts where id=$1', [sid])).rows[0].status, 'unconfirmed') } }
+      // Cross-site confirm is refused
+      { const x = await fetch(BASE + '/actions/confirm-fact', { method: 'POST', redirect: 'manual', headers: { 'user-agent': UA, origin: 'https://evil.example', cookie: Object.entries(admin).map(([k, v]) => `${k}=${v}`).join('; ') }, body: new URLSearchParams({ id: String(fid) }) }); assert.equal(x.status, 403) }
       // restore research state (e2e must not confirm real facts)
       await db.query("update facts set status='unconfirmed', confirmed_by_id=null, confirmed_at=null, confirm_note=null where id=$1", [fid])
-      await db.query("delete from moderation_log where target_collection='facts' and target_id=$1 and reason='EXAMPLE e2e confirmation'", [String(fid)]) }
+      await db.query("delete from moderation_log where target_collection='facts' and target_id=$1 and reason='EXAMPLE e2e confirmation'", [String(fid)])
+      // Admin status edit to confirmed also records who and when
+      r = await req(`/api/facts/${fid}`, { method: 'PATCH', cookie: admin, body: { status: 'confirmed' } }); assert.equal(r.status, 200)
+      { const g = (await db.query('select confirmed_by_id, confirmed_at from facts where id=$1', [fid])).rows[0]; assert.ok(g.confirmed_by_id && g.confirmed_at, 'admin confirm records who/when') }
+      await db.query("update facts set status='unconfirmed', confirmed_by_id=null, confirmed_at=null, confirm_note=null where id=$1", [fid])
+      await db.query("delete from moderation_log where target_collection='facts' and target_id=$1 and created_at > now() - interval '5 minutes'", [String(fid)]) }
     r = await req('/idea/nuclear-fission?preview=1', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.ok(!t.includes('15.16%</strong>'), 'flagged conflict not a fact'); assert.match(t, /contradicted/) }
   } else console.log('note: research import not loaded; draft checks skipped')
 }
 r = await req('/data-quality', { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'data quality staff-only')
 r = await req('/data-quality', { method: 'GET' }); assert.equal(r.status, 404, 'data quality not for members')
 r = await req('/data-quality?missing=reach', { method: 'GET', cookie: admin }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /Data quality/); assert.match(t, /Missing Reach/) }
+{ // CSRF: cross-site and origin-less POSTs to /actions are refused before any handler
+  for (const o of ['https://evil.example', null]) { const h = { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }; if (o) h.origin = o
+    const x = await fetch(BASE + '/actions/vote', { method: 'POST', headers: h, body: 'idea=1', redirect: 'manual' }); assert.equal(x.status, 403, `csrf ${o}`) } }
 r = await req('/legal/dpia', { method: 'GET', cookie: {} }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /DRAFT/); assert.match(t, /OPERATOR NAME AND ADDRESS, TODO/) }
 r = await req('/legal/privacy-policy', { method: 'GET', cookie: {} }); assert.match(await r.text(), /href="\/legal\/dpia"/)
 r = await req('/no-such-page', { method: 'GET', cookie: {} }); assert.equal(r.status, 404); assert.match(await r.text(), /We could not find that page/)

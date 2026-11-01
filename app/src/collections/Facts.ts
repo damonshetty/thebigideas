@@ -1,4 +1,4 @@
-import type { CollectionConfig, Where } from 'payload'
+import { APIError, type CollectionConfig, type Where } from 'payload'
 import { isStaff, staffOnly, adminOnly } from '../lib/access'
 import { CRITERIA } from './Ideas'
 import { logStatus } from './People'
@@ -7,9 +7,8 @@ export const Facts: CollectionConfig = {
   admin: { useAsTitle: 'field', group: 'Evidence', defaultColumns: ['idea', 'field', 'supports', 'status', 'checkedOn'], listSearchableFields: ['field', 'value', 'sourceUrl'],
     description: 'Add one fact per row. Copy the wording or figure exactly as the source states it, and set the checked-on date.' },
   access: {
-    // Only confirmed facts are public
-    // Public: confirmed facts on published ideas only. Facts on draft ideas (e.g. research imports) are staff-only.
-    read: ({ req }) => (isStaff(req.user as any) ? true : ({ and: [{ status: { equals: 'confirmed' } }, { 'idea.status': { equals: 'published' } }] } as Where)),
+        // Public: confirmed official/primary facts on published ideas only (Damon's rule: secondary and leads are staff-only). Facts on draft ideas (e.g. research imports) are staff-only.
+    read: ({ req }) => (isStaff(req.user as any) ? true : ({ and: [{ status: { equals: 'confirmed' } }, { sourceType: { in: ['official', 'primary'] } }, { 'idea.status': { equals: 'published' } }] } as Where)),
     create: staffOnly, update: staffOnly, delete: adminOnly,
   },
   fields: [
@@ -24,7 +23,7 @@ export const Facts: CollectionConfig = {
     { name: 'sourceType', type: 'select', required: true, options: ['official', 'primary', 'secondary', 'lead'],
       admin: { description: 'official = the responsible body; primary = the original document; secondary = a reliable summary of either (e.g. IEEE History Center wiki at ethw.org); lead = pointer only (never confirmed).' } },
     { name: 'checkedOn', type: 'date', required: true, defaultValue: () => new Date().toISOString().slice(0, 10),
-      admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' }, description: 'The day you opened the source and saw this fact. Defaults to today; change it if you checked earlier.' } },
+      admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' }, description: 'Researcher date: the day the source was opened and this fact seen. Kept as-is when staff confirm (confirmation time is in Confirmed at).' } },
     { name: 'verifiedBy', type: 'text' },
     { name: 'confirmedBy', type: 'relationship', relationTo: 'users', admin: { readOnly: true } },
     { name: 'confirmedAt', type: 'date', admin: { readOnly: true } },
@@ -35,9 +34,16 @@ export const Facts: CollectionConfig = {
   ],
   hooks: {
     afterChange: [logStatus('facts', 'status')],
+    beforeChange: [({ data, originalDoc, req }) => {
+      // Only official/primary facts can be confirmed. Any route to 'confirmed' (Confirm action or admin edit) records who and when.
+      const st = data?.sourceType ?? originalDoc?.sourceType, becoming = data?.status === 'confirmed' && originalDoc?.status !== 'confirmed'
+      if ((data?.status ?? originalDoc?.status) === 'confirmed' && st !== 'official' && st !== 'primary')
+        throw new APIError(`A ${st} source cannot be confirmed. Only official or primary sources can be shown publicly; find one and add it as a new fact.`, 400, undefined, true)
+      if (becoming) { data.confirmedBy = data.confirmedBy || req.user?.id || null; data.confirmedAt = data.confirmedAt || new Date().toISOString(); data.confirmNote = data.confirmNote || 'Confirmed in admin' }
+      if (data?.status && data.status !== 'confirmed' && originalDoc?.status === 'confirmed') { data.confirmedBy = null; data.confirmedAt = null }
+      return data
+    }],
     beforeValidate: [({ data }) => {
-      if (data?.sourceType === 'lead' && data?.status === 'confirmed')
-        throw new Error('A lead (aggregator/Wikipedia) cannot be a confirmed fact. Confirm it from an official or primary source.')
       if (data?.kind === 'downside') data.supports = null // downsides never feed the score
       return data
     }],

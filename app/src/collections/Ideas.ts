@@ -10,8 +10,8 @@ export const Ideas: CollectionConfig = {
     // An idea can only be published when every fact it would display is confirmed by staff.
     beforeChange: [async ({ data, originalDoc, req }) => {
       if (data?.status === 'published' && originalDoc?.status !== 'published' && originalDoc?.id) {
-        const n = (await req.payload.count({ collection: 'facts', req, overrideAccess: true, where: { and: [{ idea: { equals: originalDoc.id } }, { status: { equals: 'unconfirmed' } }] } })).totalDocs
-        if (n) throw new APIError(`Cannot publish: ${n} fact${n === 1 ? ' is' : 's are'} still unconfirmed. Confirm or remove them first (Data quality page or draft preview).`, 400, undefined, true)
+        const n = (await req.payload.count({ collection: 'facts', req, overrideAccess: true, where: { and: [{ idea: { equals: originalDoc.id } }, { status: { equals: 'unconfirmed' } }, { sourceType: { in: ['official', 'primary'] } }] } })).totalDocs
+        if (n) throw new APIError(`Cannot publish: ${n} fact${n === 1 ? ' is' : 's are'} still unconfirmed. Confirm or remove them first (secondary sources and leads are never shown, so they do not block) (Data quality page or draft preview).`, 400, undefined, true)
       }
       return data
     }],

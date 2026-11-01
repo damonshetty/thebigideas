@@ -388,7 +388,7 @@ export interface Fact {
    */
   sourceType: 'official' | 'primary' | 'secondary' | 'lead';
   /**
-   * The day you opened the source and saw this fact. Defaults to today; change it if you checked earlier.
+   * Researcher date: the day the source was opened and this fact seen. Kept as-is when staff confirm (confirmation time is in Confirmed at).
    */
   checkedOn: string;
   verifiedBy?: string | null;
