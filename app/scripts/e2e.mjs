@@ -339,7 +339,7 @@ r = await req('/legal/online-safety-risk-assessment', { method: 'GET', cookie: {
 { const ex = (await db.query("select id from ideas where slug='example-scored-idea'")).rows[0]
   const f = (await db.query("insert into facts (idea_id, field, value, source_url, source_type, checked_on, status, updated_at, created_at) values ($1, 'e2e_unconfirmed', 'EXAMPLE-UNCONFIRMED-MARKER', 'https://example.test/x', 'official', now(), 'unconfirmed', now(), now()) returning id", [ex.id])).rows[0].id
   try { r = await req('/who-invented/example-scored-idea', { method: 'GET', cookie: {} }); assert.equal(r.status, 200); const t = await r.text()
-    assert.match(t, /Who invented/); assert.doesNotMatch(t, /EXAMPLE-UNCONFIRMED-MARKER/, 'unconfirmed fact hidden'); assert.match(t, /noindex/) } finally { await db.query('delete from facts where id=$1', [f]) } }
+    assert.match(t, /Who invented/); { const ti = t.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&'); assert.ok(ti.length <= 60, `who-invented title too long: ${ti}`) } assert.doesNotMatch(t, /EXAMPLE-UNCONFIRMED-MARKER/, 'unconfirmed fact hidden'); assert.match(t, /noindex/) } finally { await db.query('delete from facts where id=$1', [f]) } }
 // Score vs crowd: from the DB, People's rank labelled Opinion, honest empty states.
 r = await req('/score-vs-crowd', { method: 'GET', cookie: {} }); assert.equal(r.status, 200)
 { const t = (await r.text()).replace(/<!-- -->/g, ''); assert.match(t, /People’s rank: top 50 <span class="tag opinion">Opinion<\/span>/); assert.match(t, /Underrated by the crowd/)

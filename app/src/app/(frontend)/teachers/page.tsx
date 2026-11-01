@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/siteConfig'
 import Link from 'next/link'
 import { pageMeta } from '@/lib/seo'
 import { db } from '@/lib/payload'
@@ -16,7 +17,8 @@ export default async function Teachers() {
   return (<article className="teachers prose" style={{ maxWidth: 900 }}>
     <Breadcrumbs crumbs={[{ name: 'Teachers’ pack' }]} here='/teachers' />
     <h1>Rank the inventions: a classroom activity</h1>
-    <p className="lede">Free to print and use. No sign-in needed. About 40 minutes, ages 11 and up.</p>
+    <p className="lede">Free to print and use. About 40 minutes, ages 11 and up.</p>
+    <p><strong>No account is needed for this activity.</strong> Pupils do not sign up or vote. Voting in the People’s rank needs an account, and accounts are for people aged {siteConfig.minAge} or over (<Link href="/legal/young-people">young people’s guide</Link>).</p>
     <p className="no-print"><PrintButton /></p>
     {mode === 'example' && <ExampleBanner />}
     <h2>How it works</h2>
@@ -39,7 +41,7 @@ export default async function Teachers() {
       <ul className="pack-cards">{cards.map((c) => <li key={c.id} className="pack-card">
         <h3>{c.title}{c.isExample && <span className="tag example" style={{ marginLeft: 6 }}>EXAMPLE</span>}</h3>
         {c.summary && <p className="small">{c.summary}</p>}
-        {c.facts.length ? <ul className="small">{c.facts.map((f, n) => <li key={n}>{f.field}: <strong>{f.value}</strong> {f.unit} <span className="muted">(source: <a href={f.sourceUrl} rel="nofollow noopener">{f.sourceTitle || new URL(f.sourceUrl).hostname}</a>)</span></li>)}</ul>
+        {c.facts.length ? <ul className="small">{c.facts.map((f, n) => <li key={n}>{f.field}: <strong>{f.value}</strong> {f.unit} <span className="muted">(Source: <a href={f.sourceUrl} rel="nofollow noopener">{f.sourceTitle || new URL(f.sourceUrl).hostname}</a>)</span>{f.secondary && <> <span className="tag secondary">Secondary source</span></>}</li>)}</ul>
           : <p className="small muted">No confirmed facts yet.</p>}
         <p className="pack-rank">Our rank: ____</p>
       </li>)}</ul>

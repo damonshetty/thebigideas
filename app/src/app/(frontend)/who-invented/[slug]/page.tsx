@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
 import { db } from '@/lib/payload'
 import { publishedIdeas } from '@/lib/data'
-import { whoInvented, whoInventedIndexable } from '@/lib/whoInvented'
+import { whoInvented, whoInventedIndexable, whoInventedTitle } from '@/lib/whoInvented'
 import { clip } from '@/lib/seo'
 import { Breadcrumbs } from '../../seo-ui'
 import { Empty, ExampleBanner } from '../../components'
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: any) {
   const { slug } = await params; const i = await find(slug)
   if (!i) return pageMeta({ path: '/ranking', title: 'Not found', description: 'This idea does not exist or is not published.', alwaysNoindex: true })
   // Noindex until there is at least one sourced credit (and never for EXAMPLE ideas); the sitemap uses the same rule.
-  return pageMeta({ path: `/who-invented/${i.slug}`, title: `Who invented ${clip(i.title, 40)}?`, description: `Who is credited with ${clip(i.title, 60)}, from sourced credits and staff-confirmed facts only.`, alwaysNoindex: !whoInventedIndexable(i) })
+  return pageMeta({ path: `/who-invented/${i.slug}`, title: whoInventedTitle(i.title), description: `Who is credited with ${clip(i.title, 60)}, from sourced credits and staff-confirmed facts only.`, alwaysNoindex: !whoInventedIndexable(i) })
 }
 export default async function WhoInvented({ params }: any) {
   const { slug } = await params

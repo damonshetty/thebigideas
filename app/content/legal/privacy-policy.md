@@ -37,6 +37,9 @@ We do not sell your data and we do not run advertising or tracking analytics.
 
 If data is transferred outside the UK, we will use appropriate safeguards (UK adequacy regulations or the International Data Transfer Agreement or Addendum).
 
+## Charts from Our World in Data (only if you click)
+Some idea pages can show a chart from Our World in Data (ourworldindata.org). The chart does not load until you click "Load chart". When you click, your browser connects directly to Our World in Data. They then receive your IP address and the usual browser information (such as browser type and the page you came from, where your browser sends it; we ask it not to). Our World in Data is not our processor; it handles that data under its own [privacy policy](https://ourworldindata.org/privacy-policy). If you don't click, nothing is sent to them. Every chart also has a plain link to the chart on their site.
+
 ## How long we keep it
 - Account data: while your account is open. When you delete your account, it is removed within [30] days. Backups are overwritten within [90] days.
 - Posts: until you or we delete them. On account deletion they may be anonymised rather than removed, so that discussions still make sense.

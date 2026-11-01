@@ -47,6 +47,7 @@ The Site lets people aged 13 and over create an account, vote, comment, add opin
 | Harmful or bullying content | Possible / significant | Moderation queue, reports, hiding, audit log | Low–medium |
 | Account takeover | Possible / moderate | Hashed passwords, login rate limits, email confirmation, reset tokens | Low |
 | Over-retention | Possible / minimal | Rate-limit pruning, account deletion, aggregate-only page counts | Low (retention periods TODO) |
+| A reader's IP address and browser details go to a third party (Our World in Data) when they load an embedded chart | Likely when used / minimal | Click-to-load: nothing is fetched from ourworldindata.org until the reader clicks. The iframe uses `referrerpolicy="no-referrer"` and a sandbox. Only `https://ourworldindata.org/grapher/...` links are allowed (staff-only field). Explained in the privacy policy, with a plain link as an alternative | Low |
 | Misleading information presented as fact | Possible / moderate | Only staff-confirmed facts are shown, each with a source link, checked-on date and named reviewer. Sources are official or primary, or reliable secondary sources shown with a visible “Secondary source” label (Damon's decision, 1 Nov 2026); leads are never shown; opinions labelled | Low |
 
 ## 6. Sign-off and outcomes

@@ -38,12 +38,10 @@ cd "$ROOT/app"
 step "node_modules";  [ -d node_modules/next ] || npm ci --no-audit --no-fund > /tmp/tbi-npmci.log 2>&1
 step "Playwright";    ls ~/.cache/ms-playwright/chromium_headless_shell-* >/dev/null 2>&1 || npx playwright install chromium > /tmp/tbi-pw.log 2>&1
 step "Migrations";    npx payload migrate </dev/null > /tmp/tbi-migrate.log 2>&1
-step "Build";         [ -f .next/BUILD_ID ] || npm run build > /tmp/tbi-build.log 2>&1
+step "Build";         [ -f .next/BUILD_ID ] || "$ROOT/app/scripts/serve.sh" build
 step "Server :3210"
-if ! curl -s -o /dev/null -A start-bot localhost:3210/; then
-  (PORT=3210 nohup npm start > /tmp/tbi-server.log 2>&1 &)
-  for i in $(seq 30); do curl -s -o /dev/null -A start-bot localhost:3210/ && break; sleep 1; done
-fi
+# Detached, with a keep-alive; only ever touches this app's own processes (see app/scripts/serve.sh).
+"$ROOT/app/scripts/serve.sh" start
 curl -s -o /dev/null -w "home: HTTP %{http_code}\n" -A start-bot localhost:3210/
 
 if [ "${1:-}" != "--no-verify" ]; then step "Verify against newest backup"; bash "$ROOT/scripts/restore-test.sh" || echo "NOTE: row counts differ from the newest backup. Expected if data changed since it was taken (e.g. e2e runs); right after a restart they should match."; fi
