@@ -17,7 +17,7 @@ Related pages: [Privacy for young people](/legal/young-people) · [Privacy polic
 | # | Standard | Status |
 |---|---|---|
 | 1 | Best interests of the child | Met in design; record in DPIA |
-| 2 | Data protection impact assessment | **Not met: DPIA to write** |
+| 2 | Data protection impact assessment | **Partly met: [draft DPIA](/legal/dpia) written, not signed** |
 | 3 | Age-appropriate application | Met for current risk level |
 | 4 | Transparency | Met; wording to test |
 | 5 | Detrimental use of data | Met |
@@ -46,7 +46,7 @@ Related pages: [Privacy for young people](/legal/young-people) · [Privacy polic
 
 **The standard:** carry out a DPIA to assess and reduce risks to children's rights and freedoms.
 
-**What we do now:** this page and the online safety risk assessment record the main risks and mitigations. **A full DPIA has not yet been written.**
+**What we do now:** this page and the online safety risk assessment record the main risks and mitigations. A [draft DPIA](/legal/dpia) now exists; it still needs consultation, retention periods and sign-off.
 
 **Actions before launch:** the operator writes and signs a DPIA covering: purposes and lawful bases; the data map (account, votes, comments, submissions, reports, rate-limit records, page counts); risks to 13–17 year olds; consultation (where possible with young people); and sign-off by the named person. Owner: [NAMED PERSON, TODO].
 

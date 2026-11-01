@@ -59,7 +59,7 @@ There is also a separate page written for you: [Privacy for young people](/legal
 - You can ask us to delete your account at any time.
 - If something on the Site worries you, use the Report button or email us. You can also talk to a trusted adult, or contact Childline (0800 1111, childline.org.uk).
 
-We have designed these protections with the **ICO Age Appropriate Design Code (Children's Code)** in mind, (see our [Children's Code assessment](/legal/childrens-code-assessment)), including its standards on best interests of the child, age-appropriate application, transparency, data minimisation, default settings, geolocation, profiling, nudge techniques and online tools. [DRAFT: a Data Protection Impact Assessment (DPIA) covering children's data is still to be written.]
+We have designed these protections with the **ICO Age Appropriate Design Code (Children's Code)** in mind, (see our [Children's Code assessment](/legal/childrens-code-assessment)), including its standards on best interests of the child, age-appropriate application, transparency, data minimisation, default settings, geolocation, profiling, nudge techniques and online tools. Our [Data Protection Impact Assessment (draft)](/legal/dpia) records the risks and measures; it is still a draft awaiting sign-off.
 
 ## Complaints
 Please contact us first. You also have the right to complain to the Information Commissioner's Office: ico.org.uk/make-a-complaint, 0303 123 1113.

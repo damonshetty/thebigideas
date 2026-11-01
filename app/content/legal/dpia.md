@@ -1,0 +1,59 @@
+> **DRAFT, not legal advice, not approved.** This Data Protection Impact Assessment is a working draft prepared from the current local build. Operator, contact details, ICO registration number, the named person responsible and the sign-off are placeholders until the operator supplies them. It must be completed, reviewed and signed before launch.
+
+# Data Protection Impact Assessment (DPIA): DRAFT
+
+**Version:** draft 0.1, 1 November 2026. **Controller:** [OPERATOR NAME AND ADDRESS, TODO]. **ICO registration:** [TODO]. **Named person responsible:** [NAMED PERSON, TODO]. **Sign-off:** [NOT SIGNED].
+
+Related: [Privacy policy](/legal/privacy-policy) · [Children's Code assessment](/legal/childrens-code-assessment) · [Online safety risk assessment](/legal/online-safety-risk-assessment) · [Privacy for young people](/legal/young-people)
+
+## 1. Why a DPIA is needed
+
+The Site lets people aged 13 and over create an account, vote, comment, add opinion points to the For / Against panel and submit ideas. Processing personal data of children in an online service is a factor the ICO says calls for a DPIA, and standard 2 of the Children's Code requires one.
+
+## 2. Description of the processing
+
+| Data | Purpose | Lawful basis (to confirm) | Kept for |
+|---|---|---|---|
+| Email, password hash, display name | Account and sign-in | Contract | Until the account is deleted |
+| Age band (13–17 / 18+), age confirmation, terms version | Apply under-18 protections; record agreement | Legal obligation / legitimate interests | Until the account is deleted |
+| Privacy settings (all off by default) | Respect choices | Contract | Until the account is deleted |
+| Votes | People's rank | Contract | Deleted with the account |
+| Comments and opinion points | Public discussion, pre-moderated for under-18s | Contract | Opinion points and votes deleted with the account; comment handling as set out in the privacy policy [TO CONFIRM] |
+| Idea submissions | New Ideas section | Contract and Submission Licence | As the Submission Licence says |
+| Reports and moderation log | Safety and legal duties | Legal obligation / legitimate interests | [RETENTION PERIOD, TODO] |
+| Rate-limit records (request key and time) | Abuse prevention | Legitimate interests | Pruned after 24 hours |
+| Page view counts (day, path, count only) | Aggregate statistics | Legitimate interests | Contains no personal data |
+
+**Not collected:** date of birth, location, photos, private messages, contact lists, advertising identifiers, cross-site tracking cookies. Members aged 13–17 are shown publicly as "Member", not by display name.
+
+## 3. Consultation
+
+[TODO: describe consultation. Where possible include young people or parents, and a moderator's view. Record dates and what changed as a result.]
+
+## 4. Necessity and proportionality
+
+- Only data needed to run accounts and moderation is collected (see section 2).
+- High-privacy defaults for everyone; no profiling for content or adverts.
+- Under-18 comments and all opinion points are moderated before they appear.
+- Members can export and delete their account themselves (Account page).
+- Processors: [HOSTING PROVIDER, EMAIL PROVIDER, TODO] with data processing agreements [TODO].
+
+## 5. Risks and measures
+
+| Risk to people | Likelihood / severity (draft) | Measures in the build | Residual risk |
+|---|---|---|---|
+| A young member shares personal details in a public comment or point | Possible / significant | Pre-moderation for under-18s; guidelines; report button; "Member" label instead of display name | Low–medium |
+| Contact from adults to children | Remote / significant | No messaging, profiles, followers or location features | Low |
+| Harmful or bullying content | Possible / significant | Moderation queue, reports, hiding, audit log | Low–medium |
+| Account takeover | Possible / moderate | Hashed passwords, login rate limits, email confirmation, reset tokens | Low |
+| Over-retention | Possible / minimal | Rate-limit pruning, account deletion, aggregate-only page counts | Low (retention periods TODO) |
+| Misleading information presented as fact | Possible / moderate | Only staff-confirmed facts from official or primary sources are shown; opinions labelled | Low |
+
+## 6. Sign-off and outcomes
+
+| Item | Name / date | Notes |
+|---|---|---|
+| Measures approved by | [NAMED PERSON, TODO] | |
+| Residual risks approved by | [NAMED PERSON, TODO] | If any high risk remains, consult the ICO before launch. |
+| DPO / privacy advice | [TODO] | |
+| Review date | [TODO, at least yearly and before new features that add contact between members] | |
