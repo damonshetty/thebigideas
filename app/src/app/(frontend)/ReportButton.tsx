@@ -2,7 +2,7 @@
 import { useId, useState } from 'react'
 import Turnstile from './Turnstile'
 const reasons: [string, string][] = [['illegal', 'Illegal content'], ['ip', 'Copyright or confidential material'], ['defamation', 'Defamation'], ['personal_data', 'Personal information'], ['spam', 'Spam'], ['other', 'Something else']]
-export default function ReportButton({ target, id, label = 'Report', botCheck = true }: { target: 'ideas' | 'comments' | 'submissions'; id: number | string; label?: string; botCheck?: boolean }) {
+export default function ReportButton({ target, id, label = 'Report', botCheck = true }: { target: 'ideas' | 'comments' | 'submissions' | 'arguments'; id: number | string; label?: string; botCheck?: boolean }) {
   const [msg, setMsg] = useState(''), [open, setOpen] = useState(false)
   const panel = useId()
   async function send(e: React.FormEvent<HTMLFormElement>) {

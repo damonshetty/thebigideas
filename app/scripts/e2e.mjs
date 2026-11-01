@@ -110,6 +110,18 @@ r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); { con
   assert.ok(!/Range \d+(\.\d+)?–\d/.test(t), 'no Range X–Y wording'); assert.match(t, /Uncertainty:/); assert.match(t, /confidence:/)
   assert.match(t, /Shared credit/); assert.ok(!t.includes('unsourced claim (never shown)'), 'unsourced credit hidden')
   assert.match(t, /Score history/); assert.match(t, /Why it moved/); assert.match(t, /BibTeX/); assert.ok(!/<img[^>]+example\.org/.test(t)) }
+// Built on / For-Against: only sourced links & moderated points are public; member points are always pre-moderated
+r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); { const t = await r.text()
+  assert.match(t, /Built upon by/); assert.match(t, /EXAMPLE: Follow-on idea/); assert.match(t, /For and against/)
+  assert.match(t, /EXAMPLE sourced point/); assert.match(t, /approved by a moderator \(layout only\)/); assert.ok(!t.includes('awaiting moderation: must not'), 'pending point hidden') }
+r = await req('/idea/example-follow-on', { method: 'GET', cookie: {} }); { const t = await r.text()
+  assert.match(t, /Built on/); assert.ok(!t.includes('unsourced lead'), 'unsourced link hidden'); assert.ok(!t.includes('Inspired by'), 'lead relation hidden') }
+r = await req('/actions/argument', { body: { ideaId: idea, side: 'for', text: 'EXAMPLE e2e opinion point from a member.' }, cookie: {} }); assert.ok(r.status >= 400, 'argument needs sign-in')
+r = await req('/actions/argument', { body: { ideaId: idea, side: 'for', text: 'EXAMPLE e2e opinion point from a member.' } }); assert.equal(r.status, 200, 'member argument accepted')
+{ const a = (await db.query("select kind, status from arguments where text='EXAMPLE e2e opinion point from a member.'")).rows[0]; assert.equal(a.kind, 'opinion'); assert.equal(a.status, 'pending') }
+r = await req('/actions/argument', { body: { ideaId: idea, side: 'sideways', text: 'EXAMPLE bad side value here' } }); assert.equal(r.status, 400)
+r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); assert.ok(!(await r.text()).includes('EXAMPLE e2e opinion point'), 'member point not public before moderation')
+r = await req('/moderation', { method: 'GET', cookie: admin }); assert.match(await r.text(), /EXAMPLE e2e opinion point/, 'in moderation queue')
 r = await req('/', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Top \d+ by Big Ideas Score/)
 r = await req('/category/medicine-and-health', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Timeline/)
 r = await req('/legal/childrens-code-assessment', { method: 'GET', cookie: {} }); { const t = await r.text(); for (let n = 1; n <= 15; n++) assert.match(t, new RegExp(`<h2[^>]*>${n}\\. `), `standard ${n}`) }

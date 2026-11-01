@@ -15,6 +15,7 @@ export async function exportAccount(db: Client, userId: number) {
     notes: ['Password hashes, security tokens and login-attempt counters are not included (security data).',
       'We do not store your date of birth, location or IP-address history. Short-lived rate-limit counters expire within hours.'],
     account: user,
+    arguments: await one(`SELECT a.created_at, a.side, a.text, a.status, i.slug AS idea FROM arguments a JOIN ideas i ON i.id = a.idea_id WHERE a.user_id = $1 ORDER BY a.created_at`),
     votes: await one(`SELECT v.created_at, i.slug AS idea, i.title AS idea_title FROM votes v JOIN ideas i ON i.id = v.idea_id WHERE v.user_id = $1 ORDER BY v.created_at`),
     comments: await one(`SELECT c.id, c.created_at, c.status, c.body, c.parent_id, i.slug AS idea FROM comments c JOIN ideas i ON i.id = c.idea_id WHERE c.user_id = $1 ORDER BY c.created_at`),
     submissions: await one(`SELECT id, created_at, title, description, link, moderation_status, licence_version, licence_accepted_at FROM submissions WHERE submitter_id = $1 ORDER BY created_at`),
@@ -31,6 +32,7 @@ export async function deleteAccount(pool: Pool, userId: number): Promise<DeleteS
     if (roles.some((r) => r !== 'member')) throw Object.assign(new Error('Staff accounts must be removed by another admin.'), { code: 'STAFF' })
     const n = (r: { rowCount?: number | null }) => r.rowCount ?? 0
     const votes = n(await c.query('DELETE FROM votes WHERE user_id = $1', [userId]))
+    await c.query("DELETE FROM arguments WHERE user_id = $1 AND kind = 'opinion'", [userId]) // member opinion points are personal data; removed
     // Comments others replied to: keep the thread, remove the words and the link to the person.
     const commentsAnonymised = n(await c.query(`UPDATE comments SET user_id = NULL, author_name = 'Former member', body = '[Removed: the member deleted their account.]', updated_at = now()
       WHERE user_id = $1 AND EXISTS (SELECT 1 FROM comments r WHERE r.parent_id = comments.id)`, [userId]))

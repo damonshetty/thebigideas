@@ -127,3 +127,7 @@ Damon approved this run (relayed by the parent agent). Command: `cd app && node 
 ### Responses, round 3 (1 Nov 2026, ~02:20 UK)
 - **N1, fixed.** /method criteria table no longer scrolls: below 600px it stacks into labelled rows (no scroll region needed). Every table in legal pages is now wrapped in `div.table-scroll[role=region][aria-label="Table N"][tabindex=0]`, and the old rule that made bare `<table>`s scroll at ≤600px is gone; idea-page tables use the same focusable wrapper. `scripts/a11y.mjs` now also runs axe at 375px on all 18 pages (plus with the mobile menu open): 0 violations. e2e asserts the OSA wrapper markup.
 - **H2, addressed (draft).** `/legal/childrens-code-assessment` rewritten as a full assessment: why the Code applies, summary table, then a section for each of the 15 standards (what it asks, what we do, evidence in the build, remaining risk, actions). Linked from footer (Privacy group: "Children’s Code"), young-people page, privacy policy and OSA page. DPIA, operator details, named owner and complaints contact remain placeholders (operator's decision). e2e checks all 15 section headings render.
+
+## Responses (round 6)
+- N2: `e2e --cleanup` now deletes only test-tagged rows (example test emails, their content, EXAMPLE reports, matching logs/rate keys) and refuses NODE_ENV=production or a non-local DB host. Tested in tests/cleanup.test.ts.
+- N3: leftover example-acct-* accounts removed (0 remain); cleanup pattern and account test teardown now catch them.

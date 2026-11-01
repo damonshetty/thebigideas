@@ -76,7 +76,7 @@ export const Reports: CollectionConfig = {
   admin: { group: 'Moderation' },
   access: { read: staffOnly, create: () => true, update: staffOnly, delete: adminOnly },
   fields: [
-    { name: 'targetCollection', type: 'select', required: true, options: ['ideas', 'comments', 'submissions'] },
+    { name: 'targetCollection', type: 'select', required: true, options: ['ideas', 'comments', 'submissions', 'arguments'] },
     { name: 'targetId', type: 'text', required: true },
     { name: 'reason', type: 'select', required: true, options: ['illegal', 'ip', 'defamation', 'personal_data', 'spam', 'other'] },
     { name: 'details', type: 'textarea', maxLength: 2000 },

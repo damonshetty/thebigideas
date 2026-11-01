@@ -17,12 +17,13 @@ function Act({ c, id, opts }: { c: string; id: any; opts: [string, string][] }) 
 export default async function Moderation() {
   const me = await currentUser(); if (!me || !isStaff(me)) notFound()
   const p = await db()
-  const [comments, subs, reports, log, ideas] = await Promise.all([
+  const [comments, subs, reports, log, ideas, args] = await Promise.all([
     p.find({ collection: 'comments', where: { status: { equals: 'pending' } }, depth: 1, limit: 100, sort: 'createdAt' }),
     p.find({ collection: 'submissions', where: { moderationStatus: { equals: 'pending' } }, depth: 0, limit: 100, sort: 'createdAt' }),
     p.find({ collection: 'reports', where: { status: { equals: 'open' } }, limit: 100, sort: 'createdAt' }),
     p.find({ collection: 'moderation-log', limit: 15, sort: '-createdAt' }),
     p.find({ collection: 'ideas', where: { status: { equals: 'published' } }, limit: 500 }),
+    p.find({ collection: 'arguments', where: { status: { equals: 'pending' } }, depth: 1, limit: 100, sort: 'createdAt' }),
   ])
   const pm = await peoples(ideas.docs.map((i: any) => i.id))
   const flagged = ideas.docs.filter((i: any) => pm.get(String(i.id))?.anomaly.flagged)
@@ -34,6 +35,11 @@ export default async function Moderation() {
       {comments.docs.map((c: any) => <tr key={c.id}><td><strong>{c.authorName}</strong>: {c.body}<br /><span className="small muted">{c.moderationMode === 'pre' ? 'Pre-moderated (new or under-18 member)' : 'Post-moderated'}</span></td>
         <td><Link href={`/idea/${c.idea?.slug}`}>{c.idea?.title}</Link></td><td className="small">{fmt(c.createdAt)}</td>
         <td><Act c="comments" id={c.id} opts={[['published', 'Approve'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
+    <h2>For / Against points awaiting approval ({args.totalDocs})</h2>
+    {args.docs.length ? <table><thead><tr><th>Point (opinion)</th><th>On</th><th>When</th><th>Action</th></tr></thead><tbody>
+      {args.docs.map((a: any) => <tr key={a.id}><td><span className="tag opinion">{a.side === 'for' ? 'For' : 'Against'}</span> <strong>{a.authorName}</strong>: {a.text}</td>
+        <td><Link href={`/idea/${a.idea?.slug}`}>{a.idea?.title}</Link></td><td className="small">{fmt(a.createdAt)}</td>
+        <td><Act c="arguments" id={a.id} opts={[['published', 'Approve'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
     <h2>Submissions awaiting review ({subs.totalDocs})</h2>
     {subs.docs.length ? <table><thead><tr><th>Idea</th><th>Licence</th><th>When</th><th>Action</th></tr></thead><tbody>
       {subs.docs.map((s: any) => <tr key={s.id}><td><strong>{s.title}</strong><br /><span className="small">{s.description}</span></td>

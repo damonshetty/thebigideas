@@ -12,6 +12,9 @@ import ReportButton from '../../ReportButton'
 import CommentForm from './CommentForm'
 import { ConfidenceMeter, DraftMethodBanner, Empty, ExampleBanner, TableWrap, isProvisional } from '../../components'
 import VoteButton from './VoteButton'
+import ArgumentForm from './ArgumentForm'
+import FamilyGraph from './FamilyGraph'
+import { familyTree, forAgainst } from '@/lib/relations'
 export const dynamic = 'force-dynamic'
 async function get(slug: string) {
   const p = await db()
@@ -38,6 +41,15 @@ export default async function Idea({ params }: any) {
   const url = `${SITE}/idea/${i.slug}`
   const cite = citations({ title: i.title, url, accessed: new Date(), version: s?.method.version })
   const badge = s ? badgeHtml({ title: i.title, url, score: s.calc.total, version: s.method.version, asOf: new Date(s.doc.computedAt ?? Date.now()), isExample: i.isExample || s.doc.isExample }) : null
+  const rawLinks = (await p.find({ collection: 'idea-links', where: { or: [{ from: { equals: i.id } }, { to: { equals: i.id } }] }, depth: 0, limit: 100, overrideAccess: false })).docs as any[]
+  const otherIds = [...new Set(rawLinks.flatMap((l) => [l.from, l.to]).map(String))]
+  const others = otherIds.length ? (await p.find({ collection: 'ideas', where: { and: [{ id: { in: otherIds } }, { status: { equals: 'published' } }] }, depth: 0, limit: 100, overrideAccess: false })).docs as any[] : []
+  const byId = new Map(others.map((o) => [String(o.id), o]))
+  const tree = familyTree(i.id, rawLinks, new Set(byId.keys()))
+  const fa = forAgainst((await p.find({ collection: 'arguments', where: { idea: { equals: i.id } }, depth: 1, limit: 100, overrideAccess: false, sort: 'createdAt' })).docs as any)
+  const treeRows = [...tree.parents, ...tree.children]
+  const gNodes = [{ id: String(i.id), label: i.title, slug: i.slug, self: true }, ...treeRows.map((r) => { const o = byId.get(String(r.other))!; return { id: String(o.id), label: o.title, slug: o.slug } })]
+  const gEdges = treeRows.map((r) => ({ from: String(r.link.to), to: String(r.link.from), label: r.label.toLowerCase() }))
   const top = comments.filter((c) => !c.parent), replies = (id: any) => comments.filter((c) => (c.parent?.id ?? c.parent) === id)
   return (<article>
     <p className="small"><Link href="/">Home</Link>{i.categories?.[0] && <> / <Link href={`/category/${i.categories[0].slug}`}>{i.categories[0].name}</Link></>}</p>
@@ -88,6 +100,27 @@ export default async function Idea({ params }: any) {
       {downsides.map((f) => <tr key={f.id}><td>{f.field}{f.value ? <>: <strong>{f.value}</strong> {f.unit}</> : null}</td>
         <td><a href={f.sourceUrl} rel="nofollow noopener" target="_blank">{f.sourceType} source</a></td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No sourced downsides recorded yet.</Empty>}
+    <h2 id="built-on">Built on</h2>
+    <p className="small muted">How this idea connects to earlier and later ideas. Only links with a source we have checked are shown.</p>
+    {treeRows.length ? <><ul className="family">{treeRows.map((r) => { const o = byId.get(String(r.other))!; return <li key={r.link.id}>
+      <strong>{r.label}</strong> <Link href={`/idea/${o.slug}`}>{o.title}</Link>{r.link.note ? ` — ${r.link.note}` : ''}
+      <span className="small"> (<a href={r.link.sourceUrl!} rel="nofollow noopener" target="_blank">{r.link.sourceTitle || 'source'}</a>, checked {fmt(r.link.checkedOn!)})</span></li> })}</ul>
+      <FamilyGraph nodes={gNodes} edges={gEdges} /></> : <Empty>No sourced links to other ideas yet.</Empty>}
+    <h2 id="for-against">For and against</h2>
+    <p className="small muted">Sourced points come from checked official or primary sources. Points marked Opinion are members’ views, approved by a moderator; they are not facts and do not affect any score.</p>
+    <div className="fa">
+      <section className="fa-col" aria-labelledby="fa-for"><h3 id="fa-for">For</h3>
+        {fa.for.length ? <ul className="fa-list">{fa.for.map((a: any) => <li key={a.id}>
+          {a.kind === 'sourced' ? <><span className="tag">Sourced</span> {a.text} <span className="small">(<a href={a.fact?.sourceUrl || a.sourceUrl} rel="nofollow noopener" target="_blank">{a.sourceTitle || a.fact?.sourceType || 'source'}</a>{a.checkedOn ? `, checked ${fmt(a.checkedOn)}` : ''})</span></>
+            : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${a.authorName || 'Member'}`}</span></>}
+          {a.kind === 'opinion' && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
+      <section className="fa-col" aria-labelledby="fa-against"><h3 id="fa-against">Against</h3>
+        {fa.against.length ? <ul className="fa-list">{fa.against.map((a: any) => <li key={a.id}>
+          {a.kind === 'sourced' ? <><span className="tag">Sourced</span> {a.text} <span className="small">(<a href={a.fact?.sourceUrl || a.sourceUrl} rel="nofollow noopener" target="_blank">{a.sourceTitle || a.fact?.sourceType || 'source'}</a>{a.checkedOn ? `, checked ${fmt(a.checkedOn)}` : ''})</span></>
+            : <><span className="tag opinion">Opinion</span> {a.text} <span className="small muted">{`by ${a.authorName || 'Member'}`}</span></>}
+          {a.kind === 'opinion' && <ReportButton botCheck={!me && siteConfig.turnstileEnabled} target="arguments" id={a.id} />}</li>)}</ul> : <Empty>No points yet.</Empty>}</section>
+    </div>
+    <ArgumentForm ideaId={i.id} signedIn={!!me} />
     {hist.length > 0 && <><h2>Score history</h2>
       <p className="small muted">Every recalculation is kept. “Why it moved” is worked out from the stored inputs, not written by hand.</p>
       <TableWrap label="Score history"><table><thead><tr><th>Date</th><th>Method</th><th>Score</th><th>Change</th><th>Why it moved</th></tr></thead><tbody>

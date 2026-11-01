@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     categories: Category;
     ideas: Idea;
+    'idea-links': IdeaLink;
     facts: Fact;
     leads: Lead;
     'method-versions': MethodVersion;
@@ -76,6 +77,7 @@ export interface Config {
     submissions: Submission;
     votes: Vote;
     comments: Comment;
+    arguments: Argument;
     reports: Report;
     'moderation-log': ModerationLog;
     'takedown-requests': TakedownRequest;
@@ -91,6 +93,7 @@ export interface Config {
   collectionsSelect: {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     ideas: IdeasSelect<false> | IdeasSelect<true>;
+    'idea-links': IdeaLinksSelect<false> | IdeaLinksSelect<true>;
     facts: FactsSelect<false> | FactsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     'method-versions': MethodVersionsSelect<false> | MethodVersionsSelect<true>;
@@ -98,6 +101,7 @@ export interface Config {
     submissions: SubmissionsSelect<false> | SubmissionsSelect<true>;
     votes: VotesSelect<false> | VotesSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
+    arguments: ArgumentsSelect<false> | ArgumentsSelect<true>;
     reports: ReportsSelect<false> | ReportsSelect<true>;
     'moderation-log': ModerationLogSelect<false> | ModerationLogSelect<true>;
     'takedown-requests': TakedownRequestsSelect<false> | TakedownRequestsSelect<true>;
@@ -323,6 +327,39 @@ export interface User {
   collection: 'users';
 }
 /**
+ * FROM idea ⟶ relation ⟶ TO idea, e.g. "Penicillin" built on "Germ theory". Only confirmed links with an official or primary source are shown.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "idea-links".
+ */
+export interface IdeaLink {
+  id: number;
+  /**
+   * The newer idea.
+   */
+  from: number | Idea;
+  relation: 'built_on' | 'improved_on' | 'combined' | 'inspired_by' | 'enabled_by';
+  /**
+   * The earlier idea it depends on.
+   */
+  to: number | Idea;
+  /**
+   * In our own words, what the source says.
+   */
+  note?: string | null;
+  sourceUrl?: string | null;
+  sourceTitle?: string | null;
+  checkedOn?: string | null;
+  /**
+   * Where the lead came from (e.g. Wikidata P144). Leads are never published as sources.
+   */
+  leadFrom?: string | null;
+  status: 'lead' | 'confirmed' | 'hidden';
+  isExample?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "facts".
  */
@@ -426,11 +463,32 @@ export interface Comment {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "arguments".
+ */
+export interface Argument {
+  id: number;
+  idea: number | Idea;
+  side: 'for' | 'against';
+  kind: 'sourced' | 'opinion';
+  text: string;
+  fact?: (number | null) | Fact;
+  sourceUrl?: string | null;
+  sourceTitle?: string | null;
+  checkedOn?: string | null;
+  user?: (number | null) | User;
+  authorName?: string | null;
+  status: 'pending' | 'published' | 'rejected' | 'hidden';
+  isExample?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reports".
  */
 export interface Report {
   id: number;
-  targetCollection: 'ideas' | 'comments' | 'submissions';
+  targetCollection: 'ideas' | 'comments' | 'submissions' | 'arguments';
   targetId: string;
   reason: 'illegal' | 'ip' | 'defamation' | 'personal_data' | 'spam' | 'other';
   details?: string | null;
@@ -534,6 +592,10 @@ export interface PayloadLockedDocument {
         value: number | Idea;
       } | null)
     | ({
+        relationTo: 'idea-links';
+        value: number | IdeaLink;
+      } | null)
+    | ({
         relationTo: 'facts';
         value: number | Fact;
       } | null)
@@ -560,6 +622,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'comments';
         value: number | Comment;
+      } | null)
+    | ({
+        relationTo: 'arguments';
+        value: number | Argument;
       } | null)
     | ({
         relationTo: 'reports';
@@ -679,6 +745,24 @@ export interface IdeasSelect<T extends boolean = true> {
   wikidataQid?: T;
   status?: T;
   submission?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "idea-links_select".
+ */
+export interface IdeaLinksSelect<T extends boolean = true> {
+  from?: T;
+  relation?: T;
+  to?: T;
+  note?: T;
+  sourceUrl?: T;
+  sourceTitle?: T;
+  checkedOn?: T;
+  leadFrom?: T;
+  status?: T;
+  isExample?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -805,6 +889,26 @@ export interface CommentsSelect<T extends boolean = true> {
   body?: T;
   moderationMode?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "arguments_select".
+ */
+export interface ArgumentsSelect<T extends boolean = true> {
+  idea?: T;
+  side?: T;
+  kind?: T;
+  text?: T;
+  fact?: T;
+  sourceUrl?: T;
+  sourceTitle?: T;
+  checkedOn?: T;
+  user?: T;
+  authorName?: T;
+  status?: T;
+  isExample?: T;
   updatedAt?: T;
   createdAt?: T;
 }

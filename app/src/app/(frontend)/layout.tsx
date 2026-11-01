@@ -7,6 +7,7 @@ import { SITE } from '@/lib/payload'
 import { currentUser } from '@/lib/data'
 import { isStaff } from '@/lib/access'
 import SignOut from './SignOut'
+import SearchPalette from './SearchPalette'
 import MenuToggle from './MenuToggle'
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <aside className="preview-bar" aria-label="Preview notice">Private local preview: not indexed, not live. Method weights are a trial, to review.</aside>
         <header className="site"><div className="wrap">
           <Link href="/" className="brand">The Big <span>Ideas</span></Link>
+          <SearchPalette />
           <MenuToggle />
           <nav className="main" id="main-nav" aria-label="Main"><ul>
             <li><Link href="/ranking">Big Ideas Score</Link></li>

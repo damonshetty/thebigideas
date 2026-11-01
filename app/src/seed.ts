@@ -69,4 +69,17 @@ const hist = await p.find({ collection: 'scores', where: { idea: { equals: a.id 
 if (hist.totalDocs < 2) await p.create({ collection: 'scores', data: { idea: a.id, methodVersion: mv.id, isExample: true, computedAt: new Date(Date.now() - 864e5 * 7).toISOString(),
   subScores: [['reach', 60], ['depth', 60], ['longevity', 50], ['enabling', 40], ['recognition', 30]].map(([key, value]) => ({ key, value })) } as any })
 console.log('seed complete')
+// EXAMPLE family-tree links and For/Against points (layout only; example.org sources are placeholders, not real evidence)
+const c2 = await ex({ title: 'EXAMPLE: Follow-on idea (layout only)', slug: 'example-follow-on', type: 'invention', categories: [catIds['medicine-and-health']],
+  summary: 'EXAMPLE record used to show the "Built on" family tree. Not a real idea.' })
+const link = async (data: any) => (await exists('idea-links', { and: [{ from: { equals: data.from } }, { to: { equals: data.to } }, { status: { equals: data.status } }] }))
+  ?? p.create({ collection: 'idea-links', data: { ...data, isExample: true } })
+await link({ from: c2.id, to: a.id, relation: 'built_on', status: 'confirmed', note: 'EXAMPLE link for layout', sourceUrl: 'https://example.org/example-source',
+  sourceTitle: 'EXAMPLE source (placeholder)', checkedOn: '2026-11-01' })
+await link({ from: c2.id, to: b.id, relation: 'inspired_by', status: 'lead', note: 'EXAMPLE unsourced lead: must never be shown publicly' })
+const arg = async (data: any) => (await exists('arguments', { text: { equals: data.text } })) ?? p.create({ collection: 'arguments', data: { ...data, idea: a.id, isExample: true } })
+await arg({ side: 'for', kind: 'sourced', status: 'published', text: 'EXAMPLE sourced point (layout only).', sourceUrl: 'https://example.org/example-source',
+  sourceTitle: 'EXAMPLE source (placeholder)', checkedOn: '2026-11-01' })
+await arg({ side: 'against', kind: 'opinion', status: 'published', text: 'EXAMPLE opinion point, approved by a moderator (layout only).', authorName: 'EXAMPLE member' })
+await arg({ side: 'against', kind: 'opinion', status: 'pending', text: 'EXAMPLE opinion point awaiting moderation: must not be shown.', authorName: 'EXAMPLE member' })
 process.exit(0)

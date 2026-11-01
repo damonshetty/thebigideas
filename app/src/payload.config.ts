@@ -8,6 +8,7 @@ import { devMailAdapter } from './lib/devMail'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Categories } from './collections/Categories'
+import { IdeaLinks, Arguments } from './collections/Relations'
 import { Ideas } from './collections/Ideas'
 import { Facts, Leads } from './collections/Facts'
 import { MethodVersions, Scores } from './collections/Method'
@@ -21,7 +22,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · The Big Ideas admin', robots: 'noindex, nofollow' } as any,
     components: { graphics: { Logo: '/components/AdminLogo#Logo', Icon: '/components/AdminLogo#Icon' }, beforeDashboard: ['/components/AdminLogo#Welcome'] },
   },
-  collections: [Categories, Ideas, Facts, Leads, MethodVersions, Scores, Submissions, Votes, Comments, Reports, ModerationLog, TakedownRequests, PageHits, Users, Media],
+  collections: [Categories, Ideas, IdeaLinks, Facts, Leads, MethodVersions, Scores, Submissions, Votes, Comments, Arguments, Reports, ModerationLog, TakedownRequests, PageHits, Users, Media],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

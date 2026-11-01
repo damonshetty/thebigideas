@@ -5,6 +5,7 @@ const ALLOWED: Record<string, { field: string; values: string[] }> = {
   comments: { field: 'status', values: ['published', 'hidden', 'rejected'] },
   submissions: { field: 'moderationStatus', values: ['published', 'changes_requested', 'rejected'] },
   reports: { field: 'status', values: ['actioned', 'dismissed'] },
+  arguments: { field: 'status', values: ['published', 'rejected', 'hidden'] },
 }
 export async function POST(req: NextRequest) {
   const p = await db()
@@ -16,7 +17,7 @@ export async function POST(req: NextRequest) {
   if (!rule || !rule.values.includes(value)) return new NextResponse('Bad request', { status: 400 })
   const extra: any = collection === 'submissions' ? { moderatorNotes: note } : collection === 'reports' ? { resolution: note } : {}
   const doc: any = await p.update({ collection: collection as any, id, data: { [rule.field]: value, ...extra }, user, overrideAccess: false, req: { user } as any })
-  if (collection === 'comments' && note) await p.create({ collection: 'moderation-log', overrideAccess: true, data: { targetCollection: 'comments', targetId: id, action: 'note', reason: note, moderator: user.id } as any })
+  if ((collection === 'comments' || collection === 'arguments') && note) await p.create({ collection: 'moderation-log', overrideAccess: true, data: { targetCollection: collection, targetId: id, action: 'note', reason: note, moderator: user.id } as any })
   // Publishing a submission creates its New Ideas entry (People's votes only, never scored).
   if (collection === 'submissions' && value === 'published') {
     const exists = await p.find({ collection: 'ideas', where: { submission: { equals: doc.id } }, limit: 1 })

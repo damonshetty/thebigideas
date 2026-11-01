@@ -37,7 +37,10 @@ await b.close(); console.log('ok')
   await go(q, '/category/medicine-and-health'); await q.click('text=Show as a chart'); await q.waitForSelector('.tl-chart svg'); await shot(q, '29-category-timeline-chart')
   await go(q, '/submit'); await q.fill('#title', 'exampel scored'); await q.waitForSelector('.similar'); await q.click('text=Check prior art'); await shot(q, '30-submit-similar-prior-art')
   await go(q, '/legal/childrens-code-assessment'); await shot(q, '31-childrens-code-assessment')
+  await go(q, '/idea/example-scored-idea'); await q.click('text=Show as a graph'); await q.waitForSelector('.graph canvas'); await q.locator('#built-on').scrollIntoViewIfNeeded(); await q.screenshot({ path: `${OUT}/32-built-on-graph.png` })
+  await q.evaluate(() => document.getElementById('for-against').scrollIntoView()); await q.screenshot({ path: `${OUT}/33-for-against.png` })
+  await q.keyboard.press('Control+k'); await q.fill('#pal-q', 'exampel'); await q.waitForSelector('#pal-list li'); await q.keyboard.press('ArrowDown'); await q.screenshot({ path: `${OUT}/34-search-palette.png` })
   const m = await (await b3.newContext({ userAgent: UA, viewport: { width: 375, height: 800 } })).newPage()
   await m.goto(BASE + '/', { waitUntil: 'networkidle' }); await m.click('.menu-btn'); await m.screenshot({ path: `${OUT}/m375-menu-open.png` })
-  for (const [n, u] of [['m375-submit', '/submit'], ['m375-category', '/category/medicine-and-health'], ['m375-legal-osa', '/legal/online-safety-risk-assessment']]) { await m.goto(BASE + u, { waitUntil: 'networkidle' }); await m.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }) }
+  for (const [n, u] of [['m375-submit', '/submit'], ['m375-category', '/category/medicine-and-health'], ['m375-legal-osa', '/legal/online-safety-risk-assessment'], ['m375-idea-for-against', '/idea/example-scored-idea']]) { await m.goto(BASE + u, { waitUntil: 'networkidle' }); await m.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }) }
   await b3.close(); console.log('ok extra') }

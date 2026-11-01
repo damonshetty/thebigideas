@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { guard } from '@/lib/guard'
 import { verifyTurnstile } from '@/lib/turnstile'
-const T = ['ideas', 'comments', 'submissions'], R = ['illegal', 'ip', 'defamation', 'personal_data', 'spam', 'other']
+const T = ['ideas', 'comments', 'submissions', 'arguments'], R = ['illegal', 'ip', 'defamation', 'personal_data', 'spam', 'other']
 export async function POST(req: NextRequest) {
   const { p, user, ip, res } = await guard(req, 'report', false); if (res) return res
   const b = await req.json()
