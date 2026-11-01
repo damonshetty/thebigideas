@@ -1,0 +1,19 @@
+// Lighthouse (mobile default) on key pages; UA contains "bot" + "lighthouse" so hits are not counted.
+import lighthouse from 'lighthouse'
+import * as chromeLauncher from 'chrome-launcher'
+import { chromium } from 'playwright'
+const BASE = 'http://localhost:3210'
+const pages = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/ranking', '/method', '/idea/example-scored-idea', '/search?q=example', '/signup', '/legal/privacy-policy']
+const chrome = await chromeLauncher.launch({ chromePath: chromium.executablePath(), chromeFlags: ['--headless=new', '--no-sandbox'] })
+let bad = 0
+for (const u of pages) {
+  const r = await lighthouse(BASE + u, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices'],
+    emulatedUserAgent: 'Mozilla/5.0 thebigideas-perf-bot Chrome-Lighthouse' })
+  const c = r.lhr.categories, a = r.lhr.audits
+  const sc = (k) => Math.round(c[k].score * 100)
+  const line = `${u.padEnd(30)} perf ${sc('performance')} a11y ${sc('accessibility')} bp ${sc('best-practices')} | LCP ${a['largest-contentful-paint'].displayValue} TBT ${a['total-blocking-time'].displayValue} CLS ${a['cumulative-layout-shift'].displayValue}`
+  console.log(line)
+  if (sc('performance') < 90 || sc('accessibility') < 100 || sc('best-practices') < 100) { bad++
+    for (const [id, x] of Object.entries(a)) if (x.score !== null && x.score < 0.9 && x.scoreDisplayMode !== 'informative' && x.scoreDisplayMode !== 'manual' && x.scoreDisplayMode !== 'notApplicable') console.log(`    - ${id}: ${x.title}${x.displayValue ? ' (' + x.displayValue + ')' : ''}`) }
+}
+await chrome.kill(); process.exit(0)
