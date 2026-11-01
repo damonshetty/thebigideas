@@ -37,3 +37,9 @@ Only the header named in `TBI_CLIENT_IP_HEADER` (default `cf-connecting-ip`) is 
 
 ## Migrations
 Schema auto-push is off. After changing collections: `npx payload migrate:create <name>`, review the file in `src/migrations/`, then `npx payload migrate`. A fresh DB is built with `npx payload migrate` then `npx payload run src/seed.ts`.
+
+## Front-end checks
+- `node scripts/a11y.mjs` — axe (WCAG 2.2 AA) on 18 pages at desktop and 375px, plus signed-in pages and the mobile menu open.
+- `node scripts/perf.mjs` — Lighthouse. `node scripts/jsbudget.mjs` — compressed JS per page on first view, budget 150 KB (Next+React baseline is ~140 KB, so new client code must stay small or lazy).
+- Observable Plot is only downloaded when a reader clicks "Show as a chart" on a category timeline; the text list is the accessible version.
+- Shared credit: `ideas.creditType` + `credits[]` (name, role, contribution, sourceUrl, sourceTitle, checkedOn). Credits without an http(s) source are never shown.

@@ -12,7 +12,7 @@ let ctx = await b.newContext({ userAgent: UA, viewport: { width: 1280, height: 9
 for (const [n, u] of [['01-home', '/'], ['02-category', '/category/medicine-and-health'], ['03b-idea-missing-data', '/idea/example-missing-data'],
   ['04-method', '/method'], ['05-submit', '/submit'], ['06-new-ideas', '/new-ideas'], ['10-signup', '/signup'], ['11-login', '/login'],
   ['12-forgot-password', '/forgot-password'], ['13-peoples-rank', '/peoples-rank'], ['14-legal-guidelines', '/legal/community-guidelines'], ['19-legal-privacy', '/legal/privacy-policy'], ['20-legal-osa-children', '/legal/online-safety-risk-assessment'], ['22-search', '/search?q=exampel%20scord'], ['23-legal-complaints', '/legal/complaints'], ['24-legal-young-people', '/legal/young-people'], ['25-legal-childrens-code', '/legal/childrens-code-assessment'], ['26-ranking', '/ranking']]) { await go(pg, u); await shot(pg, n) }
-await go(pg, '/idea/example-scored-idea'); await pg.click('text=Report this idea'); await pg.locator('div.report', { hasText: 'Report this idea' }).locator('select[name=reason]').selectOption('other'); await shot(pg, '15-report-form')
+await go(pg, '/idea/example-scored-idea'); await pg.click('text=Report this idea'); await pg.locator('div.report.open').locator('select[name=reason]').selectOption('other'); await shot(pg, '15-report-form')
 await go(pg, '/admin/login'); await shot(pg, '16-admin-login')
 // Admin
 const cred = Object.fromEntries(fs.readFileSync('.local-admin-credentials', 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
@@ -32,3 +32,12 @@ await b.close(); console.log('ok')
 { const b2 = await chromium.launch(); const m = await b2.newPage({ userAgent: 'thebigideas-shot-bot/1.0', viewport: { width: 375, height: 800 } })
   for (const [n, u] of [['m375-method', '/method'], ['m375-idea', '/idea/example-scored-idea'], ['m375-home', '/']]) { await m.goto(BASE + u, { waitUntil: 'networkidle' }); await m.screenshot({ path: `../screenshots/${n}.png`, fullPage: true }) }
   await b2.close() }
+{ const b3 = await chromium.launch(); const c3 = await b3.newContext({ userAgent: UA, viewport: { width: 1280, height: 900 } }); const q = await c3.newPage()
+  await go(q, '/idea/example-scored-idea'); await q.click('text=Show citation and link snippet'); await shot(q, '28-idea-cite-credits-history')
+  await go(q, '/category/medicine-and-health'); await q.click('text=Show as a chart'); await q.waitForSelector('.tl-chart svg'); await shot(q, '29-category-timeline-chart')
+  await go(q, '/submit'); await q.fill('#title', 'exampel scored'); await q.waitForSelector('.similar'); await q.click('text=Check prior art'); await shot(q, '30-submit-similar-prior-art')
+  await go(q, '/legal/childrens-code-assessment'); await shot(q, '31-childrens-code-assessment')
+  const m = await (await b3.newContext({ userAgent: UA, viewport: { width: 375, height: 800 } })).newPage()
+  await m.goto(BASE + '/', { waitUntil: 'networkidle' }); await m.click('.menu-btn'); await m.screenshot({ path: `${OUT}/m375-menu-open.png` })
+  for (const [n, u] of [['m375-submit', '/submit'], ['m375-category', '/category/medicine-and-health'], ['m375-legal-osa', '/legal/online-safety-risk-assessment']]) { await m.goto(BASE + u, { waitUntil: 'networkidle' }); await m.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }) }
+  await b3.close(); console.log('ok extra') }

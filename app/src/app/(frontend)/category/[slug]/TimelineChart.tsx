@@ -10,7 +10,7 @@ export default function TimelineChart({ points }: { points: P[] }) {
     try {
       const Plot = await import('@observablehq/plot')
       const chart = Plot.plot({
-        width: Math.min(ref.current?.clientWidth || 640, 960), height: 120 + points.length * 4, marginLeft: 10, marginRight: 20,
+        width: Math.min(ref.current?.clientWidth || 640, 960), height: 120 + points.length * 4, marginLeft: 90, marginRight: 90, marginTop: 40, style: { fontSize: '13px' },
         x: { label: 'Origin year', tickFormat: (d: number) => (d < 0 ? `${-d} BCE` : String(d)) }, y: { axis: null },
         marks: [Plot.ruleY([0]), Plot.dot(points, { x: 'year', y: 0, r: 6, fill: '#1f4fd6', title: (d: P) => `${d.title} (${d.label})` }),
           Plot.text(points, { x: 'year', y: 0, text: 'title', dy: -14, lineWidth: 12, fontSize: 12 })],
