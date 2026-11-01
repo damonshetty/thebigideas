@@ -11,7 +11,7 @@ const go = async (pg, u) => pg.goto(BASE + u, { waitUntil: 'networkidle' })
 let ctx = await b.newContext({ userAgent: UA, viewport: { width: 1280, height: 900 } }); let pg = await ctx.newPage()
 for (const [n, u] of [['01-home', '/'], ['02-category', '/category/medicine-and-health'], ['03b-idea-missing-data', '/idea/example-missing-data'],
   ['04-method', '/method'], ['05-submit', '/submit'], ['06-new-ideas', '/new-ideas'], ['10-signup', '/signup'], ['11-login', '/login'],
-  ['12-forgot-password', '/forgot-password'], ['13-peoples-rank', '/peoples-rank'], ['14-legal-guidelines', '/legal/community-guidelines'], ['19-legal-privacy', '/legal/privacy-policy'], ['20-legal-osa-children', '/legal/online-safety-risk-assessment'], ['22-search', '/search?q=exampel%20scord'], ['23-legal-complaints', '/legal/complaints'], ['24-legal-young-people', '/legal/young-people'], ['25-legal-childrens-code', '/legal/childrens-code-assessment'], ['26-ranking', '/ranking']]) { await go(pg, u); await shot(pg, n) }
+  ['12-forgot-password', '/forgot-password'], ['13-peoples-rank', '/peoples-rank'], ['14-legal-guidelines', '/legal/community-guidelines'], ['19-legal-privacy', '/legal/privacy-policy'], ['20-legal-osa-children', '/legal/online-safety-risk-assessment'], ['22-search', '/search?q=exampel%20scord'], ['23-legal-complaints', '/legal/complaints'], ['24-legal-young-people', '/legal/young-people'], ['25-legal-childrens-code', '/legal/childrens-code-assessment'], ['26-ranking', '/ranking'], ['39-not-found', '/no-such-page'], ['40-legal-dpia', '/legal/dpia']]) { await go(pg, u); await shot(pg, n) }
 await go(pg, '/idea/example-scored-idea'); await pg.click('text=Report this idea'); await pg.locator('div.report.open').locator('select[name=reason]').selectOption('other'); await shot(pg, '15-report-form')
 await go(pg, '/admin/login'); await shot(pg, '16-admin-login')
 // Admin
@@ -22,6 +22,7 @@ await shot(pg, '07-admin-dashboard')
 // Draft previews of real research imports (staff only; not public)
 for (const [n, slug] of [['35-draft-public-key-cryptography', 'public-key-cryptography'], ['36-draft-ac-electrical-power-transmission', 'ac-electrical-power-transmission'], ['37-draft-penicillin', 'penicillin']]) {
   const r = await pg.goto(`${BASE}/idea/${slug}?preview=1`, { waitUntil: 'networkidle' }); if (r.ok()) await shot(pg, n) }
+await go(pg, '/data-quality'); await shot(pg, '38-data-quality')
 await go(pg, '/account'); await shot(pg, '27-account')
 await go(pg, '/admin/collections/method-versions/1'); await shot(pg, '08-admin-method-version')
 await go(pg, '/admin/collections/categories'); await shot(pg, '09-admin-categories')
