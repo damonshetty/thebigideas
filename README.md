@@ -31,3 +31,9 @@ Secret `2x0000000000000000000000000000000AA` always fails (use it to test reject
 
 ## Client IP
 Only the header named in `TBI_CLIENT_IP_HEADER` (default `cf-connecting-ip`) is trusted for rate limits and the hit throttle. `X-Forwarded-For` is ignored because clients can forge it. Without the header, all requests share one `unknown` bucket, so the site must sit behind Cloudflare in production.
+
+## Backups (local)
+`scripts/backup.sh` writes `backups/thebigideas-<time>.dump` (pg_dump custom format, mode 600) and a `.sha256`. `scripts/restore-test.sh [file]` checks the hash, restores into a throwaway database, compares per-table row counts with the live local DB, then drops it. `backups/` is gitignored. Before any future deploy: back up, run the restore test, and copy the dump and hash to Damon's PC.
+
+## Migrations
+Schema auto-push is off. After changing collections: `npx payload migrate:create <name>`, review the file in `src/migrations/`, then `npx payload migrate`. A fresh DB is built with `npx payload migrate` then `npx payload run src/seed.ts`.
