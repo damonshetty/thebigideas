@@ -368,5 +368,44 @@ r = await req('/score-vs-crowd', { method: 'GET', cookie: {} }); assert.equal(r.
 // Teachers' pack: public, printable, published ideas only.
 r = await req('/teachers', { method: 'GET', cookie: {} }); assert.equal(r.status, 200); { const t = await r.text(); assert.match(t, /Rank the inventions/); assert.match(t, /Print this pack/); assert.match(t, /EXAMPLE/) }
 r = await req('/peoples-rank', { method: 'GET', cookie: {} }); assert.match(await r.text(), /Movers in the last 30 days/)
+// Round 10: duplicate check (published only, titles+links only, rate-limited) and suggest a source or correction.
+{ const ex = (await db.query("select id from ideas where slug='example-scored-idea'")).rows[0]
+  const hid = (await db.query("insert into ideas (title, slug, type, status, is_example, updated_at, created_at) values ('EXAMPLE e2e hidden draft zebracorn', 'e2e-hidden-zebracorn', 'user_submitted', 'draft', true, now(), now()) returning id")).rows[0].id
+  const f = (await db.query("insert into facts (idea_id, field, value, source_url, source_type, checked_on, status, updated_at, created_at) values ($1, 'e2e_correction_target', 'EXAMPLE', 'https://example.org/e2e', 'official', now(), 'confirmed', now(), now()) returning id", [ex.id])).rows[0].id
+  const uf = (await db.query("insert into facts (idea_id, field, value, source_url, source_type, checked_on, status, updated_at, created_at) values ($1, 'e2e_unconfirmed2', 'EXAMPLE', 'https://example.org/e2e', 'official', now(), 'unconfirmed', now(), now()) returning id", [ex.id])).rows[0].id
+  const me = (await db.query('select id from users where email=$1', [EMAIL])).rows[0].id
+  try {
+    r = await req('/actions/similar?q=zebracorn', { method: 'GET', cookie: {} }); assert.deepEqual((await r.json()).hits, [], 'draft ideas never match')
+    r = await req('/actions/similar?q=example%20scored', { method: 'GET', cookie: {} }); { const h = (await r.json()).hits; assert.ok(h.some((x) => x.slug === 'example-scored-idea')); for (const x of h) assert.deepEqual(Object.keys(x).sort(), ['slug', 'title'], 'titles and links only') }
+    const sh = { 'cf-connecting-ip': '10.0.0.77' }
+    { let last = 200; for (let k = 0; k < 61; k++) { const x = await fetch(BASE + '/actions/similar?q=abc', { headers: { 'user-agent': UA, 'cf-connecting-ip': '10.0.0.77' } }); last = x.status } assert.equal(last, 429, 'similar is rate-limited') }
+    r = await req('/idea/example-scored-idea', { method: 'GET', cookie: {} }); assert.match(await r.text(), new RegExp(`href="/suggest/${f}"`), 'suggest link on public fact')
+    r = await req(`/suggest/${f}`, { method: 'GET', cookie: {} }); { const t = await r.text(); assert.equal(r.status, 200); assert.match(t, /Sign in to suggest/); assert.match(t, /never published automatically/); assert.match(t, /noindex/) }
+    r = await req(`/suggest/${uf}`, { method: 'GET', cookie: {} }); assert.equal(r.status, 404, 'unconfirmed fact has no suggest page')
+    r = await req('/actions/correction', { cookie: {}, body: { factId: f, note: 'EXAMPLE anonymous note' } }); assert.equal(r.status, 401, 'sign-in required')
+    r = await fetch(BASE + '/actions/correction', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.test', cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; ') }, body: JSON.stringify({ factId: f, note: 'EXAMPLE csrf note' }) }); assert.equal(r.status, 403, 'CSRF blocked')
+    r = await req('/actions/correction', { body: { factId: uf, note: 'EXAMPLE note on unconfirmed' } }); assert.equal(r.status, 404)
+    r = await req('/actions/correction', { body: { factId: f, note: 'EXAMPLE bad link', sourceUrl: 'javascript:alert(1)' } }); assert.equal(r.status, 400)
+    r = await req('/actions/correction', { body: { factId: f, note: 'EXAMPLE the date should be checked', sourceUrl: 'https://example.org/e2e-better', status: 'used_as_lead' } }); assert.equal(r.status, 200)
+    await db.query("update users set age_band='13-17' where id=$1", [me])
+    r = await req('/actions/correction', { body: { factId: f, note: 'EXAMPLE note from an under-18 member' } }); assert.equal(r.status, 200)
+    await db.query("update users set age_band='18+' where id=$1", [me])
+    const rows = (await db.query('select status, from_minor, source_url from fact_corrections where fact_id=$1 order by id', [f])).rows
+    assert.deepEqual(rows.map((x) => [x.status, x.from_minor]), [['pending', false], ['pending', true]], 'always pending; minors flagged')
+    assert.equal((await db.query('select value, source_url from facts where id=$1', [f])).rows[0].source_url, 'https://example.org/e2e', 'fact never changed')
+    r = await req('/api/fact-corrections', { method: 'GET' }); assert.ok(r.status === 403 || (await r.json()).docs?.length === 0, 'members cannot read the queue')
+    r = await req('/api/fact-corrections', { body: { fact: f, user: me, note: 'EXAMPLE direct api' } }); assert.notEqual(r.status, 201, 'no direct API create')
+    r = await req('/moderation', { method: 'GET', cookie: admin }); assert.match((await r.text()).replace(/<!-- -->/g, ''), /Source or correction suggestions \(2\)/)
+    r = await req('/actions/report', { body: { targetCollection: 'facts', targetId: String(f), reason: 'other', details: 'EXAMPLE e2e fact report' } }); assert.equal(r.status, 200, 'facts can be reported')
+    r = await req('/actions/report', { body: { targetCollection: 'facts', targetId: String(uf), reason: 'other', details: 'EXAMPLE e2e fact report' } }); assert.equal(r.status, 404)
+    await db.query("delete from rate_limit_events where key like 'correction:%'")
+    { let last = 200; for (let k = 0; k < 6; k++) { last = (await req('/actions/correction', { body: { factId: f, note: 'EXAMPLE rate limit note' } })).status } assert.equal(last, 429, 'corrections rate-limited') }
+  } finally {
+    await db.query("update users set age_band='18+' where id=$1", [me])
+    await db.query("delete from reports where target_collection='facts' and details like 'EXAMPLE%'")
+    await db.query("delete from rate_limit_events where key like 'correction:%' or key like 'similar:10.0.0.77'")
+    await db.query('delete from facts where id = any($1)', [[f, uf]]); await db.query('delete from ideas where id=$1', [hid])
+  }
+}
 console.log('e2e: all checks passed')
 await db.end()

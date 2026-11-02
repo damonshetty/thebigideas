@@ -12,7 +12,7 @@
 
 ## 1. Understand the service
 - Small (expected users: [<1,000]), [volunteer-run / operator-run, TBC], listing site ranking ideas, with member comments, votes and idea submissions.
-- Features: public idea pages; member comments and threaded replies; votes; idea submissions (pre-moderated); report button on ideas, comments and submissions. **No** private messages, public user profiles, image uploads, livestreams, location sharing or recommender feeds.
+- Features: public idea pages; member comments and threaded replies; votes; idea submissions (pre-moderated); report button on ideas, comments, submissions and facts; "suggest a source or correction" on each public fact (signed-in members only, staff-only queue, never published). **No** private messages, public user profiles, image uploads, livestreams, location sharing or recommender feeds.
 - No livestreaming, no anonymous posting (an account is needed), no dating or marketplace features, and no recommender feed apart from "latest" and "top".
 - Users must be **13 or older**, tick to confirm this and choose an age group (13 to 17 or 18+) at sign-up. No highly effective age assurance is in place (self-declaration only).
 - Risk profile factors that apply (Ofcom): posting content (comments, submissions), child users likely (13 to 17). Not present: direct messaging, user profiles, image sharing, user connections.
@@ -44,7 +44,7 @@
 - Terms, guidelines and this procedure are published and linked in the footer of every page.
 - Sign-up requires email verification and confirmation that the user is over the minimum age. Accounts found to be under it are deleted.
 - New accounts: comments are pre-moderated until a member has [3] approved comments; votes only count once an account is [24 hours] old; per-account and per-IP rate limits.
-- Bot protection (Cloudflare Turnstile, planned) on sign-up and forms; vote anomaly flags reviewed by moderators; Report button on every idea, comment and submission.
+- Bot protection (Cloudflare Turnstile, planned) on sign-up and forms; vote anomaly flags reviewed by moderators; Report button on every idea, comment, submission and fact. Source or correction suggestions are rate-limited, never published and never change a fact; under-18 suggestions are flagged and always checked first.
 - Moderators review the flag queue at least [daily]. A named moderator: [NAME].
 - Watched words to block, flag or require approval for slurs, scam phrases and known CSAM terms.
 - CSAM: zero tolerance. Remove the content, preserve evidence as the law requires, report to the IWF and NCA (CEOP), and ban the user. [Consider hash-matching if the service grows.]

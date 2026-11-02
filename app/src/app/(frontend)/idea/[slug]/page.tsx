@@ -128,7 +128,7 @@ export default async function Idea({ params, searchParams }: any) {
     {lastChecked && <p className="small muted">Facts last checked {fmt(lastChecked)}.</p>}
     {facts.length ? <TableWrap label="Sourced facts"><table><caption>Sourced facts</caption><thead><tr><th>Fact</th><th>Supports</th><th>Source</th><th>Checked on</th></tr></thead><tbody>
       {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ? <Link href={`/method#c-${f.supports}`}>{f.supports}</Link> : '—'}</td>
-        <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}</td><td>{fmt(f.checkedOn)}</td></tr>)}
+        <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}{!isDraft && <> <Link className="fix-link small" href={`/suggest/${f.id}`}>Suggest a source or correction<span className="sr-only"> for {f.field}</span></Link></>}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No confirmed facts yet. Only staff-confirmed facts from official, primary or clearly labelled secondary sources appear here.</Empty>}
     <h2>Downsides</h2>
     <p className="small muted">Harms and negative effects, from official, primary or labelled secondary sources. Shown for balance; they are not part of the Big Ideas Score.</p>

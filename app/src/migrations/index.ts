@@ -12,6 +12,7 @@ import * as migration_20261101_081324_score_evidence from './20261101_081324_sco
 import * as migration_20261101_091419_method_version_fields from './20261101_091419_method_version_fields';
 import * as migration_20261101_092641_source_checks from './20261101_092641_source_checks';
 import * as migration_20261101_092722_owid_charts from './20261101_092722_owid_charts';
+import * as migration_20261102_153124_fact_corrections from './20261102_153124_fact_corrections';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261101_092722_owid_charts.up,
     down: migration_20261101_092722_owid_charts.down,
-    name: '20261101_092722_owid_charts'
+    name: '20261101_092722_owid_charts',
+  },
+  {
+    up: migration_20261102_153124_fact_corrections.up,
+    down: migration_20261102_153124_fact_corrections.down,
+    name: '20261102_153124_fact_corrections'
   },
 ];

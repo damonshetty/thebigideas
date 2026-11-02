@@ -20,7 +20,11 @@ Updated 1 Nov 2026. Nothing is deployed.
 - [x] Sitemap with lastmod; /submit and EXAMPLE-only categories removed.
 - [x] Link checker + stale-fact report (`node app/scripts/linkcheck.mjs` -> docs/reports/).
 - [ ] Indexing switch-on: follow docs/LAUNCH-INDEXING.md only after Damon approves.
-- [ ] Decide the "No sourced data" wording for unknowns (on hold for Damon).
+- [x] Decide the "No sourced data" wording for unknowns (Damon decided 1 Nov 2026: "No sourced data"; optional fields hidden when empty).
+
+## Privacy notice and DPIA: data flows (round 10)
+- [x] Source or correction suggestions on facts (fact, account, optional URL, note, under-18 flag, date): privacy notice section, DPIA row and risk row, OSA assessment updated. Retention outside account deletion still [RETENTION PERIOD, TODO] for Damon.
+- [x] Duplicate check on /submit: the typed title is sent to our own server only (rate-limited, not stored except the per-IP rate-limit key, pruned after 24 hours); returns published titles and links only.
 
 ## LAUNCH BLOCKERS (Damon only)
 - [ ] Operator name: Damon alone, or with a partner. Also a contact email and a postal address (a PO box or registered-office service is fine). These go on the About, privacy, terms and complaints pages.

@@ -79,6 +79,7 @@ export interface Config {
     comments: Comment;
     arguments: Argument;
     reports: Report;
+    'fact-corrections': FactCorrection;
     'moderation-log': ModerationLog;
     'takedown-requests': TakedownRequest;
     'page-hits': PageHit;
@@ -103,6 +104,7 @@ export interface Config {
     comments: CommentsSelect<false> | CommentsSelect<true>;
     arguments: ArgumentsSelect<false> | ArgumentsSelect<true>;
     reports: ReportsSelect<false> | ReportsSelect<true>;
+    'fact-corrections': FactCorrectionsSelect<false> | FactCorrectionsSelect<true>;
     'moderation-log': ModerationLogSelect<false> | ModerationLogSelect<true>;
     'takedown-requests': TakedownRequestsSelect<false> | TakedownRequestsSelect<true>;
     'page-hits': PageHitsSelect<false> | PageHitsSelect<true>;
@@ -544,13 +546,34 @@ export interface Argument {
  */
 export interface Report {
   id: number;
-  targetCollection: 'ideas' | 'comments' | 'submissions' | 'arguments';
+  targetCollection: 'ideas' | 'comments' | 'submissions' | 'arguments' | 'facts';
   targetId: string;
   reason: 'illegal' | 'ip' | 'defamation' | 'personal_data' | 'spam' | 'other';
   details?: string | null;
   reporter?: (number | null) | User;
   status?: ('open' | 'actioned' | 'dismissed') | null;
   resolution?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Leads only. Accepting one does NOT change the fact; confirm the official or primary source, then edit the fact yourself.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fact-corrections".
+ */
+export interface FactCorrection {
+  id: number;
+  fact: number | Fact;
+  user: number | User;
+  sourceUrl?: string | null;
+  note: string;
+  /**
+   * Sender is under 18: pre-moderated; never credited publicly.
+   */
+  fromMinor?: boolean | null;
+  status?: ('pending' | 'used_as_lead' | 'rejected') | null;
+  moderatorNotes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -686,6 +709,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'reports';
         value: number | Report;
+      } | null)
+    | ({
+        relationTo: 'fact-corrections';
+        value: number | FactCorrection;
       } | null)
     | ({
         relationTo: 'moderation-log';
@@ -998,6 +1025,21 @@ export interface ReportsSelect<T extends boolean = true> {
   reporter?: T;
   status?: T;
   resolution?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fact-corrections_select".
+ */
+export interface FactCorrectionsSelect<T extends boolean = true> {
+  fact?: T;
+  user?: T;
+  sourceUrl?: T;
+  note?: T;
+  fromMinor?: T;
+  status?: T;
+  moderatorNotes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

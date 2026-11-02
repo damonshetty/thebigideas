@@ -138,3 +138,4 @@ a.vlink{display:inline-block;min-width:44px;min-height:44px;line-height:44px;tex
 .pack-cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.pack-card{border:2px dashed var(--line);border-radius:8px;padding:12px}.pack-card h3{margin:0 0 6px;font-size:20px}.pack-rank{font-weight:700;margin:8px 0 0}
 @media print{.no-print,.crumbs{display:none!important}.teachers .pack-cards{grid-template-columns:1fr 1fr}.pack-card{break-inside:avoid;page-break-inside:avoid;border-color:#000}.teachers a{color:#000;text-decoration:none}body{background:#fff}}
 .wrap-long{overflow-wrap:anywhere;hyphens:auto}.crumbs li{overflow-wrap:anywhere}
+.fix-link{display:inline-flex;align-items:center;min-height:44px;margin-left:4px}

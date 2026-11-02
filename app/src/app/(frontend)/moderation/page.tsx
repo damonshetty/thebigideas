@@ -21,13 +21,14 @@ function Act({ c, id, opts }: { c: string; id: any; opts: [string, string][] }) 
 export default async function Moderation() {
   const me = await currentUser(); if (!me || !isStaff(me)) notFound()
   const p = await db()
-  const [comments, subs, reports, log, ideas, args] = await Promise.all([
+  const [comments, subs, reports, log, ideas, args, fixes] = await Promise.all([
     p.find({ collection: 'comments', where: { status: { equals: 'pending' } }, depth: 1, limit: 100, sort: 'createdAt' }),
     p.find({ collection: 'submissions', where: { moderationStatus: { equals: 'pending' } }, depth: 0, limit: 100, sort: 'createdAt' }),
     p.find({ collection: 'reports', where: { status: { equals: 'open' } }, limit: 100, sort: 'createdAt' }),
     p.find({ collection: 'moderation-log', limit: 15, sort: '-createdAt' }),
     p.find({ collection: 'ideas', where: { status: { equals: 'published' } }, limit: 500 }),
     p.find({ collection: 'arguments', where: { status: { equals: 'pending' } }, depth: 1, limit: 100, sort: 'createdAt' }),
+    p.find({ collection: 'fact-corrections', where: { status: { equals: 'pending' } }, depth: 1, limit: 100, sort: 'createdAt' }),
   ])
   const pm = await peoples(ideas.docs.map((i: any) => i.id))
   const flagged = ideas.docs.filter((i: any) => pm.get(String(i.id))?.anomaly.flagged)
@@ -53,6 +54,12 @@ export default async function Moderation() {
     {reports.docs.length ? <table><caption>Open reports</caption><thead><tr><th>Target</th><th>Reason</th><th>Details</th><th>Action</th></tr></thead><tbody>
       {reports.docs.map((r: any) => <tr key={r.id}><td className="small">{r.targetCollection} #{r.targetId}</td><td>{r.reason}</td><td className="small">{r.details || '—'}</td>
         <td><Act c="reports" id={r.id} opts={[['actioned', 'Mark actioned'], ['dismissed', 'Dismiss']]} /></td></tr>)}</tbody></table> : <Empty>No open reports.</Empty>}
+    <h2>Source or correction suggestions ({fixes.totalDocs})</h2>
+    <p className="small muted">Leads only. Nothing here changes a fact. Open the suggested source; only if it is official or primary, edit the fact yourself in the admin and confirm it. Under-18 senders are marked.</p>
+    {fixes.docs.length ? <table><caption>Source or correction suggestions</caption><thead><tr><th>Fact</th><th>Suggested source</th><th>Note</th><th>Action</th></tr></thead><tbody>
+      {fixes.docs.map((x: any) => <tr key={x.id}><td className="small">#{x.fact?.id ?? x.fact} {x.fact?.field}{x.fromMinor ? <> <span className="tag">Under 18</span></> : null}</td>
+        <td className="small">{x.sourceUrl ? <a href={x.sourceUrl} rel="nofollow noopener noreferrer" target="_blank">{x.sourceUrl}</a> : '—'}</td><td className="small">{x.note}</td>
+        <td><Act c="fact-corrections" id={x.id} opts={[['used_as_lead', 'Keep as lead'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>No suggestions waiting.</Empty>}
     <h2>Vote anomaly flags ({flagged.length})</h2>
     {flagged.length ? <ul>{flagged.map((i: any) => <li key={i.id}><Link href={`/idea/${i.slug}`}>{i.title}</Link>: {pm.get(String(i.id))!.anomaly.reasons.join('; ')}</li>)}</ul> : <Empty>No unusual voting detected.</Empty>}
     <h2>Recent moderation log</h2>

@@ -20,6 +20,7 @@ The Site lets people aged 13 and over create an account, vote, comment, add opin
 | Votes | People's rank | Contract | Deleted with the account |
 | Comments and opinion points | Public discussion, pre-moderated for under-18s | Contract | Opinion points and votes deleted with the account; comment handling as set out in the privacy policy [TO CONFIRM] |
 | Idea submissions | New Ideas section | Contract and Submission Licence | As the Submission Licence says |
+| Source or correction suggestions on facts (fact, account, optional URL, note, under-18 flag, date) | Improve fact accuracy; staff-only queue, never published or emailed, never changes a fact until staff confirm an official or primary source | Legitimate interests | Deleted with the account; otherwise [RETENTION PERIOD, TODO] |
 | Reports and moderation log | Safety and legal duties | Legal obligation / legitimate interests | [RETENTION PERIOD, TODO] |
 | Rate-limit records (request key and time) | Abuse prevention | Legitimate interests | Pruned after 24 hours |
 | Page view counts (day, path, count only) | Aggregate statistics | Legitimate interests | Contains no personal data |
@@ -45,6 +46,7 @@ The Site lets people aged 13 and over create an account, vote, comment, add opin
 | A young member shares personal details in a public comment or point | Possible / significant | Pre-moderation for under-18s; guidelines; report button; "Member" label instead of display name | Low–medium |
 | Contact from adults to children | Remote / significant | No messaging, profiles, followers or location features | Low |
 | Harmful or bullying content | Possible / significant | Moderation queue, reports, hiding, audit log | Low–medium |
+| A member (possibly under 18) puts personal data or abuse in a correction note, or a suggestion is used to plant false information | Possible / moderate | Staff-only queue (never public, no emails); under-18 suggestions flagged and pre-moderated; signed-in verified accounts only; per-account rate limit; Turnstile when enabled; same-origin (CSRF) check; a suggestion never edits a fact, staff must confirm an official or primary source by hand; deleted with the account | Low |
 | Account takeover | Possible / moderate | Hashed passwords, login rate limits, email confirmation, reset tokens | Low |
 | Over-retention | Possible / minimal | Rate-limit pruning, account deletion, aggregate-only page counts | Low (retention periods TODO) |
 | A reader's IP address and browser details go to a third party (Our World in Data) when they load an embedded chart | Likely when used / minimal | Click-to-load: nothing is fetched from ourworldindata.org until the reader clicks. The iframe uses `referrerpolicy="no-referrer"` and a sandbox. Only `https://ourworldindata.org/grapher/...` links are allowed (staff-only field). Explained in the privacy policy, with a plain link as an alternative | Low |

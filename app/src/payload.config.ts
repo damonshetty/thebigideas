@@ -12,7 +12,7 @@ import { IdeaLinks, Arguments } from './collections/Relations'
 import { Ideas } from './collections/Ideas'
 import { Facts, Leads } from './collections/Facts'
 import { MethodVersions, Scores } from './collections/Method'
-import { Votes, Comments, Submissions, Reports, ModerationLog, TakedownRequests, PageHits } from './collections/People'
+import { Votes, Comments, Submissions, Reports, FactCorrections, ModerationLog, TakedownRequests, PageHits } from './collections/People'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default buildConfig({
@@ -22,7 +22,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · The Big Ideas admin', robots: 'noindex, nofollow' } as any,
     components: { graphics: { Logo: '/components/AdminLogo#Logo', Icon: '/components/AdminLogo#Icon' }, beforeDashboard: ['/components/AdminLogo#Welcome'] },
   },
-  collections: [Categories, Ideas, IdeaLinks, Facts, Leads, MethodVersions, Scores, Submissions, Votes, Comments, Arguments, Reports, ModerationLog, TakedownRequests, PageHits, Users, Media],
+  collections: [Categories, Ideas, IdeaLinks, Facts, Leads, MethodVersions, Scores, Submissions, Votes, Comments, Arguments, Reports, FactCorrections, ModerationLog, TakedownRequests, PageHits, Users, Media],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

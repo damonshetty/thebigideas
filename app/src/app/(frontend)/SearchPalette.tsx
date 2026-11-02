@@ -38,7 +38,7 @@ export default function SearchPalette() {
       <input id="pal-q" ref={input} type="search" role="combobox" aria-expanded={hits.length > 0} aria-controls="pal-list" aria-autocomplete="list"
         aria-activedescendant={act >= 0 ? `pal-${act}` : undefined} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} autoComplete="off" />
       <ul id="pal-list" role="listbox" aria-label="Results">{hits.map((h, n) => <li key={h.slug} id={`pal-${n}`} role="option" aria-selected={n === act}
-        className={n === act ? 'on' : ''} onMouseEnter={() => setAct(n)} onClick={() => go(h)}>{h.title}{h.isExample ? ' (example)' : ''}</li>)}</ul>
+        className={n === act ? 'on' : ''} onMouseEnter={() => setAct(n)} onClick={() => go(h)}>{h.title}</li>)}</ul>
       <p role="status" className="small muted">{msg}</p>
       <p className="small muted">↑ ↓ to move, Enter to open, Esc to close. <a href={`/search?q=${encodeURIComponent(q)}`}>Full search</a></p>
     </dialog></>)

@@ -76,7 +76,7 @@ export const Reports: CollectionConfig = {
   admin: { group: 'Moderation' },
   access: { read: staffOnly, create: () => true, update: staffOnly, delete: adminOnly },
   fields: [
-    { name: 'targetCollection', type: 'select', required: true, options: ['ideas', 'comments', 'submissions', 'arguments'] },
+    { name: 'targetCollection', type: 'select', required: true, options: ['ideas', 'comments', 'submissions', 'arguments', 'facts'] },
     { name: 'targetId', type: 'text', required: true },
     { name: 'reason', type: 'select', required: true, options: ['illegal', 'ip', 'defamation', 'personal_data', 'spam', 'other'] },
     { name: 'details', type: 'textarea', maxLength: 2000 },
@@ -85,6 +85,24 @@ export const Reports: CollectionConfig = {
     { name: 'resolution', type: 'textarea' },
   ],
   hooks: { afterChange: [logStatus('reports', 'status')] },
+}
+/** Crowd "suggest a source or correction" on a public fact. Staff-only queue. Never auto-published, never emails anyone,
+ *  and never changes a fact: staff must open and confirm an official or primary source and edit the fact by hand.
+ *  Minimum data: the fact, the account, an optional URL, the note, and whether the sender was under 18 (pre-moderation). */
+export const FactCorrections: CollectionConfig = {
+  slug: 'fact-corrections',
+  admin: { group: 'Moderation', defaultColumns: ['fact', 'status', 'fromMinor', 'createdAt'], description: 'Leads only. Accepting one does NOT change the fact; confirm the official or primary source, then edit the fact yourself.' },
+  access: { read: staffOnly, create: () => false, update: staffOnly, delete: adminOnly },
+  fields: [
+    { name: 'fact', type: 'relationship', relationTo: 'facts', required: true },
+    { name: 'user', type: 'relationship', relationTo: 'users', required: true },
+    { name: 'sourceUrl', type: 'text', maxLength: 500 },
+    { name: 'note', type: 'textarea', required: true, maxLength: 2000 },
+    { name: 'fromMinor', type: 'checkbox', defaultValue: false, admin: { description: 'Sender is under 18: pre-moderated; never credited publicly.' } },
+    { name: 'status', type: 'select', defaultValue: 'pending', options: ['pending', 'used_as_lead', 'rejected'] },
+    { name: 'moderatorNotes', type: 'textarea' },
+  ],
+  hooks: { afterChange: [logStatus('fact-corrections', 'status')] },
 }
 export const ModerationLog: CollectionConfig = {
   slug: 'moderation-log',

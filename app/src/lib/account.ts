@@ -19,11 +19,12 @@ export async function exportAccount(db: Client, userId: number) {
     votes: await one(`SELECT v.created_at, i.slug AS idea, i.title AS idea_title FROM votes v JOIN ideas i ON i.id = v.idea_id WHERE v.user_id = $1 ORDER BY v.created_at`),
     comments: await one(`SELECT c.id, c.created_at, c.status, c.body, c.parent_id, i.slug AS idea FROM comments c JOIN ideas i ON i.id = c.idea_id WHERE c.user_id = $1 ORDER BY c.created_at`),
     submissions: await one(`SELECT id, created_at, title, description, link, moderation_status, licence_version, licence_accepted_at FROM submissions WHERE submitter_id = $1 ORDER BY created_at`),
+    factCorrections: await one(`SELECT created_at, fact_id, source_url, note, status FROM fact_corrections WHERE user_id = $1 ORDER BY created_at`),
     reportsFiled: await one(`SELECT created_at, target_collection, target_id, reason, details, status FROM reports WHERE reporter_id = $1 ORDER BY created_at`),
   }
 }
 
-export type DeleteSummary = { votes: number; commentsDeleted: number; commentsAnonymised: number; submissionsDeleted: number; submissionsKeptUnderLicence: number; reportsUnlinked: number }
+export type DeleteSummary = { votes: number; commentsDeleted: number; commentsAnonymised: number; submissionsDeleted: number; submissionsKeptUnderLicence: number; reportsUnlinked: number; correctionsDeleted: number }
 export async function deleteAccount(pool: Pool, userId: number): Promise<DeleteSummary> {
   const c = await pool.connect()
   try {
@@ -41,11 +42,12 @@ export async function deleteAccount(pool: Pool, userId: number): Promise<DeleteS
     const submissionsKeptUnderLicence = n(await c.query(`UPDATE submissions SET submitter_id = NULL, updated_at = now() WHERE submitter_id = $1 AND moderation_status = 'published'`, [userId]))
     const submissionsDeleted = n(await c.query('DELETE FROM submissions WHERE submitter_id = $1', [userId]))
     const reportsUnlinked = n(await c.query('UPDATE reports SET reporter_id = NULL WHERE reporter_id = $1', [userId]))
+    const correctionsDeleted = n(await c.query('DELETE FROM fact_corrections WHERE user_id = $1', [userId]))
     await c.query(`DELETE FROM rate_limit_events WHERE key LIKE $1`, [`%:u${userId}`])
     const gone = n(await c.query('DELETE FROM users WHERE id = $1', [userId]))
     if (!gone) throw Object.assign(new Error('No such account.'), { code: 'NOTFOUND' })
     await c.query(`INSERT INTO moderation_log (target_collection, target_id, action, reason, updated_at, created_at) VALUES ('users', $1, 'account_deleted_by_member', 'Self-service deletion; personal data removed.', now(), now())`, [String(userId)])
     await c.query('COMMIT')
-    return { votes, commentsDeleted, commentsAnonymised, submissionsDeleted, submissionsKeptUnderLicence, reportsUnlinked }
+    return { votes, commentsDeleted, commentsAnonymised, submissionsDeleted, submissionsKeptUnderLicence, reportsUnlinked, correctionsDeleted }
   } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e } finally { c.release() }
 }

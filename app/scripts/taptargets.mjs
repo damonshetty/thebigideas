@@ -1,7 +1,7 @@
 // Tap-target check at 375px: every visible link, button and form control must be at least 44px tall (Carp rule).
 import { chromium } from 'playwright'
 const BASE = process.env.BASE || 'http://localhost:3210'
-const pages = ['/', '/ranking', '/method', '/method/v/0.1', '/score-vs-crowd', '/teachers', '/who-invented/example-scored-idea', '/about', '/search?q=example', '/submit', '/new-ideas', '/peoples-rank', '/login', '/signup', '/category/medicine-and-health', '/idea/example-scored-idea', '/legal/privacy-policy']
+const pages = ['/', '/ranking', '/method', '/method/v/0.1', '/score-vs-crowd', '/teachers', '/who-invented/example-scored-idea', '/about', '/search?q=example', '/submit', '/suggest/1', '/new-ideas', '/peoples-rank', '/login', '/signup', '/category/medicine-and-health', '/idea/example-scored-idea', '/legal/privacy-policy']
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 375, height: 800 }, userAgent: 'TBI-taptargets-bot' }); const pg = await ctx.newPage()
 let bad = 0
 for (const u of pages) { await pg.goto(BASE + u, { waitUntil: 'networkidle' })

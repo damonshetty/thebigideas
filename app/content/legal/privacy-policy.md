@@ -10,7 +10,7 @@ ICO registration: [ICO REGISTRATION NUMBER, PENDING]
 
 ## What we collect
 - **Account data:** username, email address, password (stored as a hash only), and optional name, avatar, bio, location and website.
-- **Content:** comments, votes, idea submissions (with the licence version you accepted) and reports you send. There are no private messages, public profiles, image uploads or location data.
+- **Content:** comments, votes, idea submissions (with the licence version you accepted), source or correction suggestions on facts, and reports you send. There are no private messages, public profiles, image uploads or location data.
 - **Technical data:** IP addresses (at sign-up, at login and for each post), browser or user agent, login and session times, and the pages you read. We record these for security and anti-spam. We do not use them for advertising or profiling. Page counts are cookieless and aggregated.
 - **Emails:** records of the emails we send you (for example confirmations and notifications).
 - **Cookies:** see the Cookie Notice.
@@ -37,6 +37,9 @@ We do not sell your data and we do not run advertising or tracking analytics.
 
 If data is transferred outside the UK, we will use appropriate safeguards (UK adequacy regulations or the International Data Transfer Agreement or Addendum).
 
+## Source or correction suggestions
+If you suggest a source or correction for a fact, we keep only: which fact it is about, your account, the link you suggest (if any), your note, whether you are under 18 (so a moderator always checks it first), and the date. Only staff can see it. It is never published, nobody is emailed about it, and it never changes a fact by itself: a moderator must first check an official or primary source. We use it to keep facts accurate (legitimate interests, Art. 6(1)(f)). It is included when you download your data and deleted when you delete your account. Please do not include personal details about anyone in your note.
+
 ## Charts from Our World in Data (only if you click)
 Some idea pages can show a chart from Our World in Data (ourworldindata.org). The chart does not load until you click "Load chart". When you click, your browser connects directly to Our World in Data. They then receive your IP address and the usual browser information (such as browser type and the page you came from, where your browser sends it; we ask it not to). Our World in Data is not our processor; it handles that data under its own [privacy policy](https://ourworldindata.org/privacy-policy). If you don't click, nothing is sent to them. Every chart also has a plain link to the chart on their site.
 
@@ -47,7 +50,7 @@ Some idea pages can show a chart from Our World in Data (ourworldindata.org). Th
 - Moderation and legal records: up to [2] years, or longer if needed for a legal claim.
 
 ## Your rights
-You have the right to access, correct, erase, restrict or object to the use of your data, and the right to data portability. You can also withdraw your consent at any time. You can download your data and delete your account yourself on the **Your account** page (click your name when signed in). When you delete your account we remove your votes, comments and unpublished submissions. Comments that others replied to are kept with your words removed and shown as "Former member". Ideas already published from your submissions stay up under the Submission Licence without your name. For any other request, email legal@thebigideas.org. We will reply within one month.
+You have the right to access, correct, erase, restrict or object to the use of your data, and the right to data portability. You can also withdraw your consent at any time. You can download your data and delete your account yourself on the **Your account** page (click your name when signed in). When you delete your account we remove your votes, comments, source or correction suggestions and unpublished submissions. Comments that others replied to are kept with your words removed and shown as "Former member". Ideas already published from your submissions stay up under the Submission Licence without your name. For any other request, email legal@thebigideas.org. We will reply within one month.
 
 ## Children
 The Site is for people aged **13 and over**. See "Young people (13 to 17)" below.

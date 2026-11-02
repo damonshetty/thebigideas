@@ -1,7 +1,7 @@
 // JS budget: compressed bytes of JavaScript loaded on first view, per page. Budget 150 KB. Bot UA so nothing is counted.
 import { chromium } from '@playwright/test'
 const BASE = 'http://localhost:3210', BUDGET = 150 * 1024
-const pages = ['/', '/ranking', '/method', '/idea/example-scored-idea', '/category/medicine-and-health', '/submit', '/search?q=example', '/legal/childrens-code-assessment']
+const pages = ['/', '/ranking', '/method', '/idea/example-scored-idea', '/category/medicine-and-health', '/submit', '/suggest/1', '/search?q=example', '/legal/childrens-code-assessment']
 const b = await chromium.launch()
 let fail = 0
 for (const u of pages) {

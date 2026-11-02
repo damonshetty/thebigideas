@@ -7,7 +7,7 @@ const Counter = ({ id, n, max }: { id: string; n: number; max: number }) =>
 export default function SubmitForm({ categories, signedIn }: { categories: { id: number; name: string }[]; signedIn: boolean }) {
   const [msg, setMsg] = useState(''); const [busy, setBusy] = useState(false)
   const [title, setTitle] = useState(''); const [desc, setDesc] = useState('')
-  const [similar, setSimilar] = useState<{ slug: string; title: string; isExample: boolean }[] | null>(null)
+  const [similar, setSimilar] = useState<{ slug: string; title: string }[] | null>(null)
   useEffect(() => {
     const q = title.trim(); if (q.length < 3) { setSimilar(null); return }
     const ctl = new AbortController()
@@ -33,8 +33,8 @@ export default function SubmitForm({ categories, signedIn }: { categories: { id:
     <input id="title" name="title" type="text" required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} aria-describedby="title-count" />
     <Counter id="title-count" n={title.length} max={120} />
     {similar && <div className="similar" role="status" aria-live="polite">
-      {similar.length ? <><p className="small"><strong>Similar ideas already listed.</strong> Check these first; a duplicate may be merged.</p>
-        <ul className="small">{similar.map((h) => <li key={h.slug}><a href={`/idea/${h.slug}`} target="_blank" rel="noopener">{h.title}</a>{h.isExample && ' (EXAMPLE)'}</li>)}</ul></>
+      {similar.length ? <><p className="small"><strong>Similar ideas already listed.</strong> Check these first; a duplicate may be merged. This is only a check: you can still submit.</p>
+        <ul className="small">{similar.map((h) => <li key={h.slug}><a href={`/idea/${h.slug}`} target="_blank" rel="noopener">{h.title}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul></>
         : <p className="small muted">No similar ideas found on this site.</p>}
     </div>}
     {art.length > 0 && <details className="prior-art"><summary>Check prior art (patent searches)</summary>

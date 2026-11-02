@@ -28,6 +28,8 @@ export async function cleanupTestData(db, url) {
   const log = await db.query(`delete from moderation_log where (target_collection='users' and target_id = any($1)) or (target_collection='comments' and target_id = any($2))
     or (target_collection='submissions' and target_id = any($3)) or (target_collection='reports' and target_id = any($4)) or (target_collection='ideas' and target_id = any($5)) or (target_collection='arguments' and target_id = any($6))`,
     [s(users), s(comments), s(subs), s(reports), s(ideas), s(args)])
+  await db.query("delete from reports where target_collection='facts' and details like 'EXAMPLE%'")
+  await db.query('delete from fact_corrections where user_id = any($1)', [users])
   await db.query('delete from reports where id = any($1)', [reports])
   await db.query('delete from ideas_rels where parent_id = any($1)', [ideas]); await db.query('delete from ideas where id = any($1)', [ideas])
   await db.query('delete from votes where user_id = any($1) or idea_id = any($2)', [users, ideas])
