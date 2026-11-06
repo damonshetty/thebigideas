@@ -54,3 +54,5 @@ Updated 1 Nov 2026. Nothing is deployed.
 - [ ] Backups before every deploy, copied to Damon's PC with hash check; push to GitHub first.
 - [ ] Second stats tracker for cross-checking; bot-UA exclusion stays.
 - [ ] Real content via the fact-check workflow (no real ideas/scores/facts exist yet; only EXAMPLE seeds).
+
+- [ ] DECISION (Damon, open, 6 Nov 2026): whether to split "Energy and transport" into separate "Energy" and "Transport" categories. Damon wants to think about it; no change until he decides.
