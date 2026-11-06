@@ -27,7 +27,10 @@ export type IdeaSource = {
   confirmed_by?: string
   confirmed_at?: string
   archive_url?: string
+  archive_captured_on?: string
   fetch_ok?: boolean
+  metadata_only?: boolean
+  context_only?: boolean
   source_note?: string
 }
 export type SummaryDraft = { text: string; status?: string; edited_at?: string; edited_why?: string }
@@ -108,6 +111,8 @@ export function validateRecord(r: IdeaRecord): string[] {
     if (!httpOk(s.url || '')) err.push(`source ${i}: missing http(s) URL`)
     if (!SOURCE_TYPES.includes(s.type)) err.push(`source ${i}: bad type ${s.type}`)
     if (s.checked_on && !DATE.test(s.checked_on)) err.push(`source ${i}: bad checked_on`)
+    if (s.archive_captured_on && !DATE.test(s.archive_captured_on)) err.push(`source ${i}: bad archive_captured_on`)
+    if (s.context_only && s.supports && CRITERIA.includes(s.supports as any)) err.push(`source ${i}: context_only source must not support a scored criterion`)
     if (s.confirmed_by) err.push(`source ${i}: confirmed_by must be blank until a person confirms`)
     if (s.confirmed_at) err.push(`source ${i}: confirmed_at must be blank until a person confirms`)
   }
@@ -119,8 +124,12 @@ export function loadRecords(dir: string): IdeaRecord[] {
   return files.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as IdeaRecord)
 }
 
+export function archiveDateFromUrl(url?: string): string {
+  const m = (url || '').match(/\/web\/(\d{4})(\d{2})(\d{2})/)
+  return m ? `${m[1]}-${m[2]}-${m[3]}` : ''
+}
 export function factImportKey(slug: string, s: IdeaSource) {
-  return key('idea-record-fact', slug, s.url, s.supports || '', s.what_it_supports || '')
+  return key('idea-record-fact', slug, s.url, s.context_only ? '' : (s.supports || ''), s.what_it_supports || '')
 }
 export function leadImportKey(slug: string, s: IdeaSource) {
   return key('idea-record-lead', slug, s.url, s.what_it_supports || '')
@@ -141,23 +150,40 @@ export function importableLeads(r: IdeaRecord): IdeaSource[] {
   return [...fromSources, ...rejected]
 }
 
+export function factMatchesSource(slug: string, f: { importKey?: string; sourceUrl?: string; field?: string }, s: IdeaSource) {
+  return f.importKey === factImportKey(slug, s) || (!!f.sourceUrl && f.sourceUrl === s.url && (f.field || '') === (s.what_it_supports || ''))
+}
+export function orphanDbFacts(r: IdeaRecord, facts: { importKey?: string; sourceUrl?: string; field?: string }[]) {
+  const expected = importableFacts(r)
+  return (facts || []).filter((f) => !expected.some((s) => factMatchesSource(r.slug, f, s)))
+}
 export function mapSourceToFact(slug: string, s: IdeaSource) {
-  const downside = s.supports === 'downside'
-  if (!downside && s.supports && !CRITERIA.includes(s.supports as any)) return { skip: 'unknown criterion' as const }
+  const context = !!s.context_only
+  const downside = !context && s.supports === 'downside'
+  if (!context && !downside && s.supports && !CRITERIA.includes(s.supports as any)) return { skip: 'unknown criterion' as const }
   if (!httpOk(s.url || '') || !DATE.test(s.checked_on || '') || !(s.what_it_supports || '').trim()) return { skip: 'missing source, date or claim' as const }
   if (s.fetch_ok === false) return { skip: 'source not fetched this pass' as const }
+  const captured = s.archive_captured_on || archiveDateFromUrl(s.archive_url)
   return {
     data: {
       field: s.what_it_supports,
       value: s.quote_or_value || '',
       kind: downside ? 'downside' : 'impact',
-      supports: downside ? null : (s.supports || null),
+      supports: (context || downside) ? null : (s.supports || null),
       sourceUrl: s.url,
       sourceType: s.type,
-      sourceNote: [s.source_note, s.archive_url ? `Archive: ${s.archive_url}` : ''].filter(Boolean).join(' '),
+      sourceNote: [
+        s.metadata_only ? 'metadata_only=true. Publisher full text was not opened; only Crossref metadata was read.' : '',
+        context ? 'context_only=true. This figure does not measure the idea alone and must not fill a scored criterion.' : '',
+        s.source_note,
+        s.archive_url ? `Archive: ${s.archive_url}` : '',
+        captured ? `Archive captured: ${captured}` : '',
+      ].filter(Boolean).join(' '),
       checkedOn: s.checked_on,
       status: 'unconfirmed' as const,
-      verifiedBy: 'Idea record import (awaiting staff confirmation)',
+      verifiedBy: s.metadata_only
+        ? 'Idea record import (metadata only; awaiting staff confirmation after a full-text read)'
+        : 'Idea record import (awaiting staff confirmation)',
       importKey: factImportKey(slug, s),
     },
   }
@@ -214,6 +240,9 @@ export function compareRecord(
       if (hit.status && hit.status !== 'unconfirmed') add(`factStatus:${s.url}`, 'unconfirmed', hit.status)
       if (isoDate(hit.checkedOn) && s.checked_on && isoDate(hit.checkedOn) !== s.checked_on) add(`factCheckedOn:${s.url}`, s.checked_on, isoDate(hit.checkedOn))
     }
+  }
+  for (const f of orphanDbFacts(r, facts)) {
+    add(`orphanFact:${f.sourceUrl || f.importKey || 'unknown'}`, 'absent from record', f.field || f.importKey || '')
   }
   return diffs
 }

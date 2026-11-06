@@ -18,7 +18,8 @@ for (const r of records) {
   const category_slugs = (idea.categories || []).map((c: any) => (typeof c === 'object' ? c.slug : '')).filter(Boolean)
   diffs.push(...compareRecord(r, { title: idea.title, type: idea.type, status: idea.status, isExample: !!idea.isExample, summary: idea.summary, category_slugs, facts, leads }))
 }
-const report = { records: records.length, differences: diffs.length, validationErrors: errors, diffs }
+const orphans = diffs.filter((d) => String(d.field).startsWith('orphanFact:'))
+const report = { records: records.length, differences: diffs.length, orphans: orphans.length, validationErrors: errors, diffs }
 console.log(JSON.stringify(report, null, 1))
-if (errors.length || diffs.length) process.exit(2)
+if (errors.length || diffs.length || orphans.length) process.exit(2)
 process.exit(0)

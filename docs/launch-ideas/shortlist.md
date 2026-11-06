@@ -1,8 +1,8 @@
 # Launch shortlist (draft, 6 November 2026)
 
-Thirty ideas, about three or four in each of eight categories that already exist in the app. Four live scored categories are used first, then four further categories that are in the app but not yet shown as live. Nothing here is published, and nothing is marked confirmed.
+Thirty-two ideas, three or four in each of eight categories that already exist in the app. Four live scored categories are used first, then four further categories that are in the app but not yet shown as live. Nothing here is published, and nothing is marked confirmed.
 
-The four ideas at the top were put through source checks on 6 November 2026 (Europe/London). Details are in `first-batch.md` and in `research/ideas/<slug>.json`. The other twenty-six are listed only, with no invented facts.
+The four ideas at the top were put through source checks on 6 November 2026 (Europe/London). Details are in `first-batch.md` and in `research/ideas/<slug>.json`. The other twenty-eight are listed only, with no invented facts.
 
 | Title | Category | Type | Why it is on the list |
 |---|---|---|---|
@@ -29,9 +29,11 @@ The four ideas at the top were put through source checks on 6 November 2026 (Eur
 | Joint-stock limited liability company | Business ideas and models | business | A way of organising business that statute and company registries can document, rather than a product. |
 | Intermodal shipping container | Business ideas and models | business | A business and logistics idea with official ISO standards, which are checkable primary/official records. |
 | Microcredit | Business ideas and models | business | A business model with an official peace-prize citation and an originating institution’s own records. |
+| Moving assembly line | Business ideas and models | business | A way of organising production, distinct from the motor car as a product, that company archives and museum collections can document. |
 | Universal Declaration of Human Rights | Social and political ideas | social | A social and political text published by the United Nations, so the official source is unambiguous. |
 | Geneva Conventions | Social and political ideas | social | International humanitarian law with official ICRC and treaty-depositary texts. |
 | National Health Service | Social and political ideas | social | A UK social idea with primary legislation and official NHS and National Archives records. |
+| Magna Carta | Social and political ideas | social | A foundational constitutional document whose official text is held by the UK National Archives, so sources will not depend on encyclopaedias. |
 | Haber-Bosch nitrogen fixation | Food and agriculture | invention | An industrial chemistry idea that made synthetic fertilizer possible, with Nobel records and a clear link to food supply. |
 | Pasteurization | Food and agriculture | invention | A food-safety process with nineteenth-century primary scientific papers and later official food-safety body descriptions. |
 | Semi-dwarf wheat | Food and agriculture | invention | The short-straw wheat associated with the Green Revolution, with prize records and research-institute documents. |

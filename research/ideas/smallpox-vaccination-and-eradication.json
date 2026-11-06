@@ -25,9 +25,12 @@
       "checked_on": "2026-11-06",
       "confirmed_by": "",
       "confirmed_at": "",
-      "archive_url": "https://web.archive.org/web/20261020153029/https://www.who.int/health-topics/smallpox",
+      "archive_url": "https://web.archive.org/web/20261106145550/https://www.who.int/health-topics/smallpox",
       "fetch_ok": true,
-      "source_note": "Official WHO topic page, opened 6 Nov 2026. Used for depth (elimination of a disease at scale), not also counted as recognition, because one fact supports one criterion."
+      "source_note": "Official WHO topic page, opened 6 Nov 2026. Used for depth (elimination of a disease at scale), not also counted as recognition, because one fact supports one criterion.",
+      "archive_captured_on": "2026-11-06",
+      "metadata_only": false,
+      "context_only": false
     },
     {
       "url": "https://www.who.int/health-topics/smallpox",
@@ -38,9 +41,12 @@
       "checked_on": "2026-11-06",
       "confirmed_by": "",
       "confirmed_at": "",
-      "archive_url": "https://web.archive.org/web/20261020153029/https://www.who.int/health-topics/smallpox",
+      "archive_url": "https://web.archive.org/web/20261106145550/https://www.who.int/health-topics/smallpox",
       "fetch_ok": true,
-      "source_note": "Official recounting of origin, not Jenner’s original 1798 text (that primary document was not opened this session). Earlier variolation is an open question."
+      "source_note": "Official recounting of origin, not Jenner’s original 1798 text (that primary document was not opened this session). Earlier variolation is an open question.",
+      "archive_captured_on": "2026-11-06",
+      "metadata_only": false,
+      "context_only": false
     },
     {
       "url": "https://www.who.int/health-topics/smallpox",
@@ -51,9 +57,12 @@
       "checked_on": "2026-11-06",
       "confirmed_by": "",
       "confirmed_at": "",
-      "archive_url": "https://web.archive.org/web/20261020153029/https://www.who.int/health-topics/smallpox",
+      "archive_url": "https://web.archive.org/web/20261106145550/https://www.who.int/health-topics/smallpox",
       "fetch_ok": true,
-      "source_note": "These dates are logged. They do not by themselves complete the longevity pair (origin plus evidence the idea is still in core use), because routine smallpox vaccination has stopped."
+      "source_note": "These dates are logged. They do not by themselves complete the longevity pair (origin plus evidence the idea is still in core use), because routine smallpox vaccination has stopped.",
+      "archive_captured_on": "2026-11-06",
+      "metadata_only": false,
+      "context_only": false
     }
   ],
   "rejected_or_contradicted": [

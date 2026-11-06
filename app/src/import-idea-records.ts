@@ -2,12 +2,12 @@
 import path from 'node:path'
 import { getPayload } from 'payload'
 import config from './payload.config'
-import { currentSummary, importableFacts, importableLeads, loadRecords, mapSourceToFact, mapSourceToLead, validateRecord } from './lib/ideaRecords'
+import { currentSummary, importableFacts, importableLeads, loadRecords, mapSourceToFact, mapSourceToLead, orphanDbFacts, validateRecord } from './lib/ideaRecords'
 if (process.env.NODE_ENV === 'production') { console.error('refusing to run with NODE_ENV=production'); process.exit(1) }
 const p = await getPayload({ config })
 const dir = process.env.IDEA_RECORDS_DIR || path.resolve(process.cwd(), '../research/ideas')
 const records = loadRecords(dir)
-const n = { ideasCreated: 0, ideasExisting: 0, ideasSkippedPublished: 0, factsCreated: 0, factsExisting: 0, factsSkipped: {} as Record<string, number>, leadsCreated: 0, leadsExisting: 0, validationErrors: [] as string[] }
+const n = { ideasCreated: 0, ideasExisting: 0, ideasSkippedPublished: 0, factsCreated: 0, factsExisting: 0, factsUpdated: 0, factsDeleted: 0, factsSkipped: {} as Record<string, number>, leadsCreated: 0, leadsExisting: 0, validationErrors: [] as string[] }
 const cats = new Map(((await p.find({ collection: 'categories', limit: 100, pagination: false })).docs as any[]).map((c) => [c.slug, c.id]))
 for (const r of records) {
   const errors = validateRecord(r)
@@ -33,18 +33,39 @@ for (const r of records) {
     if (Object.keys(patch).length) await p.update({ collection: 'ideas', id: doc.id, data: patch })
   }
   const upsert = async (collection: 'facts' | 'leads', data: any) => {
-    const ex = (await p.find({ collection, where: { importKey: { equals: data.importKey } }, limit: 1 })).docs[0]
-    if (ex) return false
-    await p.create({ collection, data }); return true
+    const ex: any = (await p.find({ collection, where: { importKey: { equals: data.importKey } }, limit: 1 })).docs[0]
+    if (ex) {
+      if (collection === 'facts' && ex.status === 'unconfirmed') {
+        await p.update({ collection, id: ex.id, data: { ...data, status: 'unconfirmed' } })
+        return 'updated'
+      }
+      return 'existing'
+    }
+    await p.create({ collection, data }); return 'created'
   }
   for (const s of importableFacts(r)) {
     const m = mapSourceToFact(r.slug, s)
     if ('skip' in m) { n.factsSkipped[m.skip!] = (n.factsSkipped[m.skip!] ?? 0) + 1; continue }
-    ;(await upsert('facts', { ...m.data, idea: doc.id })) ? n.factsCreated++ : n.factsExisting++
+    const res = await upsert('facts', { ...m.data, idea: doc.id })
+    if (res === 'created') n.factsCreated++
+    else if (res === 'updated') n.factsUpdated++
+    else n.factsExisting++
   }
   for (const s of importableLeads(r)) {
     const data = { ...mapSourceToLead(r.slug, s), idea: doc.id }
-    ;(await upsert('leads', data)) ? n.leadsCreated++ : n.leadsExisting++
+    const res = await upsert('leads', data)
+    if (res === 'created') n.leadsCreated++; else n.leadsExisting++
+  }
+  // JSON records are master: remove unconfirmed DB facts that are not in the record (old CSV leftovers, rejected rows).
+  const existing = (await p.find({ collection: 'facts', where: { idea: { equals: doc.id } }, limit: 500, pagination: false, depth: 0 })).docs as any[]
+  for (const f of orphanDbFacts(r, existing)) {
+    if (f.status === 'confirmed') { n.validationErrors.push(`${r.slug}: will not delete confirmed orphan fact ${f.sourceUrl}`); continue }
+    try {
+      await p.delete({ collection: 'facts', id: f.id })
+      n.factsDeleted++
+    } catch (e: any) {
+      n.validationErrors.push(`${r.slug}: could not delete orphan ${f.sourceUrl}: ${e?.message || e}`)
+    }
   }
 }
 console.log(JSON.stringify(n, null, 1))

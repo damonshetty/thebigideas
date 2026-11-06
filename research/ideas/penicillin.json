@@ -25,9 +25,12 @@
       "checked_on": "2026-11-06",
       "confirmed_by": "",
       "confirmed_at": "",
-      "archive_url": "https://web.archive.org/web/20261023040753/https://www.nobelprize.org/prizes/medicine/1945/summary/",
+      "archive_url": "https://web.archive.org/web/20261106145528/https://www.nobelprize.org/prizes/medicine/1945/summary/",
       "fetch_ok": true,
-      "source_note": "Official prize body summary page, opened 6 Nov 2026."
+      "source_note": "Official prize body summary page, opened 6 Nov 2026.",
+      "archive_captured_on": "2026-11-06",
+      "metadata_only": false,
+      "context_only": false
     },
     {
       "url": "https://doi.org/10.1016/S0140-6736(01)08728-1",
@@ -40,7 +43,10 @@
       "confirmed_at": "",
       "archive_url": "",
       "fetch_ok": true,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/S0140-6736(01)08728-1 on 6 Nov 2026. The publisher full text was not opened. Crossref also lists a 1929 Fleming paper among this article’s references; that 1929 paper was not opened in this pass."
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/S0140-6736(01)08728-1 on 6 Nov 2026. Publisher full text was tried the same day (DOI, Elsevier linking hub, and the Lancet full-text URL) and was not accessible (paywall redirect or HTTP 403 challenge). Crossref also lists a 1929 Fleming paper among this article’s references; that 1929 paper was not opened in this pass. metadata_only=true.",
+      "archive_captured_on": "",
+      "metadata_only": true,
+      "context_only": false
     },
     {
       "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
@@ -51,9 +57,12 @@
       "checked_on": "2026-11-06",
       "confirmed_by": "",
       "confirmed_at": "",
-      "archive_url": "https://web.archive.org/web/20261101121239/https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "archive_url": "https://web.archive.org/web/20261106145616/https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
       "fetch_ok": true,
-      "source_note": "Official WHO fact sheet, page dated 16 July 2026. Not penicillin-specific; shown as a downside for balance, never scored."
+      "source_note": "Official WHO fact sheet, page dated 16 July 2026. Not penicillin-specific; shown as a downside for balance, never scored.",
+      "archive_captured_on": "2026-11-06",
+      "metadata_only": false,
+      "context_only": false
     }
   ],
   "rejected_or_contradicted": [

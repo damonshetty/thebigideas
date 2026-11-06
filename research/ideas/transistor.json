@@ -10,9 +10,15 @@
   "summaries": [
     {
       "text": "The transistor is a semiconductor device whose effect was reported by John Bardeen and Walter Brattain in Physical Review on 15 July 1948, in a paper titled “The Transistor, A Semi-Conductor Triode”. The 1956 Nobel Prize in Physics was awarded jointly to William Shockley, Bardeen and Brattain for their semiconductor research and the discovery of the transistor effect. An IEEE History Center milestone page — a secondary source — says this led directly to solid-state devices that changed electronics; that page is logged here but does not count toward a draft score. We do not yet have an official count of how many people the transistor reaches, and earlier patent claims sometimes associated with the device have not been opened at a patent office in this pass.",
+      "status": "superseded",
+      "edited_at": "2026-11-06",
+      "edited_why": "First draft after opening the Nobel summary and the Crossref record of the 1948 Physical Review paper on 6 Nov 2026. Superseded after review: the IEEE enabling sentence was removed because that page was not re-opened (fetch_ok false)."
+    },
+    {
+      "text": "The transistor is a semiconductor device whose effect was reported by John Bardeen and Walter Brattain in Physical Review on 15 July 1948, in a paper titled “The Transistor, A Semi-Conductor Triode”. The 1956 Nobel Prize in Physics was awarded jointly to William Shockley, Bardeen and Brattain for their semiconductor research and the discovery of the transistor effect. We do not yet have an official count of how many people the transistor reaches, and earlier patent claims sometimes associated with the device have not been opened at a patent office in this pass.",
       "status": "current",
       "edited_at": "2026-11-06",
-      "edited_why": "First draft after opening the Nobel summary and the Crossref record of the 1948 Physical Review paper on 6 Nov 2026."
+      "edited_why": "Removed the IEEE History Center enabling sentence after review, because that page was not re-opened (fetch_ok false) and must not be narrated as checked."
     }
   ],
   "sources": [
@@ -25,9 +31,12 @@
       "checked_on": "2026-11-06",
       "confirmed_by": "",
       "confirmed_at": "",
-      "archive_url": "https://web.archive.org/web/20261012235406/https://www.nobelprize.org/prizes/physics/1956/summary/",
+      "archive_url": "https://web.archive.org/web/20261106145637/https://www.nobelprize.org/prizes/physics/1956/summary/",
       "fetch_ok": true,
-      "source_note": "Official prize body summary page, opened 6 Nov 2026."
+      "source_note": "Official prize body summary page, opened 6 Nov 2026.",
+      "archive_captured_on": "2026-11-06",
+      "metadata_only": false,
+      "context_only": false
     },
     {
       "url": "https://doi.org/10.1103/PhysRev.74.230",
@@ -40,7 +49,10 @@
       "confirmed_at": "",
       "archive_url": "",
       "fetch_ok": true,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1103/PhysRev.74.230 on 6 Nov 2026. The publisher full text was not opened."
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1103/PhysRev.74.230 on 6 Nov 2026. Publisher full text was tried the same day (DOI, link.aps.org, and journals.aps.org abstract and PDF URLs) and each returned an HTTP 403 challenge page. metadata_only=true.",
+      "archive_captured_on": "",
+      "metadata_only": true,
+      "context_only": false
     },
     {
       "url": "https://ethw.org/Milestones:Invention_of_the_First_Transistor_at_Bell_Telephone_Laboratories,_Inc.,_1947",
@@ -53,15 +65,26 @@
       "confirmed_at": "",
       "archive_url": "",
       "fetch_ok": false,
-      "source_note": "Secondary source (IEEE History Center wiki at ethw.org). Not opened on 6 Nov 2026. Logged from the earlier research file and does not count toward the draft score. Re-open before relying on the quotation."
+      "source_note": "Secondary source (IEEE History Center wiki at ethw.org). Not opened on 6 Nov 2026. Logged from the earlier research file and does not count toward the draft score. Re-open before relying on the quotation.",
+      "archive_captured_on": "",
+      "metadata_only": false,
+      "context_only": false
     }
   ],
-  "rejected_or_contradicted": [],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/electronic-waste-(e-waste)",
+      "type": "official",
+      "what_happened": "WHO e-waste fact sheet (“62 million tonnes … produced globally” in 2022) covers all electronics, not the transistor alone, so it was not used as a downside and must not stay as a fact for this idea.",
+      "checked_on": "2026-11-06",
+      "archive_url": "https://web.archive.org/web/20261106145845/https://www.who.int/news-room/fact-sheets/detail/electronic-waste-(e-waste)",
+      "archive_captured_on": "2026-11-06"
+    }
+  ],
   "open_questions": [
     "Re-open the IEEE milestone page and confirm the enabling quotation, still as secondary.",
     "Check USPTO (or another patent office) records often cited as earlier work (for example patents associated with Lilienfeld). Until that is done, originality is held at the lower shared-credit band.",
-    "Find an official reach figure specific to transistors or a clearly labelled electronics-use series, and official evidence of current use for longevity.",
-    "WHO e-waste totals cover all electronics, not the transistor alone; not added as a downside in this pass."
+    "Find an official reach figure specific to transistors or a clearly labelled electronics-use series, and official evidence of current use for longevity."
   ],
   "scoring": {
     "method_version": "0.1",
