@@ -29,7 +29,14 @@ let lastPurge = 0
 export async function maybePurgeFactCorrections(db: PurgeDb, now = Date.now(), everyMs = 24 * 3600_000) {
   if (now - lastPurge < everyMs) return null
   lastPurge = now
-  return purgeDealtFactCorrections(db, siteConfig.factCorrectionRetentionMonths, now).catch(() => null)
+  try {
+    const n = await purgeDealtFactCorrections(db, siteConfig.factCorrectionRetentionMonths, now)
+    console.log(`prune-fact-corrections: removed ${n} suggestions older than ${siteConfig.factCorrectionRetentionMonths} months after dealt-with`)
+    return n
+  } catch (e) {
+    console.error('prune-fact-corrections: purge failed', e)
+    return null
+  }
 }
 
 /** Reset the in-process timer (tests only). */

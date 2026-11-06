@@ -13,6 +13,13 @@ test('purge rejects a retention under 1 month', async () => {
   await assert.rejects(purgeDealtFactCorrections({ async query() { return { rowCount: 0 } } }, 0), /at least 1/)
 })
 
+test('purge rejects NaN and negative retention months', async () => {
+  const db = { async query() { return { rowCount: 0 } } }
+  await assert.rejects(purgeDealtFactCorrections(db, Number.NaN), /at least 1/)
+  await assert.rejects(purgeDealtFactCorrections(db, -1), /at least 1/)
+  await assert.rejects(purgeDealtFactCorrections(db, -12), /at least 1/)
+})
+
 test('maybePurge runs at most once a day', async () => {
   _resetFactCorrectionPurgeClock()
   const calls: unknown[] = []

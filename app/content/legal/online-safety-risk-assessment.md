@@ -44,7 +44,7 @@
 - Terms, guidelines and this procedure are published and linked in the footer of every page.
 - Sign-up requires email verification and confirmation that the user is over the minimum age. Accounts found to be under it are deleted.
 - New accounts: comments are pre-moderated until a member has [3] approved comments; votes only count once an account is [24 hours] old; per-account and per-IP rate limits.
-- Bot protection (Cloudflare Turnstile, planned) on sign-up and forms; vote anomaly flags reviewed by moderators; Report button on every idea, comment, submission and fact. Source or correction suggestions are rate-limited, never published and never change a fact; under-18 suggestions are flagged and always checked first.
+- Bot protection (Cloudflare Turnstile, planned) on sign-up and forms; vote anomaly flags reviewed by moderators; Report button on every idea, comment, submission and fact. Source or correction suggestions are rate-limited, never published and never change a fact; under-18 suggestions are flagged and always checked first. Dealt-with suggestions (kept as a lead or rejected) are kept for 12 months and then deleted automatically; pending suggestions are not purged; account deletion removes them sooner (Damon decided 6 Nov 2026).
 - Moderators review the flag queue at least [daily]. A named moderator: [NAME].
 - Watched words to block, flag or require approval for slurs, scam phrases and known CSAM terms.
 - CSAM: zero tolerance. Remove the content, preserve evidence as the law requires, report to the IWF and NCA (CEOP), and ban the user. [Consider hash-matching if the service grows.]

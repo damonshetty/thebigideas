@@ -109,7 +109,7 @@ export const FactCorrections: CollectionConfig = {
       const next = data.status ?? originalDoc?.status
       const prev = originalDoc?.status
       const becomingDealt = operation === 'update' && (next === 'used_as_lead' || next === 'rejected') && next !== prev
-      if (becomingDealt) data.dealtAt = data.dealtAt || new Date().toISOString()
+      if (becomingDealt) data.dealtAt = new Date().toISOString() // always now: admin re-decision restarts the 12-month clock (same as /actions/moderate)
       if (next === 'pending') data.dealtAt = null
       return data
     }],
