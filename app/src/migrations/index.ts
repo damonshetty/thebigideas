@@ -13,6 +13,7 @@ import * as migration_20261101_091419_method_version_fields from './20261101_091
 import * as migration_20261101_092641_source_checks from './20261101_092641_source_checks';
 import * as migration_20261101_092722_owid_charts from './20261101_092722_owid_charts';
 import * as migration_20261102_153124_fact_corrections from './20261102_153124_fact_corrections';
+import * as migration_20261106_125522_fact_correction_dealt_at from './20261106_125522_fact_correction_dealt_at';
 
 export const migrations = [
   {
@@ -89,5 +90,10 @@ export const migrations = [
     up: migration_20261102_153124_fact_corrections.up,
     down: migration_20261102_153124_fact_corrections.down,
     name: '20261102_153124_fact_corrections'
+  },
+  {
+    up: migration_20261106_125522_fact_correction_dealt_at.up,
+    down: migration_20261106_125522_fact_correction_dealt_at.down,
+    name: '20261106_125522_fact_correction_dealt_at'
   },
 ];

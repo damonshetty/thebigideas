@@ -19,7 +19,7 @@ export async function exportAccount(db: Client, userId: number) {
     votes: await one(`SELECT v.created_at, i.slug AS idea, i.title AS idea_title FROM votes v JOIN ideas i ON i.id = v.idea_id WHERE v.user_id = $1 ORDER BY v.created_at`),
     comments: await one(`SELECT c.id, c.created_at, c.status, c.body, c.parent_id, i.slug AS idea FROM comments c JOIN ideas i ON i.id = c.idea_id WHERE c.user_id = $1 ORDER BY c.created_at`),
     submissions: await one(`SELECT id, created_at, title, description, link, moderation_status, licence_version, licence_accepted_at FROM submissions WHERE submitter_id = $1 ORDER BY created_at`),
-    factCorrections: await one(`SELECT created_at, fact_id, source_url, note, status FROM fact_corrections WHERE user_id = $1 ORDER BY created_at`),
+    factCorrections: await one(`SELECT created_at, dealt_at, fact_id, source_url, note, status FROM fact_corrections WHERE user_id = $1 ORDER BY created_at`),
     reportsFiled: await one(`SELECT created_at, target_collection, target_id, reason, details, status FROM reports WHERE reporter_id = $1 ORDER BY created_at`),
   }
 }

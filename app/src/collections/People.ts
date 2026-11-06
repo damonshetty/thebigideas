@@ -91,7 +91,7 @@ export const Reports: CollectionConfig = {
  *  Minimum data: the fact, the account, an optional URL, the note, and whether the sender was under 18 (pre-moderation). */
 export const FactCorrections: CollectionConfig = {
   slug: 'fact-corrections',
-  admin: { group: 'Moderation', defaultColumns: ['fact', 'status', 'fromMinor', 'createdAt'], description: 'Leads only. Accepting one does NOT change the fact; confirm the official or primary source, then edit the fact yourself.' },
+  admin: { group: 'Moderation', defaultColumns: ['fact', 'status', 'fromMinor', 'dealtAt', 'createdAt'], description: 'Leads only. Accepting one does NOT change the fact; confirm the official or primary source, then edit the fact yourself. Dealt-with suggestions are deleted after the retention period in siteConfig.' },
   access: { read: staffOnly, create: () => false, update: staffOnly, delete: adminOnly },
   fields: [
     { name: 'fact', type: 'relationship', relationTo: 'facts', required: true },
@@ -100,9 +100,21 @@ export const FactCorrections: CollectionConfig = {
     { name: 'note', type: 'textarea', required: true, maxLength: 2000 },
     { name: 'fromMinor', type: 'checkbox', defaultValue: false, admin: { description: 'Sender is under 18: pre-moderated; never credited publicly.' } },
     { name: 'status', type: 'select', defaultValue: 'pending', options: ['pending', 'used_as_lead', 'rejected'] },
+    { name: 'dealtAt', type: 'date', admin: { description: 'Set automatically when status becomes kept-as-lead or rejected. Used for the 12-month retention purge.', readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
     { name: 'moderatorNotes', type: 'textarea' },
   ],
-  hooks: { afterChange: [logStatus('fact-corrections', 'status')] },
+  hooks: {
+    beforeChange: [({ data, originalDoc, operation }: any) => {
+      if (!data) return data
+      const next = data.status ?? originalDoc?.status
+      const prev = originalDoc?.status
+      const becomingDealt = operation === 'update' && (next === 'used_as_lead' || next === 'rejected') && next !== prev
+      if (becomingDealt) data.dealtAt = data.dealtAt || new Date().toISOString()
+      if (next === 'pending') data.dealtAt = null
+      return data
+    }],
+    afterChange: [logStatus('fact-corrections', 'status')],
+  },
 }
 export const ModerationLog: CollectionConfig = {
   slug: 'moderation-log',

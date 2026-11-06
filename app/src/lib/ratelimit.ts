@@ -54,7 +54,14 @@ async function store(): Promise<LimitStore> {
 }
 export async function limit(key: string, max: number, windowSec: number, now = Date.now()) {
   const st = await store()
-  if (st === pgCurrent) { const { db } = await import('./payload'); void maybePrune(((await db()).db as any).pool, now) }
+  if (st === pgCurrent) {
+    const { db } = await import('./payload')
+    const pool = ((await db()).db as any).pool
+    void maybePrune(pool, now)
+    // Daily fact-correction retention purge (test site; no separate routine).
+    const { maybePurgeFactCorrections } = await import('./factCorrections')
+    void maybePurgeFactCorrections(pool, now)
+  }
   return st.hit(key, max, windowSec, now)
 }
 

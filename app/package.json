@@ -19,6 +19,7 @@
     "ci": "payload migrate && pnpm build",
     "seed": "payload run src/seed.ts",
     "prune:ratelimits": "node scripts/prune-ratelimits.mjs",
+    "prune:fact-corrections": "node scripts/prune-fact-corrections.mjs",
     "import:research": "payload run src/import-research.ts"
   },
   "dependencies": {

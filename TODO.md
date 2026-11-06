@@ -23,7 +23,7 @@ Updated 1 Nov 2026. Nothing is deployed.
 - [x] Decide the "No sourced data" wording for unknowns (Damon decided 1 Nov 2026: "No sourced data"; optional fields hidden when empty).
 
 ## Privacy notice and DPIA: data flows (round 10)
-- [x] Source or correction suggestions on facts (fact, account, optional URL, note, under-18 flag, date): privacy notice section, DPIA row and risk row, OSA assessment updated. Retention outside account deletion still [RETENTION PERIOD, TODO] for Damon.
+- [x] Source or correction suggestions on facts (fact, account, optional URL, note, under-18 flag, date): privacy notice section, DPIA row and risk row, OSA assessment updated. Retention: Damon decided 6 Nov 2026 — kept for 12 months after dealt with (kept as a lead or rejected), then deleted, unless the account is deleted sooner; pending never purged. Purge on the test site (`npm run prune:fact-corrections` / daily in-app); months via `TBI_FACT_CORRECTION_RETENTION_MONTHS` / siteConfig.
 - [x] Duplicate check on /submit: the typed title is sent to our own server only (rate-limited, not stored except the per-IP rate-limit key, pruned after 24 hours); returns published titles and links only.
 
 ## LAUNCH BLOCKERS (Damon only)

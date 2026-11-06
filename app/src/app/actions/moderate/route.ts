@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   const collection = String(f.get('collection')), id = String(f.get('id')), value = String(f.get('value')), note = String(f.get('note') || '')
   const rule = ALLOWED[collection]
   if (!rule || !rule.values.includes(value)) return new NextResponse('Bad request', { status: 400 })
-  const extra: any = collection === 'submissions' ? { moderatorNotes: note } : collection === 'reports' ? { resolution: note } : collection === 'fact-corrections' ? { moderatorNotes: note } : {}
+  const extra: any = collection === 'submissions' ? { moderatorNotes: note } : collection === 'reports' ? { resolution: note } : collection === 'fact-corrections' ? { moderatorNotes: note, dealtAt: new Date().toISOString() } : {}
   const doc: any = await p.update({ collection: collection as any, id, data: { [rule.field]: value, ...extra }, user, overrideAccess: false, req: { user } as any })
   if ((collection === 'comments' || collection === 'arguments') && note) await p.create({ collection: 'moderation-log', overrideAccess: true, data: { targetCollection: collection, targetId: id, action: 'note', reason: note, moderator: user.id } as any })
   // Publishing a submission creates its New Ideas entry (People's votes only, never scored).

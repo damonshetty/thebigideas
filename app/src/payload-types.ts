@@ -557,7 +557,7 @@ export interface Report {
   createdAt: string;
 }
 /**
- * Leads only. Accepting one does NOT change the fact; confirm the official or primary source, then edit the fact yourself.
+ * Leads only. Accepting one does NOT change the fact; confirm the official or primary source, then edit the fact yourself. Dealt-with suggestions are deleted after the retention period in siteConfig.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "fact-corrections".
@@ -573,6 +573,10 @@ export interface FactCorrection {
    */
   fromMinor?: boolean | null;
   status?: ('pending' | 'used_as_lead' | 'rejected') | null;
+  /**
+   * Set automatically when status becomes kept-as-lead or rejected. Used for the 12-month retention purge.
+   */
+  dealtAt?: string | null;
   moderatorNotes?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -1039,6 +1043,7 @@ export interface FactCorrectionsSelect<T extends boolean = true> {
   note?: T;
   fromMinor?: T;
   status?: T;
+  dealtAt?: T;
   moderatorNotes?: T;
   updatedAt?: T;
   createdAt?: T;
