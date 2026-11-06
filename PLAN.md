@@ -54,6 +54,24 @@ Terms of service + Submission Licence; Privacy policy (UK GDPR: lawful bases, re
 ## 7. Stack (same as BOTP section 7)
 Next.js (TS) + Payload v3 inside the app + Supabase (Postgres, Auth, RLS); scoring engine as tested code; private GitHub repo; Cloudflare (DNS, CDN, WAF, Turnstile); transactional email with SPF/DKIM/DMARC; nightly off-server backups + rebuild guide; private preview with noindex.
 
+### Why Payload + Next.js + Postgres, not WordPress
+**Decision note (6 Nov 2026).** Can be revisited before launch.
+
+This was the recommended stack in the project brief — the same approach as bestontheplanet.org (BOTP section 7 above). The local build follows it: Next.js + Payload v3 + Postgres (a private cluster standing in for Supabase until that move).
+
+**Why this fits the site better than WordPress**
+- The data is highly structured and linked: ideas, a versioned scoring method, scores per method version, facts each with a source and a checked-on date, People's rank votes kept separate from the Score, and a staff-only corrections queue. That shape fits a proper relational database and typed Payload collections better than WordPress posts plus custom fields.
+- Accounts for people aged 13+, children's safeguards, rate limits, moderation and retention purges are easier to build and test in our own code than by stitching together many third-party plugins.
+- Fewer plugins means less attack surface and fewer update breakages.
+- Automated tests (93 at the time of this note) cover the scoring engine, retention, accounts and the rest of the app logic.
+
+**Trade-offs**
+- Needs a Node host, not cheap IONOS shared WordPress hosting — launch hosting is still to decide.
+- More custom code; only builders can change it.
+- Fewer ready-made plugins.
+- Damon and a partner are more familiar with the WordPress admin.
+- We cannot reuse the Everything Carp / Golf WordPress themes.
+
 **Before any deploy:** follow [docs/DEPLOY-CHECKLIST.md](docs/DEPLOY-CHECKLIST.md). Its required first step is backup, restore test, off-box copy and git push.
 
 ## 8. Phases to a noindex launch (no dates promised; each needs its exit check)
