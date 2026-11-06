@@ -1,0 +1,235 @@
+/** Pure helpers for research/ideas/*.json records. No database access. */
+import fs from 'node:fs'
+import path from 'node:path'
+import { key } from './researchImport'
+
+export const METHOD_V01 = [
+  { key: 'reach', weight: 25 },
+  { key: 'depth', weight: 25 },
+  { key: 'longevity', weight: 15 },
+  { key: 'enabling', weight: 15 },
+  { key: 'recognition', weight: 10 },
+  { key: 'originality', weight: 10 },
+] as const
+
+export const CRITERIA = METHOD_V01.map((c) => c.key)
+export const SOURCE_TYPES = ['official', 'primary', 'secondary', 'lead'] as const
+export const IDEA_TYPES = ['invention', 'concept', 'business', 'social', 'scientific', 'user_submitted'] as const
+
+export type SourceType = (typeof SOURCE_TYPES)[number]
+export type IdeaSource = {
+  url: string
+  type: SourceType
+  supports?: string | null
+  what_it_supports?: string
+  quote_or_value?: string
+  checked_on?: string
+  confirmed_by?: string
+  confirmed_at?: string
+  archive_url?: string
+  fetch_ok?: boolean
+  source_note?: string
+}
+export type SummaryDraft = { text: string; status?: string; edited_at?: string; edited_why?: string }
+export type IdeaRecord = {
+  slug: string
+  title: string
+  type: string
+  category_slug: string
+  why_picked: string
+  research_status: string
+  last_reviewed?: string
+  next_review_due?: string
+  summaries?: SummaryDraft[]
+  sources?: IdeaSource[]
+  rejected_or_contradicted?: { url?: string; type?: string; what_happened?: string; checked_on?: string }[]
+  open_questions?: string[]
+  scoring?: {
+    method_version?: string
+    status?: string
+    criteria?: Record<string, { band?: string | null; value?: number | null; evidence_urls?: string[]; reason?: string }>
+    resulting_score?: number | null
+    range?: { low: number; high: number }
+    tie_break_notes?: string
+  }
+}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+const httpOk = (u: string) => /^https?:\/\//i.test(u)
+const round1 = (n: number) => Math.round(n * 10) / 10
+
+export function currentSummary(r: IdeaRecord): string {
+  const cur = (r.summaries ?? []).find((s) => s.status === 'current') ?? (r.summaries ?? [])[(r.summaries ?? []).length - 1]
+  return (cur?.text ?? '').trim()
+}
+
+/** Band range for method v0.1. Missing criteria add 0 to the low end and their full weight to the high end. */
+export function computeBandRange(bands: Record<string, [number, number] | null | undefined>, criteria = METHOD_V01) {
+  const totalW = criteria.reduce((s, c) => s + c.weight, 0)
+  if (totalW !== 100) throw new Error(`weights must total 100, got ${totalW}`)
+  let low = 0, high = 0
+  const missing: string[] = []
+  for (const c of criteria) {
+    const b = bands[c.key]
+    if (!b) { high += c.weight; missing.push(c.key); continue }
+    const [lo, hi] = b
+    if ([lo, hi].some((x) => x == null || Number.isNaN(Number(x)))) throw new Error(`band for ${c.key} is not a number`)
+    if (lo < 0 || hi > 100 || lo > hi) throw new Error(`band for ${c.key} out of range`)
+    low += (lo * c.weight) / 100
+    high += (hi * c.weight) / 100
+  }
+  return { low: round1(low), high: round1(high), missing, total: missing.length ? null : round1(low) }
+}
+
+export function parseBand(s?: string | null): [number, number] | null {
+  if (!s) return null
+  const m = String(s).trim().match(/^(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)$/)
+  if (!m) return null
+  return [Number(m[1]), Number(m[2])]
+}
+
+export function recordBandRange(r: IdeaRecord) {
+  const bands: Record<string, [number, number] | null> = {}
+  for (const c of METHOD_V01) bands[c.key] = parseBand(r.scoring?.criteria?.[c.key]?.band ?? null)
+  return computeBandRange(bands)
+}
+
+export function validateRecord(r: IdeaRecord): string[] {
+  const err: string[] = []
+  if (!r.slug) err.push('missing slug')
+  if (!r.title) err.push('missing title')
+  if (!r.category_slug) err.push('missing category_slug')
+  if (!r.why_picked) err.push('missing why_picked')
+  if (!IDEA_TYPES.includes(r.type as any)) err.push(`bad type: ${r.type}`)
+  if (!['sourced', 'shortlist'].includes(r.research_status)) err.push(`bad research_status: ${r.research_status}`)
+  if (r.last_reviewed && !DATE.test(r.last_reviewed)) err.push('bad last_reviewed')
+  if (r.next_review_due && !DATE.test(r.next_review_due)) err.push('bad next_review_due')
+  for (const [i, s] of (r.sources ?? []).entries()) {
+    if (!httpOk(s.url || '')) err.push(`source ${i}: missing http(s) URL`)
+    if (!SOURCE_TYPES.includes(s.type)) err.push(`source ${i}: bad type ${s.type}`)
+    if (s.checked_on && !DATE.test(s.checked_on)) err.push(`source ${i}: bad checked_on`)
+    if (s.confirmed_by) err.push(`source ${i}: confirmed_by must be blank until a person confirms`)
+    if (s.confirmed_at) err.push(`source ${i}: confirmed_at must be blank until a person confirms`)
+  }
+  return err
+}
+
+export function loadRecords(dir: string): IdeaRecord[] {
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+  return files.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as IdeaRecord)
+}
+
+export function factImportKey(slug: string, s: IdeaSource) {
+  return key('idea-record-fact', slug, s.url, s.supports || '', s.what_it_supports || '')
+}
+export function leadImportKey(slug: string, s: IdeaSource) {
+  return key('idea-record-lead', slug, s.url, s.what_it_supports || '')
+}
+
+/** Official/primary/secondary sources that were actually opened become unconfirmed facts. Leads never become facts. Unopened pages are not imported as facts. */
+export function importableFacts(r: IdeaRecord): IdeaSource[] {
+  return (r.sources ?? []).filter((s) => ['official', 'primary', 'secondary'].includes(s.type) && s.fetch_ok !== false && httpOk(s.url || '') && DATE.test(s.checked_on || ''))
+}
+export function importableLeads(r: IdeaRecord): IdeaSource[] {
+  const fromSources = (r.sources ?? []).filter((s) => s.type === 'lead' && httpOk(s.url || ''))
+  const rejected = (r.rejected_or_contradicted ?? [])
+    .filter((s) => httpOk(s.url || ''))
+    .map((s) => ({
+      url: s.url!, type: 'lead' as const, what_it_supports: s.what_happened, quote_or_value: s.what_happened,
+      checked_on: s.checked_on, fetch_ok: false, source_note: 'Listed as rejected or not used in the idea record.',
+    }))
+  return [...fromSources, ...rejected]
+}
+
+export function mapSourceToFact(slug: string, s: IdeaSource) {
+  const downside = s.supports === 'downside'
+  if (!downside && s.supports && !CRITERIA.includes(s.supports as any)) return { skip: 'unknown criterion' as const }
+  if (!httpOk(s.url || '') || !DATE.test(s.checked_on || '') || !(s.what_it_supports || '').trim()) return { skip: 'missing source, date or claim' as const }
+  if (s.fetch_ok === false) return { skip: 'source not fetched this pass' as const }
+  return {
+    data: {
+      field: s.what_it_supports,
+      value: s.quote_or_value || '',
+      kind: downside ? 'downside' : 'impact',
+      supports: downside ? null : (s.supports || null),
+      sourceUrl: s.url,
+      sourceType: s.type,
+      sourceNote: [s.source_note, s.archive_url ? `Archive: ${s.archive_url}` : ''].filter(Boolean).join(' '),
+      checkedOn: s.checked_on,
+      status: 'unconfirmed' as const,
+      verifiedBy: 'Idea record import (awaiting staff confirmation)',
+      importKey: factImportKey(slug, s),
+    },
+  }
+}
+
+export function mapSourceToLead(slug: string, s: IdeaSource) {
+  return {
+    note: s.what_it_supports || s.quote_or_value || s.url,
+    url: s.url,
+    outcome: 'unconfirmed' as const,
+    checkedAgainst: s.source_note || '',
+    checkedOn: DATE.test(s.checked_on || '') ? s.checked_on : null,
+    importKey: leadImportKey(slug, s),
+  }
+}
+
+export function isoDate(v: unknown): string {
+  if (!v) return ''
+  const s = typeof v === 'string' ? v : new Date(v as any).toISOString()
+  return s.slice(0, 10)
+}
+
+export type Diff = { slug: string; field: string; record: string; db: string }
+export function compareRecord(
+  r: IdeaRecord,
+  db: {
+    missing?: boolean
+    title?: string
+    type?: string
+    status?: string
+    isExample?: boolean
+    summary?: string
+    category_slugs?: string[]
+    facts?: { sourceUrl?: string; field?: string; status?: string; sourceType?: string; checkedOn?: unknown; importKey?: string }[]
+    leads?: { url?: string; note?: string; importKey?: string }[]
+  },
+): Diff[] {
+  const diffs: Diff[] = []
+  const add = (field: string, record: string, dbv: string) => diffs.push({ slug: r.slug, field, record, db: dbv })
+  if (db.missing) { add('idea', 'present', 'missing'); return diffs }
+  if (db.isExample) add('isExample', 'false', 'true')
+  if (db.status === 'published') add('status', 'draft (records never publish)', db.status || '')
+  if ((db.title || '') !== r.title) add('title', r.title, db.title || '')
+  if ((db.type || '') !== r.type) add('type', r.type, db.type || '')
+  const summary = currentSummary(r)
+  if (summary && (db.summary || '').trim() !== summary) add('summary', summary, db.summary || '')
+  if (r.category_slug && !(db.category_slugs || []).includes(r.category_slug)) add('category', r.category_slug, (db.category_slugs || []).join(',') || '(none)')
+  const facts = db.facts || []
+  for (const s of importableFacts(r)) {
+    const k = factImportKey(r.slug, s)
+    const hit = facts.find((f) => f.importKey === k) || facts.find((f) => f.sourceUrl === s.url && f.field === s.what_it_supports)
+    if (!hit) add(`fact:${s.url}`, s.what_it_supports || '', 'missing')
+    else {
+      if (hit.status && hit.status !== 'unconfirmed') add(`factStatus:${s.url}`, 'unconfirmed', hit.status)
+      if (isoDate(hit.checkedOn) && s.checked_on && isoDate(hit.checkedOn) !== s.checked_on) add(`factCheckedOn:${s.url}`, s.checked_on, isoDate(hit.checkedOn))
+    }
+  }
+  return diffs
+}
+
+export function indexRows(records: IdeaRecord[]) {
+  return records.map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    category_slug: r.category_slug,
+    type: r.type,
+    research_status: r.research_status,
+    why_picked: r.why_picked,
+    last_reviewed: r.last_reviewed || '',
+    next_review_due: r.next_review_due || '',
+    source_count: String((r.sources || []).length),
+    draft_range_low: String(r.scoring?.range?.low ?? ''),
+    draft_range_high: String(r.scoring?.range?.high ?? ''),
+  }))
+}

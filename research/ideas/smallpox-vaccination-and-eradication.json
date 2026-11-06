@@ -1,0 +1,124 @@
+{
+  "slug": "smallpox-vaccination-and-eradication",
+  "title": "Smallpox vaccination and eradication",
+  "type": "invention",
+  "category_slug": "medicine-and-health",
+  "research_status": "sourced",
+  "why_picked": "WHO’s own pages state both the origin of vaccination and the only eradication of an infectious disease, which is rare, checkable official evidence.",
+  "last_reviewed": "2026-11-06",
+  "next_review_due": "2027-02-06",
+  "summaries": [
+    {
+      "text": "Smallpox was a contagious disease caused by the variola virus. The World Health Organization says Edward Jenner created the first successful vaccine in 1796, that an intensified WHO eradication plan began in 1967, that the last known natural case was in Somalia in 1977, and that in 1980 WHO declared smallpox eradicated — the only infectious disease to have reached that point. WHO also says a Global Commission certified eradication in December 1979 in Geneva. Jenner’s original inquiry has not been opened in this pass, and later figures about routine childhood vaccines (such as DTP3 coverage) have not been treated as evidence about smallpox itself.",
+      "status": "current",
+      "edited_at": "2026-11-06",
+      "edited_why": "First draft after opening the WHO smallpox topic page on 6 Nov 2026."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.who.int/health-topics/smallpox",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "WHO declared smallpox eradicated; only infectious disease to achieve this",
+      "quote_or_value": "In 1980 WHO declared smallpox eradicated – the only infectious disease to achieve this distinction. This remains among the most notable and profound public health successes in history.",
+      "checked_on": "2026-11-06",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261020153029/https://www.who.int/health-topics/smallpox",
+      "fetch_ok": true,
+      "source_note": "Official WHO topic page, opened 6 Nov 2026. Used for depth (elimination of a disease at scale), not also counted as recognition, because one fact supports one criterion."
+    },
+    {
+      "url": "https://www.who.int/health-topics/smallpox",
+      "type": "official",
+      "supports": "originality",
+      "what_it_supports": "WHO statement that Jenner created the first successful vaccine in 1796",
+      "quote_or_value": "The smallpox vaccine, created by Edward Jenner in 1796, was the first successful vaccine to be developed. He observed that milkmaids who previously had caught cowpox did not catch smallpox and showed that a similar inoculation could be used to prevent smallpox in other people.",
+      "checked_on": "2026-11-06",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261020153029/https://www.who.int/health-topics/smallpox",
+      "fetch_ok": true,
+      "source_note": "Official recounting of origin, not Jenner’s original 1798 text (that primary document was not opened this session). Earlier variolation is an open question."
+    },
+    {
+      "url": "https://www.who.int/health-topics/smallpox",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Last known natural case, and dates of the intensified campaign and certification — historical timeline only",
+      "quote_or_value": "The World Health Organization launched an intensified plan to eradicate smallpox in 1967. […] The last known natural case was in Somalia in 1977. […] The eradication of smallpox from the world was certified by the Global Commission, an independent panel of scientists drawn from 19 nations, in December 1979 at WHO Headquarters, Geneva.",
+      "checked_on": "2026-11-06",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261020153029/https://www.who.int/health-topics/smallpox",
+      "fetch_ok": true,
+      "source_note": "These dates are logged. They do not by themselves complete the longevity pair (origin plus evidence the idea is still in core use), because routine smallpox vaccination has stopped."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage",
+      "type": "official",
+      "what_happened": "WHO immunization-coverage fact sheet (page dated 15 July 2026) gives 2025 DTP3 coverage (“about 85% of infants worldwide (110 million)”) and “13.5 million children missing out on any vaccination”. These figures are about routine childhood vaccines generally, not smallpox, so they were not used for enabling, reach or downside.",
+      "checked_on": "2026-11-06"
+    }
+  ],
+  "open_questions": [
+    "Open Jenner’s original Inquiry (1798) or another library/archive scan and add it as a primary originality source.",
+    "Decide whether eradication that still holds counts as “still in use” for longevity, or whether the criterion stays missing because the vaccine is no longer given routinely.",
+    "Should WHO’s phrase “the only infectious disease to achieve this distinction” also be used for recognition (41–60, agency landmark), or kept only as depth? This draft uses it only for depth."
+  ],
+  "scoring": {
+    "method_version": "0.1",
+    "status": "draft",
+    "criteria": {
+      "reach": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data. Worldwide benefit from eradication is plausible but WHO did not give a current population figure for this idea on the page opened."
+      },
+      "depth": {
+        "band": "81-100",
+        "value": null,
+        "evidence_urls": [
+          "https://www.who.int/health-topics/smallpox"
+        ],
+        "reason": "DRAFT. An official source states the disease was eliminated at scale (WHO: declared eradicated in 1980; the only infectious disease to achieve this) — band 81–100."
+      },
+      "longevity": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data. We have origin and end-of-disease dates, but not a clear official statement that the idea is still in core use. Longevity needs both an origin date and current-use evidence."
+      },
+      "enabling": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data. General immunization-coverage figures were rejected as not specific to smallpox."
+      },
+      "recognition": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data. The eradication statement was used for depth, not also counted as recognition."
+      },
+      "originality": {
+        "band": "61-80",
+        "value": null,
+        "evidence_urls": [
+          "https://www.who.int/health-topics/smallpox"
+        ],
+        "reason": "DRAFT. WHO says Jenner created the first successful vaccine in 1796, but this is an official recounting rather than the primary text, and earlier inoculation practices are not yet checked, so not “first and alone” (band 61–80)."
+      }
+    },
+    "resulting_score": null,
+    "range": {
+      "low": 26.4,
+      "high": 98.0
+    },
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, longevity, enabling, recognition. No headline score until all six criteria have a band and staff have confirmed the facts."
+  }
+}

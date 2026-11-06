@@ -1,0 +1,124 @@
+{
+  "slug": "penicillin",
+  "title": "Penicillin",
+  "type": "invention",
+  "category_slug": "medicine-and-health",
+  "research_status": "sourced",
+  "why_picked": "A well-documented medical invention with an official Nobel citation and an original research paper, suitable as a first launch example.",
+  "last_reviewed": "2026-11-06",
+  "next_review_due": "2027-02-06",
+  "summaries": [
+    {
+      "text": "Penicillin is the antibacterial substance first noticed by Alexander Fleming and later shown, in a 1940 Lancet paper by Chain, Florey and colleagues, to work as a treatment. The 1945 Nobel Prize in Physiology or Medicine was given jointly to Fleming, Chain and Florey for its discovery and its effect on infectious diseases. How widely it is used today, and how much harm it still prevents, are not yet backed here by a figure that is only about penicillin. Drug resistance is a related downside: the World Health Organization says bacterial antimicrobial resistance was associated with more than 4.7 million deaths worldwide in 2021, a figure that covers all such medicines, not penicillin alone.",
+      "status": "current",
+      "edited_at": "2026-11-06",
+      "edited_why": "First draft after opening the Nobel summary, the Crossref record of the 1940 Lancet paper, and the WHO antimicrobial-resistance fact sheet on 6 Nov 2026."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nobelprize.org/prizes/medicine/1945/summary/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Nobel Prize in Physiology or Medicine 1945, official motivation naming penicillin",
+      "quote_or_value": "The Nobel Prize in Physiology or Medicine 1945 was awarded jointly to Sir Alexander Fleming, Ernst Boris Chain and Sir Howard Walter Florey \"for the discovery of penicillin and its curative effect in various infectious diseases\"",
+      "checked_on": "2026-11-06",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261023040753/https://www.nobelprize.org/prizes/medicine/1945/summary/",
+      "fetch_ok": true,
+      "source_note": "Official prize body summary page, opened 6 Nov 2026."
+    },
+    {
+      "url": "https://doi.org/10.1016/S0140-6736(01)08728-1",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Original 1940 Lancet paper showing penicillin as a chemotherapeutic agent",
+      "quote_or_value": "PENICILLIN AS A CHEMOTHERAPEUTIC AGENT; The Lancet volume 236, pages 226-228, published-print 1940-08; authors E. Chain, H.W. Florey, A.D. Gardner, N.G. Heatley, M.A. Jennings, J. Orr-Ewing, A.G. Sanders",
+      "checked_on": "2026-11-06",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "fetch_ok": true,
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/S0140-6736(01)08728-1 on 6 Nov 2026. The publisher full text was not opened. Crossref also lists a 1929 Fleming paper among this article’s references; that 1929 paper was not opened in this pass."
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "WHO figure for deaths associated with bacterial antimicrobial resistance (all antimicrobials, not penicillin alone)",
+      "quote_or_value": "Bacterial AMR was estimated to be associated with more than 4.7 million deaths globally in 2021 (1).",
+      "checked_on": "2026-11-06",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261101121239/https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "fetch_ok": true,
+      "source_note": "Official WHO fact sheet, page dated 16 July 2026. Not penicillin-specific; shown as a downside for balance, never scored."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://doi.org/10.1093/clinids/2.1.129",
+      "type": "secondary",
+      "what_happened": "A Crossref search for Fleming’s 1929 paper returned a 1980 reprint in Clinical Infectious Diseases, not the original British Journal of Experimental Pathology article. Not used as the 1929 primary record.",
+      "checked_on": "2026-11-06"
+    }
+  ],
+  "open_questions": [
+    "Open Fleming’s original 1929 British Journal of Experimental Pathology paper (not the 1980 reprint) and add it as a second originality source.",
+    "Find an official reach or depth figure that is about penicillin itself, not all antibiotics.",
+    "Find dated official evidence that penicillin is still in core use, to complete longevity (origin date plus current use)."
+  ],
+  "scoring": {
+    "method_version": "0.1",
+    "status": "draft",
+    "criteria": {
+      "reach": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data. No official count found this session that is only about penicillin."
+      },
+      "depth": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data. The Nobel motivation mentions a “curative effect” but does not state eradication or a measured health gain at the rubric’s depth standard."
+      },
+      "longevity": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data. Longevity needs an origin date and official evidence of current use; we have the 1940 paper date only."
+      },
+      "enabling": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "No sourced data."
+      },
+      "recognition": {
+        "band": "81-100",
+        "value": null,
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/medicine/1945/summary/"
+        ],
+        "reason": "DRAFT. Official Nobel citation names this idea and is a top international prize (band 81–100)."
+      },
+      "originality": {
+        "band": "61-80",
+        "value": null,
+        "evidence_urls": [
+          "https://doi.org/10.1016/S0140-6736(01)08728-1"
+        ],
+        "reason": "DRAFT. A primary 1940 paper exists, but credit is shared across Fleming’s earlier observation and the Oxford team’s therapeutic work, so not “first and alone” (band 61–80). Lowest band the evidence clearly supports."
+      }
+    },
+    "resulting_score": null,
+    "range": {
+      "low": 14.2,
+      "high": 98.0
+    },
+    "tie_break_notes": "Draft only, method v0.1. Coverage 20% (recognition + originality). Missing reach, depth, longevity and enabling. Illustrative range matches the worked example in RUBRIC.md."
+  }
+}

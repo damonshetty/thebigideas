@@ -1,0 +1,12 @@
+# Idea records
+
+Each launch idea has its own editable file in this folder, named `<slug>.json`, plus a listing in `index.csv`. These files are the working record outside the database. Staff can edit them, then load or check them against the local test site.
+
+- `npm run import:idea-records` (from `app/`) loads records as unpublished drafts and unconfirmed facts. It never publishes an idea, never marks a fact confirmed, and never writes a score.
+- `npm run check:idea-records` compares the database with these files and prints any differences.
+- Pages that were not opened (`fetch_ok: false`) are kept in the file but are not loaded as facts.
+- Wikipedia and similar pages, if listed, are `type: lead` only.
+- `confirmed_by` and `confirmed_at` stay blank until a person confirms the fact.
+- Backups now pack this `research/` folder beside the database dump, because these records are not stored in Postgres.
+
+Shortlist ideas have a title, category, reason for picking them, and empty source lists. Only ideas marked `research_status: sourced` have been put through source checks.

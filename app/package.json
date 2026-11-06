@@ -20,7 +20,9 @@
     "seed": "payload run src/seed.ts",
     "prune:ratelimits": "node scripts/prune-ratelimits.mjs",
     "prune:fact-corrections": "node scripts/prune-fact-corrections.mjs",
-    "import:research": "payload run src/import-research.ts"
+    "import:research": "payload run src/import-research.ts",
+    "import:idea-records": "payload run src/import-idea-records.ts",
+    "check:idea-records": "payload run src/check-idea-records.ts"
   },
   "dependencies": {
     "@observablehq/plot": "^0.6.17",

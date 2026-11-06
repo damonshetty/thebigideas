@@ -12,6 +12,9 @@ Wikipedia used only as leads (leads.csv). IEEE History Center wiki (ethw.org) fa
 
 Pass 3 added: IEEE History Center Milestone citations (ethw.org), BIPM SI defining constants, NHM, NASA, CERN, ESA, NHGRI, FDA, CDC, WHO e-waste, IEA supply-chain pages, more National Archives Discovery records. Ember yearly CSV used only as a lead (independent, not official).
 
+## Idea records (from 6 Nov 2026)
+Each launch idea also has `research/ideas/<slug>.json` and a row in `research/ideas/index.csv`. See `research/ideas/README.md`. Those files are the editable record outside the database (sources, draft scores, summary history, open questions). Load them with `npm run import:idea-records`; compare them with `npm run check:idea-records`.
+
 ## Files
 candidates.csv (42), facts.csv (136 facts: {'recognition': 29, 'longevity': 9, 'depth': 7, 'originality': 41, 'reach': 19, 'downside': 19, 'enabling': 12}), leads.csv (13: {'confirmed': 9, 'unconfirmed': 3, 'contradicted': 1}).
 

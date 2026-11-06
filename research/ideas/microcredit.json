@@ -1,0 +1,71 @@
+{
+  "slug": "microcredit",
+  "title": "Microcredit",
+  "type": "business",
+  "category_slug": "business-ideas",
+  "research_status": "shortlist",
+  "why_picked": "A business model with an official peace-prize citation and an originating institution’s own records.",
+  "last_reviewed": "2026-11-06",
+  "next_review_due": "2026-12-06",
+  "summaries": [
+    {
+      "text": "",
+      "status": "current",
+      "edited_at": "2026-11-06",
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+    }
+  ],
+  "sources": [],
+  "rejected_or_contradicted": [],
+  "open_questions": [
+    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+  ],
+  "scoring": {
+    "method_version": "0.1",
+    "status": "not_started",
+    "criteria": {
+      "reach": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "Not yet sourced."
+      },
+      "depth": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "Not yet sourced."
+      },
+      "longevity": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "Not yet sourced."
+      },
+      "enabling": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "Not yet sourced."
+      },
+      "recognition": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "Not yet sourced."
+      },
+      "originality": {
+        "band": null,
+        "value": null,
+        "evidence_urls": [],
+        "reason": "Not yet sourced."
+      }
+    },
+    "resulting_score": null,
+    "range": {
+      "low": 0,
+      "high": 100
+    },
+    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+  }
+}
