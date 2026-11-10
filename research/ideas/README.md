@@ -7,8 +7,10 @@ Each launch idea has its own editable file in this folder, named `<slug>.json`, 
 - Pages that were not opened (`fetch_ok: false`) are kept in the file but are not loaded as facts.
 - Wikipedia and similar pages, if listed, are `type: lead` only.
 - `confirmed_by` and `confirmed_at` stay blank until a person confirms the fact.
+- A `metadata_only` source must say in `metadata_surface` what was actually opened (for example Crossref, a PubMed Central record or an archive catalogue).
+- Band changes made after a record is first sourced go in `scoring.edit_history` with the date, the old and new band, and why.
 - Backups now pack this `research/` folder beside the database dump, because these records are not stored in Postgres.
 
-Shortlist ideas have a title, category, reason for picking them, and empty source lists. Only ideas marked `research_status: sourced` have been put through source checks (8 as of 10 Nov 2026).
+Shortlist ideas have a title, category, reason for picking them, and empty source lists. Only ideas marked `research_status: sourced` have been put through source checks (12 as of 10 Nov 2026).
 
 `pnpm check:idea-records` also lists, for information only, draft ideas outside these records that still carry unconfirmed facts from the 1 Nov CSV pass (`research/candidates.csv`). They are kept as working notes and must get their own record, with sources re-opened, before any use.

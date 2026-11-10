@@ -3,69 +3,230 @@
   "title": "Powered aeroplane flight",
   "type": "invention",
   "category_slug": "energy-and-transport",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A transport invention with patent and museum/archive records, useful for testing how we handle disputed “first” claims.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-10",
+  "next_review_due": "2027-02-10",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 3 sourced summary on 10 Nov 2026."
+    },
+    {
+      "text": "On 17 December 1903 at Kitty Hawk, North Carolina, Orville and Wilbur Wright made the first flights of their powered aeroplane, the Wright Flyer: the first lasted 12 seconds and covered 36 m, the best of the day 59 seconds and 255.6 m. That is the account of the Smithsonian’s National Air and Space Museum, which holds the Flyer and says the brothers’ wider work, including wind-tunnel and flight testing, laid the foundation of aeronautical engineering. Their US patent 821,393, “Flying-Machine”, was filed on 23 March 1903 and granted on 22 May 1906; it covers ways of keeping a machine balanced in the air. Congress awarded the brothers a Gold Medal in 1909. The “first” is disputed: the Smithsonian notes that as many as a dozen people have claimed to have flown earlier, and its 1948 agreement with the Wright estate is often cited against its neutrality. The European Commission says aviation produced 2% of global carbon dioxide emissions in 2022.",
+      "status": "current",
+      "edited_at": "2026-11-10",
+      "edited_why": "First sourced summary after opening the NASM Wright Flyer record and Whitehead press release, the USPTO image of patent 821,393, the House Gold Medal list, World Bank air-passenger data and the European Commission aviation page on 10 Nov 2026."
     }
   ],
-  "sources": [],
-  "rejected_or_contradicted": [],
+  "sources": [
+    {
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/0821393",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "US patent 821,393, “Flying-Machine”, O. and W. Wright: application filed 23 March 1903, patented 22 May 1906",
+      "quote_or_value": "No. 821,393. Specification of Letters Patent. Patented May 22, 1906. Application filed March 23, 1903. […] Our invention relates to that class of flying-machines in which the weight is sustained by the reactions resulting when one or more aeroplanes are moved through the air edgewise at a small angle of incidence, either by the application of mechanical power or by the utilization of the force of gravity. The objects of our invention are to provide means for maintaining or restoring the equilibrium or lateral balance of the apparatus […]",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144225/https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/0821393",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "USPTO patent image PDF (10 pages), opened 10 Nov 2026. The PDF is an image scan with no text layer; pages 1 (drawing sheet) and 4 (start of the specification) were read from page images. The claims are about balance and control, and cover gliders as well as powered machines, so this records the Wrights’ control invention, not the 1903 powered flight itself."
+    },
+    {
+      "url": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "NASM: first powered aeroplane flights, Kitty Hawk, 17 December 1903 (origin date)",
+      "quote_or_value": "After building and testing three full-sized gliders, the Wrights' first powered airplane flew at Kitty Hawk, North Carolina, on December 17, 1903, making a 12-second flight, traveling 36 m (120 ft), with Orville piloting. The best flight of the day, with Wilbur at the controls, covered 255.6 m (852 ft) in 59 seconds.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144120/https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Smithsonian National Air and Space Museum collection record for the 1903 Wright Flyer, opened 10 Nov 2026. Origin date for longevity. See the Whitehead press release for the Smithsonian’s 1948 agreement with the Wright estate."
+    },
+    {
+      "url": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "NASM: the Wrights’ work established the foundation of aeronautical engineering",
+      "quote_or_value": "The Wrights pioneered many of the basic tenets and techniques of modern aeronautical engineering, such as the use of a wind tunnel and flight testing as design tools. Their seminal accomplishment encompassed not only the breakthrough first flight of an airplane, but also the equally important achievement of establishing the foundation of aeronautical engineering.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144120/https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same NASM record. Used for enabling, separately from the origin date."
+    },
+    {
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "World Bank (ICAO data): air passengers carried worldwide, 2023 (evidence of current use)",
+      "quote_or_value": "Air transport, passengers carried, World, 2023, value 4268984474.03796",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144405/https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "World Bank indicator IS.AIR.PSGR, read 10 Nov 2026. Shows powered aeroplanes are still in core use. Used only as current-use evidence for longevity."
+    },
+    {
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Air passengers carried, 2023: about 4.27 billion (context only for reach)",
+      "quote_or_value": "Air transport, passengers carried, World, 2023, value 4268984474.03796",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144405/https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Counts passenger trips, not distinct people, and is the rubric’s own example of a context figure. context_only=true: fills no reach band."
+    },
+    {
+      "url": "https://history.house.gov/Institution/Gold-Medal/Gold-Medal-Recipients/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Congressional Gold Medal to the Wright Brothers, 4 March 1909, for demonstrating the potential of aerial navigation",
+      "quote_or_value": "Wright Brothers 60th Congress March 4, 1909 35 Stat. 1627 Aeronautical Pioneer Inventors Recognized for their achievements in demonstrating to the world the potential of aerial navigation",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144343/https://history.house.gov/Institution/Gold-Medal/Gold-Medal-Recipients/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official US House of Representatives History, Art & Archives list of Congressional Gold Medal recipients, opened 10 Nov 2026."
+    },
+    {
+      "url": "https://airandspace.si.edu/newsroom/press-releases/did-gustave-whitehead-beat-wright-brothers",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Smithsonian: as many as a dozen people have claimed to have flown before the Wrights (disputed first)",
+      "quote_or_value": "When it comes to the 1903 flight of Orville and Wilbur Wright, as many as a dozen men have claimed to have flown before them. Supporters of these claims have surfaced over the years. One who has received the most attention is Gustave Whitehead.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144320/https://airandspace.si.edu/newsroom/press-releases/did-gustave-whitehead-beat-wright-brothers",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Official NASM press release, 15 March 2013, opened 10 Nov 2026. It links a statement on the Smithsonian’s contract with the Estate of Orville Wright (link returned HTTP 500). Logged for the originality reasoning (disputed credit); no band of its own."
+    },
+    {
+      "url": "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-aviation_en",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "European Commission: aviation produced 2% of global CO2 emissions in 2022",
+      "quote_or_value": "In 2022, aviation contributed 2% to the global carbon dioxide (CO 2 ) emissions, experiencing a faster growth rate in recent decades compared to rail, road, or shipping.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144420/https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-aviation_en",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official European Commission Climate Action page (page metadata: published 30 Sept 2026), opened 10 Nov 2026. Shown for balance, never scored. The same page says non-CO2 effects make aviation’s total climate impact higher."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "http://newsdesk.si.edu/sites/default/files/Wright-Contract.pdf",
+      "type": "official",
+      "what_happened": "Smithsonian statement on its 1948 contract with the Wright estate, linked from the NASM Whitehead press release; returned HTTP 500 on 10 Nov 2026. Not used.",
+      "checked_on": "2026-11-10"
+    },
+    {
+      "url": "http://newsdesk.si.edu/sites/default/files/2013-Whitehead-Statement.pdf",
+      "type": "official",
+      "what_happened": "Tom Crouch’s 2013 statement on the Whitehead claims, linked from the same press release; returned HTTP 500 on 10 Nov 2026. Not used.",
+      "checked_on": "2026-11-10"
+    }
+  ],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Disputed first: the Smithsonian holds the Flyer under a 1948 agreement with the Wright estate that bars it from saying an earlier machine could make a controlled powered flight. Find a source independent of that agreement (for example Library of Congress Wright papers, or the 17 December 1903 telegram) before confirmation.",
+    "Read the rest of patent 821,393 (pages 5–10), including the claims.",
+    "Reach: the World Bank passenger figure counts trips, not people, so it is context only. Find an official count of people who fly, if one exists.",
+    "Depth: no official source opened states what powered flight changed in outcomes (time, cost or safety).",
+    "Enabling is 61–80. NASM’s “establishing the foundation of aeronautical engineering” might support 81–100 (a whole field), but it is one museum source; Damon or staff to decide."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. Air-passenger numbers are context only (trips, not people)."
       },
       "depth": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "longevity": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+          "https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1"
+        ],
+        "reason": "DRAFT. Origin 17 December 1903 (NASM, 122 years) plus World Bank data showing about 4.27 billion air passengers in 2023: 100 years or more and still in core use, band 81–100."
       },
       "enabling": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000"
+        ],
+        "reason": "DRAFT. NASM says the Wrights’ work established the foundation of aeronautical engineering: a major follow-on field directly enabled, band 61–80. Held below 81–100 because it rests on one museum source."
       },
       "recognition": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://history.house.gov/Institution/Gold-Medal/Gold-Medal-Recipients/"
+        ],
+        "reason": "DRAFT. Congressional Gold Medal (1909) for demonstrating the potential of aerial navigation: a major national honour naming the idea, band 61–80."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/0821393"
+        ],
+        "reason": "DRAFT. A primary record exists (patent 821,393, filed 23 March 1903), but the Smithsonian says as many as a dozen people claimed earlier flights: disputed credit, band 61–80."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 33.5,
+      "high": 93.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth. No headline score until all six criteria have a band and staff have confirmed the facts."
   }
 }

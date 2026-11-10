@@ -52,7 +52,8 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": false,
-      "source_note": "Bibliographic record read on the NLM PubMed Central page on 10 Nov 2026. The article is a page scan; the PDF link returned a JavaScript download gate, so the paper text itself was not read. metadata_only=true."
+      "source_note": "Bibliographic record read on the NLM PubMed Central page on 10 Nov 2026. The article is a page scan; the PDF link returned a JavaScript download gate, so the paper text itself was not read. metadata_only=true.",
+      "metadata_surface": "PubMed Central article record (https://pmc.ncbi.nlm.nih.gov/articles/PMC1524425/)"
     },
     {
       "url": "https://www.who.int/news/item/12-11-2021-new-who-report-maps-barriers-to-insulin-availability-and-suggests-actions-to-promote-universal-access",
@@ -121,8 +122,7 @@
     "Read the 1922 CMAJ paper itself (scan), not just its bibliographic record, before confirmation.",
     "Find an official count of people actually using insulin (not people who need it) for reach.",
     "Find a 2025–2026 official statement of current use (the 2025 WHO Essential Medicines list PDF was not opened) to refresh the longevity evidence.",
-    "Credit is shared: the Nobel went to Banting and Macleod, while the 1922 paper lists Banting, Best, Collip, Campbell and Fletcher. Show as shared credit, not a single inventor.",
-    "Depth: WHO’s “turns a deadly disease into a manageable one” may justify 81–100 (prevents death at scale). This draft uses 61–80 as the lowest band clearly supported; Damon or staff to decide."
+    "Credit is shared: the Nobel went to Banting and Macleod, while the 1922 paper lists Banting, Best, Collip, Campbell and Fletcher. Show as shared credit, not a single inventor."
   ],
   "scoring": {
     "method_version": "0.1",
@@ -135,12 +135,12 @@
         "reason": "No sourced data. WHO figures count people who need insulin, not people using it, so they are context only."
       },
       "depth": {
-        "band": "61-80",
+        "band": "81-100",
         "value": null,
         "evidence_urls": [
           "https://www.who.int/news/item/12-11-2021-new-who-report-maps-barriers-to-insulin-availability-and-suggests-actions-to-promote-universal-access"
         ],
-        "reason": "DRAFT. WHO says insulin “turns a deadly disease into a manageable one” for nine million people with type 1 diabetes: a fundamental barrier removed, band 61–80. Kept below 81–100 because the wording is not an explicit statement of deaths prevented at scale."
+        "reason": "DRAFT. WHO says insulin “turns a deadly disease into a manageable one” for nine million people with type 1 diabetes. That is life-saving for each person who gets it, at scale: band 81–100. Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change."
       },
       "longevity": {
         "band": "81-100",
@@ -176,9 +176,26 @@
     },
     "resulting_score": null,
     "range": {
-      "low": 41.6,
-      "high": 93.0
+      "low": 46.6,
+      "high": 98.0
     },
-    "tie_break_notes": "Draft only, method v0.1. Missing: reach, enabling. No headline score until all six criteria have a band and staff have confirmed the facts."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, enabling. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-10",
+        "criterion": "depth",
+        "band_from": "61-80",
+        "band_to": "81-100",
+        "range_from": {
+          "low": 41.6,
+          "high": 93.0
+        },
+        "range_to": {
+          "low": 46.6,
+          "high": 98.0
+        },
+        "edited_why": "Depth raised from 61–80 to 81–100: WHO’s official wording describes a fatal disease made manageable, which is life-saving per person. Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change."
+      }
+    ]
   }
 }

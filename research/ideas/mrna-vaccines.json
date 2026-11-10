@@ -16,9 +16,15 @@
     },
     {
       "text": "mRNA vaccines give the body a short-lived genetic instruction to make a harmless piece of a virus, so the immune system learns to recognise it. The key step was reported in 2005 in the journal Immunity by Karikó, Buckstein, Ni and Weissman: changing the bases in laboratory-made mRNA stopped it setting off an inflammatory reaction. Karikó and Weissman shared the 2023 Nobel Prize in Physiology or Medicine for this. The Nobel Assembly says two base-modified mRNA COVID-19 vaccines showed protection of around 95% and were approved in December 2020; the UK regulator, the MHRA, approved the Pfizer/BioNTech vaccine on 2 December 2020, and the US FDA gave it full approval as Comirnaty on 23 August 2021, describing it as containing mRNA. The FDA also found increased risks of myocarditis and pericarditis after vaccination, highest in young males, which is shown as a downside.",
+      "status": "superseded",
+      "edited_at": "2026-11-10",
+      "edited_why": "First sourced summary after opening the 2023 Nobel summary and press release, Crossref metadata for the 2005 Immunity paper, the MHRA press release and the FDA approval release on 10 Nov 2026. Superseded 10 Nov 2026: opening sentence was not sourced."
+    },
+    {
+      "text": "mRNA vaccines use laboratory-made messenger RNA, which the Nobel Assembly describes as the molecule cells use “as a template for protein production”. The key step was reported in 2005 in the journal Immunity by Karikó, Buckstein, Ni and Weissman: changing the bases in laboratory-made mRNA stopped it setting off an inflammatory reaction. Karikó and Weissman shared the 2023 Nobel Prize in Physiology or Medicine for this. The Nobel Assembly says two base-modified mRNA COVID-19 vaccines showed protection of around 95% and were approved in December 2020; the UK regulator, the MHRA, approved the Pfizer/BioNTech vaccine on 2 December 2020, and the US FDA gave it full approval as Comirnaty on 23 August 2021, describing it as containing mRNA. The FDA also found increased risks of myocarditis and pericarditis after vaccination, highest in young males, which is shown as a downside.",
       "status": "current",
       "edited_at": "2026-11-10",
-      "edited_why": "First sourced summary after opening the 2023 Nobel summary and press release, Crossref metadata for the 2005 Immunity paper, the MHRA press release and the FDA approval release on 10 Nov 2026."
+      "edited_why": "Reviewer nit: opening sentence replaced with one sourced to the 2023 Nobel press release."
     }
   ],
   "sources": [
@@ -52,7 +58,8 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": false,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/j.immuni.2005.06.008 on 10 Nov 2026. Publisher full text (cell.com) returned HTTP 403. metadata_only=true."
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/j.immuni.2005.06.008 on 10 Nov 2026. Publisher full text (cell.com) returned HTTP 403. metadata_only=true.",
+      "metadata_surface": "Crossref (https://api.crossref.org/works/10.1016/j.immuni.2005.06.008)"
     },
     {
       "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/",
@@ -131,8 +138,8 @@
     "Read the 2005 Immunity paper itself before confirmation.",
     "Find an official count of mRNA vaccine doses or people vaccinated with mRNA vaccines specifically (not all COVID-19 vaccines) for reach.",
     "Find a 2025–2026 regulator page (MHRA, FDA or EMA) showing an mRNA vaccine still authorised, to complete longevity.",
-    "Depth uses 41–60 (a substantial measured improvement: ~95% protection). The FDA says the vaccine prevents hospitalisation and death, which might support 61–80; Damon or staff to decide.",
-    "The Nobel release says mRNA may later be used for other infectious diseases and some cancers. That is a possibility, not a documented follow-on, so enabling stays empty."
+    "The Nobel release says mRNA may later be used for other infectious diseases and some cancers. That is a possibility, not a documented follow-on, so enabling stays empty.",
+    "Depth: look for an official (regulator or WHO) figure on deaths or hospitalisations prevented by mRNA vaccines specifically; if found, revisit the 41–60 band."
   ],
   "scoring": {
     "method_version": "0.1",
@@ -150,7 +157,7 @@
         "evidence_urls": [
           "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
         ],
-        "reason": "DRAFT. Nobel Assembly reports protective effects of around 95% for the two base-modified mRNA vaccines: a substantial measured improvement, band 41–60 (lowest band clearly supported)."
+        "reason": "DRAFT. Nobel Assembly reports protective effects of around 95% for the two base-modified mRNA vaccines: a strong, substantial measured improvement, band 41–60. Not raised, because the official sources opened give no per-person life-saving figure specific to mRNA vaccines. Revisit if one is found. Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change."
       },
       "longevity": {
         "band": null,
@@ -186,6 +193,23 @@
       "low": 24.5,
       "high": 88.0
     },
-    "tie_break_notes": "Draft only, method v0.1. Missing: reach, longevity, enabling. No headline score until all six criteria have a band and staff have confirmed the facts."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, longevity, enabling. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-10",
+        "criterion": "depth",
+        "band_from": "41-60",
+        "band_to": "41-60",
+        "range_from": {
+          "low": 24.5,
+          "high": 88.0
+        },
+        "range_to": {
+          "low": 24.5,
+          "high": 88.0
+        },
+        "edited_why": "Depth kept at 41–60: 95% efficacy against COVID-19 is strong, but no opened official source gives a life-saving figure specific to mRNA vaccines. Revisit if one is found. Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change."
+      }
+    ]
   }
 }

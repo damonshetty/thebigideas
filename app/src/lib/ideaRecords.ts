@@ -30,6 +30,8 @@ export type IdeaSource = {
   archive_captured_on?: string
   fetch_ok?: boolean
   metadata_only?: boolean
+  /** What was actually opened when metadata_only is true, e.g. 'Crossref (https://api.crossref.org/works/…)'. */
+  metadata_surface?: string
   context_only?: boolean
   source_note?: string
 }
@@ -113,6 +115,7 @@ export function validateRecord(r: IdeaRecord): string[] {
     if (s.checked_on && !DATE.test(s.checked_on)) err.push(`source ${i}: bad checked_on`)
     if (s.archive_captured_on && !DATE.test(s.archive_captured_on)) err.push(`source ${i}: bad archive_captured_on`)
     if (s.context_only && s.supports && CRITERIA.includes(s.supports as any)) err.push(`source ${i}: context_only source must not support a scored criterion`)
+    if (s.metadata_only && !(s.metadata_surface || '').trim()) err.push(`source ${i}: metadata_only needs metadata_surface (what was actually opened)`)
     if (s.confirmed_by) err.push(`source ${i}: confirmed_by must be blank until a person confirms`)
     if (s.confirmed_at) err.push(`source ${i}: confirmed_at must be blank until a person confirms`)
   }
@@ -173,7 +176,7 @@ export function mapSourceToFact(slug: string, s: IdeaSource) {
       sourceUrl: s.url,
       sourceType: s.type,
       sourceNote: [
-        s.metadata_only ? 'metadata_only=true. Publisher full text was not opened; only Crossref metadata was read.' : '',
+        s.metadata_only ? `metadata_only=true. Full text was not read; only bibliographic metadata was read, from: ${s.metadata_surface || 'surface not recorded'}.` : '',
         context ? 'context_only=true. This figure does not measure the idea alone and must not fill a scored criterion.' : '',
         s.source_note,
         s.archive_url ? `Archive: ${s.archive_url}` : '',

@@ -3,69 +3,211 @@
   "title": "Solar photovoltaic electricity",
   "type": "invention",
   "category_slug": "energy-and-transport",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "Lets us separate the photoelectric effect (science) from solar power as used, using IEA or similar official energy bodies.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-10",
+  "next_review_due": "2027-02-10",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 3 sourced summary on 10 Nov 2026."
+    },
+    {
+      "text": "Solar photovoltaic (PV) cells turn sunlight directly into electricity. The effect itself was seen long before: the US Department of Energy’s solar timeline credits Edmond Becquerel with discovering the photovoltaic effect in 1839, and Charles Fritts with the first selenium solar cells in 1883. The practical silicon cell came in 1954, when Daryl Chapin, Calvin Fuller and Gerald Pearson at Bell Labs described “A New Silicon p-n Junction Photocell for Converting Solar Radiation into Electrical Power” in the Journal of Applied Physics. The Department of Energy calls it the first solar cell able to run everyday electrical equipment, and says such cells powered the first US satellite in 1958. The International Energy Agency reports a cost decline of more than 80%, making solar PV the most affordable way to generate electricity in many parts of the world, and expects it to make up almost 80% of new renewable capacity to 2030. The IEA also warns that China’s share of every manufacturing stage of solar panels is above 80%. This record is about solar power as used; the photoelectric effect is a separate scientific idea.",
+      "status": "current",
+      "edited_at": "2026-11-10",
+      "edited_why": "First sourced summary after opening Crossref metadata for the 1954 paper, the Department of Energy solar timeline and article, and two IEA executive summaries on 10 Nov 2026."
     }
   ],
-  "sources": [],
-  "rejected_or_contradicted": [],
+  "sources": [
+    {
+      "url": "https://doi.org/10.1063/1.1721711",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Chapin, Fuller and Pearson 1954, silicon p-n junction photocell, Journal of Applied Physics 25(5):676–677",
+      "quote_or_value": "A New Silicon p-n Junction Photocell for Converting Solar Radiation into Electrical Power; Journal of Applied Physics 25(5):676–677, May 1954; authors D. M. Chapin, C. S. Fuller, G. L. Pearson",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": true,
+      "context_only": false,
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1063/1.1721711 on 10 Nov 2026. AIP full text not opened. metadata_only=true.",
+      "metadata_surface": "Crossref (https://api.crossref.org/works/10.1063/1.1721711)"
+    },
+    {
+      "url": "https://www1.eere.energy.gov/solar/pdfs/solar_timeline.pdf",
+      "type": "official",
+      "supports": "originality",
+      "what_it_supports": "US DOE solar timeline: earlier photovoltaic work (Becquerel 1839, Fritts 1883) and the 1954 Bell Labs silicon cell",
+      "quote_or_value": "1839 French scientist Edmond Becquerel discovers the photovoltaic effect while experimenting with an electrolytic cell […] 1883 Charles Fritts, an American inventor, described the first solar cells made from selenium wafers. […] 1954 Photovoltaic technology is born in the United States when Daryl Chapin, Calvin Fuller, and Gerald Pearson develop the silicon photovoltaic (PV) cell at Bell Labs—the first solar cell capable of converting enough of the sun’s energy into power to run everyday electrical equipment.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110145113/https://www1.eere.energy.gov/solar/pdfs/solar_timeline.pdf",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official US Department of Energy (EERE) PDF “The History of Solar” (PDF dated March 2004), text read 10 Nov 2026. Shows earlier work, so the 1954 cell is a major improvement rather than a first."
+    },
+    {
+      "url": "https://www.energy.gov/cmei/articles/display-smithsonian-shares-history-solar",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "US DOE: Bell Labs cells powered the first US satellite in 1958 and Telstar 1 in 1962",
+      "quote_or_value": "Much of the solar technology we see today started with a photovoltaic solar cell that was designed by technologists at Bell Telephone Laboratories in 1954. […] Bell’s newly-developed solar cells were first used to power telephone equipment in remote locations, but in 1958 they powered the first U.S. satellite and by 1962, they were used to cover NASA’s Telstar 1 satellite for expanding our communications infrastructure.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110145128/https://www.energy.gov/cmei/articles/display-smithsonian-shares-history-solar",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Department of Energy article “On Display: Smithsonian Shares the History of Solar” (published 1 March 2017), opened 10 Nov 2026."
+    },
+    {
+      "url": "https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "IEA: cost decline of more than 80% made solar PV the most affordable electricity generation technology in many parts of the world",
+      "quote_or_value": "These policies have contributed to a cost decline more than 80%, helping solar PV to become the most affordable electricity generation technology in many parts of the world.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110145217/https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official IEA special report “Solar PV Global Supply Chains”, executive summary, opened 10 Nov 2026. The publication date was not shown in the page text; record it on confirmation."
+    },
+    {
+      "url": "https://www.iea.org/reports/renewables-2025/executive-summary",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "IEA Renewables 2025: adoption of solar PV is accelerating; installations above expectation in the EU (evidence of current use)",
+      "quote_or_value": "Solar PV accounts for almost 80% of the global increase, followed by wind, hydropower, bioenergy and geothermal. […] Low costs, faster permitting and broad social acceptance continue to drive the accelerating adoption of solar PV. […] In the European Union, the growth forecast has been revised upwards slightly as a result of higher-than expected utility-scale solar PV capacity installations",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110145153/https://www.iea.org/reports/renewables-2025/executive-summary",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official IEA “Renewables 2025” executive summary, opened 10 Nov 2026. Current-use evidence; origin date from the 1954 paper."
+    },
+    {
+      "url": "https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "IEA: China’s share of every solar panel manufacturing stage exceeds 80% (supply concentration)",
+      "quote_or_value": "Today, China’s share in all the manufacturing stages of solar panels (such as polysilicon, ingots, wafers, cells and modules) exceeds 80%. This is more than double China’s share of global PV demand.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110145217/https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same IEA report. A supply-security risk, shown for balance and never scored. The figure is as of the report date, which was not shown in the page text."
+    },
+    {
+      "url": "https://www.aps.org/apsnews/2009/04/bell-labs-silicon-solar-cell",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "APS News (2009): Russell Ohl’s 1940 silicon p-n junction cell, about 1% efficient, before the 1954 cell",
+      "quote_or_value": "Seen in a search result only: “The next major advance in solar cell technology was made in 1940 by Russell Shoemaker Ohl […] Ohl patented his solar cell, which was about one percent efficient.”",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Lead only: a society news article, not opened. Check Ohl’s patent at the USPTO for originality."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025",
+      "type": "official",
+      "what_happened": "IRENA capacity statistics page returned HTTP 403 on 10 Nov 2026; not used.",
+      "checked_on": "2026-11-10"
+    }
+  ],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Read the 1954 paper itself before confirmation (only Crossref was read).",
+    "Recognition: no official prize or IEEE Milestone for the solar cell was found in a short search of the IEEE History Center wiki. Do a documented search before giving a 0–20 band.",
+    "Reach: find an official figure for people served by solar electricity (IEA and IRENA give capacity and generation, which do not count people).",
+    "Check Russell Ohl’s 1940s patent at the USPTO (earlier silicon cell).",
+    "Originality is 41–60: the DOE timeline shows earlier photovoltaic cells (1839, 1883), so the 1954 cell is a major improvement rather than a first. 61–80 would treat it as an original record with shared credit; Damon or staff to decide.",
+    "Depth is 41–60 (a measured cost fall of more than 80%). Whether “most affordable electricity generation technology” supports 61–80 is a judgement call."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary"
+        ],
+        "reason": "DRAFT. IEA states a cost decline of more than 80%: a substantial measured improvement, band 41–60."
       },
       "longevity": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://doi.org/10.1063/1.1721711",
+          "https://www.iea.org/reports/renewables-2025/executive-summary"
+        ],
+        "reason": "DRAFT. Origin May 1954 (primary record, 72 years) plus IEA Renewables 2025 saying adoption of solar PV is accelerating: 50–99 years and still in use, band 61–80."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.energy.gov/cmei/articles/display-smithsonian-shares-history-solar"
+        ],
+        "reason": "DRAFT. DOE documents one important follow-on use (powering satellites from 1958): band 41–60."
       },
       "recognition": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. No documented search yet."
       },
       "originality": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://doi.org/10.1063/1.1721711",
+          "https://www1.eere.energy.gov/solar/pdfs/solar_timeline.pdf"
+        ],
+        "reason": "DRAFT. The 1954 paper is a primary record (metadata only), but the DOE timeline documents earlier photovoltaic cells (1839, 1883): a significant improvement on earlier work, band 41–60."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 29.7,
+      "high": 77.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, recognition. No headline score until all six criteria have a band and staff have confirmed the facts."
   }
 }

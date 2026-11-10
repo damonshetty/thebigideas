@@ -6,7 +6,7 @@
   "research_status": "sourced",
   "why_picked": "A core computing invention with a Nobel citation and an original Physical Review paper that can be checked independently of encyclopaedias.",
   "last_reviewed": "2026-11-10",
-  "next_review_due": "2027-02-06",
+  "next_review_due": "2027-02-10",
   "summaries": [
     {
       "text": "The transistor is a semiconductor device whose effect was reported by John Bardeen and Walter Brattain in Physical Review on 15 July 1948, in a paper titled “The Transistor, A Semi-Conductor Triode”. The 1956 Nobel Prize in Physics was awarded jointly to William Shockley, Bardeen and Brattain for their semiconductor research and the discovery of the transistor effect. An IEEE History Center milestone page — a secondary source — says this led directly to solid-state devices that changed electronics; that page is logged here but does not count toward a draft score. We do not yet have an official count of how many people the transistor reaches, and earlier patent claims sometimes associated with the device have not been opened at a patent office in this pass.",
@@ -52,7 +52,8 @@
       "source_note": "Metadata read from https://api.crossref.org/works/10.1103/PhysRev.74.230 on 6 Nov 2026. Publisher full text was tried the same day (DOI, link.aps.org, and journals.aps.org abstract and PDF URLs) and each returned an HTTP 403 challenge page. metadata_only=true.",
       "archive_captured_on": "",
       "metadata_only": true,
-      "context_only": false
+      "context_only": false,
+      "metadata_surface": "Crossref (https://api.crossref.org/works/10.1103/PhysRev.74.230)"
     },
     {
       "url": "https://ethw.org/Milestones:Invention_of_the_First_Transistor_at_Bell_Telephone_Laboratories,_Inc.,_1947",

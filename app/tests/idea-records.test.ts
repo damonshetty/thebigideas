@@ -19,7 +19,7 @@ test('launch records load and validate', () => {
     const err = validateRecord(r)
     assert.deepEqual(err, [], r.slug)
   }
-  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 8)
+  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 12)
 })
 
 test('index lists every record', () => {
@@ -110,6 +110,16 @@ test('publisher papers that could not be opened are flagged metadata_only', () =
   const mapped: any = mapSourceToFact(pen.slug, paper!)
   assert.match(mapped.data.sourceNote, /metadata_only=true/)
   assert.match(mapped.data.verifiedBy, /metadata only/i)
+  assert.match(mapped.data.sourceNote, /only bibliographic metadata was read, from: Crossref/)
+})
+
+test('metadata_only notes name the surface actually opened, not always Crossref', () => {
+  const ins = recs.find((r) => r.slug === 'insulin')!
+  const pmc: any = mapSourceToFact(ins.slug, (ins.sources || []).find((s) => s.metadata_only)!)
+  assert.match(pmc.data.sourceNote, /from: PubMed Central/)
+  assert.doesNotMatch(pmc.data.sourceNote, /Crossref/)
+  for (const r of recs) for (const s of r.sources || []) if (s.metadata_only) assert.ok((s.metadata_surface || '').trim(), `${r.slug} ${s.url}`)
+  assert.ok(validateRecord({ ...ins, sources: [{ ...(ins.sources || [])[1], metadata_surface: '' }] }).some((e) => /metadata_surface/.test(e)))
 })
 
 test('compare reports orphan DB facts that are not in the record', () => {
@@ -134,7 +144,7 @@ test('backup script also packs research/', () => {
 
 test('batch 2: ranges match method v0.1, scoring evidence is official or primary, context figures fill no band', () => {
   const expected: Record<string, [number, number]> = {
-    insulin: [41.6, 93], 'mrna-vaccines': [24.5, 88], 'internet-protocol-tcp': [12.3, 92], 'public-key-cryptography': [27.5, 87],
+    insulin: [46.6, 98], 'mrna-vaccines': [24.5, 88], 'internet-protocol-tcp': [12.3, 92], 'public-key-cryptography': [30.5, 90],
   }
   for (const [slug, [lo, hi]] of Object.entries(expected)) {
     const r = recs.find((x) => x.slug === slug)!
@@ -172,4 +182,44 @@ test('IEEE transistor milestone was re-opened but still does not count', () => {
   assert.equal(ieee.type, 'secondary')
   assert.ok(ieee.archive_url && ieee.archive_captured_on)
   for (const c of Object.values<any>(t.scoring?.criteria || {})) assert.ok(!(c.evidence_urls || []).includes(ieee.url))
+})
+
+test('batch 3: ranges, official or primary evidence, context-only figures and unconfirmed facts', () => {
+  const expected: Record<string, [number, number]> = {
+    'powered-aeroplane-flight': [33.5, 93], 'lithium-ion-battery': [39.8, 79], 'nuclear-fission': [32.5, 92], 'solar-photovoltaic-electricity': [29.7, 77],
+  }
+  for (const [slug, [lo, hi]] of Object.entries(expected)) {
+    const r = recs.find((x) => x.slug === slug)!
+    assert.equal(r.research_status, 'sourced', slug)
+    assert.deepEqual([recordBandRange(r).low, recordBandRange(r).high], [lo, hi], slug)
+    assert.deepEqual([r.scoring?.range?.low, r.scoring?.range?.high], [lo, hi], slug)
+    assert.deepEqual(validateRecord(r), [], slug)
+    for (const [crit, c] of Object.entries<any>(r.scoring?.criteria || {})) {
+      if (!c.band) continue
+      for (const u of c.evidence_urls) {
+        const s = (r.sources || []).find((x) => x.url === u && !x.context_only)
+        assert.ok(s && (s.type === 'official' || s.type === 'primary') && s.fetch_ok, `${slug} ${crit}: ${u}`)
+      }
+    }
+    assert.ok((r.sources || []).some((s) => s.supports === 'downside'), `${slug} has a sourced downside`)
+    for (const s of r.sources || []) assert.equal(s.confirmed_by, '', slug)
+  }
+  const flight = recs.find((x) => x.slug === 'powered-aeroplane-flight')!
+  assert.equal(flight.scoring?.criteria?.reach?.band ?? null, null)
+  assert.ok((flight.sources || []).some((s) => (s.url || '').includes('IS.AIR.PSGR') && s.context_only && !s.supports))
+  const fission = recs.find((x) => x.slug === 'nuclear-fission')!
+  assert.equal(fission.scoring?.criteria?.reach?.band ?? null, null)
+})
+
+test('band decisions made at Damon\'s request are recorded in reasons and edit history', () => {
+  const tag = /Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change/
+  const checks: [string, string, string][] = [['insulin', 'depth', '81-100'], ['mrna-vaccines', 'depth', '41-60'], ['public-key-cryptography', 'enabling', '61-80']]
+  for (const [slug, crit, band] of checks) {
+    const r: any = recs.find((x) => x.slug === slug)!
+    assert.equal(r.scoring.criteria[crit].band, band, slug)
+    assert.match(r.scoring.criteria[crit].reason, tag)
+    assert.ok(r.scoring.edit_history.some((h: any) => h.criterion === crit && h.band_to === band && tag.test(h.edited_why)), slug)
+  }
+  const t = recs.find((x) => x.slug === 'transistor')!
+  assert.equal(t.next_review_due, '2027-02-10')
 })

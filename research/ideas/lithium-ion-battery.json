@@ -3,69 +3,237 @@
   "title": "Lithium-ion battery",
   "type": "invention",
   "category_slug": "energy-and-transport",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A modern energy invention with a Nobel citation and original papers, and clear everyday consequences.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-10",
+  "next_review_due": "2027-02-10",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 3 sourced summary on 10 Nov 2026."
+    },
+    {
+      "text": "The lithium-ion battery stores energy by moving lithium ions back and forth between two electrodes, rather than by chemical reactions that wear the electrodes down. The Nobel Prize in Chemistry 2019 went to John Goodenough, Stanley Whittingham and Akira Yoshino “for the development of lithium-ion batteries”. The Royal Swedish Academy of Sciences says Whittingham made a lithium battery with a titanium disulphide cathode in the 1970s, Goodenough showed in 1980 that a cobalt oxide cathode could give about four volts, and Yoshino built the first commercially viable lithium-ion battery in 1985 using a carbon anode; the batteries reached the market in 1991. Yoshino’s US patent 4,668,595 (granted 26 May 1987, assigned to Asahi Kasei) cites earlier Goodenough patents. The Academy says these batteries enabled long-range electric cars and the storage of solar and wind power. The UK product regulator links e-bike and e-scooter fires mainly to lithium-ion batteries; at least 10 people died in such fires in the UK in 2023.",
+      "status": "current",
+      "edited_at": "2026-11-10",
+      "edited_why": "First sourced summary after opening the 2019 Nobel summary and press release, the USPTO image of patent 4,668,595, Crossref records for the 1976 and 1980 papers, and two UK Office for Product Safety and Standards pages on 10 Nov 2026."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "url": "https://www.nobelprize.org/prizes/chemistry/2019/summary/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Nobel Prize in Chemistry 2019, official motivation naming lithium-ion batteries",
+      "quote_or_value": "The Nobel Prize in Chemistry 2019 was awarded jointly to John B. Goodenough, M. Stanley Whittingham and Akira Yoshino \"for the development of lithium-ion batteries\"",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144443/https://www.nobelprize.org/prizes/chemistry/2019/summary/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official prize body summary page, opened 10 Nov 2026."
+    },
+    {
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4668595",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "US patent 4,668,595, “Secondary Battery”, Yoshino et al., Asahi Kasei; Japanese priority 10 May 1985; granted 26 May 1987",
+      "quote_or_value": "United States Patent [19] Yoshino et al. [11] Patent Number: 4,668,595 [45] Date of Patent: May 26, 1987 [54] SECONDARY BATTERY […] [73] Assignee: Asahi Kasei Kogyo Kabushiki Kaisha […] [22] Filed: May 9, 1986 […] Foreign Application Priority Data May 10, 1985 [JP] Japan […] References Cited: 4,302,518 11/1981 Goodenough et al.; 4,357,215 11/1982 Goodenough et al. […] Abstract: […] an n-doped carbonaceous material […] The secondary battery of this invention is small and light, excels in cyclicity and self-discharging property, and possesses a high energy density.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144531/https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4668595",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "USPTO patent image PDF (25 pages), opened 10 Nov 2026. Image scan with no text layer; the front page was read from its page image. It cites two earlier Goodenough patents (shared credit)."
+    },
+    {
+      "url": "https://doi.org/10.1126/science.192.4244.1126",
+      "type": "primary",
+      "supports": null,
+      "what_it_supports": "Whittingham 1976, “Electrical Energy Storage and Intercalation Chemistry”, Science 192(4244):1126–1127",
+      "quote_or_value": "Electrical Energy Storage and Intercalation Chemistry; Science 192(4244):1126–1127, 11 June 1976; author M. S. Whittingham",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": true,
+      "context_only": true,
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1126/science.192.4244.1126 on 10 Nov 2026. Paper text not opened. Logged as an earlier primary record; no band of its own. metadata_only=true.",
+      "metadata_surface": "Crossref (https://api.crossref.org/works/10.1126/science.192.4244.1126)"
+    },
+    {
+      "url": "https://doi.org/10.1016/0025-5408(80)90012-4",
+      "type": "primary",
+      "supports": null,
+      "what_it_supports": "Mizushima, Jones, Wiseman and Goodenough 1980, LixCoO2 cathode, Materials Research Bulletin 15(6):783–789",
+      "quote_or_value": "LixCoO2 (0<x<-1): A new cathode material for batteries of high energy density; Materials Research Bulletin 15(6):783–789, June 1980; authors K. Mizushima, P.C. Jones, P.J. Wiseman, J.B. Goodenough",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": true,
+      "context_only": true,
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/0025-5408(80)90012-4 on 10 Nov 2026. Paper text not opened. Logged as an earlier primary record; no band of its own. metadata_only=true.",
+      "metadata_surface": "Crossref (https://api.crossref.org/works/10.1016/0025-5408(80)90012-4)"
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "Royal Swedish Academy: lithium-ion batteries enabled long-range electric cars and storage of solar and wind power",
+      "quote_or_value": "Lithiumion batteries have also enabled the development of long-range electric cars and the storage of energy from renewable sources, such as solar and wind power.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144507/https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel press release, 9 October 2019, opened 10 Nov 2026."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "Royal Swedish Academy: about four volts and hundreds of charge cycles",
+      "quote_or_value": "in 1980 he demonstrated that cobalt oxide with intercalated lithium ions can produce as much as four volts. […] The result was a lightweight, hardwearing battery that could be charged hundreds of times before its performance deteriorated.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144507/https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same press release. Used for depth, separately from enabling."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Royal Swedish Academy: first commercially viable lithium-ion battery 1985; on the market from 1991 (origin date)",
+      "quote_or_value": "With Goodenough’s cathode as a basis, Akira Yoshino created the first commercially viable lithium-ion battery in 1985. […] Lithium-ion batteries have revolutionised our lives since they first entered the market in 1991.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144507/https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same press release. Origin date for longevity."
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/fires-in-e-bikes-and-e-scooters/fires-in-e-bikes-and-e-scooters-2025",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "UK OPSS 2025 fire report: e-bikes and e-scooters use lithium-ion batteries (evidence of current use)",
+      "quote_or_value": "E-bikes and e-scooters are part of the transition to more sustainable transport. However, there are product safety risks associated with these products, primarily related to the fire and explosion risks from the lithium-ion batteries they use.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144544/https://www.gov.uk/government/publications/fires-in-e-bikes-and-e-scooters/fires-in-e-bikes-and-e-scooters-2025",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official UK Office for Product Safety and Standards statistics page, “Fires in e-bikes and e-scooters – 2025” (updated 30 Sept 2026), opened 10 Nov 2026. Current-use evidence. The page counts 267 such fires in 2025 but does not attribute every fire to a lithium-ion battery, so that number is not used as the downside."
+    },
+    {
+      "url": "https://www.gov.uk/guidance/statutory-guidelines-on-lithium-ion-battery-safety-for-e-bikes",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "UK statutory guidelines: lithium-ion e-bike batteries can cause serious fires; at least 10 deaths in the UK in 2023",
+      "quote_or_value": "Lithium-ion batteries used in e-bikes can pose a serious fire risk through a process known as thermal runaway. At least 10 fatalities occurred in fires started in e-bikes or e-scooters powered by lithium-ion batteries in the UK in 2023, with almost 200 fires recorded.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110144649/https://www.gov.uk/guidance/statutory-guidelines-on-lithium-ion-battery-safety-for-e-bikes",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Department for Business and Trade statutory guidelines, published 12 December 2024, opened 10 Nov 2026. Shown for balance, never scored."
+    }
+  ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Read the 1976 and 1980 papers themselves before confirmation (only Crossref records were read).",
+    "Longevity uses 1985 (Yoshino’s first commercially viable cell: 41 years, band 41–60). Counting from Whittingham’s 1970s lithium battery (50 years) would give 61–80, but that cell used a metallic lithium anode and was “too explosive to be viable” (Nobel press release).",
+    "Reach: no official count of lithium-ion battery users was opened (the IEA Global EV Outlook page did not show its text). Find one.",
+    "Depth is 41–60 (measured gains: about four volts, hundreds of cycles). The Academy’s “revolutionised our lives” might support 61–80; Damon or staff to decide.",
+    "Find a downside figure that is not UK-only (for example mining or recycling impacts from an official body)."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/chemistry/2019/press-release/"
+        ],
+        "reason": "DRAFT. Official source states substantial measured gains (about four volts; hundreds of charge cycles): band 41–60."
       },
       "longevity": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+          "https://www.gov.uk/government/publications/fires-in-e-bikes-and-e-scooters/fires-in-e-bikes-and-e-scooters-2025"
+        ],
+        "reason": "DRAFT. Origin 1985 (Nobel release) plus UK OPSS 2025 data showing lithium-ion batteries in everyday use: 20–49 years and still in use, band 41–60."
       },
       "enabling": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/chemistry/2019/press-release/"
+        ],
+        "reason": "DRAFT. Official Nobel release names major follow-on uses it enabled (long-range electric cars; storage of solar and wind power): band 61–80."
       },
       "recognition": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/chemistry/2019/summary/"
+        ],
+        "reason": "DRAFT. Nobel 2019 citation names lithium-ion batteries (band 81–100)."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4668595"
+        ],
+        "reason": "DRAFT. Primary record (Yoshino patent, 1985 priority) that cites earlier Goodenough patents, with three laureates credited: shared credit, band 61–80."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 39.8,
+      "high": 79.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach. No headline score until all six criteria have a band and staff have confirmed the facts."
   }
 }
