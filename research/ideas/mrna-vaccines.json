@@ -3,69 +3,189 @@
   "title": "mRNA vaccines",
   "type": "invention",
   "category_slug": "medicine-and-health",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A recent health invention with official regulator and prize records that can be checked without relying on news write-ups.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-10",
+  "next_review_due": "2027-02-10",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 2 sourced summary on 10 Nov 2026."
+    },
+    {
+      "text": "mRNA vaccines give the body a short-lived genetic instruction to make a harmless piece of a virus, so the immune system learns to recognise it. The key step was reported in 2005 in the journal Immunity by Karikó, Buckstein, Ni and Weissman: changing the bases in laboratory-made mRNA stopped it setting off an inflammatory reaction. Karikó and Weissman shared the 2023 Nobel Prize in Physiology or Medicine for this. The Nobel Assembly says two base-modified mRNA COVID-19 vaccines showed protection of around 95% and were approved in December 2020; the UK regulator, the MHRA, approved the Pfizer/BioNTech vaccine on 2 December 2020, and the US FDA gave it full approval as Comirnaty on 23 August 2021, describing it as containing mRNA. The FDA also found increased risks of myocarditis and pericarditis after vaccination, highest in young males, which is shown as a downside.",
+      "status": "current",
+      "edited_at": "2026-11-10",
+      "edited_why": "First sourced summary after opening the 2023 Nobel summary and press release, Crossref metadata for the 2005 Immunity paper, the MHRA press release and the FDA approval release on 10 Nov 2026."
     }
   ],
-  "sources": [],
-  "rejected_or_contradicted": [],
+  "sources": [
+    {
+      "url": "https://www.nobelprize.org/prizes/medicine/2023/summary/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Nobel Prize in Physiology or Medicine 2023, official motivation naming mRNA vaccines",
+      "quote_or_value": "The Nobel Prize in Physiology or Medicine 2023 was awarded jointly to Katalin Karikó and Drew Weissman \"for their discoveries concerning nucleoside base modifications that enabled the development of effective mRNA vaccines against COVID-19\"",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110141835/https://www.nobelprize.org/prizes/medicine/2023/summary/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official prize body summary page, opened 10 Nov 2026."
+    },
+    {
+      "url": "https://doi.org/10.1016/j.immuni.2005.06.008",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "2005 Immunity paper on nucleoside modification suppressing RNA recognition",
+      "quote_or_value": "Suppression of RNA Recognition by Toll-like Receptors: The Impact of Nucleoside Modification and the Evolutionary Origin of RNA; Immunity 23(2):165–175, August 2005; authors Karikó, Buckstein, Ni, Weissman",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": true,
+      "context_only": false,
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/j.immuni.2005.06.008 on 10 Nov 2026. Publisher full text (cell.com) returned HTTP 403. metadata_only=true."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "Nobel Assembly: around 95% protection reported for the two base-modified mRNA COVID-19 vaccines",
+      "quote_or_value": "two base-modified mRNA vaccines encoding the SARS-CoV-2 surface protein were developed at record speed. Protective effects of around 95% were reported, and both vaccines were approved as early as December 2020.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110141948/https://www.nobelprize.org/prizes/medicine/2023/press-release/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel Assembly press release, 2 October 2023, opened 10 Nov 2026. The same release says the 1980s brought in vitro transcription and that earlier mRNA work faced roadblocks (used for originality reasoning)."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Nobel Assembly: more than 13 billion COVID-19 doses of all vaccine types (context only)",
+      "quote_or_value": "Several other vaccines against SARS-CoV-2, based on different methodologies, were also rapidly introduced, and together, more than 13 billion COVID-19 vaccine doses have been given globally.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110141948/https://www.nobelprize.org/prizes/medicine/2023/press-release/",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Counts all COVID-19 vaccines, not mRNA vaccines alone. context_only=true: fills no reach band."
+    },
+    {
+      "url": "https://www.gov.uk/government/news/uk-medicines-regulator-gives-approval-for-first-uk-covid-19-vaccine",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "MHRA approval of the Pfizer/BioNTech COVID-19 vaccine on 2 December 2020 (dated record)",
+      "quote_or_value": "The first COVID-19 vaccine for the UK, developed by Pfizer/BioNTech, has today been given approval for use following a thorough review carried out by the Medicines and Healthcare products Regulatory Agency (MHRA). Published: 2 December 2020",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110142132/https://www.gov.uk/government/news/uk-medicines-regulator-gives-approval-for-first-uk-covid-19-vaccine",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Official UK regulator press release, opened 10 Nov 2026. The page itself does not use the word mRNA; that the vaccine is mRNA-based comes from the FDA release. Not used for a band."
+    },
+    {
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-covid-19-vaccine",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "FDA: increased risks of myocarditis and pericarditis after Comirnaty (an mRNA vaccine)",
+      "quote_or_value": "Comirnaty contains messenger RNA (mRNA) […] the FDA conducted a rigorous evaluation of the post-authorization safety surveillance data pertaining to myocarditis and pericarditis […] and has determined that the data demonstrate increased risks, particularly within the seven days following the second dose. The observed risk is higher among males under 40 years of age compared to females and older males.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110142109/https://www.fda.gov/news-events/press-announcements/fda-approves-first-covid-19-vaccine",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official FDA release, 23 August 2021, opened 10 Nov 2026. Shown for balance, never scored."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://www.cell.com/immunity/fulltext/S1074-7613(05)00211-6",
+      "type": "primary",
+      "what_happened": "Publisher full text for the 2005 Immunity paper returned HTTP 403 on 10 Nov 2026; only Crossref metadata was read.",
+      "checked_on": "2026-11-10"
+    }
+  ],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Read the 2005 Immunity paper itself before confirmation.",
+    "Find an official count of mRNA vaccine doses or people vaccinated with mRNA vaccines specifically (not all COVID-19 vaccines) for reach.",
+    "Find a 2025–2026 regulator page (MHRA, FDA or EMA) showing an mRNA vaccine still authorised, to complete longevity.",
+    "Depth uses 41–60 (a substantial measured improvement: ~95% protection). The FDA says the vaccine prevents hospitalisation and death, which might support 61–80; Damon or staff to decide.",
+    "The Nobel release says mRNA may later be used for other infectious diseases and some cancers. That is a possibility, not a documented follow-on, so enabling stays empty."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. The 13 billion doses figure covers all COVID-19 vaccines and is context only."
       },
       "depth": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
+        ],
+        "reason": "DRAFT. Nobel Assembly reports protective effects of around 95% for the two base-modified mRNA vaccines: a substantial measured improvement, band 41–60 (lowest band clearly supported)."
       },
       "longevity": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. Origin 2005 is known, but no 2025–2026 official evidence of current use was opened."
       },
       "enabling": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. Future uses in the Nobel release are possibilities, not documented follow-ons."
       },
       "recognition": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/medicine/2023/summary/"
+        ],
+        "reason": "DRAFT. Nobel 2023 citation names mRNA vaccines (band 81–100)."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://doi.org/10.1016/j.immuni.2005.06.008"
+        ],
+        "reason": "DRAFT. 2005 primary paper (metadata only), but the Nobel release describes earlier mRNA work and delivery methods, so it is a key step on earlier ideas rather than first and alone: band 61–80."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 24.5,
+      "high": 88.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, longevity, enabling. No headline score until all six criteria have a band and staff have confirmed the facts."
   }
 }

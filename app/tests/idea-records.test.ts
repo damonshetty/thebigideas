@@ -19,7 +19,7 @@ test('launch records load and validate', () => {
     const err = validateRecord(r)
     assert.deepEqual(err, [], r.slug)
   }
-  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 4)
+  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 8)
 })
 
 test('index lists every record', () => {
@@ -130,4 +130,46 @@ test('backup script also packs research/', () => {
   const sh = fs.readFileSync(path.resolve(DIR, '../../scripts/backup.sh'), 'utf8')
   assert.match(sh, /thebigideas-research-.*\.tar\.gz/)
   assert.match(sh, /tar -czf .* research/)
+})
+
+test('batch 2: ranges match method v0.1, scoring evidence is official or primary, context figures fill no band', () => {
+  const expected: Record<string, [number, number]> = {
+    insulin: [41.6, 93], 'mrna-vaccines': [24.5, 88], 'internet-protocol-tcp': [12.3, 92], 'public-key-cryptography': [27.5, 87],
+  }
+  for (const [slug, [lo, hi]] of Object.entries(expected)) {
+    const r = recs.find((x) => x.slug === slug)!
+    assert.equal(r.research_status, 'sourced', slug)
+    const range = recordBandRange(r)
+    assert.equal(range.low, lo, slug)
+    assert.equal(range.high, hi, slug)
+    assert.equal(r.scoring?.range?.low, lo, slug)
+    assert.equal(r.scoring?.range?.high, hi, slug)
+    for (const [crit, c] of Object.entries<any>(r.scoring?.criteria || {})) {
+      if (!c.band) continue
+      assert.ok(c.evidence_urls.length, `${slug} ${crit} needs evidence`)
+      for (const u of c.evidence_urls) {
+        const s = (r.sources || []).find((x) => x.url === u && !x.context_only)
+        assert.ok(s && (s.type === 'official' || s.type === 'primary') && s.fetch_ok, `${slug} ${crit}: ${u}`)
+      }
+    }
+    for (const s of r.sources || []) {
+      assert.equal(s.confirmed_by, '', slug)
+      assert.equal(s.confirmed_at, '', slug)
+      if ((s.url || '').includes('doi.org/')) assert.equal(s.metadata_only, true, `${slug} ${s.url}`)
+    }
+  }
+  const mrna = recs.find((x) => x.slug === 'mrna-vaccines')!
+  assert.equal(mrna.scoring?.criteria?.reach?.band ?? null, null)
+  assert.ok((mrna.sources || []).some((s) => /13 billion/.test(s.quote_or_value || '') && s.context_only && !s.supports))
+  const ip = recs.find((x) => x.slug === 'internet-protocol-tcp')!
+  assert.equal(ip.scoring?.criteria?.reach?.band ?? null, null)
+})
+
+test('IEEE transistor milestone was re-opened but still does not count', () => {
+  const t = recs.find((x) => x.slug === 'transistor')!
+  const ieee = (t.sources || []).find((s) => (s.url || '').includes('ethw.org'))!
+  assert.equal(ieee.fetch_ok, true)
+  assert.equal(ieee.type, 'secondary')
+  assert.ok(ieee.archive_url && ieee.archive_captured_on)
+  for (const c of Object.values<any>(t.scoring?.criteria || {})) assert.ok(!(c.evidence_urls || []).includes(ieee.url))
 })

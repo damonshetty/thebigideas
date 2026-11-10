@@ -3,69 +3,231 @@
   "title": "Public-key cryptography",
   "type": "invention",
   "category_slug": "communication-and-computing",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "Needed to show shared credit clearly (GCHQ and Diffie–Hellman); already has a known primary paper and a secondary IEEE note.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-10",
+  "next_review_due": "2027-02-10",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 2 sourced summary on 10 Nov 2026."
+    },
+    {
+      "text": "Public-key cryptography lets two parties set up secure communication without first sharing a secret key. It was found twice. At GCHQ, James Ellis proposed “non-secret encryption”, Clifford Cocks devised what is now called the RSA algorithm, and Malcolm Williamson devised a public key-exchange method; GCHQ says the work dates from the early 1970s and stayed classified until 1997. Independently, Whitfield Diffie and Martin Hellman published “New directions in cryptography” in IEEE Transactions on Information Theory in November 1976. GCHQ calls public-key cryptography “the basis for all secure transactions on the internet” and says Williamson’s key-exchange method is “universally used in internet security to this day”. GCHQ also says the three received an IEEE Milestone in 2010. No official figure for how many people use it was found.",
+      "status": "current",
+      "edited_at": "2026-11-10",
+      "edited_why": "First sourced summary after opening GCHQ’s pages on James Ellis and Malcolm Williamson, Crossref metadata for Diffie and Hellman 1976, the National Security Archive record of Ellis’s 1970 report, and the IEEE milestone page on 10 Nov 2026."
     }
   ],
-  "sources": [],
-  "rejected_or_contradicted": [],
+  "sources": [
+    {
+      "url": "https://doi.org/10.1109/TIT.1976.1055638",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Diffie and Hellman 1976 paper “New directions in cryptography”",
+      "quote_or_value": "New directions in cryptography; IEEE Transactions on Information Theory 22(6):644–654, November 1976; authors Diffie, Hellman",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": true,
+      "context_only": false,
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1109/TIT.1976.1055638 on 10 Nov 2026. IEEE Xplore returned an empty bot-check response; paper text not read. metadata_only=true."
+    },
+    {
+      "url": "https://nsarchive.gwu.edu/document/21971-document-02",
+      "type": "primary",
+      "supports": null,
+      "what_it_supports": "Ellis 1970 GCHQ/CESG Research Report No. 3006, “The Possibility of Secure Non-Secret Digital Encryption”",
+      "quote_or_value": "J.H. Ellis, Communications - Electronics Security Group, Government Communications Headquarters, Research Report No. 3006, The Possibility of Secure Non-Secret Digital Encryption, January 1970.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110142449/https://nsarchive.gwu.edu/document/21971-document-02",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": true,
+      "context_only": true,
+      "source_note": "Catalogue record at the National Security Archive (George Washington University), opened 10 Nov 2026. The PDF is an image scan with no text layer, so the report text was not read. metadata_only=true. Logged for originality context; band uses the official GCHQ statement."
+    },
+    {
+      "url": "https://www.gchq.gov.uk/person/james-ellis",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "GCHQ: public-key cryptography “is now the basis for all secure transactions on the internet”",
+      "quote_or_value": "The discovery in 1973 remained classified for a long time […] However, PKC was thought of independently and developed commercially, and is now the basis for all secure transactions on the internet.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110142402/https://www.gchq.gov.uk/person/james-ellis",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official GCHQ page on James Ellis, opened 10 Nov 2026. Also states independent discovery (shared credit)."
+    },
+    {
+      "url": "https://www.gchq.gov.uk/person/malcolm-williamson",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "GCHQ: Williamson’s key-exchange method “was, and is, universally used in internet security to this day”",
+      "quote_or_value": "GCHQ’s Chief Cryptologist said: \"GCHQ is very proud of Malcolm Williamson’s contribution to PKC: the method he invented was, and is, universally used in internet security to this day.\"",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110142425/https://www.gchq.gov.uk/person/malcolm-williamson",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official GCHQ page on Malcolm Williamson, opened 10 Nov 2026. Current-use evidence; origin date from the 1976 paper."
+    },
+    {
+      "url": "https://www.gchq.gov.uk/person/malcolm-williamson",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "GCHQ: Ellis, Cocks and Williamson received an IEEE Milestone in 2010",
+      "quote_or_value": "In 2010 Malcolm, together with Clifford Cocks and James Ellis, received a Milestone Award from the Institute of Electrical and Electronics Engineers (IEEE) for the development of Public Key Cryptography.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110142425/https://www.gchq.gov.uk/person/malcolm-williamson",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official GCHQ statement of the award, opened 10 Nov 2026. The IEEE milestone page itself is a secondary source."
+    },
+    {
+      "url": "https://ethw.org/Milestones:Invention_of_Public-key_Cryptography,_1969_-_1975",
+      "type": "secondary",
+      "supports": "depth",
+      "what_it_supports": "IEEE milestone citation: key distribution was a major impediment until these discoveries",
+      "quote_or_value": "Until then it was believed that secure communication was impossible without exchange of a secret key, with key distribution a major impediment. With these discoveries the essential principles were known but were kept secret until 1997.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261110142544/https://ethw.org/Milestones:Invention_of_Public-key_Cryptography,_1969_-_1975",
+      "archive_captured_on": "2026-11-10",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Secondary source (IEEE History Center wiki at ethw.org), re-opened 10 Nov 2026. Shown with a Secondary source label if confirmed; does not count toward the Score under the 1 Nov 2026 rule."
+    },
+    {
+      "url": "https://amturing.acm.org/award_winners/diffie_8371646.cfm",
+      "type": "lead",
+      "supports": "recognition",
+      "what_it_supports": "ACM Turing Award page for Diffie (blocked)",
+      "quote_or_value": "Not read. The live page returned HTTP 403 on 10 Nov 2026, and the Wayback copy tried also showed a block page.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Lead only."
+    },
+    {
+      "url": "https://patents.google.com/patent/US4405829A/en",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "RSA patent US 4,405,829 (Google Patents copy)",
+      "quote_or_value": "Google Patents lists US4405829A, “Cryptographic communications system and method”, assignee Massachusetts Institute of Technology, filed 1977-12-14, published 1983-09-20.",
+      "checked_on": "2026-11-10",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Lead only: Google Patents is a copy, not the patent office. Open the USPTO record before using."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://www.gchq.gov.uk/information/the-story-of-non-secret-encryption",
+      "type": "official",
+      "what_happened": "Returned HTTP 404 on 10 Nov 2026; not used.",
+      "checked_on": "2026-11-10"
+    },
+    {
+      "url": "https://www.nsa.gov/History/Cryptologic-History/Historical-Figures/Historical-Figures-View/Article/3006218/clifford-cocks-james-ellis-and-malcolm-williamson/",
+      "type": "official",
+      "what_happened": "NSA Hall of Honor page returned HTTP 403 to our fetch on 10 Nov 2026; seen only in a search snippet, so not used.",
+      "checked_on": "2026-11-10"
+    }
+  ],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Read the 1976 Diffie–Hellman paper and Ellis’s 1970 report (image scan) before confirmation.",
+    "Depth: the only clear statement that this removed a fundamental barrier is the IEEE milestone (secondary, does not count). Find an official GCHQ or NCSC statement.",
+    "Open the USPTO record for patent 4,405,829 (RSA) if RSA is to be credited.",
+    "Open ACM’s own Turing Award citation for Diffie and Hellman (2015; blocked).",
+    "Enabling uses 41–60 (one documented follow-on: secure internet transactions). GCHQ’s “basis for all secure transactions on the internet” might justify 61–80; Damon or staff to decide."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data that counts. The IEEE milestone statement is secondary."
       },
       "longevity": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://doi.org/10.1109/TIT.1976.1055638",
+          "https://www.gchq.gov.uk/person/malcolm-williamson"
+        ],
+        "reason": "DRAFT. Primary origin November 1976 (50 years) plus GCHQ saying the key-exchange method is “universally used in internet security to this day”: 50–99 years and still in use, band 61–80."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.gchq.gov.uk/person/james-ellis"
+        ],
+        "reason": "DRAFT. GCHQ says it “is now the basis for all secure transactions on the internet”: one documented, important follow-on use, band 41–60."
       },
       "recognition": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.gchq.gov.uk/person/malcolm-williamson"
+        ],
+        "reason": "DRAFT. GCHQ states an IEEE Milestone in 2010 for the development of public-key cryptography: band 61–80."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://doi.org/10.1109/TIT.1976.1055638",
+          "https://www.gchq.gov.uk/person/james-ellis"
+        ],
+        "reason": "DRAFT. Diffie–Hellman 1976 is a primary record (metadata only), and GCHQ says the idea was found independently earlier: shared credit, band 61–80."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 27.5,
+      "high": 87.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth. No headline score until all six criteria have a band and staff have confirmed the facts."
   }
 }

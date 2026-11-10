@@ -9,4 +9,6 @@ Each launch idea has its own editable file in this folder, named `<slug>.json`, 
 - `confirmed_by` and `confirmed_at` stay blank until a person confirms the fact.
 - Backups now pack this `research/` folder beside the database dump, because these records are not stored in Postgres.
 
-Shortlist ideas have a title, category, reason for picking them, and empty source lists. Only ideas marked `research_status: sourced` have been put through source checks.
+Shortlist ideas have a title, category, reason for picking them, and empty source lists. Only ideas marked `research_status: sourced` have been put through source checks (8 as of 10 Nov 2026).
+
+`pnpm check:idea-records` also lists, for information only, draft ideas outside these records that still carry unconfirmed facts from the 1 Nov CSV pass (`research/candidates.csv`). They are kept as working notes and must get their own record, with sources re-opened, before any use.

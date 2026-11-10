@@ -5,7 +5,7 @@
   "category_slug": "communication-and-computing",
   "research_status": "sourced",
   "why_picked": "A core computing invention with a Nobel citation and an original Physical Review paper that can be checked independently of encyclopaedias.",
-  "last_reviewed": "2026-11-06",
+  "last_reviewed": "2026-11-10",
   "next_review_due": "2027-02-06",
   "summaries": [
     {
@@ -59,14 +59,14 @@
       "type": "secondary",
       "supports": "enabling",
       "what_it_supports": "IEEE History Center milestone citation on follow-on solid-state devices",
-      "quote_or_value": "Not re-fetched in this session; previously quoted in research/facts.csv (checked 1 Nov 2026) as: “This led directly to developments in solid-state devices that revolutionized the electronics industry and changed the way people around the world lived, learned, worked, and played.”",
-      "checked_on": "2026-11-06",
+      "quote_or_value": "At this site, in Building 1, Room 1E455, from 17 November to 23 December 1947, Walter H. Brattain and John A. Bardeen -- under the direction of William B. Shockley -- discovered the transistor effect, and developed and demonstrated a point-contact germanium transistor. This led directly to developments in solid-state devices that revolutionized the electronics industry and changed the way people around the world lived, learned, worked, and played.",
+      "checked_on": "2026-11-10",
       "confirmed_by": "",
       "confirmed_at": "",
-      "archive_url": "",
-      "fetch_ok": false,
-      "source_note": "Secondary source (IEEE History Center wiki at ethw.org). Not opened on 6 Nov 2026. Logged from the earlier research file and does not count toward the draft score. Re-open before relying on the quotation.",
-      "archive_captured_on": "",
+      "archive_url": "https://web.archive.org/web/20261110142520/https://ethw.org/Milestones:Invention_of_the_First_Transistor_at_Bell_Telephone_Laboratories,_Inc.,_1947",
+      "fetch_ok": true,
+      "source_note": "Secondary source (IEEE History Center wiki at ethw.org), re-opened 10 Nov 2026 and the citation text read. Shown with a Secondary source label if confirmed; does not count toward the Score under the 1 Nov 2026 rule.",
+      "archive_captured_on": "2026-11-10",
       "metadata_only": false,
       "context_only": false
     }
@@ -82,7 +82,6 @@
     }
   ],
   "open_questions": [
-    "Re-open the IEEE milestone page and confirm the enabling quotation, still as secondary.",
     "Check USPTO (or another patent office) records often cited as earlier work (for example patents associated with Lilienfeld). Until that is done, originality is held at the lower shared-credit band.",
     "Find an official reach figure specific to transistors or a clearly labelled electronics-use series, and official evidence of current use for longevity."
   ],
