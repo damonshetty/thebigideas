@@ -556,3 +556,41 @@ test('batch 8: food and agriculture ranges, official or primary evidence, standi
   for (const c of ['reach', 'depth', 'enabling', 'recognition']) assert.equal(mr.scoring.criteria[c].band, null, c)
   assert.equal(mr.scoring.criteria.longevity.band, '81-100')
 })
+
+test('confirm checklist and status are generated from the records, with interested-party and not-confirmable flags', async () => {
+  const { execFileSync } = await import('node:child_process')
+  const ROOT = path.resolve(DIR, '../..')
+  for (const script of ['scripts/gen-confirm-checklist.py', 'scripts/gen-launch-status.py']) {
+    execFileSync('python3', [script, '--check', '--quiet'], { cwd: ROOT, stdio: 'pipe' }) // throws if the document is out of date
+  }
+  const doc = fs.readFileSync(path.join(ROOT, 'docs/launch-ideas/confirm-checklist.md'), 'utf8')
+  assert.doesNotMatch(doc, /- \[x\]/i, 'nothing pre-ticked')
+  const facts = recs.filter((r) => r.research_status === 'sourced').flatMap((r: any) => r.sources.filter((s: any) => s.type !== 'lead' && s.fetch_ok))
+  assert.equal((doc.match(/^- \[ \]/gm) || []).length, facts.length)
+  const section = (title: string) => { const i = doc.indexOf(`. ${title} (draft`); const j = doc.indexOf('\n## ', i); return doc.slice(i, j < 0 ? undefined : j) }
+  const al = section('Moving assembly line')
+  assert.match(al, /2 not-confirmable bands/)
+  assert.match(al, /\*\*Recognition\*\* \(official\): The Henry Ford[^\n]*not confirmable on this source/)
+  assert.match(al, /\*\*Longevity\*\* \(official\): The Henry Ford: many of the same foundational methods[^\n]*not confirmable on this source/)
+  for (const line of al.split('\n').filter((l) => /^- \[ \] \*\*(Depth|Enabling)\*\*/.test(l))) assert.doesNotMatch(line, /not confirmable/, line)
+  const mc = section('Microcredit')
+  const grameen = mc.split('\n').filter((l) => l.startsWith('- [ ]') && l.includes('grameenbank.org.bd'))
+  assert.ok(grameen.length >= 4); for (const l of grameen) assert.match(l, /operator’s own source/, l)
+  for (const l of grameen.filter((x) => x.includes('**Longevity**'))) assert.match(l, /not confirmable on this source/, l)
+  assert.match(mc, /1 not-confirmable band/)
+  assert.match(mc, /Band call, longevity 61–80 \(not confirmable yet\)/)
+  assert.ok(!grameen.some((l) => l.includes('**Reach**') && /not confirmable/.test(l)), 'reach stays confirmable via the MRA figure')
+  const mcr: any = recs.find((x) => x.slug === 'microcredit')!
+  assert.match(mcr.scoring.criteria.longevity.reason, /not confirmable on Grameen alone/)
+  assert.equal(mcr.scoring.criteria.reach.band, '21-40')
+  const hb: any = recs.find((x) => x.slug === 'haber-bosch-nitrogen-fixation')!
+  assert.match(hb.scoring.tie_break_notes, /Missing: reach/)
+  const basf = hb.sources.find((s: any) => s.url.includes('basf.com') && s.supports === 'longevity')
+  assert.doesNotMatch(basf.quote_or_value + basf.what_it_supports, /billions/)
+  const doe = hb.sources.find((s: any) => s.url.includes('energy.gov'))
+  assert.equal(doe.quote_or_value, 'The standard approach to making ammonia is the Haber-Bosch process.')
+  assert.match(doe.source_note, /unsourced background/)
+  const unep = hb.sources.find((s: any) => s.url.includes('gpa_igr4_inf11'))
+  assert.match(unep.source_note, /“Around 2% of world energy use is dedicated specifically to the industrial manufacture of Nr, mainly through the Haber-Bosch process, so that Nr prices are closely coupled to global energy prices\.”/)
+  assert.match(section('Haber-Bosch nitrogen fixation'), /Question: Reach has no band/)
+})

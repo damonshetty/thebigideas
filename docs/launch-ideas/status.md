@@ -276,7 +276,7 @@ The details are in each record’s `open_questions` in `research/ideas/<slug>.js
 Who made the band calls:
 
 - **Batch 2:** Damon delegated three calls to the bot on 10 Nov 2026: insulin depth, mRNA vaccines depth and public-key cryptography enabling. They are tagged “Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change.”
-- **Batches 3 to 6:** any calls were the bot’s own choice, tagged “Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change.” Batch 3 has none outstanding.
+- **Batches 3 to 6:** any calls were the bot’s own choice, tagged “Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change.” Batch 3 has no tagged band calls; its four open questions that name Damon (one each for powered flight, the lithium-ion battery, nuclear fission and solar photovoltaic electricity) are in the list below.
 - **From batch 7 on:** calls were made under the standing instruction Damon gave Big Ideas Reviewer on 14 Nov 2026, as relayed: “Yes, the bot can keep making the close scoring calls on future batches, and I’ll change any I disagree with”. They are tagged “Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change.”
 
 All calls stand as drafts until Damon reviews them. The other items below are questions in the records that name Damon.
@@ -303,9 +303,9 @@ How the counts fit: the per-idea “Open questions for Damon” number above cou
 - **Joint-stock limited liability company**: review the bot’s band calls: originality 61–80; enabling 41–60.
 - **Joint-stock limited liability company**: Depth has no band: the same Companies House statement (“most of the companies … would not exist”) could support 61–80 (“removed a fundamental barrier”), but it is a chairman’s statement with no measurement. Damon to decide whether that is enough.
 - **Intermodal shipping container**: review the bot’s band calls: originality 61–80; enabling 61–80; depth 41–60 (kept as a draft band, but not confirmable on the sources opened).
-- **Microcredit**: review the bot’s band calls: recognition 61–80; longevity 61–80; enabling 41–60; reach 21–40; depth 21–40.
+- **Microcredit**: review the bot’s band calls: recognition 61–80; longevity 61–80 (kept as a draft band, but not confirmable on the sources opened); enabling 41–60; reach 21–40; depth 21–40.
 - **Microcredit**: Depth is 21–40: the 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments in several countries. That could also be read as 0–20; Damon to decide. If Damon picks 0–20, the draft range becomes 26.7–54.
-- **Moving assembly line**: review the bot’s band calls: depth 41–60; enabling 41–60; recognition 41–60; originality 61–80.
+- **Moving assembly line**: review the bot’s band calls: depth 41–60; enabling 41–60; recognition 41–60 (kept as a draft band, but not confirmable on the sources opened); originality 61–80.
 - **Universal Declaration of Human Rights**: review the bot’s band calls: longevity 61–80; enabling 61–80; recognition 81–100; originality 61–80.
 - **Universal Declaration of Human Rights**: Recognition is 81–100 as a band call: the 1968 Nobel citation names the UN Declaration, but the prize was for René Cassin’s struggle to secure the rights it sets out, not for drafting the text. 61–80 is the alternative if Damon reads it as an honour naming the idea rather than a prize for it.
 - **Geneva Conventions**: review the bot’s band calls: longevity 81–100; enabling 61–80; recognition 81–100; originality 61–80.

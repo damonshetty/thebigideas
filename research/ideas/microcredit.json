@@ -90,7 +90,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Grameen Bank’s own “Introduction” page, opened 14 Nov 2026. The originating institution’s present-day account, not a 1976 record."
+      "source_note": "Grameen Bank’s own “Introduction” page, opened 14 Nov 2026. The originating institution’s present-day account, not a 1976 record. Operator’s own source: Grameen Bank reporting on itself, so it is not independent. Not confirmable on Grameen alone: no independent official source for this longevity fact has been opened."
     },
     {
       "url": "https://grameenbank.org.bd/about/introduction",
@@ -106,7 +106,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Same Grameen Bank page. Logged for the originality reasoning; it does not say whether microcredit existed before. No band of its own."
+      "source_note": "Same Grameen Bank page. Logged for the originality reasoning; it does not say whether microcredit existed before. No band of its own. Operator’s own source: Grameen Bank reporting on itself, so it is not independent."
     },
     {
       "url": "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26",
@@ -122,7 +122,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Grameen Bank’s own monthly report in taka for October 2026 (issue 562, dated 10 November 2026), opened 14 Nov 2026. One lender in one country, so it is a floor for microcredit as a whole; note (f) says the count includes beggar members and higher-education loan recipients."
+      "source_note": "Grameen Bank’s own monthly report in taka for October 2026 (issue 562, dated 10 November 2026), opened 14 Nov 2026. One lender in one country, so it is a floor for microcredit as a whole; note (f) says the count includes beggar members and higher-education loan recipients. Operator’s own source: Grameen Bank reporting on itself, so it is not independent."
     },
     {
       "url": "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26",
@@ -138,7 +138,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Same Grameen Bank October 2026 report, used as current-use evidence."
+      "source_note": "Same Grameen Bank October 2026 report, used as current-use evidence. Operator’s own source: Grameen Bank reporting on itself, so it is not independent. Not confirmable on Grameen alone: no independent official source for this longevity fact has been opened."
     },
     {
       "url": "https://www.nobelprize.org/prizes/economic-sciences/2019/popular-information/",
@@ -197,7 +197,8 @@
     "Reach is 21–40, a Grameen-only floor (10,673,129 members, October 2026) now backed by the national regulator: the MRA Annual Report 2025 gives 46.956 million borrowers and 69.826 million clients in Bangladesh (December 2025; one client may use several lenders). Both are one country, so reach stays 21–40. An official world count of microcredit borrowers (for example from the World Bank) could support a higher band.",
     "Depth is 21–40: the 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments in several countries. That could also be read as 0–20; Damon to decide. If Damon picks 0–20, the draft range becomes 26.7–54.",
     "Enabling is 41–60: the Nobel Committee says Grameen inspired microcredit institutions worldwide, which is the spread of the same idea rather than a different follow-on.",
-    "Downside note (not scored): the 2019 Nobel committee says the measured effects were small compared with the optimism around microcredit."
+    "Downside note (not scored): the 2019 Nobel committee says the measured effects were small compared with the optimism around microcredit.",
+    "Longevity 61–80 is not confirmable on Grameen alone: the 1976 origin and the October 2026 current-use evidence are both Grameen Bank’s own pages. An independent official source (for example the Microcredit Regulatory Authority) for the origin date and current use is needed before confirmation."
   ],
   "scoring": {
     "method_version": "0.1",
@@ -210,7 +211,7 @@
           "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mra/2026/8/3133297f-1ac6-44af-ad32-80c9362e0fb9.pdf",
           "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26"
         ],
-        "reason": "Grameen-only floor: Grameen Bank reports 10,673,129 members (October 2026). The national regulator (MRA, Annual Report 2025) gives 46.956 million borrowers and 69.826 million clients in Bangladesh in December 2025, which may double-count people using more than one lender. Both are one country, so 21–40 (“one country or region, or tens of millions”). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "Grameen-only floor: Grameen Bank reports 10,673,129 members (October 2026). The national regulator (MRA, Annual Report 2025) gives 46.956 million borrowers and 69.826 million clients in Bangladesh in December 2025, which may double-count people using more than one lender. Both are one country, so 21–40 (“one country or region, or tens of millions”). The Grameen count is the operator’s own figure; the band also rests on the national regulator’s figure, which is independent of Grameen. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "depth": {
         "band": "21-40",
@@ -227,7 +228,7 @@
           "https://grameenbank.org.bd/about/introduction",
           "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26"
         ],
-        "reason": "Origin 1976 (Grameen Bank), 50 years ago; Grameen’s October 2026 monthly report shows it still lending. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "Origin 1976 (Grameen Bank), 50 years ago; Grameen’s October 2026 monthly report shows it still lending. Both facts come only from Grameen Bank, the operator’s own sources, so longevity is not confirmable on Grameen alone until an independent official source is opened. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "enabling": {
         "band": "41-60",

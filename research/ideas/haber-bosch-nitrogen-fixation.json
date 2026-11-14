@@ -58,8 +58,8 @@
       "url": "https://www.basf.com/global/en/who-we-are/history/chronology/1902-1924/1913",
       "type": "official",
       "supports": "longevity",
-      "what_it_supports": "BASF: Bosch’s team industrialised Haber’s laboratory method from 1908, and the first ammonia synthesis plant started at Oppau in 1913; the process still secures the food of billions",
-      "quote_or_value": "Starting from the laboratory procedures of its Karlsruhe partner Fritz Haber (1868-1935), a BASF team headed by Carl Bosch (1874-1940) has been working on the realization of ammonia synthesis on an industrial scale since 1908. The task is accomplished in 1913 when the first ammonia synthesis plant goes into operation – at a newly constructed site at Oppau, north of Ludwigshafen. […] To date, the Haber-Bosch process secures the food of billions of people.",
+      "what_it_supports": "BASF: the first ammonia synthesis plant went into operation at Oppau in 1913 (origin date only)",
+      "quote_or_value": "Starting from the laboratory procedures of its Karlsruhe partner Fritz Haber (1868-1935), a BASF team headed by Carl Bosch (1874-1940) has been working on the realization of ammonia synthesis on an industrial scale since 1908. The task is accomplished in 1913 when the first ammonia synthesis plant goes into operation – at a newly constructed site at Oppau, north of Ludwigshafen.",
       "checked_on": "2026-11-14",
       "confirmed_by": "",
       "confirmed_at": "",
@@ -68,7 +68,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "BASF corporate history chronology, “1913 / First Ammonia Synthesis Plant” (basf.com, no date shown), opened 14 Nov 2026. BASF is the company that built the process, so this is an official company source, not an independent one. Used for the 1913 origin date only. Its “to date” current-use statement is not confirmable on BASF alone; the US Department of Energy page is the independent current-use source."
+      "source_note": "BASF corporate history chronology, “1913 / First Ammonia Synthesis Plant” (basf.com, no date shown), opened 14 Nov 2026. BASF is the company that built the process, so this is an official company source, not an independent one. Used for the 1913 origin date only. The page’s “to date … billions of people” statement is not used here: it would need an independent source, and it is recorded separately as context only; the US Department of Energy page is the independent current-use source."
     },
     {
       "url": "https://www.basf.com/global/en/who-we-are/history/chronology/1902-1924/1913",
@@ -154,8 +154,8 @@
       "url": "https://www.energy.gov/science/bes/articles/powering-enzymes-light-make-ammonia",
       "type": "official",
       "supports": "longevity",
-      "what_it_supports": "US Department of Energy (2024): the Haber-Bosch process is the standard way to make ammonia, producing about 150 million metric tons a year.",
-      "quote_or_value": "The standard approach to making ammonia is the Haber-Bosch process. This process produces about 150 million metric tons (MmT) of ammonia per year but requires large amounts of energy and also produces about 280 MmT of carbon dioxide (CO 2 ).",
+      "what_it_supports": "US Department of Energy (2024): the Haber-Bosch process is the standard approach to making ammonia (current use)",
+      "quote_or_value": "The standard approach to making ammonia is the Haber-Bosch process.",
       "checked_on": "2026-11-14",
       "confirmed_by": "",
       "confirmed_at": "",
@@ -164,7 +164,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "US Department of Energy, Office of Science, Basic Energy Sciences research highlight “Powering Enzymes with Light to Make Ammonia”, dated August 8, 2024 (energy.gov), opened 14 Nov 2026. An official government source independent of BASF, used as current-use evidence for longevity."
+      "source_note": "US Department of Energy, Office of Science, Basic Energy Sciences research highlight “Powering Enzymes with Light to Make Ammonia”, dated August 8, 2024 (energy.gov), opened 14 Nov 2026. An official government source independent of BASF, used as current-use evidence for longevity. The same paragraph’s figures (about 150 million metric tons of ammonia and about 280 million metric tons of CO2 a year) are given without a source; they are unsourced background and are not used."
     },
     {
       "url": "https://apps1.unep.org/igr-meeting/sites/default/files/gpa_igr4_inf11_our_nutrient_world.pdf",
@@ -180,7 +180,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": true,
-      "source_note": "UN Environment Programme document UNEP/GPA/IGR.4/INF/11, “Our Nutrient World: The challenge to produce more food and energy with less pollution” (note by the secretariat, 4 September 2018, 129 pages; reproduces the 2013 report prepared by the Global Partnership on Nutrient Management with the International Nitrogen Initiative, published by the Centre for Ecology and Hydrology). Key messages read on PDF page 9 and chapter text on page 17, 14 Nov 2026. Context only: the estimate covers “nitrogen and other mineral fertilizer” together, not the Haber-Bosch process alone, so it does not clearly support a reach band for the process. The same document says reactive nitrogen is made “mainly through the Haber-Bosch process”."
+      "source_note": "UN Environment Programme document UNEP/GPA/IGR.4/INF/11, “Our Nutrient World: The challenge to produce more food and energy with less pollution” (note by the secretariat, 4 September 2018, 129 pages; reproduces the 2013 report prepared by the Global Partnership on Nutrient Management with the International Nitrogen Initiative, published by the Centre for Ecology and Hydrology). Key messages read on PDF page 9 and chapter text on page 17, 14 Nov 2026. Context only: the estimate covers “nitrogen and other mineral fertilizer” together, not the Haber-Bosch process alone, so it does not clearly support a reach band for the process. The same key-messages page says, in its own words: “Around 2% of world energy use is dedicated specifically to the industrial manufacture of Nr, mainly through the Haber-Bosch process, so that Nr prices are closely coupled to global energy prices.” (Nr is reactive nitrogen.)"
     },
     {
       "url": "https://doi.org/10.1038/ngeo325",
@@ -241,7 +241,7 @@
           "https://www.basf.com/global/en/who-we-are/history/chronology/1902-1924/1913",
           "https://www.energy.gov/science/bes/articles/powering-enzymes-light-make-ammonia"
         ],
-        "reason": "Industrial origin 1913 (first plant at Oppau, BASF), 113 years ago, after Haber’s 1908 work; in core use: the US Department of Energy (2024) says “The standard approach to making ammonia is the Haber-Bosch process”, producing about 150 million metric tons a year."
+        "reason": "Industrial origin 1913 (first plant at Oppau, BASF, used for the date only), 113 years ago, after Haber’s 1908 work; in core use: the US Department of Energy (2024) says “The standard approach to making ammonia is the Haber-Bosch process”."
       },
       "enabling": {
         "band": "41-60",
@@ -274,7 +274,7 @@
       "low": 47.8,
       "high": 87.0
     },
-    "tie_break_notes": "Draft only, method v0.1. Missing: none. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach (emptied after review on 14 Nov 2026). No headline score until all six criteria have a band and staff have confirmed the facts.",
     "edit_history": [
       {
         "edited_at": "2026-11-14",
