@@ -2,6 +2,7 @@ import { evidenceIds, factChangeBreaks } from '../lib/scoreEvidence'
 import { lockFacts } from '../lib/locks'
 import { APIError, type CollectionConfig, type Where } from 'payload'
 import { isStaff, staffOnly, adminOnly } from '../lib/access'
+import { portfolioMode } from '../lib/portfolio'
 import { CRITERIA } from './Ideas'
 import { logStatus } from './People'
 export const Facts: CollectionConfig = {
@@ -10,7 +11,9 @@ export const Facts: CollectionConfig = {
     description: 'Add one fact per row. Copy the wording or figure exactly as the source states it, and set the checked-on date.' },
   access: {
         // Public: confirmed official/primary/secondary facts on published ideas only (Damon, 1 Nov 2026: secondary facts may be shown with a clear 'Secondary source' label; leads stay staff-only). Facts on draft ideas (e.g. research imports) are staff-only.
-    read: ({ req }) => (isStaff(req.user as any) ? true : ({ and: [{ status: { equals: 'confirmed' } }, { sourceType: { in: ['official', 'primary', 'secondary'] } }, { 'idea.status': { equals: 'published' } }] } as Where)),
+    // Portfolio mode (everyone, staff included): the same public rule, and never facts on EXAMPLE ideas.
+    read: ({ req }) => (portfolioMode() ? ({ and: [{ status: { equals: 'confirmed' } }, { sourceType: { in: ['official', 'primary', 'secondary'] } }, { 'idea.status': { equals: 'published' } }, { 'idea.isExample': { not_equals: true } }] } as Where)
+      : isStaff(req.user as any) ? true : ({ and: [{ status: { equals: 'confirmed' } }, { sourceType: { in: ['official', 'primary', 'secondary'] } }, { 'idea.status': { equals: 'published' } }] } as Where)),
     create: staffOnly, update: staffOnly, delete: adminOnly,
   },
   fields: [

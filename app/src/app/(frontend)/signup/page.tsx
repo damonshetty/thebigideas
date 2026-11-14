@@ -4,8 +4,12 @@ import Link from 'next/link'
 import { siteConfig } from '@/lib/siteConfig'
 import { AGE_BANDS } from '@/lib/moderation'
 import AuthForm from '../AuthForm'
+import { portfolioMode } from '@/lib/portfolio'
+export const dynamic = 'force-dynamic'
+import PortfolioOff from '../PortfolioOff'
 export const metadata = pageMeta({ path: '/signup', title: 'Join The Big Ideas', description: 'Join The Big Ideas to vote in the People’s rank, comment on ideas and submit your own. Open to ages 13 and over.', alwaysNoindex: true })
 export default function Signup() {
+  if (portfolioMode()) return <PortfolioOff what="Sign-up" />
   return (<div className="auth"><Breadcrumbs crumbs={[{ name: 'Join' }]} here='/signup' /><h1>Join</h1>
     <p className="muted">Members can vote, comment and submit new ideas. You need to be {siteConfig.minAge} or older. We will email you a link to confirm your address.</p>
     <div className="banner warn" role="note" style={{ fontSize: 15 }}><strong>Your privacy.</strong> We only show your display name. There are no public profiles, private messages or location sharing, and we never use your data for ads. If you are under 18, every comment you post is checked by a moderator first.</div>

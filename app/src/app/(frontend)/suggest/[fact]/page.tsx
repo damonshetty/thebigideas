@@ -6,6 +6,8 @@ import { pageMeta } from '@/lib/seo'
 import { Breadcrumbs } from '../../seo-ui'
 import ReportButton from '../../ReportButton'
 import SuggestForm from './SuggestForm'
+import { portfolioMode } from '@/lib/portfolio'
+import PortfolioOff from '../../PortfolioOff'
 export const dynamic = 'force-dynamic'
 export const metadata = pageMeta({ path: '/suggest', title: 'Suggest a source or correction', description: 'Suggest a better source or a correction for a fact on The Big Ideas. A moderator checks every suggestion.', alwaysNoindex: true })
 async function load(id: string) {
@@ -16,6 +18,7 @@ async function load(id: string) {
   return f
 }
 export default async function Suggest({ params }: any) {
+  if (portfolioMode()) return <PortfolioOff what="Suggesting corrections" />
   const f = await load((await params).fact); if (!f) notFound()
   const me = await currentUser()
   const back = `/idea/${f.idea.slug}`

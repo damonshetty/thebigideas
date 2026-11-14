@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { guard } from '@/lib/guard'
+import { portfolioGuard } from '@/lib/portfolio'
 /** Members add an Opinion point to an idea's For / Against panel. Always held for a moderator; never shown as fact. */
 export async function POST(req: NextRequest) {
+  const off = portfolioGuard(req); if (off) return off
   const { p, user, res } = await guard(req, 'argument'); if (res) return res
   const { ideaId, side, text } = await req.json()
   const t = String(text || '').trim()

@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { guard } from '@/lib/guard'
 import { siteConfig } from '@/lib/siteConfig'
 import { verifyTurnstile } from '@/lib/turnstile'
+import { portfolioGuard } from '@/lib/portfolio'
 const on = (v: any) => v === 'on' || v === true
 export async function POST(req: NextRequest) {
+  const off = portfolioGuard(req); if (off) return off
   const { p, ip, res } = await guard(req, 'signup', false); if (res) return res
   const b = await req.json()
   if (!(await verifyTurnstile(b['cf-turnstile-response'], ip))) return new NextResponse('Bot check failed.', { status: 400 })

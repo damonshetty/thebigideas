@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { isStaff, ownOrStaff, signedIn, staffOnly, adminOnly } from '../lib/access'
+import { isStaff, ownOrStaff, signedIn, staffOnly, adminOnly, publishedContentOrStaff } from '../lib/access'
 const setUser = ({ req, data, operation }: any) => {
   if (operation === 'create' && req.user && !isStaff(req.user)) data.user = req.user.id
   return data
@@ -26,7 +26,7 @@ export const Comments: CollectionConfig = {
   slug: 'comments',
   admin: { group: 'People’s layer', useAsTitle: 'body' },
   access: {
-    read: ({ req }) => (isStaff(req.user as any) ? true : { status: { equals: 'published' } }),
+    read: publishedContentOrStaff,
     create: signedIn, update: staffOnly, delete: staffOnly,
   },
   fields: [

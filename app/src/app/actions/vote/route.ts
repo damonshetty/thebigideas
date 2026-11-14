@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { guard } from '@/lib/guard'
 import { siteConfig } from '@/lib/siteConfig'
 import { accountOldEnough } from '@/lib/votes'
+import { portfolioGuard } from '@/lib/portfolio'
 export async function POST(req: NextRequest) {
+  const off = portfolioGuard(req); if (off) return off
   const { p, user, res } = await guard(req, 'vote'); if (res) return res
   if (!accountOldEnough(user.createdAt, siteConfig.minAccountAgeHours))
     return new NextResponse(`New accounts can vote after ${siteConfig.minAccountAgeHours} hours.`, { status: 403 })

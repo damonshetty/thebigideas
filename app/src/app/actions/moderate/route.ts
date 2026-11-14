@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/payload'
 import { isStaff } from '@/lib/access'
+import { portfolioGuard } from '@/lib/portfolio'
 const ALLOWED: Record<string, { field: string; values: string[] }> = {
   comments: { field: 'status', values: ['published', 'hidden', 'rejected'] },
   submissions: { field: 'moderationStatus', values: ['published', 'changes_requested', 'rejected'] },
@@ -10,6 +11,7 @@ const ALLOWED: Record<string, { field: string; values: string[] }> = {
   'fact-corrections': { field: 'status', values: ['used_as_lead', 'rejected'] },
 }
 export async function POST(req: NextRequest) {
+  const off = portfolioGuard(req); if (off) return off
   const p = await db()
   const { user } = await p.auth({ headers: req.headers })
   if (!user || !isStaff(user as any)) return new NextResponse('Forbidden', { status: 403 })

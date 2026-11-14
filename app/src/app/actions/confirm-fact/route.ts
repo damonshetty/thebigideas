@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 // CSRF: every /actions POST must come from this site's own origin (checked in src/proxy.ts), plus SameSite=Lax cookies.
 import { db } from '@/lib/payload'
 import { isStaff } from '@/lib/access'
+import { portfolioGuard } from '@/lib/portfolio'
 /** Staff confirm one fact after opening its source. Records who/when/note; the status change is written to the moderation log. */
 export async function POST(req: NextRequest) {
+  const off = portfolioGuard(req); if (off) return off
   const p = await db()
   const { user } = await p.auth({ headers: req.headers })
   if (!user || !isStaff(user as any)) return new NextResponse('Not found', { status: 404 })

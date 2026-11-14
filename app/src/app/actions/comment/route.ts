@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { guard } from '@/lib/guard'
 import { isStaff } from '@/lib/access'
 import { commentMode } from '@/lib/moderation'
+import { portfolioGuard } from '@/lib/portfolio'
 export async function POST(req: NextRequest) {
+  const off = portfolioGuard(req); if (off) return off
   const { p, user, res } = await guard(req, 'comment'); if (res) return res
   const { ideaId, parentId, body } = await req.json()
   const text = String(body || '').trim()

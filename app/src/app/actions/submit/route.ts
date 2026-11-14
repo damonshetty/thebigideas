@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { guard } from '@/lib/guard'
+import { portfolioGuard } from '@/lib/portfolio'
 const LICENCE_VERSION = 'draft-0.1'
 export async function POST(req: NextRequest) {
+  const off = portfolioGuard(req); if (off) return off
   const { p, user, res } = await guard(req, 'submit'); if (res) return res
   const b = await req.json()
   const on = (k: string) => b[k] === 'on' || b[k] === true

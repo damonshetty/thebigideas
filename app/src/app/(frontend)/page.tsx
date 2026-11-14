@@ -6,6 +6,7 @@ import { currentMethod, factStats, liveCategories, peoples, publishedIdeas, sort
 import { confidence } from '@/lib/insights'
 import PeoplesBadge from './PeoplesBadge'
 import { ConfidenceMeter, Empty, IdeaRow, methodLabel } from './components'
+import { portfolioMode } from '@/lib/portfolio'
 export const dynamic = 'force-dynamic'
 export const metadata = pageMeta({ path: '/', title: { absolute: 'The Big Ideas: the best ideas, ranked' }, description: 'The best ideas humanity has had, ranked on evidence: a published, versioned scoring method built on sourced, staff-checked facts, with a separate People’s rank.' })
 export default async function Home() {
@@ -44,11 +45,11 @@ export default async function Home() {
       <section className="card"><span className="tag">Big Ideas Score</span><h3 style={{ marginTop: 10 }}>Evidence first</h3>
         <p>Scores use only staff-confirmed facts from official or primary sources. Reliable secondary sources are shown with a clear label but do not count towards the Score. Where there is no sourced data we say so; we never guess.</p></section>
       <section className="card"><span className="tag opinion">Opinion</span><h3 style={{ marginTop: 10 }}>People’s rank</h3>
-        <p>Signed-in members vote. Votes never change the Big Ideas Score. <Link href="/peoples-rank">See the People’s rank</Link>.</p></section>
+        <p>{portfolioMode() ? 'Voting is turned off in portfolio mode. ' : 'Signed-in members vote. '}Votes never change the Big Ideas Score. <Link href="/peoples-rank">See the People’s rank</Link>.</p></section>
     </div>
     <h2>New Ideas</h2>
     <p className="muted">Submitted by members, ranked by votes only. Not scored until there is verifiable impact.</p>
     {fresh.length ? <ol className="rank">{fresh.map((i: any) => <IdeaRow key={i.id} idea={i} right={<PeoplesBadge p={pm.get(String(i.id))} />} />)}</ol>
-      : <Empty>No new ideas published yet. <Link href="/submit">Submit one</Link>.</Empty>}
+      : <Empty>No new ideas published yet.{portfolioMode() ? ' Submissions are turned off in portfolio mode.' : <> <Link href="/submit">Submit one</Link>.</>}</Empty>}
   </>)
 }

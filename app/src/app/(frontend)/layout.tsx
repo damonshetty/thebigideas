@@ -9,6 +9,7 @@ import { isStaff } from '@/lib/access'
 import SignOut from './SignOut'
 import SearchPalette from './SearchPalette'
 import MenuToggle from './MenuToggle'
+import { portfolioMode } from '@/lib/portfolio'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -26,13 +27,15 @@ const legalGroups: [string, [string, string][]][] = [
 ]
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const me = await currentUser()
+  const pf = portfolioMode()
+  const me = pf ? null : await currentUser()
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-menu')" }} /></head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <aside className="preview-bar" aria-label="Preview notice">Private local preview: not indexed, not live. Method weights are a trial, to review.</aside>
+        {pf ? <aside className="preview-bar" aria-label="Portfolio notice">Portfolio mode: a read-only showcase, not indexed. Only ideas and facts the editor has confirmed are shown, and none are confirmed yet, so the lists are empty for now. Sign-up, sign-in, voting, comments and submissions are turned off.</aside>
+          : <aside className="preview-bar" aria-label="Preview notice">Private local preview: not indexed, not live. Method weights are a trial, to review.</aside>}
         <header className="site"><div className="wrap">
           <Link href="/" className="brand">The Big <span>Ideas</span></Link>
           <SearchPalette />
@@ -46,8 +49,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <li><Link href="/search">Search</Link></li>
             {me && isStaff(me) && <li><Link href="/moderation">Moderation</Link></li>}
             {me && isStaff(me) && <li><Link href="/data-quality">Data quality</Link></li>}
-            {me ? <li className="acct"><Link className="muted" href="/account">{me.displayName || me.email}</Link><SignOut /></li> : <li><Link href="/login">Sign in</Link></li>}
-            <li><Link href="/submit" className="btn">Submit an idea</Link></li>
+            {pf ? null : me ? <li className="acct"><Link className="muted" href="/account">{me.displayName || me.email}</Link><SignOut /></li> : <li><Link href="/login">Sign in</Link></li>}
+            {!pf && <li><Link href="/submit" className="btn">Submit an idea</Link></li>}
           </ul></nav>
         </div></header>
         <main id="main" className="wrap">{children}</main>

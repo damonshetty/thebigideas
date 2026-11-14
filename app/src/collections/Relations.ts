@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { adminOnly, isStaff, staffOnly } from '../lib/access'
+import { adminOnly, isStaff, publishedContentOrStaff, staffOnly } from '../lib/access'
 import { logStatus } from './People'
 const httpUrl = (v: unknown) => !v || /^https?:\/\//i.test(String(v)) || 'Must be an http(s) URL'
 /** "Built on" family tree: directed links between ideas. Leads (e.g. from Wikidata P144) are never public; only confirmed links with a source show. */
@@ -31,7 +31,7 @@ export const IdeaLinks: CollectionConfig = {
 export const Arguments: CollectionConfig = {
   slug: 'arguments',
   admin: { group: 'People’s layer', useAsTitle: 'text', defaultColumns: ['idea', 'side', 'kind', 'status', 'text'] },
-  access: { read: ({ req }) => (isStaff(req.user as any) ? true : { status: { equals: 'published' } }), create: staffOnly, update: staffOnly, delete: adminOnly },
+  access: { read: publishedContentOrStaff, create: staffOnly, update: staffOnly, delete: adminOnly },
   fields: [
     { name: 'idea', type: 'relationship', relationTo: 'ideas', required: true, index: true },
     { name: 'side', type: 'select', required: true, options: [{ label: 'For', value: 'for' }, { label: 'Against', value: 'against' }] },

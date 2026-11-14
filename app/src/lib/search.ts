@@ -1,8 +1,9 @@
 /** Idea search: tolerant of close spellings (trigram word similarity), accents, and known aliases. Published ideas only. */
+import { portfolioMode, portfolioIdeaSql } from './portfolio'
 type Q = { query(sql: string, args?: unknown[]): Promise<{ rows: any[] }> }
 export const normaliseQuery = (q: unknown) => String(q ?? '').normalize('NFKC').replace(/[\u0000-\u001f%_\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80)
 export type Hit = { slug: string; title: string; summary: string | null; isExample: boolean; matchedAlias: string | null; score: number }
-export async function searchIdeas(db: Q, raw: unknown, limit = 20): Promise<Hit[]> {
+export async function searchIdeas(db: Q, raw: unknown, limit = 20, portfolio = portfolioMode()): Promise<Hit[]> {
   const q = normaliseQuery(raw)
   if (q.length < 2) return []
   const { rows } = await db.query(`
@@ -20,7 +21,7 @@ export async function searchIdeas(db: Q, raw: unknown, limit = 20): Promise<Hit[
         CASE WHEN lower(unaccent(coalesce(i.summary, ''))) LIKE '%' || (SELECT t FROM q) || '%' THEN 0.6 ELSE 0 END
       )::float AS score
     FROM ideas i LEFT JOIN best b ON b.id = i.id
-    WHERE i.status = 'published'
+    WHERE i.status = 'published'${portfolio ? ` AND ${portfolioIdeaSql('i')}` : ''}
     ORDER BY score DESC, i.title LIMIT 200`, [q])
   return rows.filter((r) => r.score >= 0.45).slice(0, limit)
 }

@@ -58,7 +58,7 @@ for (const r of records) {
   }
   // JSON records are master: remove unconfirmed DB facts that are not in the record (old CSV leftovers, rejected rows).
   const existing = (await p.find({ collection: 'facts', where: { idea: { equals: doc.id } }, limit: 500, pagination: false, depth: 0 })).docs as any[]
-  for (const f of orphanDbFacts(r, existing)) {
+  for (const f of orphanDbFacts(r, existing) as any[]) {
     if (f.status === 'confirmed') { n.validationErrors.push(`${r.slug}: will not delete confirmed orphan fact ${f.sourceUrl}`); continue }
     try {
       await p.delete({ collection: 'facts', id: f.id })

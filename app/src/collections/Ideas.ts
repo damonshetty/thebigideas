@@ -2,13 +2,13 @@ import { validateOwidUrl } from '../lib/owid'
 import { staffField } from '../lib/access'
 import { APIError, type CollectionConfig } from 'payload'
 import { lockIdeas } from '../lib/locks'
-import { adminField, adminOnly, publishedOrStaff, staffOnly } from '../lib/access'
+import { adminField, adminOnly, ideasRead, staffOnly } from '../lib/access'
 export const CRITERIA = ['reach', 'depth', 'longevity', 'enabling', 'recognition', 'originality'] as const
 export const Ideas: CollectionConfig = {
   slug: 'ideas',
   admin: { useAsTitle: 'title', group: 'Catalogue', defaultColumns: ['title', 'type', 'status', 'isExample'],
     preview: (doc: any) => (doc?.slug ? `/idea/${doc.slug}?preview=1` : null) },
-  access: { read: publishedOrStaff(), create: staffOnly, update: staffOnly, delete: adminOnly },
+  access: { read: ideasRead, create: staffOnly, update: staffOnly, delete: adminOnly },
   hooks: {
     // An idea can only be published when every fact it would display is confirmed by staff.
     beforeChange: [async ({ data, originalDoc, req }) => {
