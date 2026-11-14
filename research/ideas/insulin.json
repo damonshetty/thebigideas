@@ -5,7 +5,7 @@
   "category_slug": "medicine-and-health",
   "research_status": "sourced",
   "why_picked": "A medical treatment with a Nobel trail and original papers, already flagged in the earlier candidate list.",
-  "last_reviewed": "2026-11-10",
+  "last_reviewed": "2026-11-14",
   "next_review_due": "2027-02-10",
   "summaries": [
     {
@@ -52,7 +52,7 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": false,
-      "source_note": "Bibliographic record read on the NLM PubMed Central page on 10 Nov 2026. The article is a page scan; the PDF link returned a JavaScript download gate, so the paper text itself was not read. metadata_only=true.",
+      "source_note": "Bibliographic record read on the NLM PubMed Central page on 10 Nov 2026. The article is a page scan; the PDF link returned a JavaScript download gate, so the paper text itself was not read. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "metadata_surface": "PubMed Central article record (https://pmc.ncbi.nlm.nih.gov/articles/PMC1524425/)"
     },
     {
@@ -122,7 +122,8 @@
     "Read the 1922 CMAJ paper itself (scan), not just its bibliographic record, before confirmation.",
     "Find an official count of people actually using insulin (not people who need it) for reach.",
     "Find a 2025–2026 official statement of current use (the 2025 WHO Essential Medicines list PDF was not opened) to refresh the longevity evidence.",
-    "Credit is shared: the Nobel went to Banting and Macleod, while the 1922 paper lists Banting, Best, Collip, Campbell and Fletcher. Show as shared credit, not a single inventor."
+    "Credit is shared: the Nobel went to Banting and Macleod, while the 1922 paper lists Banting, Best, Collip, Campbell and Fletcher. Show as shared credit, not a single inventor.",
+    "Depth 81–100 (bot call at Damon’s request, 10 Nov 2026) was questioned by the reviewer as a stretch of the rubric’s “prevents death at scale” wording and the lowest-band rule. Kept at 81–100 for now; Damon decides whether to keep it or drop it to 61–80 (range would go back to 41.6–93)."
   ],
   "scoring": {
     "method_version": "0.1",
@@ -140,7 +141,7 @@
         "evidence_urls": [
           "https://www.who.int/news/item/12-11-2021-new-who-report-maps-barriers-to-insulin-availability-and-suggests-actions-to-promote-universal-access"
         ],
-        "reason": "DRAFT. WHO says insulin “turns a deadly disease into a manageable one” for nine million people with type 1 diabetes. That is life-saving for each person who gets it, at scale: band 81–100. Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change."
+        "reason": "DRAFT. WHO says insulin “turns a deadly disease into a manageable one” for nine million people with type 1 diabetes. That is life-saving for each person who gets it, at scale: band 81–100. Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change. The reviewer (review of commit 2c232dc, 10 Nov 2026) questioned 81–100 as a stretch of the rubric’s “prevents death at scale” wording and of the lowest-band rule. Band kept; Damon decides."
       },
       "longevity": {
         "band": "81-100",
@@ -195,6 +196,21 @@
           "high": 98.0
         },
         "edited_why": "Depth raised from 61–80 to 81–100: WHO’s official wording describes a fatal disease made manageable, which is life-saving per person. Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "depth",
+        "band_from": "81-100",
+        "band_to": "81-100",
+        "range_from": {
+          "low": 46.6,
+          "high": 98.0
+        },
+        "range_to": {
+          "low": 46.6,
+          "high": 98.0
+        },
+        "edited_why": "Band not changed. The reviewer (review of commit 2c232dc, 10 Nov 2026) questioned 81–100 as a stretch of the rubric’s “prevents death at scale” wording and of the lowest-band rule. Band kept; Damon decides."
       }
     ]
   }

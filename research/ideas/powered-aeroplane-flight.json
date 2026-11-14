@@ -5,7 +5,7 @@
   "category_slug": "energy-and-transport",
   "research_status": "sourced",
   "why_picked": "A transport invention with patent and museum/archive records, useful for testing how we handle disputed “first” claims.",
-  "last_reviewed": "2026-11-10",
+  "last_reviewed": "2026-11-14",
   "next_review_due": "2027-02-10",
   "summaries": [
     {
@@ -16,9 +16,15 @@
     },
     {
       "text": "On 17 December 1903 at Kitty Hawk, North Carolina, Orville and Wilbur Wright made the first flights of their powered aeroplane, the Wright Flyer: the first lasted 12 seconds and covered 36 m, the best of the day 59 seconds and 255.6 m. That is the account of the Smithsonian’s National Air and Space Museum, which holds the Flyer and says the brothers’ wider work, including wind-tunnel and flight testing, laid the foundation of aeronautical engineering. Their US patent 821,393, “Flying-Machine”, was filed on 23 March 1903 and granted on 22 May 1906; it covers ways of keeping a machine balanced in the air. Congress awarded the brothers a Gold Medal in 1909. The “first” is disputed: the Smithsonian notes that as many as a dozen people have claimed to have flown earlier, and its 1948 agreement with the Wright estate is often cited against its neutrality. The European Commission says aviation produced 2% of global carbon dioxide emissions in 2022.",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-10",
-      "edited_why": "First sourced summary after opening the NASM Wright Flyer record and Whitehead press release, the USPTO image of patent 821,393, the House Gold Medal list, World Bank air-passenger data and the European Commission aviation page on 10 Nov 2026."
+      "edited_why": "First sourced summary after opening the NASM Wright Flyer record and Whitehead press release, the USPTO image of patent 821,393, the House Gold Medal list, World Bank air-passenger data and the European Commission aviation page on 10 Nov 2026. Superseded on 14 Nov 2026 after the review of commit 2c232dc."
+    },
+    {
+      "text": "On 17 December 1903 at Kitty Hawk, North Carolina, Orville and Wilbur Wright made the first flights of their powered aeroplane, the Wright Flyer: the first lasted 12 seconds and covered 36 m, the best of the day 59 seconds and 255.6 m. That is the account of the Smithsonian’s National Air and Space Museum, which holds the Flyer and says the brothers’ wider work, including wind-tunnel and flight testing, laid the foundation of aeronautical engineering. The National Park Service gives the same date and quotes the telegram the brothers sent their father that afternoon (“Success four flights Thursday morning”), saying the flight “effectively launched the aviation age”. Their US patent 821,393, “Flying-Machine”, was filed on 23 March 1903 and granted on 22 May 1906; it covers ways of keeping a machine balanced in the air. Congress awarded the brothers a Gold Medal in 1909. The “first” is disputed: the Smithsonian notes that as many as a dozen people have claimed to have flown earlier, and it has a contract with the Estate of Orville Wright whose terms we have not been able to read. The European Commission says aviation produced 2% of global carbon dioxide emissions in 2022.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "Review of 2c232dc: added the National Park Service as an independent official source for the date and the enabling claim; removed unsourced wording about the Smithsonian–Wright estate contract (its year, that it “bars” anything, and that it is “often cited against its neutrality”), because the contract statement could not be opened."
     }
   ],
   "sources": [
@@ -52,7 +58,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Official Smithsonian National Air and Space Museum collection record for the 1903 Wright Flyer, opened 10 Nov 2026. Origin date for longevity. See the Whitehead press release for the Smithsonian’s 1948 agreement with the Wright estate."
+      "source_note": "Official Smithsonian National Air and Space Museum collection record for the 1903 Wright Flyer, opened 10 Nov 2026. Origin date for longevity. The Smithsonian has a contract with the Estate of Orville Wright (see the Whitehead press release); its terms have not been read, so the NPS page is used as a second, independent official source for the date."
     },
     {
       "url": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
@@ -148,15 +154,95 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Official European Commission Climate Action page (page metadata: published 30 Sept 2026), opened 10 Nov 2026. Shown for balance, never scored. The same page says non-CO2 effects make aviation’s total climate impact higher."
+      "source_note": "Official European Commission Climate Action page (page metadata: datePublished 20 May 2026, dateModified 16 Sep 2026), opened 10 Nov 2026. Shown for balance, never scored. The same page says non-CO2 effects make aviation’s total climate impact higher."
+    },
+    {
+      "url": "https://www.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "NPS: four powered flights on 17 December 1903, reported by telegram the same afternoon (origin date, independent of NASM)",
+      "quote_or_value": "On the afternoon of December 17, 1903, Wilbur and Orville Wright walked four miles to Kitty Hawk to send the following telegram to their father in Dayton: […] “Success four flights Thursday morning all against twenty one mile wind started from level with engine power alone average speed through air thirty one miles longest 57 seconds inform press home Christmas.”",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114135452/https://www.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official US National Park Service “Teaching with Historic Places” article on Wright Brothers National Memorial (page says last updated 30 March 2023), opened 14 Nov 2026. Independent of the Smithsonian. It quotes the 17 December 1903 telegram; the telegram itself is in the Library of Congress Wright papers (logged as a lead: loc.gov blocked automated fetches on 14 Nov 2026)."
+    },
+    {
+      "url": "https://www.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "NPS: the 17 December 1903 flight “effectively launched the aviation age”",
+      "quote_or_value": "The unsteady, 12-second, 120-foot flight that followed effectively launched the aviation age. […] the world’s first controlled powered flight",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114135452/https://www.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same NPS article, used for enabling separately from the origin date. Its “world’s first controlled powered flight” wording is the Park Service’s own; the “first” is still shown as disputed."
+    },
+    {
+      "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Library of Congress Wright papers: “First Flight” collection highlight (blocked)",
+      "quote_or_value": "Not read. loc.gov returned HTTP 403 to automated fetches on 14 Nov 2026, the page fetch timed out, and Wayback returned HTTP 429.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Lead only until opened."
+    },
+    {
+      "url": "https://loc.gov/resource/mss46706.02039?sp=34",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Library of Congress: Orville Wright telegram of 17 December 1903 (image 34 of “Family Papers: Correspondence--Wright, Orville, 1903”) (blocked)",
+      "quote_or_value": "Not read: same block as above. The image location comes from a search result.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Lead only. Primary record of the telegram; open and read the image before using."
+    },
+    {
+      "url": "https://www.loc.gov/item/today-in-history/december-17/",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Library of Congress “Today in History: December 17” (blocked)",
+      "quote_or_value": "Not read: same block as above.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Lead only."
     }
   ],
   "rejected_or_contradicted": [
     {
       "url": "http://newsdesk.si.edu/sites/default/files/Wright-Contract.pdf",
       "type": "official",
-      "what_happened": "Smithsonian statement on its 1948 contract with the Wright estate, linked from the NASM Whitehead press release; returned HTTP 500 on 10 Nov 2026. Not used.",
-      "checked_on": "2026-11-10"
+      "what_happened": "Smithsonian statement on its contract with the Estate of Orville Wright, linked from the NASM Whitehead press release. Returned HTTP 500 on 10 Nov and again on 14 Nov 2026 (the https and si.edu variants returned 404). Not read, so the record says nothing about its terms.",
+      "checked_on": "2026-11-14"
     },
     {
       "url": "http://newsdesk.si.edu/sites/default/files/2013-Whitehead-Statement.pdf",
@@ -166,11 +252,11 @@
     }
   ],
   "open_questions": [
-    "Disputed first: the Smithsonian holds the Flyer under a 1948 agreement with the Wright estate that bars it from saying an earlier machine could make a controlled powered flight. Find a source independent of that agreement (for example Library of Congress Wright papers, or the 17 December 1903 telegram) before confirmation.",
+    "Disputed first: the Smithsonian has a contract with the Estate of Orville Wright (mentioned in its 2013 Whitehead press release). The contract statement returned HTTP 500 on 10 and 14 Nov 2026, so its terms have not been read and nothing is said about them here. The NPS page is now an independent official source for 17 December 1903; still open the Library of Congress telegram (mss46706.02039, image 34) before confirmation.",
     "Read the rest of patent 821,393 (pages 5–10), including the claims.",
     "Reach: the World Bank passenger figure counts trips, not people, so it is context only. Find an official count of people who fly, if one exists.",
     "Depth: no official source opened states what powered flight changed in outcomes (time, cost or safety).",
-    "Enabling is 61–80. NASM’s “establishing the foundation of aeronautical engineering” might support 81–100 (a whole field), but it is one museum source; Damon or staff to decide."
+    "Enabling is 61–80, now on two official sources (NASM and NPS). “Foundation of aeronautical engineering” / “launched the aviation age” might support 81–100 (a whole field); Damon or staff to decide."
   ],
   "scoring": {
     "method_version": "0.1",
@@ -193,17 +279,19 @@
         "value": null,
         "evidence_urls": [
           "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+          "https://www.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm",
           "https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1"
         ],
-        "reason": "DRAFT. Origin 17 December 1903 (NASM, 122 years) plus World Bank data showing about 4.27 billion air passengers in 2023: 100 years or more and still in core use, band 81–100."
+        "reason": "DRAFT. Origin 17 December 1903 (NASM collection record, and independently the National Park Service, which quotes the Wrights’ telegram of that day: 122 years) plus World Bank data showing about 4.27 billion air passengers in 2023: 100 years or more and still in core use, band 81–100."
       },
       "enabling": {
         "band": "61-80",
         "value": null,
         "evidence_urls": [
-          "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000"
+          "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+          "https://www.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm"
         ],
-        "reason": "DRAFT. NASM says the Wrights’ work established the foundation of aeronautical engineering: a major follow-on field directly enabled, band 61–80. Held below 81–100 because it rests on one museum source."
+        "reason": "DRAFT. NASM says the Wrights’ work established the foundation of aeronautical engineering, and the National Park Service, independently, says the 1903 flight “effectively launched the aviation age”: a major follow-on field directly enabled, band 61–80. Not to be confirmed on NASM alone. Kept below 81–100 under the lowest-band rule."
       },
       "recognition": {
         "band": "61-80",
@@ -227,6 +315,23 @@
       "low": 33.5,
       "high": 93.0
     },
-    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth. No headline score until all six criteria have a band and staff have confirmed the facts."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": "61-80",
+        "band_to": "61-80",
+        "range_from": {
+          "low": 33.5,
+          "high": 93.0
+        },
+        "range_to": {
+          "low": 33.5,
+          "high": 93.0
+        },
+        "edited_why": "Review of 2c232dc: band not changed. NPS added as a second, independent official source for enabling and for the 17 Dec 1903 origin date, so neither rests on the NASM record alone."
+      }
+    ]
   }
 }

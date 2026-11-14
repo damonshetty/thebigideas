@@ -49,7 +49,7 @@
       "confirmed_at": "",
       "archive_url": "",
       "fetch_ok": true,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1103/PhysRev.74.230 on 6 Nov 2026. Publisher full text was tried the same day (DOI, link.aps.org, and journals.aps.org abstract and PDF URLs) and each returned an HTTP 403 challenge page. metadata_only=true.",
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1103/PhysRev.74.230 on 6 Nov 2026. Publisher full text was tried the same day (DOI, link.aps.org, and journals.aps.org abstract and PDF URLs) and each returned an HTTP 403 challenge page. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "archive_captured_on": "",
       "metadata_only": true,
       "context_only": false,

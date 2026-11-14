@@ -68,7 +68,7 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": true,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1126/science.192.4244.1126 on 10 Nov 2026. Paper text not opened. Logged as an earlier primary record; no band of its own. metadata_only=true.",
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1126/science.192.4244.1126 on 10 Nov 2026. Paper text not opened. Logged as an earlier primary record; no band of its own. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "metadata_surface": "Crossref (https://api.crossref.org/works/10.1126/science.192.4244.1126)"
     },
     {
@@ -85,7 +85,7 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": true,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/0025-5408(80)90012-4 on 10 Nov 2026. Paper text not opened. Logged as an earlier primary record; no band of its own. metadata_only=true.",
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/0025-5408(80)90012-4 on 10 Nov 2026. Paper text not opened. Logged as an earlier primary record; no band of its own. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "metadata_surface": "Crossref (https://api.crossref.org/works/10.1016/0025-5408(80)90012-4)"
     },
     {

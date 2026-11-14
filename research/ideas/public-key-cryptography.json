@@ -36,7 +36,7 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": false,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1109/TIT.1976.1055638 on 10 Nov 2026. IEEE Xplore returned an empty bot-check response; paper text not read. metadata_only=true.",
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1109/TIT.1976.1055638 on 10 Nov 2026. IEEE Xplore returned an empty bot-check response; paper text not read. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "metadata_surface": "Crossref (https://api.crossref.org/works/10.1109/TIT.1976.1055638)"
     },
     {
@@ -53,7 +53,7 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": true,
-      "source_note": "Catalogue record at the National Security Archive (George Washington University), opened 10 Nov 2026. The PDF is an image scan with no text layer, so the report text was not read. metadata_only=true. Logged for originality context; band uses the official GCHQ statement.",
+      "source_note": "Catalogue record at the National Security Archive (George Washington University), opened 10 Nov 2026. The PDF is an image scan with no text layer, so the report text was not read. metadata_only=true. Logged for originality context; band uses the official GCHQ statement. Needs a full read of the paper before this fact can be confirmed.",
       "metadata_surface": "National Security Archive catalogue record (https://nsarchive.gwu.edu/document/21971-document-02)"
     },
     {

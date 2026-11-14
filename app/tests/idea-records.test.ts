@@ -223,3 +223,29 @@ test('band decisions made at Damon\'s request are recorded in reasons and edit h
   const t = recs.find((x) => x.slug === 'transistor')!
   assert.equal(t.next_review_due, '2027-02-10')
 })
+
+test('review of 2c232dc: flight has an independent official source, unread contract terms are not stated, wiki and metadata-only facts are flagged', () => {
+  const flight = recs.find((x) => x.slug === 'powered-aeroplane-flight')!
+  const nps = (flight.sources || []).filter((s) => (s.url || '').includes('nps.gov'))
+  for (const crit of ['longevity', 'enabling']) {
+    assert.ok(nps.some((s) => s.supports === crit && s.type === 'official' && s.fetch_ok && s.archive_url), crit)
+    const ev = (flight.scoring?.criteria as any)[crit].evidence_urls as string[]
+    assert.ok(ev.some((u) => u.includes('nps.gov')) && ev.some((u) => u.includes('airandspace.si.edu')), crit)
+  }
+  const sum = currentSummary(flight)
+  assert.doesNotMatch(sum, /bars|1948|neutrality/)
+  assert.doesNotMatch(flight.open_questions?.[0] || '', /bars|1948/)
+  assert.ok((flight.sources || []).filter((s) => (s.url || '').includes('loc.gov')).every((s) => s.type === 'lead' && s.fetch_ok === false))
+  const ec = (flight.sources || []).find((s) => (s.url || '').includes('climate.ec.europa.eu'))!
+  assert.match(ec.source_note || '', /datePublished 20 May 2026, dateModified 16 Sep 2026/)
+  const pv = recs.find((x) => x.slug === 'solar-photovoltaic-electricity')!
+  const ethw = (pv.sources || []).find((s) => (s.url || '').includes('ethw.org'))!
+  assert.equal(ethw.type, 'lead')
+  assert.equal(pv.scoring?.criteria?.recognition?.band ?? null, null)
+  assert.ok(!(pv.open_questions || []).some((q) => /no official prize or IEEE Milestone/.test(q)))
+  assert.doesNotMatch(currentSummary(recs.find((x) => x.slug === 'mrna-vaccines')!), /laboratory-made/)
+  for (const r of recs) for (const s of r.sources || []) if (s.metadata_only) assert.match(s.source_note || '', /Needs a full read of the paper before this fact can be confirmed/, `${r.slug} ${s.url}`)
+  const ins: any = recs.find((x) => x.slug === 'insulin')!
+  assert.equal(ins.scoring.criteria.depth.band, '81-100')
+  assert.match(ins.scoring.criteria.depth.reason, /reviewer .* questioned .*Damon decides/)
+})

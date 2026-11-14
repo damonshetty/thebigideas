@@ -43,7 +43,7 @@
       "confirmed_at": "",
       "archive_url": "",
       "fetch_ok": true,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/S0140-6736(01)08728-1 on 6 Nov 2026. Publisher full text was tried the same day (DOI, Elsevier linking hub, and the Lancet full-text URL) and was not accessible (paywall redirect or HTTP 403 challenge). Crossref also lists a 1929 Fleming paper among this article’s references; that 1929 paper was not opened in this pass. metadata_only=true.",
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1016/S0140-6736(01)08728-1 on 6 Nov 2026. Publisher full text was tried the same day (DOI, Elsevier linking hub, and the Lancet full-text URL) and was not accessible (paywall redirect or HTTP 403 challenge). Crossref also lists a 1929 Fleming paper among this article’s references; that 1929 paper was not opened in this pass. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "archive_captured_on": "",
       "metadata_only": true,
       "context_only": false,

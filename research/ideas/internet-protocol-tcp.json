@@ -36,7 +36,7 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": false,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1109/TCOM.1974.1092259 on 10 Nov 2026. IEEE Xplore returned an empty bot-check response, so the paper text was not read. metadata_only=true.",
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1109/TCOM.1974.1092259 on 10 Nov 2026. IEEE Xplore returned an empty bot-check response, so the paper text was not read. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "metadata_surface": "Crossref (https://api.crossref.org/works/10.1109/TCOM.1974.1092259)"
     },
     {

@@ -5,7 +5,7 @@
   "category_slug": "energy-and-transport",
   "research_status": "sourced",
   "why_picked": "Lets us separate the photoelectric effect (science) from solar power as used, using IEA or similar official energy bodies.",
-  "last_reviewed": "2026-11-10",
+  "last_reviewed": "2026-11-14",
   "next_review_due": "2027-02-10",
   "summaries": [
     {
@@ -36,7 +36,7 @@
       "fetch_ok": true,
       "metadata_only": true,
       "context_only": false,
-      "source_note": "Metadata read from https://api.crossref.org/works/10.1063/1.1721711 on 10 Nov 2026. AIP full text not opened. metadata_only=true.",
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1063/1.1721711 on 10 Nov 2026. AIP full text not opened. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
       "metadata_surface": "Crossref (https://api.crossref.org/works/10.1063/1.1721711)"
     },
     {
@@ -134,6 +134,22 @@
       "metadata_only": false,
       "context_only": false,
       "source_note": "Lead only: a society news article, not opened. Check Ohl’s patent at the USPTO for originality."
+    },
+    {
+      "url": "https://ethw.org/Milestones:First_Practical_Photovoltaic_Solar_Cell",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "IEEE History Center wiki page “Milestones:First Practical Photovoltaic Solar Cell” (Bell Labs, 1954)",
+      "quote_or_value": "At Bell Telephone Laboratories in Berkeley Heights, NJ, Daryl Chapin, with Bell Labs colleagues Calvin Fuller and Gerald Pearson, invented the first practical photovoltaic solar cell […] about six percent. It was first demonstrated on April 25, 1954 and led to the development of photovoltaic solar panels used to power virtually all satellites starting with the Vanguard 1 in March 1958 […]",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114135511/https://ethw.org/Milestones:First_Practical_Photovoltaic_Solar_Cell",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Lead only. ethw.org is the IEEE History Center’s wiki, a secondary source that never fills a band. Opened 14 Nov 2026 (page last edited 12 January 2015). The page includes “Proposal and Nomination” material and a letter giving permission to place an IEEE milestone plaque, but does not show a dedication date, so whether the milestone was approved and dedicated is not confirmed. Recognition is not filled from it."
     }
   ],
   "rejected_or_contradicted": [
@@ -146,7 +162,7 @@
   ],
   "open_questions": [
     "Read the 1954 paper itself before confirmation (only Crossref was read).",
-    "Recognition: no official prize or IEEE Milestone for the solar cell was found in a short search of the IEEE History Center wiki. Do a documented search before giving a 0–20 band.",
+    "Recognition: the IEEE History Center wiki has a page “Milestones:First Practical Photovoltaic Solar Cell” (logged as a lead on 14 Nov 2026). It looks like proposal and nomination material and its approval status is not confirmed. An official IEEE citation (for example from the IEEE milestone list or a dedication record), or another non-wiki official statement, could later support recognition 61–80. Until then recognition stays empty.",
     "Reach: find an official figure for people served by solar electricity (IEA and IRENA give capacity and generation, which do not count people).",
     "Check Russell Ohl’s 1940s patent at the USPTO (earlier silicon cell).",
     "Originality is 41–60: the DOE timeline shows earlier photovoltaic cells (1839, 1883), so the 1954 cell is a major improvement rather than a first. 61–80 would treat it as an original record with shared credit; Damon or staff to decide.",
@@ -191,7 +207,7 @@
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "No sourced data. No documented search yet."
+        "reason": "No sourced data. The IEEE History Center wiki page for a PV milestone is a lead only (secondary, approval status unconfirmed); an official IEEE citation could later support 61–80."
       },
       "originality": {
         "band": "41-60",
