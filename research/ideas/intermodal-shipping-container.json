@@ -27,7 +27,7 @@
       "type": "primary",
       "supports": "originality",
       "what_it_supports": "McLean, US Patent 2,853,968, “Apparatus for Shipping Freight”, filed 26 August 1954, patented 30 September 1958; says carrying truck-trailer bodies by ship had already been proposed",
-      "quote_or_value": "2,853,968 APPARATUS FOR SHIPPING FREIGHT Malcom P. McLean, Winston-Salem, N. C. Application August 26, 1954, Serial No. 452,325 […] My present invention relates to water-borne freight movements and more particularly to a means for stowing cargo aboard an otherwise single purpose vessel whereby the pay load of such vessels may be greatly augmented without materially detracting from the primary load carrying capabilities of the vessel. […] While it has heretofore been proposed to move truck-trailer bodies loaded with cargo between two land points by ship, the construction of conventional trailer bodies is inadequate to withstand the forces and corrosive substances to which they are exposed on the weather deck of a vessel.",
+      "quote_or_value": "2,853,968 APPARATUS FOR SHIPPING FREIGHT Malcom P. McLean, Winston-Salem, N. C. Application August 26, 1954, Serial No. 452,325 […] My present invention relates to water-borne freight movements and more particularly to a means for stowing cargo aboard an otherwise single purpose vessel whereby the pay load of such vessels may be greatly augmented without materially detracting from the primary load carrying capabilities of the vessel. […] While it has heretofore been proposed to move truck-trailer bodies loaded with cargo between two land points by ship, the construction of conventional trailer bodies is inadequate to withstand the forces and corrosive substances to which they would be exposed on the weather deck of a vessel.",
       "checked_on": "2026-11-14",
       "confirmed_by": "",
       "confirmed_at": "",
@@ -84,7 +84,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Same PORTfolio article (2015). The article does not give a source for the figures."
+      "source_note": "Same PORTfolio article (2015, by the editor Roz Hamlett). The article gives no source for the figures, and its own arithmetic is off: $5.86 ÷ $0.16 is about 36.6-fold, not 39-fold. Quoted as written. The depth band cannot be confirmed on these unsourced figures."
     },
     {
       "url": "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
@@ -149,6 +149,22 @@
       "metadata_only": false,
       "context_only": false,
       "source_note": "Not opened; the USPTO image copy was used instead. Lead only."
+    },
+    {
+      "url": "https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/econ_focus/2012/q2-3/pdf/economic_history.pdf",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Federal Reserve Bank of Richmond, Region Focus (Second/Third Quarter 2012): loose cargo cost $5.83 a ton to load; McLean’s experts put the Ideal-X’s loading cost at 15.8 cents a ton, according to Marc Levinson",
+      "quote_or_value": "Cargo in that era typically took a week’s worth of human labor to load and another week to unload, at a cost of $5.83 a ton. But McLean’s experts figured the Ideal-X’s loading costs at 15.8 cents a ton, according to historian and economist Marc Levinson, author of The Box, a history of container shipping.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114153204/https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/econ_focus/2012/q2-3/pdf/economic_history.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Federal Reserve Bank of Richmond publication (Region Focus, Second/Third Quarter 2012, economic history article), PDF opened 14 Nov 2026. It does not give an official cost series: it attributes the figures to McLean’s own experts via Levinson’s book (secondary). It differs from the Port Authority’s $5.86. Logged as context for depth; no band of its own."
     }
   ],
   "rejected_or_contradicted": [
@@ -160,9 +176,9 @@
     }
   ],
   "open_questions": [
-    "Originality is 61–80: McLean’s 1954 patent is a primary record, but the patent itself says carrying truck-trailer bodies by ship had already been proposed, and the Port Authority says many companies used metal cargo boxes for decades before 1956. Read the rest of the patent (only pages 1, 6 and 7 of 10 were read).",
+    "Originality is 61–80: McLean’s 1954 patent is a primary record, but the patent itself says carrying truck-trailer bodies by ship had already been proposed, and the Port Authority says many companies used metal cargo boxes for decades before 1956. Read the rest of the patent (only pages 1, 6 and 7 of 10 were read; the earlier-work sentence is on page 7, column 2).",
     "Longevity is 61–80: 26 April 1956 is 70 years ago, and UNCTAD shows container shipping in heavy current use.",
-    "Depth is 41–60: the Port Authority gives a measured 39-fold fall in loading cost in 1956, but does not source the figures. Find the original source (or an official one) before confirmation.",
+    "Depth is 41–60 as a draft judgement only. It cannot be confirmed on the unsourced 2015 PORTfolio figures ($5.86 against 16 cents a ton; “39-fold” is about 36.6-fold by those numbers). The Federal Reserve Bank of Richmond (2012) gives $5.83 against 15.8 cents, but attributes them to McLean’s own experts via Marc Levinson’s book The Box, which is secondary. A cited official cost series (for example a US Department of Transportation, Maritime Administration or UNCTAD historical series) is needed before confirmation; none was found on 14 Nov 2026.",
     "Enabling is 61–80: the Port Authority names major follow-ons (redesigned trucks, ships, rail cars and cranes, and all-container ports). No official source opened says it led to a whole class of technologies, so 81–100 is not clearly supported.",
     "Recognition has no band: the ISO 668 page (the international container standard) was blocked (HTTP 403). Open it or another official copy.",
     "Reach has no band: UNCTAD counts ships, boxes and tonnes, not people.",
@@ -185,7 +201,7 @@
         "evidence_urls": [
           "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/"
         ],
-        "reason": "The Port Authority states a measured cost improvement: loading $5.86 a ton loose against 16 cents by container in 1956. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "The Port Authority states a measured cost improvement: loading $5.86 a ton loose against 16 cents by container in 1956. Not confirmable on these figures: the Port Authority article is unsourced (and its “39-fold” is about 36.6-fold by its own numbers), and the Federal Reserve Bank of Richmond’s $5.83 and 15.8 cents come from McLean’s experts via Levinson’s book. A cited official cost series is needed. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "longevity": {
         "band": "61-80",

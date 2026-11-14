@@ -16,9 +16,15 @@
     },
     {
       "text": "Microcredit means small loans to poor people who have no collateral, so that they can start or grow a small business. Grameen Bank says its work began in 1976 as an action research project in Jobra village, Bangladesh, led by Muhammad Yunus with a national commercial bank and the University of Chittagong, and became a bank in 1983, lending without collateral. Yunus and Grameen Bank shared the 2006 Nobel Peace Prize “for their efforts to create economic and social development from below”. The Nobel Committee called micro-credit one means of escaping poverty and said Grameen had been a source of ideas and models for microcredit institutions around the world. Grameen’s own October 2026 report lists 10,673,129 members in Bangladesh, almost all of them women. Later evidence is more cautious: the 2019 Nobel economics committee says randomised field experiments found rather small positive effects on investment in existing small businesses and no effect on consumption or other development indicators, with similar results in several other countries.",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-14",
       "edited_why": "First sourced summary after opening the 2006 Nobel Peace Prize summary and press release, the 2019 Nobel economics popular information, Grameen Bank’s introduction page and its October 2026 monthly report on 14 Nov 2026."
+    },
+    {
+      "text": "Microcredit means small loans to poor people who have no collateral, so that they can start or grow a small business. Grameen Bank says its work began in 1976 as an action research project in Jobra village, Bangladesh, led by Muhammad Yunus with a national commercial bank and the University of Chittagong, and became a bank in 1983, lending without collateral. Yunus and Grameen Bank shared the 2006 Nobel Peace Prize “for their efforts to create economic and social development from below”. The Nobel Committee called micro-credit one means of escaping poverty and said Grameen had been a source of ideas and models for microcredit institutions around the world. Grameen’s own October 2026 report lists 10,673,129 members. Bangladesh’s Microcredit Regulatory Authority counts 69.8 million clients and 47.0 million borrowers across the country’s whole microcredit sector in December 2025, about 91 percent of them women, though some people borrow from more than one lender. Later evidence is more cautious: the 2019 Nobel economics committee says randomised field experiments found rather small positive effects on investment in existing small businesses and no effect on consumption or other development indicators, with similar results in several other countries.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "Rewritten after review of f8de7df: adds the national figures from the Microcredit Regulatory Authority’s Annual Report 2025."
     }
   ],
   "sources": [
@@ -165,6 +171,22 @@
       "metadata_only": false,
       "context_only": false,
       "source_note": "Same 2019 popular information, also recorded as a sourced limitation (note only, not scored)."
+    },
+    {
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mra/2026/8/3133297f-1ac6-44af-ad32-80c9362e0fb9.pdf",
+      "type": "official",
+      "supports": "reach",
+      "what_it_supports": "Microcredit Regulatory Authority (Bangladesh), Annual Report 2025, Table 2 (December 2025): 69.826 million clients and 46.956 million borrowers across the microcredit sector; Grameen Bank 10.82 million clients",
+      "quote_or_value": "টেবিল-২: ক্ষুদ্রঋণ খাতের চিত্র - ডিসেম্বর, ২০২৫ […] গ্রামীন ব্যাংক ১০.৮২ ৭.২৭ […] মোট ৬৯.৮২৬ ৪৬.৯৫৬ […] সূত্র: এমআরএ-এমআইএস ডেটাবেইজ, ২০২৫ | ২০২৫ পঞ্জিকা বৎসর শেষে ক্ষুদ্রঋণ খাতে গ্রাহক ও ঋণগ্রহীতার সংখ্যা দাঁড়িয়েছে যথাক্রমে ৬.৯৮ কোটি ও ৪.৬৯ কোটি তবে একই গ্রাহক একাধিক সংস্থা হতে সেবা গ্রহণ করে থাকে। […] ক্ষুদ্রঋণ খাতের গ্রাহকদের প্রায় ৯১.৩০% মহিলা।",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114153227/https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mra/2026/8/3133297f-1ac6-44af-ad32-80c9362e0fb9.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official annual report (বার্ষিক প্রতিবেদন ২০২৫, published March 2026) of the Microcredit Regulatory Authority, Bangladesh’s microcredit regulator, page 25, read from the page image on 14 Nov 2026. In English: “Table 2: Picture of the microcredit sector – December 2025 […] Grameen Bank 10.82 [million clients] 7.27 [million borrowers] […] Total 69.826 46.956 […] Source: MRA-MIS database, 2025.” and “At the end of calendar year 2025 the number of clients and borrowers in the microcredit sector stood at 6.98 crore and 4.69 crore respectively, though the same client may take services from more than one institution. […] About 91.30% of the sector’s clients are women.” The totals may count some people more than once, as the report says. mra.gov.bd failed its TLS certificate check (and plain http returned HTTP 500), so the report link was taken from the Wayback capture of 6 Oct 2026 of https://mra.gov.bd/pages/annual-reports; the PDF itself was downloaded directly from the Bangladesh government’s object storage."
     }
   ],
   "rejected_or_contradicted": [],
@@ -172,8 +194,8 @@
     "Originality has no band: Grameen Bank’s own present-day account dates its project to 1976, but no primary record from the 1970s was opened, and microcredit-like lending to the poor by others before 1976 has not been checked. Open a primary record (for example the Grameen Bank Ordinance 1983 or Yunus’s own early reports) and check earlier lenders before scoring.",
     "Recognition is 61–80, not 81–100: the 2006 Nobel Peace Prize went to Yunus and Grameen Bank, but the official citation does not name microcredit; only the press release does.",
     "Longevity is 61–80: 1976 is exactly 50 years ago, at the bottom of the 50–99 year band, and Grameen’s October 2026 report shows it still in use.",
-    "Reach is 21–40: Grameen Bank alone reports 10,673,129 members in Bangladesh (one country, one lender). A world figure for microcredit borrowers from an official body (for example the World Bank) could support a higher band.",
-    "Depth is 21–40: the 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments in several countries. That could also be read as 0–20; Damon to decide.",
+    "Reach is 21–40, a Grameen-only floor (10,673,129 members, October 2026) now backed by the national regulator: the MRA Annual Report 2025 gives 46.956 million borrowers and 69.826 million clients in Bangladesh (December 2025; one client may use several lenders). Both are one country, so reach stays 21–40. An official world count of microcredit borrowers (for example from the World Bank) could support a higher band.",
+    "Depth is 21–40: the 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments in several countries. That could also be read as 0–20; Damon to decide. If Damon picks 0–20, the draft range becomes 26.7–54.",
     "Enabling is 41–60: the Nobel Committee says Grameen inspired microcredit institutions worldwide, which is the spread of the same idea rather than a different follow-on.",
     "Downside note (not scored): the 2019 Nobel committee says the measured effects were small compared with the optimism around microcredit."
   ],
@@ -185,9 +207,10 @@
         "band": "21-40",
         "value": null,
         "evidence_urls": [
+          "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mra/2026/8/3133297f-1ac6-44af-ad32-80c9362e0fb9.pdf",
           "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26"
         ],
-        "reason": "Grameen Bank reports 10,673,129 members in Bangladesh (October 2026): large but in one country. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "Grameen-only floor: Grameen Bank reports 10,673,129 members (October 2026). The national regulator (MRA, Annual Report 2025) gives 46.956 million borrowers and 69.826 million clients in Bangladesh in December 2025, which may double-count people using more than one lender. Both are one country, so 21–40 (“one country or region, or tens of millions”). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "depth": {
         "band": "21-40",
@@ -195,7 +218,7 @@
         "evidence_urls": [
           "https://www.nobelprize.org/prizes/economic-sciences/2019/popular-information/"
         ],
-        "reason": "The 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments: a modest improvement. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "The 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments: a modest improvement. If Damon chooses depth 0–20 instead, the draft range becomes 26.7–54. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "longevity": {
         "band": "61-80",

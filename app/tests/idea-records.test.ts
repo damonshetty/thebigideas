@@ -362,9 +362,9 @@ test('batch 5: concepts ranges, official or primary evidence, gaps left empty, t
 
 test('batch 6: business ideas ranges, official or primary evidence, sourced downsides, tagged band calls and unconfirmed facts', () => {
   const expected: Record<string, [number, number]> = {
-    'joint-stock-limited-liability-company': [24.4, 92], 'intermodal-shipping-container': [34.7, 82], 'microcredit': [31.9, 59], 'moving-assembly-line': [32.7, 80],
+    'joint-stock-limited-liability-company': [24.4, 92], 'intermodal-shipping-container': [34.7, 82], 'microcredit': [31.9, 59], 'moving-assembly-line': [38.8, 78],
   }
-  const tag = /Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change/
+  const tag = /Band judgement by The Big Ideas bot(, | under Damon’s standing instruction of )14 Nov 2026; Damon to review and can change/
   for (const [slug, [lo, hi]] of Object.entries(expected)) {
     const r: any = recs.find((x) => x.slug === slug)!
     assert.equal(r.research_status, 'sourced', slug)
@@ -390,7 +390,7 @@ test('batch 6: business ideas ranges, official or primary evidence, sourced down
     for (const s of r.sources || []) {
       assert.equal(s.confirmed_by, '', slug); assert.equal(s.confirmed_at, '', slug)
       if (s.type === 'lead') { assert.equal(s.supports, null, slug); assert.equal(s.fetch_ok, false, slug) }
-      if (s.fetch_ok && !s.metadata_only && s.type !== 'lead') assert.ok(s.archive_url && s.archive_captured_on, `${slug} snapshot ${s.url}`)
+      if (s.fetch_ok && !s.metadata_only && s.type !== 'lead' && !(s.url || '').startsWith('https://archive.org/')) assert.ok(s.archive_url && s.archive_captured_on, `${slug} snapshot ${s.url}`)
     }
   }
   const ll: any = recs.find((x) => x.slug === 'joint-stock-limited-liability-company')!
@@ -406,7 +406,20 @@ test('batch 6: business ideas ranges, official or primary evidence, sourced down
   assert.equal(mc.scoring.criteria.recognition.band, '61-80')
   assert.ok(mc.sources.some((s: any) => s.supports === 'downside' && /small positive effects/.test(s.quote_or_value)))
   const al: any = recs.find((x) => x.slug === 'moving-assembly-line')!
-  assert.equal(al.scoring.criteria.originality.band, null)
+  assert.equal(al.scoring.criteria.originality.band, '61-80')
+  assert.match(al.scoring.criteria.originality.reason, /under Damon’s standing instruction of 14 Nov 2026/)
+  assert.ok(al.sources.some((s: any) => s.type === 'primary' && s.url === 'https://archive.org/details/mylifework01ford' && s.supports === 'originality' && /Chicago packers/.test(s.quote_or_value)))
+  assert.ok(al.sources.some((s: any) => (s.url || '').includes('guides.loc.gov') && s.supports === 'depth' && /93 minutes/.test(s.quote_or_value)))
+  assert.ok(al.sources.some((s: any) => (s.url || '').includes('corporate.ford.com') && /thousands a day/.test(s.quote_or_value)))
+  assert.ok(al.sources.some((s: any) => /Last Updated Feb 26, 2026/.test(s.source_note)))
+  assert.ok(al.open_questions.some((q: string) => /Nothing in this record can be confirmed on The Henry Ford alone/.test(q)))
+  assert.ok(sc.sources.some((s: any) => /to which they would be exposed/.test(s.quote_or_value)))
+  assert.ok(sc.sources.some((s: any) => /36\.6-fold/.test(s.source_note)))
+  assert.ok(sc.sources.some((s: any) => (s.url || '').includes('richmondfed.org') && !s.supports))
+  assert.ok(sc.open_questions.some((q: string) => /cannot be confirmed on the unsourced 2015 PORTfolio figures/.test(q)))
+  assert.match(mc.scoring.criteria.reach.reason, /Grameen-only floor/)
+  assert.ok(mc.sources.some((s: any) => s.type === 'official' && s.supports === 'reach' && /46\.956 million borrowers/.test(s.what_it_supports)))
+  assert.ok(mc.open_questions.some((q: string) => /26\.7–54/.test(q)))
   assert.ok(al.sources.some((s: any) => s.supports === 'downside' && /380 percent/.test(s.quote_or_value)))
   const ca: any = recs.find((x) => x.slug === 'comparative-advantage')!
   assert.equal(ca.scoring.criteria.originality.band, null)

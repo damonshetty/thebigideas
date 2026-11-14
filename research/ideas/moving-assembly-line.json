@@ -16,9 +16,15 @@
     },
     {
       "text": "A moving assembly line brings the work to the worker: each person does one small task as the product moves past on a line. The Henry Ford museum, which holds Ford Motor Company’s archives, says Ford brought it in by stages at its Highland Park plant in Michigan, starting with flywheel magnetos around 1 April 1913, then engines, transmissions and, from August 1913, whole chassis. The museum says Ford’s engineers adapted the “disassembly line” already used in slaughterhouses. By early 1914 the lines could turn out a finished Model T every 93 minutes, against 12½ hours under the old stationary methods. The museum calls it “the world’s most influential assembly line” and says manufacturers of every type adopted Ford’s methods, many of which are still in use today. It also records the cost to workers: they disliked the new methods so much that staff turnover reached 380 percent by late 1913, before Ford introduced the five-dollar day in 1914.",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-14",
       "edited_why": "First sourced summary after opening three pages from The Henry Ford (an article of 22 July 2021, a K-12 research guide and a 1915 artifact record) on 14 Nov 2026."
+    },
+    {
+      "text": "A moving assembly line brings the work to the worker: each person does one small task as the product moves past on a line. In his book My Life and Work (1922), Henry Ford wrote that Ford Motor Company first tried an assembly line around 1 April 1913, on flywheel magnetos, and that the idea came “in a general way” from the overhead trolley Chicago meat packers used to dress beef. Ford gave the time to assemble a chassis as 12 hours 28 minutes at a fixed station, falling to 1 hour 33 minutes on the line. The Library of Congress says the moving line for whole cars started at the Highland Park plant in Michigan in October 1913, drew on methods already used in bakeries, mills, breweries and meat packing plants, and was later taken up by other major car makers. Ford Motor Company says output rose from hundreds of Model Ts a day to thousands, and the price fell from $850 to $260. The Henry Ford museum says many of these methods are still in use today. It also records the cost to workers: they disliked the new methods so much that staff turnover reached 380 percent by late 1913, before Ford brought in the five-dollar day in 1914.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "Rewritten after review of f8de7df: it now rests on Ford’s 1922 book (Library of Congress scan), the Library of Congress research guide and Ford Motor Company, not only on The Henry Ford museum."
     }
   ],
   "sources": [
@@ -100,7 +106,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "The Henry Ford “K-12 Research Guide: Assembly Line” (no date shown), opened 14 Nov 2026. Earlier work by others; logged for originality, which has no band because no primary record was opened."
+      "source_note": "The Henry Ford “K-12 Research Guide: Assembly Line” (page shows “Last Updated Feb 26, 2026”), opened 14 Nov 2026. Earlier work by others; logged for the originality reasoning. Originality now rests on Ford’s 1922 book (primary)."
     },
     {
       "url": "https://askus.thehenryford.org/K12/faq/433848",
@@ -116,7 +122,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Same K-12 research guide (no date shown)."
+      "source_note": "Same K-12 research guide (page shows “Last Updated Feb 26, 2026”)."
     },
     {
       "url": "https://askus.thehenryford.org/K12/faq/433848",
@@ -132,7 +138,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Same K-12 research guide. The page shows no date, so this is current but undated; a dated official statement of current use would be better."
+      "source_note": "Same K-12 research guide. The page shows “Last Updated Feb 26, 2026”, so this is a 2026 current-use statement, but from The Henry Ford only."
     },
     {
       "url": "https://askus.thehenryford.org/K12/faq/433848",
@@ -154,7 +160,7 @@
       "url": "http://media.bloomsbury.com/rep/files/Primary%20Source%2012.4%20-%20Ford.pdf",
       "type": "lead",
       "supports": null,
-      "what_it_supports": "Henry Ford, My Life and Work (1923), excerpt on the first moving line (publisher teaching copy)",
+      "what_it_supports": "Henry Ford, My Life and Work (first published 1922), excerpt on the first moving line (publisher teaching copy)",
       "quote_or_value": "",
       "checked_on": "2026-11-14",
       "confirmed_by": "",
@@ -164,7 +170,119 @@
       "fetch_ok": false,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Returned HTTP 500 on 14 Nov 2026; not opened, and a publisher teaching excerpt is not an official copy. Lead for the primary text."
+      "source_note": "Returned HTTP 500 on 14 Nov 2026; not opened, and a publisher teaching excerpt is not an official copy. Superseded by the Library of Congress scan of the 1922 first edition, which was opened."
+    },
+    {
+      "url": "https://archive.org/details/mylifework01ford",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Henry Ford, My Life and Work (1922), pp. 81–82: first assembly line tried about 1 April 1913 on the flywheel magneto; idea taken from the Chicago meat packers’ overhead trolley",
+      "quote_or_value": "Along about April 1, 1913, we first tried the experiment of an assembly line. We tried it on assembling the fly-wheel magneto. […] I believe that this was the first moving line ever installed. The idea came in a general way from the overhead trolley that the Chicago packers use in dressing beef.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Primary text: Henry Ford with Samuel Crowther, My Life and Work (Garden City, N.Y.: Doubleday, Page & Company, 1922), the Library of Congress’s own scan (Internet Archive item mylifework01ford; contributor and sponsor “The Library of Congress”, LCCN 22026971), opened 14 Nov 2026. The title page (Doubleday, Page & Company, 1922) and pages 81–82 were read from page images; the rest was not. No Wayback snapshot: the save request for this archive.org page failed on 14 Nov 2026 (the Internet Archive item is itself a preserved copy). Ford’s own account, so it is independent of The Henry Ford museum but not of Ford. Ford names the earlier work he drew on himself."
+    },
+    {
+      "url": "https://archive.org/details/mylifework01ford",
+      "type": "primary",
+      "supports": "longevity",
+      "what_it_supports": "Henry Ford, My Life and Work (1922): the first assembly line was tried about 1 April 1913 (origin date)",
+      "quote_or_value": "Along about April 1, 1913, we first tried the experiment of an assembly line.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Library of Congress scan, page 81, used for the origin date."
+    },
+    {
+      "url": "https://archive.org/details/mylifework01ford",
+      "type": "primary",
+      "supports": "depth",
+      "what_it_supports": "Henry Ford, My Life and Work (1922): chassis labour time fell from 12 hours 28 minutes (stationary) to 1 hour 33 minutes on the line",
+      "quote_or_value": "About the best we had done in stationary chassis assembling was an average of twelve hours and twenty-eight minutes per chassis. […] The waist-high arrangement and a further subdivision of work so that each man had fewer movements cut down the labour time per chassis to one hour thirty-three minutes.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Library of Congress scan, pages 81–82. A measured gain stated by Ford himself, independent of The Henry Ford museum."
+    },
+    {
+      "url": "https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "Library of Congress research guide: what took workers 12.5 hours to assemble was reduced to 93 minutes",
+      "quote_or_value": "Workers at stationary workstations increased daily production from hundreds of cars to making thousands with the new moving assembly line. What took workers 12.5 hours to assemble was reduced to just 93 minutes.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114153142/https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Library of Congress research guide “This Month in Business History: Ford Implements the Moving Assembly Line” (Last Updated 4 Nov 2026), opened 14 Nov 2026. Independent of The Henry Ford. Its note for this figure cites Dennis Abrams, The Inventions of the Moving Assembly Line: A Revolution in Manufacturing (Chelsea House, 2011), a secondary book."
+    },
+    {
+      "url": "https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "Library of Congress: the moving assembly line was later taken up by other major car makers, reshaping how cars were made",
+      "quote_or_value": "The moving assembly line was later implemented by other major car manufacturers in the industry, reshaping the way cars were made.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114153142/https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Library of Congress guide (Last Updated 4 Nov 2026). Independent support for enabling 41–60."
+    },
+    {
+      "url": "https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Library of Congress: Ford introduced the moving assembly line at Highland Park in October 1913, inspired by bakeries, mills, breweries and meat packing plants (earlier work)",
+      "quote_or_value": "In October 1913, Henry Ford introduced the moving assembly line at the Highland Park factory in Michigan. The moving assembly was inspired by other industrial companies that used similar production processes, which could be found in bakeries, mills, breweries, and meat packing plants.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114153142/https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Library of Congress guide. Logged for the originality reasoning (earlier work by others); no band of its own. It dates the car line to October 1913, the magneto line having started in April."
+    },
+    {
+      "url": "https://corporate.ford.com/articles/history/highland-park/",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "Ford Motor Company: the moving assembly line for cars was first run at Highland Park in October 1913; output rose from hundreds to thousands a day and the Model T price fell from $850 to $260",
+      "quote_or_value": "The moving assembly line for automobiles was first operated in Highland Park in October of 1913, and production of Model Ts at the plant went from hundreds a day to thousands a day. As a result, the price of a Model T was reduced from $850 to $260, allowing the average working family to afford one.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114153110/https://corporate.ford.com/articles/history/highland-park/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Ford Motor Company corporate history article “Highland Park” (dated 3/11/2021), opened 14 Nov 2026 (it had returned HTTP 403 earlier the same day). Independent of The Henry Ford museum, though not of Ford."
     }
   ],
   "rejected_or_contradicted": [
@@ -173,16 +291,24 @@
       "type": "official",
       "what_happened": "Ford Motor Company history page returned HTTP 403 on 14 Nov 2026 (also the moving-assembly-line history pages); not used.",
       "checked_on": "2026-11-14"
+    },
+    {
+      "url": "https://americanhistory.si.edu/explore/exhibitions/american-enterprise/online/corporate-era/mass-production",
+      "type": "official",
+      "what_happened": "Smithsonian National Museum of American History “Mass Production” page returned HTTP 403 on 14 Nov 2026 to two user agents; not read and not used. Its search-result text (not opened) appears to say mass production “relegated workers to low-skill, mind-numbing jobs”; a lead for a second sourced downside once opened.",
+      "checked_on": "2026-11-14"
     }
   ],
   "open_questions": [
-    "Originality has no band: no primary record was opened. Leads are Henry Ford’s own account in My Life and Work (1923) and the contemporary study Ford Methods and the Ford Shops (Arnold and Faurote, 1915). The Henry Ford says the idea was adapted from slaughterhouse “disassembly lines”, so 81–100 would not be supported even with a primary record.",
-    "Longevity is 81–100: 1913 is 113 years ago, and The Henry Ford says many of the same methods are still in use today. That page shows no date; find a dated official statement of current use.",
+    "Nothing in this record can be confirmed on The Henry Ford alone (a museum and archive founded by Henry Ford). Independent sources have now been opened for the origin date, originality, depth and enabling (Ford’s 1922 book from the Library of Congress scan, the Library of Congress research guide, and Ford Motor Company’s Highland Park article). Recognition 41–60 and the current-use half of longevity still rest only on The Henry Ford and cannot be confirmed until an independent official source is opened.",
+    "Originality is 61–80: Ford’s own 1922 account says the idea came from the Chicago packers’ overhead trolley, and the Library of Congress names bakeries, mills, breweries and meat packing plants. Read more of My Life and Work (only the title page and pages 81–82 were read) and the 1915 Arnold and Faurote study (Internet Archive item fordmethodsandf00faurgoog, not yet opened) before confirmation.",
+    "Longevity is 81–100: the origin (1913) is from Ford’s own book; the only current-use statement is The Henry Ford K-12 guide (Last Updated 26 Feb 2026). Find an independent dated official statement of current use.",
+    "Dates differ by part of the line: Ford dates the first (magneto) line to about 1 April 1913; Ford Motor Company and the Library of Congress date the car line to October 1913.",
+    "The Smithsonian National Museum of American History “Mass Production” page was blocked (HTTP 403); it is a lead for independent recognition and for a further downside.",
     "Depth is 41–60: The Henry Ford gives a measured fall from 12½ hours to 93 minutes per car. No official source opened says it removed a fundamental barrier.",
     "Enabling is 41–60: The Henry Ford says manufacturers of every type adopted Ford’s methods, but names no specific follow-on ideas.",
     "Recognition is 41–60: The Henry Ford, a museum and archive, calls it “the world’s most influential assembly line”. No honour for the idea itself was searched for or found.",
     "Reach has no band: no official count of people working on or served by assembly lines was opened.",
-    "All the evidence comes from one institution (The Henry Ford). Ford Motor Company’s own history pages were blocked (HTTP 403).",
     "Downside note (not scored): The Henry Ford records labour turnover of 380 percent by late 1913, because workers disliked the new methods."
   ],
   "scoring": {
@@ -199,27 +325,32 @@
         "band": "41-60",
         "value": null,
         "evidence_urls": [
+          "https://archive.org/details/mylifework01ford",
+          "https://guides.loc.gov/this-month-in-business-history/October/Ford",
+          "https://corporate.ford.com/articles/history/highland-park/",
           "https://www.thehenryford.org/collections/explore/articles/ford-methods-and-the-ford-shops",
           "https://www.thehenryford.org/collections/explore/artifact/156416?AssetId=THF91628"
         ],
-        "reason": "Measured improvement in its field: a finished Model T every 93 minutes by early 1914, against 12½ hours with stationary assembly (The Henry Ford). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "Measured improvement in its field: a finished Model T every 93 minutes by early 1914, against 12½ hours with stationary assembly (The Henry Ford). Independent support: Ford’s own 1922 account (12 h 28 min to 1 h 33 min per chassis) and the Library of Congress (12.5 hours to 93 minutes). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "longevity": {
         "band": "81-100",
         "value": null,
         "evidence_urls": [
+          "https://archive.org/details/mylifework01ford",
           "https://www.thehenryford.org/collections/explore/articles/ford-methods-and-the-ford-shops",
           "https://askus.thehenryford.org/K12/faq/433848"
         ],
-        "reason": "Origin around 1 April 1913 (The Henry Ford), 113 years ago; The Henry Ford says many of the same foundational methods are still in use today (page undated)."
+        "reason": "Origin about 1 April 1913 (Ford, My Life and Work, 1922, primary), 113 years ago; current use rests only on The Henry Ford (“many of the same foundational methods still in use today”, K-12 guide last updated 26 Feb 2026), so it cannot be confirmed until an independent official source is opened."
       },
       "enabling": {
         "band": "41-60",
         "value": null,
         "evidence_urls": [
-          "https://askus.thehenryford.org/K12/faq/433848"
+          "https://askus.thehenryford.org/K12/faq/433848",
+          "https://guides.loc.gov/this-month-in-business-history/October/Ford"
         ],
-        "reason": "One documented follow-on: manufacturers of every type adopted Ford’s production methods (The Henry Ford). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "One documented follow-on: manufacturers of every type adopted Ford’s production methods (The Henry Ford). Independent support: the Library of Congress says other major car makers later took it up. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
         "band": "41-60",
@@ -227,21 +358,23 @@
         "evidence_urls": [
           "https://www.thehenryford.org/collections/explore/articles/ford-methods-and-the-ford-shops"
         ],
-        "reason": "The Henry Ford, a museum and archive, calls Ford’s 1913 line “the world’s most influential assembly line”. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "The Henry Ford, a museum and archive, calls Ford’s 1913 line “the world’s most influential assembly line”. Rests only on The Henry Ford, so it cannot be confirmed until an independent official source is opened. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "No sourced data."
+        "evidence_urls": [
+          "https://archive.org/details/mylifework01ford"
+        ],
+        "reason": "Primary record (Henry Ford, My Life and Work, 1922, Library of Congress scan) of the first moving line about 1 April 1913, with earlier work named by Ford himself (the Chicago packers’ overhead trolley) and by the Library of Congress (bakeries, mills, breweries and meat packing plants). Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 32.7,
-      "high": 80.0
+      "low": 38.8,
+      "high": 78.0
     },
-    "tie_break_notes": "Draft only, method v0.1. Missing: reach, originality. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach. No headline score until all six criteria have a band and staff have confirmed the facts.",
     "edit_history": [
       {
         "edited_at": "2026-11-14",
@@ -278,6 +411,21 @@
           "high": 80.0
         },
         "edited_why": "Band call: 41–60, because the evidence is a museum and archive calling it “the world’s most influential assembly line”, not an honour for the idea. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "originality",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": {
+          "low": 32.7,
+          "high": 80.0
+        },
+        "range_to": {
+          "low": 38.8,
+          "high": 78.0
+        },
+        "edited_why": "Band call after review: the Library of Congress scan of Ford’s My Life and Work (1922) was opened, giving a primary record of the first moving line with earlier work named by Ford himself, so originality 61–80 (not 81–100). Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       }
     ]
   }
