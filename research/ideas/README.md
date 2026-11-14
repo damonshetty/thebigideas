@@ -12,6 +12,6 @@ Each launch idea has its own editable file in this folder, named `<slug>.json`, 
 - Judgement-call bands made by The Big Ideas bot are logged in `scoring.edit_history` (with `band_from: null` when the record is first sourced) and tagged in the scoring reason. Only the three batch-2 calls of 10 Nov 2026 were made at Damon's request and say so; later calls say “Band judgement by The Big Ideas bot, <date>; Damon to review and can change.” Notes on a band that was questioned but kept use the same band in `band_from` and `band_to`.
 - Backups now pack this `research/` folder beside the database dump, because these records are not stored in Postgres.
 
-Shortlist ideas have a title, category, reason for picking them, and empty source lists. Only ideas marked `research_status: sourced` have been put through source checks (28 as of 14 Nov 2026).
+Shortlist ideas have a title, category, reason for picking them, and empty source lists. Only ideas marked `research_status: sourced` have been put through source checks (32 as of 14 Nov 2026).
 
 `pnpm check:idea-records` also lists, for information only, draft ideas outside these records that still carry unconfirmed facts from the 1 Nov CSV pass (`research/candidates.csv`). They are kept as working notes and must get their own record, with sources re-opened, before any use.

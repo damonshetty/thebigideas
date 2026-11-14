@@ -3,69 +3,299 @@
   "title": "Semi-dwarf wheat",
   "type": "invention",
   "category_slug": "food-and-agriculture",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "The short-straw wheat associated with the Green Revolution, with prize records and research-institute documents.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 8 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "Semi-dwarf wheat has short, strong stems, so it can carry heavy heads of grain without falling over. In his 1970 Nobel lecture, Norman Borlaug said yields in Mexico were limited by tall plants lodging, so his programme took dwarfness from Norin 10, a Japanese wheat, and from 1954 crossed it into Mexican types. He said the resulting dwarf Mexican wheats, grown with new methods, generally yield two to three times as much as the best older tall varieties. In 1969–70, 55% of Pakistan’s wheat area and 35% of India’s was sown to them or their derivatives, which he called the main catalyst of the green revolution. Borlaug won the 1970 Nobel Peace Prize “for having given a well-founded hope – the green revolution”. The UN Food and Agriculture Organization (FAO) recorded large yield gains, and warned that costly seeds and inputs could exclude poor farmers and that relying on a few varieties risked losing traditional ones. CIMMYT, which grew out of Borlaug’s programme, says its wheat is grown on over 60 million hectares today.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary (batch 8), from Borlaug’s Nobel lecture, the Nobel Prize site, CIMMYT and FAO."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Borlaug’s Nobel Lecture (1970): the dwarfness came from Norin 10, a Japanese dwarf wheat, crossed into Mexican types from 1954",
+      "quote_or_value": "A search was therefore made among wheat from different areas of the world to locate a suitable source of genetic dwarfness to overcome this barrier. Norin 10, an extremely dwarf wheat from Japan, proved to be a suitable source. Through a series of crosses and re-crosses begun in 1954, dwarfness was incorporated into the superior, new-combination Mexican types, finally giving rise to a group of so-called dwarf Mexican wheat varieties.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162007/https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Norman Borlaug’s Nobel Lecture “The Green Revolution, Peace, and Humanity”, 11 December 1970 (NobelPrize.org, from Nobel Lectures, Peace 1951–1970), opened 14 Nov 2026 and read in full. Borlaug’s own account, so a primary record of the work. Borlaug names the earlier dwarf wheat himself."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "type": "primary",
+      "supports": "longevity",
+      "what_it_supports": "Borlaug’s Nobel Lecture: crosses to make dwarf Mexican wheats began in 1954 (origin date)",
+      "quote_or_value": "Through a series of crosses and re-crosses begun in 1954, dwarfness was incorporated into the superior, new-combination Mexican types",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162007/https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same lecture."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "type": "primary",
+      "supports": "depth",
+      "what_it_supports": "Borlaug’s Nobel Lecture: with the new production methods the dwarf varieties yield in general double or triple the best older tall-strawed varieties",
+      "quote_or_value": "There, also, was developed the new production technology which permits these varieties, when properly cultivated, to express their high genetic grain-yield potential – in general, double or triple that of the best yielders among older, tall-strawed varieties.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162007/https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same lecture. Yield potential under good management, as stated by the breeder."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "type": "primary",
+      "supports": "enabling",
+      "what_it_supports": "Borlaug’s Nobel Lecture: the Mexican dwarf wheats and their Indian and Pakistani derivatives were the principal catalyst of the green revolution; in 1969–70 they covered 55% of Pakistan’s and 35% of India’s wheat area",
+      "quote_or_value": "Nevertheless, it is the Mexican dwarf wheat varieties, and their more recent Indian and Pakistani derivatives, that have been the principal catalyst in triggering off the green revolution. […] during the 1969-1970 crop season, fifty-five percent of the six million hectares sown to wheat in Pakistan and thirty-five percent of the fourteen million hectares in India were sown to Mexican varieties or their derivatives.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162007/https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same lecture."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/1970/borlaug/facts/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Nobel Peace Prize 1970 to Norman Borlaug “for having given a well-founded hope - the green revolution”; the Nobel facts page says he developed dwarf wheat",
+      "quote_or_value": "Prize motivation: “for having given a well-founded hope - the green revolution” […] Borlaug recommended improved methods of cultivation, and developed a robust strain of wheat - dwarf wheat - that was adapted to Mexican conditions.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162031/https://www.nobelprize.org/prizes/peace/1970/borlaug/facts/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel Prize facts page for Borlaug, opened 14 Nov 2026. The citation names the green revolution, not dwarf wheat; the facts page links the two."
+    },
+    {
+      "url": "https://www.cimmyt.org/about/our-history/",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "CIMMYT: the Mexican programme under Borlaug bred higher-yielding wheat that helped Mexico become self-sufficient in the 1950s and helped India and Pakistan stave off famine in the 1960s and 70s",
+      "quote_or_value": "Under the scientific leadership of Norman E. Borlaug, the program developed higher yielding wheat varieties that were more resistant to diseases and provided stable yields in changing conditions for developing countries. HELPING OUR PEOPLE These varieties helped Mexico attain self-sufficiency in wheat production in the 1950s. In the 1960s and 70s, the same varieties helped India and Pakistan to stave off famine and produce record harvests.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162056/https://www.cimmyt.org/about/our-history/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "International Maize and Wheat Improvement Center (CIMMYT), “Our history” (cimmyt.org, no date shown), opened 14 Nov 2026. CIMMYT grew out of Borlaug’s programme, so it is not independent. It says “higher yielding”, not “dwarf”; logged for context, no band of its own."
+    },
+    {
+      "url": "https://www.cimmyt.org/work/wheat-research/",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "CIMMYT: its wheat germplasm is present in over 60 million hectares of wheat today",
+      "quote_or_value": "CIMMYT’s GWP is the world’s largest public wheat breeding program, delivering climate-resilient, high-yielding wheat varieties to over 200 partners across the globe. Our germplasm is present in over 60 million hectares of wheat crop, contributing directly to global food security and farmer livelihoods.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162200/https://www.cimmyt.org/work/wheat-research/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "CIMMYT “Wheat research” page (cimmyt.org, no date shown), opened 14 Nov 2026. Present-day use of CIMMYT wheat; it does not say how much of it is semi-dwarf."
+    },
+    {
+      "url": "https://www.fao.org/4/x0262e/x0262e06.htm",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "FAO (1996): within 20 years almost half the wheat and rice land in developing countries had the new high-yielding varieties; world cereal yields rose from 1.4 to 2.7 tonnes per hectare",
+      "quote_or_value": "BEGINNING in the 1960s, improved, high-yielding varieties of wheat spread quickly across Asia, soon followed by new strains of rice. Within 20 years, almost half the wheat and rice land in developing countries was being sown with the new varieties. […] The gains in production were dramatic: world cereal yields jumped from 1.4 tonnes per hectare in the early 1 960s to 2.7 tonnes per hectare in 1989-91.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162538/https://www.fao.org/4/x0262e/x0262e06.htm",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "FAO, “Food for All” (World Food Summit, 1996), section “Towards a new green revolution” (fao.org), opened 14 Nov 2026. The quote keeps the page’s own typo (“1 960s”). It speaks of high-yielding varieties together with fertiliser, pesticides and irrigation, not semi-dwarf wheat alone, so it fills no band."
+    },
+    {
+      "url": "https://www.fao.org/4/x0262e/x0262e06.htm",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "FAO (1996): the green revolution’s bought seeds and costly inputs could exclude poor farmers, and reliance on a few high-yielding varieties risks losing traditional varieties",
+      "quote_or_value": "Reliance on seeds that have to be bought rather than saved from year to year and that require expensive inputs may exclude many poor farmers from the benefits of a green revolution. […] Widespread use of just a few high-yielding varieties of wheat and rice may lead to the Loss of traditional varieties and increase vulnerability to pests and diseases.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114162538/https://www.fao.org/4/x0262e/x0262e06.htm",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same FAO page. A sourced downside, recorded as a note only and not scored."
+    }
+  ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Reach has no band: the sources give hectares (55% of Pakistan’s and 35% of India’s wheat area in 1969–70; CIMMYT germplasm on over 60 million hectares today), not people. An official count of people fed, or of the share of world wheat that is semi-dwarf, is needed.",
+    "Depth is 41–60 as a band call: Borlaug gives yields of double or triple the best older varieties under good management, a substantial improvement. CIMMYT says the varieties helped India and Pakistan “stave off famine”, which could support 81–100, but that is a broad statement from the programme’s own successor.",
+    "Longevity is 61–80 as a band call: crosses began in 1954 (72 years ago). The present-day evidence is CIMMYT germplasm on over 60 million hectares, which does not say how much is semi-dwarf.",
+    "Recognition is 61–80 as a band call: the 1970 Nobel citation names the green revolution, not semi-dwarf wheat; the Nobel facts page says Borlaug developed dwarf wheat.",
+    "Originality is 41–60 as a band call: Borlaug himself took the dwarfness from Norin 10, an existing Japanese dwarf wheat. Norin 10’s own origin has not been checked.",
+    "Enabling is 41–60 as a band call: one documented follow-on, the Indian and Pakistani derivative varieties that Borlaug calls the catalyst of the green revolution.",
+    "Downside notes (not scored): FAO says bought seeds and expensive inputs could exclude poor farmers, and that reliance on a few varieties risks losing traditional ones and increases vulnerability to pests and diseases."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/"
+        ],
+        "reason": "Substantial measured improvement: yields in general double or triple those of the best older tall-strawed varieties under good management (Borlaug, Nobel Lecture 1970). Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       },
       "longevity": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/",
+          "https://www.cimmyt.org/work/wheat-research/"
+        ],
+        "reason": "Origin 1954 (crosses begun, Borlaug’s Nobel lecture), 72 years ago; current use: CIMMYT germplasm on over 60 million hectares of wheat. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/"
+        ],
+        "reason": "One documented follow-on: Indian and Pakistani derivative varieties, which Borlaug calls the principal catalyst of the green revolution. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/peace/1970/borlaug/facts/"
+        ],
+        "reason": "A major honour naming the wider idea: the 1970 Nobel Peace Prize “for having given a well-founded hope - the green revolution”; the Nobel facts page credits Borlaug with developing dwarf wheat. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       },
       "originality": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/peace/1970/borlaug/lecture/"
+        ],
+        "reason": "An improvement on earlier work: the dwarfness came from Norin 10, an existing Japanese dwarf wheat (Borlaug). Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 35.8,
+      "high": 75.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "depth",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 35.8,
+          "high": 75.0
+        },
+        "edited_why": "Band call: 41–60, because the breeder’s yield figures show a substantial gain, while the famine claim is broad and not independent. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "longevity",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 35.8,
+          "high": 75.0
+        },
+        "edited_why": "Band call: 61–80, because the present-day evidence does not say how much CIMMYT wheat is semi-dwarf. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 35.8,
+          "high": 75.0
+        },
+        "edited_why": "Band call: 41–60, because one follow-on (the derivative varieties) is documented. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "recognition",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 35.8,
+          "high": 75.0
+        },
+        "edited_why": "Band call: 61–80 (not 81–100), because the Nobel citation names the green revolution rather than semi-dwarf wheat. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "originality",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 35.8,
+          "high": 75.0
+        },
+        "edited_why": "Band call: 41–60, because Borlaug took the dwarfness from an existing wheat, Norin 10. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      }
+    ]
   }
 }
