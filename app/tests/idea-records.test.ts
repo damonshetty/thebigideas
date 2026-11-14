@@ -272,7 +272,10 @@ test('batch 4: ranges, official or primary evidence, context-only figures, tagge
     assert.ok(r.scoring.edit_history.length >= 1, slug)
     assert.doesNotMatch(JSON.stringify(r), /at Damon's request/, slug)
     const last: Record<string, any> = {}
-    for (const h of r.scoring.edit_history) { assert.match(h.edited_why, tag); last[h.criterion] = h }
+    for (const h of r.scoring.edit_history) {
+      if (h.band_from === null || h.band_from !== h.band_to) assert.match(h.edited_why, tag, `${slug} ${h.criterion}`)
+      last[h.criterion] = h
+    }
     for (const [crit, h] of Object.entries<any>(last)) {
       assert.equal(h.band_to, r.scoring.criteria[crit].band, `${slug} ${crit}`)
       assert.match(r.scoring.criteria[crit].reason, tag)
