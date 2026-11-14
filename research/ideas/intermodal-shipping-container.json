@@ -163,7 +163,7 @@
       "archive_captured_on": "2026-11-14",
       "fetch_ok": true,
       "metadata_only": false,
-      "context_only": false,
+      "context_only": true,
       "source_note": "Official Federal Reserve Bank of Richmond publication (Region Focus, Second/Third Quarter 2012, economic history article), PDF opened 14 Nov 2026. It does not give an official cost series: it attributes the figures to McLean’s own experts via Levinson’s book (secondary). It differs from the Port Authority’s $5.86. Logged as context for depth; no band of its own."
     }
   ],

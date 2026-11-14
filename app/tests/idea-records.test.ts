@@ -415,7 +415,7 @@ test('batch 6: business ideas ranges, official or primary evidence, sourced down
   assert.ok(al.open_questions.some((q: string) => /Nothing in this record can be confirmed on The Henry Ford alone/.test(q)))
   assert.ok(sc.sources.some((s: any) => /to which they would be exposed/.test(s.quote_or_value)))
   assert.ok(sc.sources.some((s: any) => /36\.6-fold/.test(s.source_note)))
-  assert.ok(sc.sources.some((s: any) => (s.url || '').includes('richmondfed.org') && !s.supports))
+  assert.ok(sc.sources.some((s: any) => (s.url || '').includes('richmondfed.org') && !s.supports && s.context_only === true))
   assert.ok(sc.open_questions.some((q: string) => /cannot be confirmed on the unsourced 2015 PORTfolio figures/.test(q)))
   assert.match(mc.scoring.criteria.reach.reason, /Grameen-only floor/)
   assert.ok(mc.sources.some((s: any) => s.type === 'official' && s.supports === 'reach' && /46\.956 million borrowers/.test(s.what_it_supports)))

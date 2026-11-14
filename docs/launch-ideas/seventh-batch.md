@@ -100,7 +100,7 @@ Draft score, method v0.1: reach: no band; depth: no band; longevity 81–100; en
 
 Reasons:
 
-- reach: No sourced data.
+- reach: No band: whether universal ratification counts as reach is an open method question for Damon (it would give 81–100 and a range of 55.8–95).
 - depth: No sourced data.
 - longevity: Origin 22 August 1864 (Convention text, primary), 162 years ago; in core use: the four 1949 Conventions have been universally ratified and are largely customary law binding on all states (Swiss FDFA). Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change.
 - enabling: Named major follow-ons: the 1899, 1906, 1907 and 1929 conventions, the four 1949 Conventions and the Additional Protocols of 1977 and 2005 (Swiss FDFA); the ICRC says they are at the core of international humanitarian law. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change.
@@ -113,7 +113,7 @@ Reasons:
 
 Gaps and open questions:
 
-- Reach has no band: the Conventions bind every state (universal ratification), but they protect people caught up in armed conflict, and no official source counts how many people that is. Universal ratification is not the same as people reached; Damon to decide whether legal coverage of every state should count for reach.
+- Open question for Damon (method call): reach has no band. The four 1949 Conventions are universally ratified (Swiss FDFA), so they bind every state, but they protect people caught up in armed conflict and no official source counts how many people that is. Whether universal ratification counts as reach is a method decision for Damon. If it counts as 81–100, the draft range would become 55.8–95; until he decides, reach stays empty and the range stays 35.5–95.
 - Depth has no band: no official source opened here measures lives saved or harm prevented.
 - Originality is 61–80 as a band call: the 1864 text is a primary record, and no earlier work by others appears in the sources opened. But the ICRC treaty page (not readable without JavaScript) appears to describe a Geneva Conference in 1863 that came first; it is a named lead not yet opened, so 81–100 is not clearly supported. If it shows the 1863 meeting was only the same committee’s preparatory step, 81–100 may be right.
 - Longevity is 81–100 as a band call: the idea dates from 1864 (162 years ago), but the 1864 treaty itself has been replaced; the current-use evidence is the universally ratified 1949 Conventions.
@@ -245,6 +245,6 @@ Bands that follow directly from the rubric anchors, not tagged as calls:
 
 Left empty, with no band:
 
-- Reach for the Declaration, the Geneva Conventions and Magna Carta: no official count of people reached.
+- Reach for the Declaration, the Geneva Conventions and Magna Carta: no official count of people reached. For the Geneva Conventions, whether universal ratification counts as reach is an open method question for Damon; if it counts as 81–100, the range would be 55.8–95.
 - Depth for the Declaration, the Geneva Conventions and Magna Carta: nothing is measured.
 - Enabling for the NHS: no named follow-ons.

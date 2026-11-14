@@ -8,7 +8,7 @@ The only sourced downside is a limitation of comparative advantage from the WTO 
 
 Each source has its own `checked_on` date and, where Wayback could take one, a fresh snapshot with its own `archive_captured_on` date.
 
-Judgement-call bands in this batch are the bot’s own, tagged “Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change.” Damon asked the bot to make band calls only for the three batch-2 judgements on 10 November and has not said whether it should keep making them, so these await his review. Each is logged in `scoring.edit_history` and listed below.
+Judgement-call bands in this batch are the bot’s own, tagged “Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change.” Damon told Big Ideas Reviewer on 14 Nov 2026, as relayed, “Yes, the bot can keep making the close scoring calls on future batches, and I’ll change any I disagree with”, so these stand as drafts for his review. Each is logged in `scoring.edit_history` and listed below.
 
 Full records: `research/ideas/game-theory.json`, `research/ideas/double-entry-bookkeeping.json`, `research/ideas/comparative-advantage.json`, `research/ideas/randomized-controlled-trial.json`.
 
