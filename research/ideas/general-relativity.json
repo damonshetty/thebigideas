@@ -16,9 +16,15 @@
     },
     {
       "text": "Albert Einstein presented his field equations of gravitation to the Prussian Academy of Sciences in Berlin on 25 November 1915. The paper, “Die Feldgleichungen der Gravitation”, ends by saying that the general theory of relativity is now complete as a logical structure and leads to a theory of gravitation that explains the motion of Mercury’s perihelion. It followed earlier papers on the theory that he gave to the Academy in 1914 and 1915, and he published the full account, “Die Grundlage der allgemeinen Relativitätstheorie”, in Annalen der Physik in 1916. The theory is still being tested: NASA’s Gravity Probe B, launched in 2004, was built to test two of its predictions. The 2017 Nobel Prize in Physics went to the first observation of gravitational waves, which Einstein had predicted, and the Nobel Committee called them “an entirely new way of observing the most violent events in space”. Einstein’s own 1921 Nobel Prize was for theoretical physics and especially the photoelectric effect, not for relativity.",
+      "status": "superseded",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary after reading the 1915 Academy paper (Berlin-Brandenburg Academy PDF), the Max Planck Institute list of Einstein’s Academy papers, the Crossref record of the 1916 Annalen paper, NASA’s Gravity Probe B page and the Nobel 1921 and 2017 pages on 14 Nov 2026. Superseded on 14 Nov 2026 after the review of 205c4b0 and 597c88c."
+    },
+    {
+      "text": "Albert Einstein presented his field equations of gravitation to the Prussian Academy of Sciences in Berlin on 25 November 1915. The paper, “Die Feldgleichungen der Gravitation”, ends by saying that the general theory of relativity is now complete as a logical structure and leads to a theory of gravitation that explains the motion of Mercury’s perihelion. It followed earlier papers on the theory that he gave to the Academy in 1914 and 1915. Five days earlier, on 20 November 1915, the mathematician David Hilbert had presented a paper in Göttingen that also derived gravitational field equations, while crediting Einstein’s theory. Einstein published the full account, “Die Grundlage der allgemeinen Relativitätstheorie”, in Annalen der Physik in 1916. The theory is still being tested: NASA’s Gravity Probe B, launched in 2004, was built to test two of its predictions. The 2017 Nobel Prize in Physics went to the first observation of gravitational waves, which Einstein had predicted, and the Nobel Committee called them “an entirely new way of observing the most violent events in space”. The Royal Society awarded Einstein its Copley Medal in 1925 “for his theory of relativity and for his contributions to quantum theory”, according to its archive. His 1921 Nobel Prize was for theoretical physics and especially the photoelectric effect, not for relativity.",
       "status": "current",
       "edited_at": "2026-11-14",
-      "edited_why": "First sourced summary after reading the 1915 Academy paper (Berlin-Brandenburg Academy PDF), the Max Planck Institute list of Einstein’s Academy papers, the Crossref record of the 1916 Annalen paper, NASA’s Gravity Probe B page and the Nobel 1921 and 2017 pages on 14 Nov 2026."
+      "edited_why": "Review of 597c88c: added Hilbert’s parallel November 1915 work and the Royal Society’s 1925 Copley Medal record, both from opened primary or official records."
     }
   ],
   "sources": [
@@ -149,13 +155,77 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": true,
-      "source_note": "Official Royal Society Copley Medal page, opened 14 Nov 2026. It does not give Einstein’s citation. context_only=true: fills no recognition band."
+      "source_note": "Official Royal Society Copley Medal page, opened 14 Nov 2026. It does not give Einstein’s citation; the official archive record NLB/68/816 does. context_only=true: fills no recognition band."
+    },
+    {
+      "url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1915/LOG_0050.pdf",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Hilbert, “Die Grundlagen der Physik (Erste Mitteilung)”, Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Math.-phys. Klasse 1915, pp. 395–408 (pages as given by EuDML), presented 20 November 1915: gravitational field equations derived in parallel with Einstein",
+      "quote_or_value": "Die Grundlagen der Physik. (Erste Mitteilung.) Von David Hilbert. Vorgelegt in der Sitzung vom 20. November 1915. Die gewaltigen Problemstellungen von Einstein sowie dessen scharfsinnige zu ihrer Lösung ersonnenen Methoden […] haben der Untersuchung über die Grundlagen der Physik neue Wege eröffnet. Ich möchte im Folgenden […] ein neues System von Grundgleichungen der Physik aufstellen, […] in denen, wie ich glaube, die Lösung der Probleme von Einstein und Mie gleichzeitig enthalten ist. […] (p. 404) […] erhalten die Gravitationsgleichungen wegen (20) die Gestalt (21) [√g K]μν + ∂√g L/∂gμν = 0. Das erste Glied linker Hand wird [√g K]μν = √g (Kμν − ½ K gμν)",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114142316/https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1915/LOG_0050.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Primary text: scan of the printed 1915 volume digitised by the Göttingen State and University Library (GDZ), PDF downloaded 14 Nov 2026 (first logged as a lead, then opened). The scan has no text layer; pages 395 (title and opening), 401 and 404 (the gravitational equations) were read from page images. The printed version’s footnote 1 cites Einstein’s Academy papers including “1915 S. […] 844”, his 25 November paper, so this print appeared after that paper; when the printed issue came out, and how it compares with Hilbert’s proofs, was not checked. Hilbert credits Einstein’s problems and methods and calls the theory “der Einsteinschen allgemeinen Relativitätstheorie” (p. 404); he does not claim the theory itself, but he presents gravitational field equations in parallel, five days before Einstein’s paper. Found through EuDML (https://eudml.org/doc/58946), which links to the GDZ copy."
+    },
+    {
+      "url": "https://gdz.sub.uni-goettingen.de/id/PPN252457811_1915",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Göttingen State and University Library (GDZ): digitised volume Nachrichten … Math.-phys. Klasse 1915 (PPN252457811_1915)",
+      "quote_or_value": "Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse, Jahr 1915 […] Digitalisiert: Niedersächsische Staats- und Universitätsbibliothek Göttingen […] LOG Id: LOG_0050 LOG Titel: Die Grundlagen der Physik. (Erste Mitteilung.)",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114142330/https://gdz.sub.uni-goettingen.de/id/PPN252457811_1915",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official library record for the volume that holds Hilbert’s paper (the old GDZ resolver for PPN GDZPPN002504286 redirects here). Shows where the scan comes from; no band of its own."
+    },
+    {
+      "url": "https://catalogues.royalsociety.org/CalMView/Record.aspx?id=NLB%2F68%2F816&src=CalmView.Catalog",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Royal Society archive: letter of 5 November 1925 awarding Einstein the Copley Medal “for his theory of relativity and for his contributions to quantum theory”",
+      "quote_or_value": "Copy letter from James Hopwood Jeans, Secretary of the Royal Society; to Professor [Albert] Einstein, ForMemRS. Date 5 November 1925. Description: Has the pleasure of awarding the Copley Medal to Professor [Albert] Einstein for his theory of relativity and for his contributions to quantum theory; hopes that he can receive it in person at the Anniversary Meeting on 30 November.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114142425/https://catalogues.royalsociety.org/CalMView/Record.aspx?id=NLB%2F68%2F816&src=CalmView.Catalog",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Royal Society archive catalogue record NLB/68/816 (New Letter Book vol. 68, p. 436), opened 14 Nov 2026. This is the catalogue’s description of the letter; the letter image itself was not opened. It names “his theory of relativity” without saying special or general."
+    },
+    {
+      "url": "https://catalogues.royalsociety.org/CalMView/Record.aspx?id=NA8213&src=CalmView.Persons",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Royal Society archive: Einstein’s Fellow record lists “Nobel Prize (Physics) 1921, Franklin Medal 1935” but not the Copley Medal",
+      "quote_or_value": "Medals and prizes: Nobel Prize (Physics) 1921 Franklin Medal 1935 Membership category Foreign Member Date of election 05/05/1921",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114142537/https://catalogues.royalsociety.org/CalMView/Record.aspx?id=NA8213&src=CalmView.Persons",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Official Royal Society archive person record NA8213, opened 14 Nov 2026. It does not list the 1925 Copley Medal, although the letter book record above does. Logged so the gap is visible; no band of its own. context_only=true."
     }
   ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Originality is 81–100 under the rubric wording (no earlier independent work appears in our sources). Before confirmation, check the primary record for any parallel work by others in November 1915 (for example David Hilbert’s paper to the Göttingen academy) and drop to 61–80 if a primary or official source shows parallel credit.",
-    "Recognition: a search result (not a Royal Society page) gave Einstein’s 1925 Copley Medal citation as “For his theory of relativity and his contributions to the quantum theory”. Find an official Royal Society record of it; if it names relativity it could support 61–80. Einstein’s Nobel was not for relativity.",
+    "Originality is 61–80: Hilbert’s 20 November 1915 Göttingen paper (opened from the library scan) gives gravitational field equations in parallel with Einstein’s 25 November paper, while crediting Einstein’s theory. The printed version cites Einstein’s 25 November paper, so check when it was printed and whether Hilbert’s proofs differ before confirmation. Read the rest of Hilbert’s paper (only pp. 395, 401 and 404 were read from page images).",
+    "Recognition is 61–80 on the Royal Society letter-book record of the 1925 Copley Medal. Open the letter image itself, and note that Einstein’s Fellow record omits the medal. The citation says “theory of relativity” (not general relativity specifically) and is shared with quantum theory.",
     "Read the 1916 Annalen paper (Wiley returned 403; only Crossref was read).",
     "Reach and depth: no official source opened gives a people count or a measured outcome. An official source on relativity corrections in satellite navigation (for example GPS) might support depth or reach; none was opened.",
     "Enabling is 41–60 (one documented follow-on: gravitational-wave astronomy). Other follow-ons need their own official sources.",
@@ -192,29 +262,32 @@
         "evidence_urls": [
           "https://www.nobelprize.org/prizes/physics/2017/press-release/"
         ],
-        "reason": "DRAFT. The Nobel Committee says gravitational waves, predicted by Einstein, are an entirely new way of observing space: one important documented follow-on, band 41–60. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "reason": "DRAFT. The Nobel Committee says gravitational waves, predicted by Einstein, are an entirely new way of observing space: one important documented follow-on, band 41–60. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
-        "band": null,
-        "value": null,
-        "evidence_urls": [],
-        "reason": "No sourced data. Einstein’s 1921 Nobel was not for relativity (context only); the Copley Medal page lists Einstein without a citation (context only)."
-      },
-      "originality": {
-        "band": "81-100",
+        "band": "61-80",
         "value": null,
         "evidence_urls": [
-          "https://d-nb.info/1379427029/34"
+          "https://catalogues.royalsociety.org/CalMView/Record.aspx?id=NLB%2F68%2F816&src=CalmView.Catalog"
         ],
-        "reason": "DRAFT. A primary record (Einstein’s 25 November 1915 Academy paper, read in full) presents the completed theory, and no earlier independent work by others appears in our sources; the earlier 1914–1915 papers are Einstein’s own: band 81–100. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "reason": "DRAFT. The Royal Society’s own archive records the 1925 Copley Medal awarded to Einstein “for his theory of relativity and for his contributions to quantum theory”: a major honour naming the idea, band 61–80. Held at 61–80 because the citation does not say general relativity specifically, it is shared with quantum theory, and Einstein’s Royal Society Fellow record does not list the medal. His 1921 Nobel Prize was not for relativity. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      "originality": {
+        "band": "61-80",
+        "value": null,
+        "evidence_urls": [
+          "https://d-nb.info/1379427029/34",
+          "https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1915/LOG_0050.pdf"
+        ],
+        "reason": "DRAFT. A primary record (Einstein’s 25 November 1915 Academy paper, read in full) presents the completed theory, but a second primary record (Hilbert’s paper presented to the Göttingen academy on 20 November 1915, opened from the Göttingen library scan) derives gravitational field equations in parallel. Hilbert credits Einstein’s theory, but parallel work by another person appears in our sources, so the rubric gives band 61–80. Who wrote the final equations first is not settled by these records and does not change the band. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 26.4,
-      "high": 94.0
+      "low": 30.5,
+      "high": 90.0
     },
-    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth, recognition. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth. No headline score until all six criteria have a band and staff have confirmed the facts.",
     "edit_history": [
       {
         "edited_at": "2026-11-14",
@@ -226,7 +299,7 @@
           "low": 26.4,
           "high": 94.0
         },
-        "edited_why": "Originality set at 81–100 by the rubric wording, with a check for parallel work by others left open. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "edited_why": "Originality set at 81–100 by the rubric wording, with a check for parallel work by others left open. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       {
         "edited_at": "2026-11-14",
@@ -238,7 +311,37 @@
           "low": 26.4,
           "high": 94.0
         },
-        "edited_why": "Enabling set at 41–60 (one documented follow-on) rather than 61–80. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "edited_why": "Enabling set at 41–60 (one documented follow-on) rather than 61–80. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "originality",
+        "band_from": "81-100",
+        "band_to": "61-80",
+        "range_from": {
+          "low": 26.4,
+          "high": 94.0
+        },
+        "range_to": {
+          "low": 24.4,
+          "high": 92.0
+        },
+        "edited_why": "Originality lowered from 81–100 to 61–80 after the review of 597c88c: Hilbert’s Nov 1915 paper was logged and opened (GDZ scan) and shows parallel work on the field equations. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "recognition",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": {
+          "low": 24.4,
+          "high": 92.0
+        },
+        "range_to": {
+          "low": 30.5,
+          "high": 90.0
+        },
+        "edited_why": "Recognition set at 61–80 after the official Royal Society archive record of the 1925 Copley Medal was opened (review of 597c88c asked for official records, not search results). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     ]
   }

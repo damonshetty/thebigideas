@@ -22,9 +22,15 @@
     },
     {
       "text": "On 17 December 1903 at Kitty Hawk, North Carolina, Orville and Wilbur Wright made the first flights of their powered aeroplane, the Wright Flyer: the first lasted 12 seconds and covered 36 m, the best of the day 59 seconds and 255.6 m. That is the account of the Smithsonian’s National Air and Space Museum, which holds the Flyer and says the brothers’ wider work, including wind-tunnel and flight testing, laid the foundation of aeronautical engineering. The National Park Service gives the same date and quotes the telegram the brothers sent their father that afternoon (“Success four flights Thursday morning”), saying the flight “effectively launched the aviation age”. Their US patent 821,393, “Flying-Machine”, was filed on 23 March 1903 and granted on 22 May 1906; it covers ways of keeping a machine balanced in the air. Congress awarded the brothers a Gold Medal in 1909. The “first” is disputed: the Smithsonian notes that as many as a dozen people have claimed to have flown earlier, and it has a contract with the Estate of Orville Wright whose terms we have not been able to read. The European Commission says aviation produced 2% of global carbon dioxide emissions in 2022.",
+      "status": "superseded",
+      "edited_at": "2026-11-14",
+      "edited_why": "Review of 2c232dc: added the National Park Service as an independent official source for the date and the enabling claim; removed unsourced wording about the Smithsonian–Wright estate contract (its year, that it “bars” anything, and that it is “often cited against its neutrality”), because the contract statement could not be opened. Superseded on 14 Nov 2026 after the review of 205c4b0 and 597c88c."
+    },
+    {
+      "text": "On 17 December 1903 at Kitty Hawk, North Carolina, Orville and Wilbur Wright made the first flights of their powered aeroplane, the Wright Flyer: the first lasted 12 seconds and covered 36 m, the best of the day 59 seconds and 255.6 m. Those are the figures of the Smithsonian’s National Air and Space Museum, which holds the Flyer and says the brothers’ wider work, including wind-tunnel and flight testing, laid the foundation of aeronautical engineering. The National Park Service gives the same date and quotes the telegram the brothers sent their father that afternoon (“Success four flights Thursday morning … longest 57 seconds”), saying the flight “effectively launched the aviation age”. The telegram gives the longest flight as 57 seconds and the Smithsonian gives 59 seconds; each is shown as its own source gives it. Their US patent 821,393, “Flying-Machine”, was filed on 23 March 1903 and granted on 22 May 1906; it covers ways of keeping a machine balanced in the air. Congress awarded the brothers a Gold Medal in 1909. The “first” is disputed: the Smithsonian notes that as many as a dozen people have claimed to have flown earlier, and it has a contract with the Estate of Orville Wright whose terms we have not been able to read. The European Commission says aviation produced 2% of global carbon dioxide emissions in 2022.",
       "status": "current",
       "edited_at": "2026-11-14",
-      "edited_why": "Review of 2c232dc: added the National Park Service as an independent official source for the date and the enabling claim; removed unsourced wording about the Smithsonian–Wright estate contract (its year, that it “bars” anything, and that it is “often cited against its neutrality”), because the contract statement could not be opened."
+      "edited_why": "Review of 205c4b0: quote the telegram’s 57 seconds (NPS) and NASM’s 59 seconds each with its own source, without reconciling them."
     }
   ],
   "sources": [
@@ -170,7 +176,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Official US National Park Service “Teaching with Historic Places” article on Wright Brothers National Memorial (page says last updated 30 March 2023), opened 14 Nov 2026. Independent of the Smithsonian. It quotes the 17 December 1903 telegram; the telegram itself is in the Library of Congress Wright papers (logged as a lead: loc.gov blocked automated fetches on 14 Nov 2026)."
+      "source_note": "Official US National Park Service “Teaching with Historic Places” article on Wright Brothers National Memorial (page says last updated 30 March 2023), opened 14 Nov 2026. Independent of the Smithsonian. It quotes the 17 December 1903 telegram; the telegram itself is in the Library of Congress Wright papers (logged as a lead: loc.gov blocked automated fetches on 14 Nov 2026). The telegram gives the longest flight as 57 seconds; NASM gives 59 seconds. Both are quoted as their sources give them and are not reconciled."
     },
     {
       "url": "https://www.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm",
@@ -256,7 +262,8 @@
     "Read the rest of patent 821,393 (pages 5–10), including the claims.",
     "Reach: the World Bank passenger figure counts trips, not people, so it is context only. Find an official count of people who fly, if one exists.",
     "Depth: no official source opened states what powered flight changed in outcomes (time, cost or safety).",
-    "Enabling is 61–80, now on two official sources (NASM and NPS). “Foundation of aeronautical engineering” / “launched the aviation age” might support 81–100 (a whole field); Damon or staff to decide."
+    "Enabling is 61–80, now on two official sources (NASM and NPS). “Foundation of aeronautical engineering” / “launched the aviation age” might support 81–100 (a whole field); Damon or staff to decide.",
+    "Flight times differ by source: the 17 Dec 1903 telegram (quoted by NPS) says “longest 57 seconds”; NASM says 59 seconds. Both are shown as given; not reconciled."
   ],
   "scoring": {
     "method_version": "0.1",

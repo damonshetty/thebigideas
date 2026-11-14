@@ -252,9 +252,9 @@ test('review of 2c232dc: flight has an independent official source, unread contr
 
 test('batch 4: ranges, official or primary evidence, context-only figures, tagged band calls and unconfirmed facts', () => {
   const expected: Record<string, [number, number]> = {
-    'dna-double-helix': [26.5, 86], 'evolution-by-natural-selection': [24.4, 92], 'general-relativity': [26.4, 94], 'germ-theory-tuberculosis-bacillus': [32.5, 92],
+    'dna-double-helix': [26.5, 86], 'evolution-by-natural-selection': [24.4, 92], 'general-relativity': [30.5, 90], 'germ-theory-tuberculosis-bacillus': [32.5, 92],
   }
-  const tag = /Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change/
+  const tag = /Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change/
   for (const [slug, [lo, hi]] of Object.entries(expected)) {
     const r: any = recs.find((x) => x.slug === slug)!
     assert.equal(r.research_status, 'sourced', slug)
@@ -270,9 +270,12 @@ test('batch 4: ranges, official or primary evidence, context-only figures, tagge
       }
     }
     assert.ok(r.scoring.edit_history.length >= 1, slug)
-    for (const h of r.scoring.edit_history) {
-      assert.equal(h.band_to, r.scoring.criteria[h.criterion].band, `${slug} ${h.criterion}`)
-      assert.match(h.edited_why, tag); assert.match(r.scoring.criteria[h.criterion].reason, tag)
+    assert.doesNotMatch(JSON.stringify(r), /at Damon's request/, slug)
+    const last: Record<string, any> = {}
+    for (const h of r.scoring.edit_history) { assert.match(h.edited_why, tag); last[h.criterion] = h }
+    for (const [crit, h] of Object.entries<any>(last)) {
+      assert.equal(h.band_to, r.scoring.criteria[crit].band, `${slug} ${crit}`)
+      assert.match(r.scoring.criteria[crit].reason, tag)
     }
     for (const s of r.sources || []) { assert.equal(s.confirmed_by, '', slug); assert.equal(s.confirmed_at, '', slug) }
     for (const s of r.sources || []) if (s.fetch_ok && !s.metadata_only && s.type !== 'lead') assert.ok(s.archive_url && s.archive_captured_on, `${slug} snapshot ${s.url}`)
@@ -282,10 +285,21 @@ test('batch 4: ranges, official or primary evidence, context-only figures, tagge
   const ev: any = recs.find((x) => x.slug === 'evolution-by-natural-selection')!
   assert.ok(ev.sources.some((s: any) => /478 editions/.test(s.quote_or_value) && s.context_only && !s.supports))
   assert.equal(ev.scoring.criteria.recognition.band, null)
+  assert.ok(ev.scoring.criteria.longevity.evidence_urls.length >= 3)
+  assert.ok(ev.sources.some((s: any) => s.supports === 'longevity' && /6 January 2025/.test(s.source_note)))
+  assert.ok(ev.sources.some((s: any) => (s.url || '').includes('catalogues.royalsociety.org') && s.context_only))
   const gr: any = recs.find((x) => x.slug === 'general-relativity')!
-  assert.equal(gr.scoring.criteria.recognition.band, null)
+  assert.equal(gr.scoring.criteria.originality.band, '61-80')
+  assert.ok(gr.scoring.criteria.originality.evidence_urls.some((u: string) => u.includes('gdz.sub.uni-goettingen.de')))
+  assert.ok(gr.sources.some((s: any) => /Hilbert/.test(s.what_it_supports) && s.type === 'primary' && s.fetch_ok && s.archive_url))
+  assert.equal(gr.scoring.criteria.recognition.band, '61-80')
+  assert.deepEqual(gr.scoring.criteria.recognition.evidence_urls.map((u: string) => new URL(u).host), ['catalogues.royalsociety.org'])
+  assert.ok(gr.scoring.edit_history.some((h: any) => h.criterion === 'originality' && h.band_from === '81-100' && h.band_to === '61-80'))
   assert.ok(gr.sources.some((s: any) => /photoelectric/.test(s.quote_or_value) && s.context_only))
   const tb: any = recs.find((x) => x.slug === 'germ-theory-tuberculosis-bacillus')!
   assert.ok(tb.sources.some((s: any) => /86 million/.test(s.quote_or_value) && s.context_only && !s.supports))
   assert.equal(tb.scoring.criteria.depth.band, null)
+  assert.ok(tb.sources.some((s: any) => /Berliner klinische Wochenschrift issue \(Nr\. 15\) has not been opened/.test(s.source_note)))
+  const fl: any = recs.find((x) => x.slug === 'powered-aeroplane-flight')!
+  assert.match(currentSummary(fl), /57 seconds/); assert.match(currentSummary(fl), /59 seconds/)
 })

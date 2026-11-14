@@ -52,7 +52,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Primary text as reproduced in Koch’s collected works (Gesammelte Werke, Band 1, pp. 428–445) on the Robert Koch Institute’s official repository; PDF with text layer read in full on 14 Nov 2026. The footnote gives the original as “Berliner klinische Wochenschrift, 1882, Nr. 15”; the 1882 journal issue itself was not opened. In English: “All these facts together justify the statement that the bacilli found in tuberculous substances are not merely companions of the tuberculous process but its cause.”"
+      "source_note": "Primary text as reproduced in Koch’s collected works (Gesammelte Werke, Band 1, pp. 428–445) on the Robert Koch Institute’s official repository; PDF with text layer read in full on 14 Nov 2026. The footnote gives the original as “Berliner klinische Wochenschrift, 1882, Nr. 15”; the 1882 journal issue itself was not opened. In English: “All these facts together justify the statement that the bacilli found in tuberculous substances are not merely companions of the tuberculous process but its cause.” The original 1882 Berliner klinische Wochenschrift issue (Nr. 15) has not been opened; it needs a full read before this fact can be confirmed."
     },
     {
       "url": "https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf",
@@ -176,7 +176,7 @@
     }
   ],
   "open_questions": [
-    "Open the original 1882 Berliner klinische Wochenschrift issue (Nr. 15), or a library scan of it, to confirm the reproduction against the original.",
+    "Open the original 1882 Berliner klinische Wochenschrift issue (Nr. 15), or a library scan of it: it has not been opened, and it needs a full read (and a check against the RKI reproduction) before this fact can be confirmed.",
     "Enabling is 41–60: WHO says the discovery opened the way to diagnosis and cure, without naming specific follow-on technologies. An official source naming them (for example sputum microscopy or TB drugs) could support 61–80.",
     "Depth: WHO’s 86 million lives figure measures TB programmes since 2000, not the discovery, so it is context only. Find an official source on what the discovery itself changed.",
     "Reach: no official people count for the idea itself.",
@@ -214,7 +214,7 @@
         "evidence_urls": [
           "https://www.who.int/campaigns/world-tb-day"
         ],
-        "reason": "DRAFT. WHO says the discovery opened the way towards diagnosing and curing TB: one documented follow-on area, band 41–60. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "reason": "DRAFT. WHO says the discovery opened the way towards diagnosing and curing TB: one documented follow-on area, band 41–60. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
         "band": "81-100",
@@ -230,7 +230,7 @@
         "evidence_urls": [
           "https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf"
         ],
-        "reason": "DRAFT. A primary record (Koch’s 1882 lecture, read in full in the RKI reproduction) shows the bacillus as the cause, but Koch himself credits earlier work by Villemin and others on transmission: earlier work by others, band 61–80. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "reason": "DRAFT. A primary record (Koch’s 1882 lecture, read in full in the RKI reproduction) shows the bacillus as the cause, but Koch himself credits earlier work by Villemin and others on transmission: earlier work by others, band 61–80. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     },
     "resulting_score": null,
@@ -250,7 +250,7 @@
           "low": 32.5,
           "high": 92.0
         },
-        "edited_why": "Enabling set at 41–60 rather than 61–80, because WHO names diagnosis and cure in general but not specific follow-on technologies. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "edited_why": "Enabling set at 41–60 rather than 61–80, because WHO names diagnosis and cure in general but not specific follow-on technologies. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       {
         "edited_at": "2026-11-14",
@@ -262,7 +262,7 @@
           "low": 32.5,
           "high": 92.0
         },
-        "edited_why": "Originality set at 61–80 because Koch credits earlier transmission work by Villemin and others. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+        "edited_why": "Originality set at 61–80 because Koch credits earlier transmission work by Villemin and others. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     ]
   }
