@@ -3,69 +3,228 @@
   "title": "Evolution by natural selection",
   "type": "scientific",
   "category_slug": "scientific-breakthroughs",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A long-lived scientific idea with a primary book and later official scientific-body statements.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 4 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "Charles Darwin and Alfred Russel Wallace published the theory of evolution by natural selection together in August 1858, in a joint paper in the Journal of the Proceedings of the Linnean Society, “On the Tendency of Species to form Varieties; and on the Perpetuation of Varieties and Species by Natural Means of Selection”. London’s Natural History Museum says the two are jointly credited, though Darwin has overshadowed Wallace since On the Origin of Species appeared in 1859, and that its library holds 478 editions of that book in 38 languages. In a 2008 news release the US National Academies called evolution “the central organizing principle of modern biology” and said understanding it is essential to identifying and treating disease: scientists track how infectious agents evolve so they can detect, treat and vaccinate against them.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary after opening the Natural History Museum’s natural selection page, the Crossref record for the 1858 Linnean Society paper, the National Academies’ 2008 news release and the Royal Society’s Copley Medal page on 14 Nov 2026."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "url": "https://doi.org/10.1111/j.1096-3642.1858.tb02500.x",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Darwin & Wallace, “On the Tendency of Species to form Varieties; and on the Perpetuation of Varieties and Species by Natural Means of Selection.”, J. Proc. Linnean Soc. London, Zoology 3(9):45–62, August 1858",
+      "quote_or_value": "On the Tendency of Species to form Varieties; and on the Perpetuation of Varieties and Species by Natural Means of Selection. Charles Darwin, Alfred Wallace. Journal of the Proceedings of the Linnean Society of London. Zoology 3, 45–62 (1858-08).",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": true,
+      "metadata_only": true,
+      "context_only": false,
+      "source_note": "Metadata read from https://api.crossref.org/works/10.1111/j.1096-3642.1858.tb02500.x on 14 Nov 2026. Wiley full text returned HTTP 403 on 14 Nov 2026. Wayback could not take a snapshot on 14 Nov 2026 (the publisher blocked it). metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
+      "metadata_surface": "Crossref (https://api.crossref.org/works/10.1111/j.1096-3642.1858.tb02500.x)"
+    },
+    {
+      "url": "https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+      "type": "official",
+      "supports": "originality",
+      "what_it_supports": "Natural History Museum: Darwin and Wallace are jointly credited with the theory, co-published in 1858",
+      "quote_or_value": "Charles Darwin (1809-1882) and Alfred Russel Wallace (1823-1913) are jointly credited with coming up with the theory of evolution by natural selection, having co-published on it in 1858. Darwin has generally overshadowed Wallace since the publication of On the Origin of Species in 1859, however.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140422/https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Natural History Museum (London) “What is natural selection?” page, opened 14 Nov 2026. No publication date shown in the page text."
+    },
+    {
+      "url": "https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Natural History Museum: theory co-published in 1858 (origin date)",
+      "quote_or_value": "Charles Darwin (1809-1882) and Alfred Russel Wallace (1823-1913) are jointly credited with coming up with the theory of evolution by natural selection, having co-published on it in 1858.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140422/https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same NHM page, used for the origin date only."
+    },
+    {
+      "url": "https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Natural History Museum library: 478 editions of On the Origin of Species in 38 languages",
+      "quote_or_value": "The Museum’s Library holds the world's largest concentration of Darwin works, with 478 editions of On the Origin of Species in 38 languages.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140422/https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Same NHM page. A count of book editions, not of people reached. context_only=true: fills no reach band."
+    },
+    {
+      "url": "https://www.nationalacademies.org/news/scientific-evidence-supporting-evolution-continues-to-grow-nonscientific-approaches-do-not-belong-in-science-classrooms",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "National Academies (2008): evolution is “the central organizing principle of modern biology” (current use)",
+      "quote_or_value": "Recent advances in science and medicine, along with an abundance of observations and experiments over the past 150 years, have reinforced evolution's role as the central organizing principle of modern biology, said the committee that wrote the book. […] \"The study of evolution remains one of the most active, robust, and useful fields in science.\"",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140446/https://www.nationalacademies.org/news/scientific-evidence-supporting-evolution-continues-to-grow-nonscientific-approaches-do-not-belong-in-science-classrooms",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official US National Academies news release on “Science, Evolution, and Creationism” (page says last update 3 January 2008), opened 14 Nov 2026. Current-use evidence for longevity; it is from 2008, so a newer official statement would be better."
+    },
+    {
+      "url": "https://www.nationalacademies.org/news/scientific-evidence-supporting-evolution-continues-to-grow-nonscientific-approaches-do-not-belong-in-science-classrooms",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "National Academies (2008): understanding evolution is essential to identifying and treating disease; scientists track evolving infectious agents to detect, treat and vaccinate",
+      "quote_or_value": "\"Understanding evolution is essential to identifying and treating disease,\" said Harvey Fineberg, president of IOM. […] As existing infectious agents evolve into new and more dangerous forms, scientists track the changes so they can detect, treat, and vaccinate to prevent the spread of disease.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140446/https://www.nationalacademies.org/news/scientific-evidence-supporting-evolution-continues-to-grow-nonscientific-approaches-do-not-belong-in-science-classrooms",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same National Academies release, used for enabling separately from longevity."
+    },
+    {
+      "url": "https://royalsociety.org/medals-and-prizes/copley-medal/",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Royal Society: Darwin and Einstein are among notable Copley Medal winners (citation not shown)",
+      "quote_or_value": "The Copley Medal is thought to be the world's oldest scientific prize and it was awarded 170 years before the first Nobel Prize. Notable winners include Benjamin Franklin, Dorothy Hodgkin, Albert Einstein and Charles Darwin.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140703/https://royalsociety.org/medals-and-prizes/copley-medal/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Official Royal Society Copley Medal page, opened 14 Nov 2026. It does not give Darwin’s citation, so it does not show the medal was for natural selection. context_only=true: fills no recognition band."
+    }
+  ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Read the 1858 Linnean Society paper itself (Wiley returned 403; only Crossref was read) before confirmation, and open a primary copy of On the Origin of Species (1859).",
+    "Longevity is 81–100 (1858, 168 years), but the current-use evidence is a 2008 National Academies release. Find a newer official statement.",
+    "Enabling is 41–60: the National Academies name one area of follow-on use (detecting, treating and vaccinating against evolving infections). The 2008 book itself may name more (for example agriculture); open it before considering 61–80.",
+    "Recognition: no prize or honour opened so far names natural selection. The Copley Medal page lists Darwin but no citation, and the search-result citation does not name the idea. A search result (not a Royal Society page) gave Darwin’s 1864 Copley citation as “For his important researches in geology, zoology, and botanical physiology”, which would not name the idea; check it on an official Royal Society record. A documented search is needed before any band, including 0–20.",
+    "Reach and depth: no official source opened gives a people count or a measured outcome for the idea itself. The 478 editions figure is context only.",
+    "No sourced downside found yet. Do not add one without an official source."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. The 478 editions figure is context only."
       },
       "depth": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "longevity": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+          "https://www.nationalacademies.org/news/scientific-evidence-supporting-evolution-continues-to-grow-nonscientific-approaches-do-not-belong-in-science-classrooms"
+        ],
+        "reason": "DRAFT. Origin 1858 (NHM and the Linnean Society record, 168 years) plus the National Academies calling evolution the central organizing principle of modern biology: 100 years or more and still in core use, band 81–100. The current-use evidence dates from 2008. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nationalacademies.org/news/scientific-evidence-supporting-evolution-continues-to-grow-nonscientific-approaches-do-not-belong-in-science-classrooms"
+        ],
+        "reason": "DRAFT. The National Academies name one documented follow-on use, in identifying and treating disease (tracking evolving infections to detect, treat and vaccinate): band 41–60. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
       },
       "recognition": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. The Copley Medal page lists Darwin without a citation (context only). No documented search yet."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://doi.org/10.1111/j.1096-3642.1858.tb02500.x",
+          "https://www.nhm.ac.uk/discover/what-is-natural-selection.html"
+        ],
+        "reason": "DRAFT. A primary record exists (the joint Darwin–Wallace paper, August 1858, metadata only) and the Natural History Museum says the two are jointly credited: shared credit, band 61–80."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 24.4,
+      "high": 92.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth, recognition. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "longevity",
+        "band_from": null,
+        "band_to": "81-100",
+        "range_from": null,
+        "range_to": {
+          "low": 24.4,
+          "high": 92.0
+        },
+        "edited_why": "Longevity set at 81–100 although the current-use evidence is a 2008 statement, because it calls evolution the central organizing principle of modern biology. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 24.4,
+          "high": 92.0
+        },
+        "edited_why": "Enabling set at 41–60 (one documented follow-on area, medicine), not 61–80. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+      }
+    ]
   }
 }

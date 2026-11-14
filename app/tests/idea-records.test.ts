@@ -19,7 +19,7 @@ test('launch records load and validate', () => {
     const err = validateRecord(r)
     assert.deepEqual(err, [], r.slug)
   }
-  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 12)
+  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 16)
 })
 
 test('index lists every record', () => {
@@ -248,4 +248,44 @@ test('review of 2c232dc: flight has an independent official source, unread contr
   const ins: any = recs.find((x) => x.slug === 'insulin')!
   assert.equal(ins.scoring.criteria.depth.band, '81-100')
   assert.match(ins.scoring.criteria.depth.reason, /reviewer .* questioned .*Damon decides/)
+})
+
+test('batch 4: ranges, official or primary evidence, context-only figures, tagged band calls and unconfirmed facts', () => {
+  const expected: Record<string, [number, number]> = {
+    'dna-double-helix': [26.5, 86], 'evolution-by-natural-selection': [24.4, 92], 'general-relativity': [26.4, 94], 'germ-theory-tuberculosis-bacillus': [32.5, 92],
+  }
+  const tag = /Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change/
+  for (const [slug, [lo, hi]] of Object.entries(expected)) {
+    const r: any = recs.find((x) => x.slug === slug)!
+    assert.equal(r.research_status, 'sourced', slug)
+    assert.deepEqual([recordBandRange(r).low, recordBandRange(r).high], [lo, hi], slug)
+    assert.deepEqual([r.scoring.range.low, r.scoring.range.high], [lo, hi], slug)
+    assert.deepEqual(validateRecord(r), [], slug)
+    assert.ok(currentSummary(r).length > 400, slug)
+    for (const [crit, c] of Object.entries<any>(r.scoring.criteria)) {
+      if (!c.band) continue
+      for (const u of c.evidence_urls) {
+        const s = (r.sources || []).find((x: any) => x.url === u && !x.context_only)
+        assert.ok(s && (s.type === 'official' || s.type === 'primary') && s.fetch_ok, `${slug} ${crit}: ${u}`)
+      }
+    }
+    assert.ok(r.scoring.edit_history.length >= 1, slug)
+    for (const h of r.scoring.edit_history) {
+      assert.equal(h.band_to, r.scoring.criteria[h.criterion].band, `${slug} ${h.criterion}`)
+      assert.match(h.edited_why, tag); assert.match(r.scoring.criteria[h.criterion].reason, tag)
+    }
+    for (const s of r.sources || []) { assert.equal(s.confirmed_by, '', slug); assert.equal(s.confirmed_at, '', slug) }
+    for (const s of r.sources || []) if (s.fetch_ok && !s.metadata_only && s.type !== 'lead') assert.ok(s.archive_url && s.archive_captured_on, `${slug} snapshot ${s.url}`)
+    assert.equal(r.scoring.criteria.reach.band, null, slug)
+    assert.equal(r.scoring.criteria.depth.band, null, slug)
+  }
+  const ev: any = recs.find((x) => x.slug === 'evolution-by-natural-selection')!
+  assert.ok(ev.sources.some((s: any) => /478 editions/.test(s.quote_or_value) && s.context_only && !s.supports))
+  assert.equal(ev.scoring.criteria.recognition.band, null)
+  const gr: any = recs.find((x) => x.slug === 'general-relativity')!
+  assert.equal(gr.scoring.criteria.recognition.band, null)
+  assert.ok(gr.sources.some((s: any) => /photoelectric/.test(s.quote_or_value) && s.context_only))
+  const tb: any = recs.find((x) => x.slug === 'germ-theory-tuberculosis-bacillus')!
+  assert.ok(tb.sources.some((s: any) => /86 million/.test(s.quote_or_value) && s.context_only && !s.supports))
+  assert.equal(tb.scoring.criteria.depth.band, null)
 })

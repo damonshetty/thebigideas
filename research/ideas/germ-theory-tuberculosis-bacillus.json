@@ -3,69 +3,267 @@
   "title": "Germ theory (tuberculosis bacillus)",
   "type": "scientific",
   "category_slug": "scientific-breakthroughs",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "Koch’s work is tied to official prize and primary papers, and it underpins later public health ideas.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 4 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "On 24 March 1882 Robert Koch told the Physiological Society in Berlin that he had found the bacterium that causes tuberculosis. His lecture, “Die Ätiologie der Tuberkulose”, published in the Berliner klinische Wochenschrift the same year, concludes that the bacilli are not just found alongside the disease but are its cause. In it he credits earlier work by Jean-Antoine Villemin and others showing that tuberculosis could be passed to animals. The World Health Organization marks 24 March as World TB Day and says the announcement “opened the way towards diagnosing and curing this disease”. Koch won the 1905 Nobel Prize in Physiology or Medicine for his work on tuberculosis. Not everything he claimed held up: the Nobel Prize site notes that tuberculin, which he hoped would cure TB, proved ineffective. WHO still describes TB as caused by bacteria and as preventable and curable. It also says TB killed 1.13 million people in 2025.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary after reading Koch’s 1882 lecture (Robert Koch Institute reproduction from his collected works), the Nobel 1905 summary and Koch facts pages, and the WHO World TB Day page and TB fact sheet on 14 Nov 2026."
     }
   ],
-  "sources": [],
-  "rejected_or_contradicted": [],
+  "sources": [
+    {
+      "url": "https://www.nobelprize.org/prizes/medicine/1905/summary/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Nobel Prize in Physiology or Medicine 1905: Robert Koch, for his work on tuberculosis",
+      "quote_or_value": "The Nobel Prize in Physiology or Medicine 1905 was awarded to Robert Koch \"for his investigations and discoveries in relation to tuberculosis\"",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140051/https://www.nobelprize.org/prizes/medicine/1905/summary/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel Prize summary page, opened 14 Nov 2026. The citation names the idea."
+    },
+    {
+      "url": "https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Koch, “Die Ätiologie der Tuberkulose”, lecture of 24 March 1882 (Berliner klinische Wochenschrift 1882, Nr. 15): the bacilli are the cause of tuberculosis; credits Villemin’s earlier transmission work",
+      "quote_or_value": "Die von Villemin gemachte Entdeckung, daß die Tuberkulose auf Tiere übertragbar ist, hat bekanntlich vierfache Bestätigung, aber auch anscheinend wohlbegründeten Widerspruch gefunden […] Alle diese Tatsachen zusammengenommen berechtigen zu dem Ausspruch, daß die in den tuberkulösen Substanzen vorkommenden Bazillen nicht nur Begleiter des tuberkulösen Prozesses, sondern die Ursache desselben sind, und daß wir in den Bazillen das eigentliche Tuberkelvirus vor uns haben.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140139/https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Primary text as reproduced in Koch’s collected works (Gesammelte Werke, Band 1, pp. 428–445) on the Robert Koch Institute’s official repository; PDF with text layer read in full on 14 Nov 2026. The footnote gives the original as “Berliner klinische Wochenschrift, 1882, Nr. 15”; the 1882 journal issue itself was not opened. In English: “All these facts together justify the statement that the bacilli found in tuberculous substances are not merely companions of the tuberculous process but its cause.”"
+    },
+    {
+      "url": "https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf",
+      "type": "primary",
+      "supports": "longevity",
+      "what_it_supports": "Koch’s lecture to the Physiological Society in Berlin, 24 March 1882 (origin date)",
+      "quote_or_value": "(Nach einem in der Physiologischen Gesellschaft zu Berlin am 24. März 1882 gehaltenen Vortrage.)",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140139/https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same RKI reproduction, used for the origin date only."
+    },
+    {
+      "url": "https://edoc.rki.de/handle/176904/5163",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Robert Koch Institute repository record: “Die Ätiologie der Tuberkulose”, in Gesammelte Werke Robert Kochs, Band 1",
+      "quote_or_value": "Die Ätiologie der Tuberkulose […] Historische Schriften aus dem Robert Koch-Institut › Gesammelte Werke Robert Kochs › Band 1",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140153/https://edoc.rki.de/handle/176904/5163",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official RKI edoc record page for the PDF above, opened 14 Nov 2026. Shows where the reproduction sits; no band of its own."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/medicine/1905/koch/facts/",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Nobel Prize site: Koch discovered and described the TB bacterium in 1882; tuberculin proved ineffective as a cure; he was not entirely correct about human and animal TB",
+      "quote_or_value": "Robert Koch, who had conducted a range of important studies on illnesses caused by microorganisms, discovered and described the TB bacterium in 1882. He later studied tuberculin, a substance formed by tubercle bacteria. It was hoped it could be used as a cure for TB, but proved ineffective. Koch didn't believe there was a connection between TB in humans and animals, but he was not entirely correct.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140115/https://www.nobelprize.org/prizes/medicine/1905/koch/facts/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel Prize “Robert Koch – Facts” page, opened 14 Nov 2026. Supports the 1882 date and records two of Koch’s later claims that did not hold (tuberculin as a cure; no link between human and animal TB). Logged for balance; no band of its own."
+    },
+    {
+      "url": "https://www.who.int/campaigns/world-tb-day",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "WHO: Koch’s 1882 announcement “opened the way towards diagnosing and curing” TB",
+      "quote_or_value": "The date marks the day in 1882 when Dr. Robert Koch announced that he had discovered the bacterium that causes TB, which opened the way towards diagnosing and curing this disease.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140356/https://www.who.int/campaigns/world-tb-day",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official WHO World Tuberculosis Day campaign page, opened 14 Nov 2026. Names follow-on diagnosis and cure, without naming specific technologies."
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "WHO TB fact sheet (12 November 2026): TB is an infectious disease caused by bacteria, preventable and curable (current use)",
+      "quote_or_value": "Tuberculosis (TB) is an infectious disease caused by bacteria that most often affects the lungs. It spreads through the air when people with TB cough, sneeze or spit. TB is preventable and curable.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140222/https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official WHO fact sheet “Tuberculosis”, dated 12 November 2026, opened 14 Nov 2026. Current-use evidence for longevity."
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "WHO: global efforts against TB saved an estimated 86 million lives since 2000",
+      "quote_or_value": "Global efforts to combat TB have saved an estimated 86 million lives since the year 2000.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140222/https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Same WHO fact sheet. Measures TB programmes (diagnosis and treatment) since 2000, not Koch’s discovery itself. context_only=true: fills no depth band."
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "WHO: 1.13 million people died from TB in 2025",
+      "quote_or_value": "A total of 1.13 million people died from tuberculosis (TB) in 2025 (including 137 000 among people with HIV).",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114140222/https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": true,
+      "source_note": "Same WHO fact sheet. Disease burden that remains, not a harm caused by the idea. context_only=true: fills no band and is not scored as a downside."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://www.nobelprize.org/prizes/medicine/1905/koch/facts/",
+      "type": "official",
+      "what_happened": "Contradicted later claims by Koch, per the Nobel Prize facts page: tuberculin “was hoped it could be used as a cure for TB, but proved ineffective”, and he was “not entirely correct” that human and animal TB were unconnected. These are not the 1882 finding and do not change its bands.",
+      "checked_on": "2026-11-14"
+    }
+  ],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Open the original 1882 Berliner klinische Wochenschrift issue (Nr. 15), or a library scan of it, to confirm the reproduction against the original.",
+    "Enabling is 41–60: WHO says the discovery opened the way to diagnosis and cure, without naming specific follow-on technologies. An official source naming them (for example sputum microscopy or TB drugs) could support 61–80.",
+    "Depth: WHO’s 86 million lives figure measures TB programmes since 2000, not the discovery, so it is context only. Find an official source on what the discovery itself changed.",
+    "Reach: no official people count for the idea itself.",
+    "This record is about the tuberculosis bacillus. Wider germ theory (for example Pasteur) is a separate record.",
+    "No sourced downside of the idea found yet. Do not add one without an official source."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data. The WHO 86 million lives figure is context only."
       },
       "longevity": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf",
+          "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+        ],
+        "reason": "DRAFT. Origin 24 March 1882 (primary record, 144 years) plus WHO’s 2026 fact sheet still describing TB as caused by bacteria: 100 years or more and still in core use, band 81–100."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.who.int/campaigns/world-tb-day"
+        ],
+        "reason": "DRAFT. WHO says the discovery opened the way towards diagnosing and curing TB: one documented follow-on area, band 41–60. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
       },
       "recognition": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/medicine/1905/summary/"
+        ],
+        "reason": "DRAFT. Nobel Prize in Physiology or Medicine 1905, citation names Koch’s work on tuberculosis: band 81–100."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://edoc.rki.de/bitstream/handle/176904/5163/428-445.pdf"
+        ],
+        "reason": "DRAFT. A primary record (Koch’s 1882 lecture, read in full in the RKI reproduction) shows the bacillus as the cause, but Koch himself credits earlier work by Villemin and others on transmission: earlier work by others, band 61–80. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 32.5,
+      "high": 92.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 32.5,
+          "high": 92.0
+        },
+        "edited_why": "Enabling set at 41–60 rather than 61–80, because WHO names diagnosis and cure in general but not specific follow-on technologies. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "originality",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 32.5,
+          "high": 92.0
+        },
+        "edited_why": "Originality set at 61–80 because Koch credits earlier transmission work by Villemin and others. Band chosen by The Big Ideas bot at Damon's request, 14 Nov 2026; Damon can change."
+      }
+    ]
   }
 }
