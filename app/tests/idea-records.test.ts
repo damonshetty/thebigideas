@@ -19,7 +19,7 @@ test('launch records load and validate', () => {
     const err = validateRecord(r)
     assert.deepEqual(err, [], r.slug)
   }
-  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 24)
+  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 28)
 })
 
 test('index lists every record', () => {
@@ -429,4 +429,61 @@ test('batch 6: business ideas ranges, official or primary evidence, sourced down
   const de: any = recs.find((x) => x.slug === 'double-entry-bookkeeping')!
   assert.match(de.scoring.criteria.recognition.reason, /Highlights of the collection/)
   assert.doesNotMatch(JSON.stringify(de), /landmark/)
+})
+
+test('batch 7: social and political ideas ranges, official or primary evidence, standing-instruction tags and unconfirmed facts', () => {
+  const expected: Record<string, [number, number]> = {
+    'universal-declaration-of-human-rights': [32.5, 92], 'geneva-conventions': [35.5, 95], 'national-health-service': [39.9, 71], 'magna-carta': [33.5, 93],
+  }
+  const tag = /Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change/
+  for (const [slug, [lo, hi]] of Object.entries(expected)) {
+    const r: any = recs.find((x) => x.slug === slug)!
+    assert.equal(r.research_status, 'sourced', slug)
+    assert.equal(r.category_slug, 'social-and-political-ideas', slug)
+    assert.deepEqual([recordBandRange(r).low, recordBandRange(r).high], [lo, hi], slug)
+    assert.deepEqual([r.scoring.range.low, r.scoring.range.high], [lo, hi], slug)
+    assert.deepEqual(validateRecord(r), [], slug)
+    assert.ok(currentSummary(r).length > 400, slug)
+    assert.equal(r.summaries.filter((s: any) => s.status === 'current').length, 1, slug)
+    for (const [crit, c] of Object.entries<any>(r.scoring.criteria)) {
+      if (!c.band) continue
+      assert.ok(c.evidence_urls.length >= 1, `${slug} ${crit}`)
+      for (const u of c.evidence_urls) {
+        const s = (r.sources || []).find((x: any) => x.url === u && !x.context_only && x.supports === crit)
+        assert.ok(s && (s.type === 'official' || s.type === 'primary') && s.fetch_ok && !s.metadata_only, `${slug} ${crit}: ${u}`)
+      }
+    }
+    assert.ok(r.scoring.edit_history.length >= 1, slug)
+    for (const h of r.scoring.edit_history) {
+      assert.equal(h.band_from, null, slug); assert.match(h.edited_why, tag, `${slug} ${h.criterion}`)
+      assert.equal(h.band_to, r.scoring.criteria[h.criterion].band, `${slug} ${h.criterion}`)
+      assert.match(r.scoring.criteria[h.criterion].reason, tag)
+    }
+    assert.doesNotMatch(JSON.stringify(r), /Big Ideas bot, 14 Nov 2026/, slug)
+    for (const s of r.sources || []) {
+      assert.equal(s.confirmed_by, '', slug); assert.equal(s.confirmed_at, '', slug)
+      if (s.type === 'lead') { assert.equal(s.supports, null, slug); assert.equal(s.fetch_ok, false, slug) }
+      if (s.context_only) assert.equal(s.supports, null, slug)
+      if (s.fetch_ok && !s.metadata_only && s.type !== 'lead') assert.ok((s.archive_url && s.archive_captured_on) || /No Wayback snapshot: the Wayback Machine save request failed/.test(s.source_note), `${slug} snapshot ${s.url}`)
+    }
+  }
+  const ud: any = recs.find((x) => x.slug === 'universal-declaration-of-human-rights')!
+  assert.ok(ud.sources.some((s: any) => s.type === 'primary' && /nr004388\.pdf$/.test(s.url) && /common standard of achievement/.test(s.quote_or_value)))
+  assert.equal(ud.scoring.criteria.recognition.band, '81-100')
+  assert.equal(ud.scoring.criteria.reach.band, null); assert.equal(ud.scoring.criteria.depth.band, null)
+  const gc: any = recs.find((x) => x.slug === 'geneva-conventions')!
+  assert.ok(gc.sources.some((s: any) => s.type === 'primary' && /red cross on a white ground/.test(s.quote_or_value)))
+  assert.ok(gc.sources.some((s: any) => s.supports === 'recognition' && /principles of the Geneva Convention/.test(s.quote_or_value)))
+  assert.equal(gc.scoring.criteria.reach.band, null); assert.equal(gc.scoring.criteria.originality.band, '61-80')
+  const nhs: any = recs.find((x) => x.slug === 'national-health-service')!
+  assert.ok(nhs.sources.some((s: any) => s.type === 'primary' && (s.url || '').includes('ukpga_19460081') && /free of charge/.test(s.quote_or_value)))
+  assert.ok(nhs.sources.some((s: any) => s.supports === 'reach' && /62,878,777/.test(s.quote_or_value)))
+  assert.ok(nhs.sources.some((s: any) => s.supports === 'downside' && /struggled with demand/.test(s.quote_or_value)))
+  assert.equal(nhs.scoring.criteria.reach.band, '21-40'); assert.equal(nhs.scoring.criteria.enabling.band, null)
+  assert.ok(!nhs.scoring.edit_history.some((h: any) => h.criterion === 'reach' || h.criterion === 'longevity'))
+  const mc: any = recs.find((x) => x.slug === 'magna-carta')!
+  assert.ok(mc.sources.some((s: any) => s.type === 'primary' && (s.url || '').includes('legislation.gov.uk/aep/Edw1cc1929/25/9') && /lawful judgment of his Peers/.test(s.quote_or_value)))
+  assert.ok(mc.sources.filter((s: any) => s.supports === 'downside').length >= 2)
+  assert.equal(mc.scoring.criteria.longevity.band, '81-100')
+  assert.ok(!mc.scoring.edit_history.some((h: any) => h.criterion === 'longevity'))
 })

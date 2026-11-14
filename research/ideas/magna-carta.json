@@ -3,69 +3,306 @@
   "title": "Magna Carta",
   "type": "social",
   "category_slug": "social-and-political-ideas",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A foundational constitutional document whose official text is held by the UK National Archives, so sources will not depend on encyclopaedias.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 7 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "Magna Carta is the charter of liberties that King John of England accepted from his rebel barons in June 1215; it is dated 15 June 1215. It granted rights to “all free men” and limited the king’s power over taxation, feudal dues and justice. UNESCO, which added it to the Memory of the World Register in 2009, says it was the first time detailed written limits were placed on royal power, while restating customary practice. It failed at first: within ten weeks Pope Innocent III annulled it and civil war followed, but it was reissued several times. The US National Archives says it was a feudal document that protected a few powerful families, not a charter of democracy. Its 1297 version is still law in England and Wales: chapter 29 says no free man shall be imprisoned except by the lawful judgment of his peers or the law of the land. The US National Archives says American colonists built its rights into the US Constitution and Bill of Rights, and calls the Fifth Amendment’s due process clause a direct descendant.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary (batch 7), from The National Archives, legislation.gov.uk, UNESCO and the US National Archives."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Magna Carta, 15 June 1215 (The National Archives’ English translation of the Salisbury Cathedral original): King John grants liberties to all free men; the charter says he had already granted the Church free elections by an earlier charter",
+      "quote_or_value": "That we wish this so to be observed, appears from the fact that of our own free will, before the outbreak of the present dispute between us and our barons, we granted and confirmed by charter the freedom of the Church’s elections […] TO ALL FREE MEN OF OUR KINGDOM we have also granted, for us and our heirs for ever, all the liberties written out below",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155030/https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "The National Archives teaching resource “Magna Carta 1214–1225”, source 6, opened 14 Nov 2026. The National Archives says it does not hold an original 1215 copy; this English translation is of the copy at Salisbury Cathedral. Only the partial transcript on the page was read, not the Latin original."
+    },
+    {
+      "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "The National Archives: Magna Carta is dated 15 June 1215 (origin date)",
+      "quote_or_value": "The king agreed to accept the terms of Magna Carta, which is dated 15 June 1215.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155030/https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same National Archives teaching resource."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/aep/Edw1cc1929/25/9",
+      "type": "primary",
+      "supports": "longevity",
+      "what_it_supports": "Magna Carta (1297), chapter XXIX, still on the statute book for England and Wales: no free man shall be imprisoned except by lawful judgment of his peers or the law of the land",
+      "quote_or_value": "XXIX Imprisonment, &c. contrary to Law. Administration of Justice. E+W NO Freeman shall be taken or imprisoned, or be disseised of his Freehold, or Liberties, or free Customs, or be outlawed, or exiled, or any other wise destroyed; nor will We not pass upon him, nor [ X5 condemn him, ] but by lawful judgment of his Peers, or by the Law of the Land. We will sell to no man, we will not deny or defer to any man either Justice or Right.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155015/https://www.legislation.gov.uk/aep/Edw1cc1929/25/9",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Magna Carta (1297), 25 Edw. 1 cc. 1, 9, 29, latest revised version on legislation.gov.uk, opened 14 Nov 2026. Most chapters are shown as repealed; chapter XXIX is shown in force with extent England and Wales, and the page says “There are currently no known outstanding effects for the Magna Carta (1297)”. This is the 1297 confirmation, not the 1215 charter."
+    },
+    {
+      "url": "https://www.unesco.org/en/memory-world/magna-carta-issued-1215",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "UNESCO Memory of the World Register: Magna Carta, issued in 1215, inscribed in 2009",
+      "quote_or_value": "The critical importance of the charter is that it imposed for the first time detailed written constraints on royal authority in the fields of taxation, feudal rights and justice, and it reasserted the power of customary practice to limit unjust and arbitrary behaviour by the king. It has become an icon for freedom and democracy throughout the world. […] Registration Year: 2009",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155107/https://www.unesco.org/en/memory-world/magna-carta-issued-1215",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "UNESCO Memory of the World register entry “Magna Carta, issued in 1215” (unesco.org), opened 14 Nov 2026. Submitted by the United Kingdom in 2008."
+    },
+    {
+      "url": "https://www.archives.gov/exhibits/featured-documents/magna-carta",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "US National Archives: American colonists built Magna Carta’s rights into state laws, the Constitution and the Bill of Rights; the Fifth Amendment’s due process clause is a direct descendant",
+      "quote_or_value": "They embedded those rights into the laws of their states and later into the Constitution and Bill of Rights. The Fifth Amendment to the Constitution (\"no person shall . . . be deprived of life, liberty, or property, without due process of law.\") is a direct descendent of Magna Carta's guarantee of proceedings according to the \"law of the land.\"",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155135/https://www.archives.gov/exhibits/featured-documents/magna-carta",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "US National Archives “Magna Carta” featured document page (archives.gov, no date shown), opened 14 Nov 2026. The National Archives displays one of four surviving originals of the 1297 Magna Carta."
+    },
+    {
+      "url": "https://www.archives.gov/exhibits/featured-documents/magna-carta/legacy.html",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "US National Archives: Magna Carta’s primary purpose was restorative, to make King John recognise ancient liberties",
+      "quote_or_value": "Magna Carta's primary purpose was restorative: to force King John to recognize the supremacy of ancient liberties, to limit his ability to raise funds, and to reassert the principle of \"due process.\"",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155159/https://www.archives.gov/exhibits/featured-documents/magna-carta/legacy.html",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "US National Archives “Magna Carta and Its American Legacy” page (archives.gov, no date shown), opened 14 Nov 2026. Earlier work (custom and “ancient liberties”), logged for the originality reasoning; no band of its own."
+    },
+    {
+      "url": "https://www.archives.gov/exhibits/featured-documents/magna-carta",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "US National Archives: ten weeks after it was sealed, Pope Innocent III annulled the charter and England fell into civil war",
+      "quote_or_value": "Just 10 weeks later, Pope Innocent III nullified the agreement, and England plunged into internal war. Although Magna Carta failed to resolve the conflict between King John and his barons, it was reissued several times after his death.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155135/https://www.archives.gov/exhibits/featured-documents/magna-carta",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same US National Archives page. A sourced downside, recorded as a note only and not scored."
+    },
+    {
+      "url": "https://www.archives.gov/exhibits/featured-documents/magna-carta/legacy.html",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "US National Archives: Magna Carta was a feudal document meant to protect the rights and property of a few powerful families, not democracy or universal liberties",
+      "quote_or_value": "While Magna Carta would one day become a basic document of the British Constitution, democracy and universal protection of ancient liberties were not among the barons' goals. The Charter was a feudal document and meant to protect the rights and property of the few powerful families that topped the rigidly structured feudal system.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155159/https://www.archives.gov/exhibits/featured-documents/magna-carta/legacy.html",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same US National Archives legacy page. A sourced downside, recorded as a note only and not scored."
+    },
+    {
+      "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "The National Archives: in 1215 Magna Carta failed, but 13th-century kings were repeatedly forced to accept its restraints",
+      "quote_or_value": "In 1215, however, Magna Carta failed. King John quickly worked to undo Magna Carta, which he thought of as a peace treaty rather than as a collection of laws, and he convinced the Pope to condemn Magna Carta (see Source 8). Yet, as this document selection shows, time and time again throughout the 13th century, English kings were held to account by their barons and forced to accept the restraints that Mag",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114155030/https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same National Archives teaching resource (background information). Logged for context; the quote is cut where the page text breaks."
+    },
+    {
+      "url": "https://www.bl.uk/collection-items/magna-carta-1215",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "British Library collection page for its 1215 Magna Carta originals",
+      "quote_or_value": "",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official British Library address, but on 14 Nov 2026 it redirected to the general “Stories” page, so the item page was not read."
+    },
+    {
+      "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/originsofparliament/birthofparliament/overview/magnacarta/",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "UK Parliament “Living Heritage” page on Magna Carta",
+      "quote_or_value": "",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official parliamentary page, but it returned HTTP 403 on 14 Nov 2026, so it was not read."
+    }
+  ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Reach has no band: chapter 29 of the 1297 version applies in England and Wales, and no official source opened here counts the people it covers.",
+    "Depth has no band: no official source opened here measures its effect on people’s lives.",
+    "Originality is 61–80 as a band call: the 1215 charter is a primary record (read in The National Archives’ English translation), but UNESCO says it reasserted customary practice, the US National Archives says its purpose was to restore “ancient liberties”, and the charter itself mentions an earlier charter on Church elections. Earlier royal charters of liberties have not been checked.",
+    "Enabling is 61–80 as a band call: the US National Archives names the US Constitution, the Bill of Rights and the Fifth Amendment. 81–100 would need evidence of a whole class of follow-ons.",
+    "Recognition is 61–80 as a band call: inscription on UNESCO’s Memory of the World Register (2009) is a major honour naming Magna Carta, but it is not a prize.",
+    "Longevity is 81–100: 1215 (811 years ago), with chapter 29 of the 1297 version still shown in force on legislation.gov.uk.",
+    "The 1215 text was read in translation from a partial transcript; the Latin original and the British Library’s copies have not been opened.",
+    "Downside notes (not scored): the US National Archives says the Pope annulled it within ten weeks and civil war followed, and that it protected a few powerful families rather than everyone."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "longevity": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/",
+          "https://www.legislation.gov.uk/aep/Edw1cc1929/25/9"
+        ],
+        "reason": "Origin 15 June 1215 (The National Archives), 811 years ago; in core use: chapter XXIX of Magna Carta (1297) is shown in force for England and Wales on legislation.gov.uk."
       },
       "enabling": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.archives.gov/exhibits/featured-documents/magna-carta"
+        ],
+        "reason": "Named major follow-ons: the US Constitution, the Bill of Rights and the Fifth Amendment’s due process clause, which the US National Archives calls a direct descendant. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.unesco.org/en/memory-world/magna-carta-issued-1215"
+        ],
+        "reason": "A major honour naming the idea: inscribed on UNESCO’s Memory of the World Register in 2009. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/"
+        ],
+        "reason": "Primary record (the 1215 charter, in The National Archives’ translation) that also restated earlier customary practice and “ancient liberties” (UNESCO; US National Archives). Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 33.5,
+      "high": 93.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 33.5,
+          "high": 93.0
+        },
+        "edited_why": "Band call: 61–80, because the US National Archives names major follow-ons but not a whole class of them. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "recognition",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 33.5,
+          "high": 93.0
+        },
+        "edited_why": "Band call: 61–80 (not 81–100), because a UNESCO register inscription is a major honour but not a top prize. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "originality",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 33.5,
+          "high": 93.0
+        },
+        "edited_why": "Band call: 61–80, because the charter restated earlier custom and “ancient liberties” as well as adding new written limits. Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change."
+      }
+    ]
   }
 }
