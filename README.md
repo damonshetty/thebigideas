@@ -1,5 +1,20 @@
 # thebigideas.org: LOCAL build (private preview, not deployed)
+A public reference site that ranks humanity's big ideas in two ways: an evidence-based **Big Ideas Score**, worked out from human-confirmed, sourced facts using a published and versioned method (v0.1, trial), and a separate, opinion-based **People's rank** from member votes. It is built with Next.js 16, Payload CMS v3 and PostgreSQL, a local cluster standing in for Supabase.
+
+**For recruiters and hiring managers:** read [docs/case-study.md](docs/case-study.md). It covers the architecture, the scoring method, the sourcing pipeline, the tests, the reviewer loop, the UK compliance work and the backups, and marks what is still planned.
+
 Plan: PLAN.md. App: app/. Screenshots: screenshots/.
+
+## Portfolio mode (`PORTFOLIO_MODE=true`, off by default)
+Turns the site into a read-only showcase. The flag is read when each request is handled, so you only need to restart, not rebuild:
+`cd app && PORTFOLIO_MODE=true scripts/serve.sh restart`. To go back to normal: `env -u PORTFOLIO_MODE scripts/serve.sh restart`.
+
+When it is on:
+- **Only confirmed content is shown.** An idea must be published, must not be an EXAMPLE, and must have at least one confirmed official, primary or secondary fact. Only confirmed facts on those ideas are shown. This applies to the pages, search and the REST/GraphQL API, for everyone including staff. Comments and arguments are hidden. With nothing confirmed yet, the lists show an honest empty state and a banner explains why.
+- **Interaction is off.** Sign-up, sign-in, voting, comments, arguments, submissions, fact suggestions, reports and moderation are switched off. The controls are hidden and those pages show a notice. `src/proxy.ts` and each action route refuse posts with a polite 403: JSON for API calls, a small noindex page for forms. Every non-GET `/api` call is refused except logout, so admin sign-in is off too; turn the flag off to do staff work. Reading pages still works.
+- **noindex is unchanged.** It stays on either way.
+
+Code is in `app/src/lib/portfolio.ts`; tests are in `app/tests/portfolio.test.ts` and cover the flag both on and off.
 
 ## After a box restart
     bash scripts/start-local.sh      # reinstalls Postgres 17 server if missing, starts the cluster on :5544,
