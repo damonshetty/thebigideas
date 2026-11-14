@@ -68,7 +68,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Official news item from the MRC Clinical Trials Unit at UCL, 22 May 2014 (the old mrcctu.ucl.ac.uk address redirects to innovative-ctu.ucl.ac.uk), opened 14 Nov 2026. An agency’s own history naming the trial as a landmark."
+      "source_note": "Official news item from the MRC Clinical Trials Unit at UCL, 22 May 2014 (the old mrcctu.ucl.ac.uk address redirects to innovative-ctu.ucl.ac.uk), opened 14 Nov 2026. An agency’s own history calling it “the first properly randomised controlled trial”."
     },
     {
       "url": "https://www.innovative-ctu.ucl.ac.uk/news/news-stories/2014/may/material-world-talks-to-andrew-nunn-about-the-first-randomised-controlled-trial/",
@@ -139,7 +139,7 @@
   "open_questions": [
     "Originality is 61–80: the 1948 paper is a primary record of random allocation, but it cites an earlier controlled trial (Amberson, McMahon and Pinner, 1931), which was not opened. Check how that trial assigned patients before confirmation.",
     "Read the rest of the 1948 paper (only pages 769 and 770 were read from page images) before confirmation.",
-    "Recognition is 41–60 on the strength of the MRC Clinical Trials Unit naming the 1948 trial as the first properly randomised controlled trial. No prize or honour for the idea itself was searched for or found.",
+    "Recognition is 41–60 on the strength of the MRC Clinical Trials Unit calling the 1948 trial “the first properly randomised controlled trial”. No prize or honour for the idea itself was searched for or found.",
     "Enabling is 41–60: the US drug-approval rule is one documented follow-on use. The MRC CTU says the trial started a change to evidence-based medicine, which could support 61–80, but it is a 2014 news item that names no specific follow-ons, so 61–80 is not clearly supported yet.",
     "Reach and depth: no official source opened gives a count of trials or patients, or a measured outcome for randomised trials themselves.",
     "Downsides: none found in the official sources opened; none recorded."
@@ -184,7 +184,7 @@
         "evidence_urls": [
           "https://www.innovative-ctu.ucl.ac.uk/news/news-stories/2014/may/material-world-talks-to-andrew-nunn-about-the-first-randomised-controlled-trial/"
         ],
-        "reason": "The MRC Clinical Trials Unit at UCL names the 1948 trial as the first properly randomised controlled trial. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "The MRC Clinical Trials Unit at UCL calls the 1948 trial “the first properly randomised controlled trial”. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "originality": {
         "band": "61-80",
@@ -236,7 +236,7 @@
           "low": 25.5,
           "high": 85.0
         },
-        "edited_why": "Band call: 41–60, because the evidence is an agency’s own history naming the trial as a landmark, not an honour for the idea. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "edited_why": "Band call: 41–60, because the evidence is an agency’s own history calling it “the first properly randomised controlled trial”, not an honour for the idea. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     ]
   }

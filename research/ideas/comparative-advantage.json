@@ -42,7 +42,7 @@
       "url": "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm",
       "type": "official",
       "supports": "longevity",
-      "what_it_supports": "WTO “The case for open trade”: the WTO explains trade policy today with Ricardo’s principle of comparative advantage (current use)",
+      "what_it_supports": "WTO “The case for open trade”: the WTO explains trade policy today with Ricardo’s principle of comparative advantage (current use) (page shows no date)",
       "quote_or_value": "Simply put, the principle of ‘comparative advantage’ says that countries prosper first by taking advantage of their assets in order to concentrate on what they can produce best, and then by trading these products for products that other countries produce best.",
       "checked_on": "2026-11-14",
       "confirmed_by": "",
@@ -52,13 +52,13 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Official WTO “Understanding the WTO” page, opened 14 Nov 2026. No page date was found; it is on the current WTO site."
+      "source_note": "Official WTO “Understanding the WTO” page, opened 14 Nov 2026. The page shows no publication or update date; it is on the current WTO site, so it is used as current but undated."
     },
     {
       "url": "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm",
       "type": "official",
       "supports": "enabling",
-      "what_it_supports": "WTO: the principle of comparative advantage is the basis of its case for open trade",
+      "what_it_supports": "WTO: the principle of comparative advantage is the basis of its case for open trade (page shows no date)",
       "quote_or_value": "The answer, according to Ricardo, is no. The reason is the principle of comparative advantage. It says, countries A and B still stand to benefit from trading with each other even if A is better than B at making everything.",
       "checked_on": "2026-11-14",
       "confirmed_by": "",
@@ -68,7 +68,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Same WTO page, used for one documented follow-on use (the case for liberal trade policy)."
+      "source_note": "Same WTO page, used for one documented follow-on use (the case for liberal trade policy). The page shows no publication or update date."
     },
     {
       "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
@@ -103,6 +103,38 @@
       "source_note": "Same WTO report. A sourced limitation, recorded as a note only and not scored."
     },
     {
+      "url": "https://books.google.com/books?id=cUBKAAAAYAAJ",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Google Books scan listed as Ricardo, On the Principles of Political Economy and Taxation (John Murray, 1817), New York Public Library copy",
+      "quote_or_value": "",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Google Books record page opened 14 Nov 2026: it gives Publisher “John Murray, 1817”, Original from “the New York Public Library”, Digitized “3 Dec 2009”, Length “589 pages”. The scan itself was not read: the PDF download and the page views returned Google’s automated-traffic check (HTTP 429 and 403), twice. So the title page and chapter 7 (the wine and cloth example) were not seen, and the 1817 John Murray first edition is not confirmed from the scan. Lead only."
+    },
+    {
+      "url": "https://archive.org/details/onprinciplesofpo0000rica",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Internet Archive item catalogued as Ricardo, On the Principles of Political Economy, and Taxation, 3rd ed. (London: John Murray, 1821)",
+      "quote_or_value": "",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Item metadata and MARC record opened 14 Nov 2026 say “3rd ed.”, “London : John Murray, 1821.”, “xii, 538 p.” But the scanned title page (leaf n6, read from the page image) is a later edition: “Principles of Political Economy and Taxation, by David Ricardo. Edited, with introductory essay, notes, and appendices, by E. C. K. Gonner … London George Bell and Sons 1908”, from Simon Fraser University Library. The editor says it reprints the third edition. The catalogue entry does not match the scan, and neither is the 1817 first edition, so it was not used. Lead only."
+    },
+    {
       "url": "https://www.econlib.org/library/Ricardo/ricP.html",
       "type": "lead",
       "supports": null,
@@ -121,9 +153,9 @@
   ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Originality has no band: Ricardo’s 1817 text was not opened from an official or primary-archive copy, and Robert Torrens (1815) is a known lead for earlier or parallel work (no official or primary source for Torrens was opened, and the WTO page credits Ricardo without mentioning Torrens). Open both before scoring originality.",
+    "Originality has no band. Ricardo’s 1817 first edition has not been read: the Google Books scan listed as John Murray, 1817 (NYPL copy) could not be opened past Google’s automated-traffic check, so neither the edition nor the chapter 7 wine and cloth passage was confirmed. The Internet Archive item catalogued as the 1821 third edition is in fact the 1908 Gonner edition (George Bell and Sons). Robert Torrens (1815) remains an unopened lead for earlier or parallel work. Open the 1817 scan (or another library scan of the first edition) and Torrens before scoring originality.",
     "Enabling is 41–60: the WTO uses the principle as the basis for its case for open trade. The World Trade Report says newer trade theories were developed but does not say they came from comparative advantage, so 61–80 is not clearly supported.",
-    "The WTO “case for open trade” page has no date; find a dated official current statement.",
+    "The WTO “case for open trade” page shows no date; it is used as current but undated. Find a dated official current statement.",
     "Recognition, reach and depth: no official source opened gives a prize for the idea, a people count or a measured outcome. A search for recognition has not been documented.",
     "Downside note (not scored): the WTO report says the case that trade benefits a whole country assumes income can be redistributed among its people."
   ],
@@ -150,7 +182,7 @@
           "https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
           "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm"
         ],
-        "reason": "Origin 1817 (WTO World Trade Report 2008), 209 years ago; the WTO still uses the principle to explain the case for open trade."
+        "reason": "Origin 1817 (WTO World Trade Report 2008), 209 years ago; the WTO still uses the principle to explain the case for open trade (that page shows no date, so it is current but undated)."
       },
       "enabling": {
         "band": "41-60",
@@ -158,7 +190,7 @@
         "evidence_urls": [
           "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm"
         ],
-        "reason": "One documented follow-on use: the WTO’s case for open trade rests on the principle of comparative advantage. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "One documented follow-on use: the WTO’s case for open trade rests on the principle of comparative advantage (the WTO page shows no date). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
         "band": null,

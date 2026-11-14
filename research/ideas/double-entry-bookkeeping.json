@@ -74,7 +74,7 @@
       "url": "https://www.icaew.com/library/library-collection/historical-accounting-literature/highlights-of-the-collection/summa-di-arithmetica",
       "type": "official",
       "supports": "recognition",
-      "what_it_supports": "ICAEW Library lists Pacioli’s Summa, with its double-entry section, among the highlights of its historical collection",
+      "what_it_supports": "ICAEW Library lists Pacioli’s Summa, with its double-entry section, under “Highlights of the collection” in its historical accounting literature",
       "quote_or_value": "This, the first great work on mathematics to be printed, includes treatises on arithmetic, algebra, geometry, foreign exchange calculations and double-entry bookkeeping - the \"Methods of Venice\" .",
       "checked_on": "2026-11-14",
       "confirmed_by": "",
@@ -84,7 +84,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "Same ICAEW page. An institutional collection naming the first printed account of the idea as a landmark."
+      "source_note": "Same ICAEW page, which sits under the library’s “Highlights of the collection” heading. An institutional collection picking out the first printed account of the idea (rubric 41–60: named in an institutional collection)."
     },
     {
       "url": "https://www.icaew.com/library/library-collection/historical-accounting-literature/pacioli",
@@ -155,7 +155,7 @@
   "open_questions": [
     "Originality has no band: the ICAEW says double-entry was used in Genoa by about 1327 and probably earlier, that Pacioli did not invent it, and no primary record of its first use was opened. A primary record (for example the Genoa accounts) is needed before originality can be scored.",
     "Read the double-entry section of the 1494 Summa from an official library scan (the ICAEW “Turning the pages” viewer is a lead; copies on Zenodo and the Internet Archive are not official).",
-    "Recognition is 41–60 on the strength of an institutional collection (ICAEW Library highlights) naming the Summa as a landmark. No prize or honour for the idea itself was searched for or found.",
+    "Recognition is 41–60 on the strength of the ICAEW Library listing the Summa under “Highlights of the collection”. No prize or honour for the idea itself was searched for or found.",
     "Enabling is 61–80: the ICAEW calls double-entry “the foundation of modern accounting” and names the bookkeeping manuals that followed. No official source opened lists later technologies or fields that came from it, so 81–100 is not clearly supported.",
     "Reach and depth: no official source opened gives a count of people or businesses using double-entry, or a measured outcome.",
     "Downsides: none found in the official sources opened; none recorded."
@@ -201,7 +201,7 @@
         "evidence_urls": [
           "https://www.icaew.com/library/library-collection/historical-accounting-literature/highlights-of-the-collection/summa-di-arithmetica"
         ],
-        "reason": "ICAEW Library names Pacioli’s Summa, the first printed description, among the highlights of its historical collection. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "reason": "ICAEW Library lists Pacioli’s Summa, the first printed description, under “Highlights of the collection”, and calls it “the first great work on mathematics to be printed”. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "originality": {
         "band": null,
@@ -239,7 +239,7 @@
           "low": 25.4,
           "high": 93.0
         },
-        "edited_why": "Band call: 41–60, because the evidence is an institutional collection naming the first printed account as a landmark, not an honour for the idea. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+        "edited_why": "Band call: 41–60, because the evidence is an institutional collection listing the first printed account under its “Highlights of the collection”, not an honour for the idea. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     ]
   }
