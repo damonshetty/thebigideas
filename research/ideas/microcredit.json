@@ -3,69 +3,300 @@
   "title": "Microcredit",
   "type": "business",
   "category_slug": "business-ideas",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A business model with an official peace-prize citation and an originating institution’s own records.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 6 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "Microcredit means small loans to poor people who have no collateral, so that they can start or grow a small business. Grameen Bank says its work began in 1976 as an action research project in Jobra village, Bangladesh, led by Muhammad Yunus with a national commercial bank and the University of Chittagong, and became a bank in 1983, lending without collateral. Yunus and Grameen Bank shared the 2006 Nobel Peace Prize “for their efforts to create economic and social development from below”. The Nobel Committee called micro-credit one means of escaping poverty and said Grameen had been a source of ideas and models for microcredit institutions around the world. Grameen’s own October 2026 report lists 10,673,129 members in Bangladesh, almost all of them women. Later evidence is more cautious: the 2019 Nobel economics committee says randomised field experiments found rather small positive effects on investment in existing small businesses and no effect on consumption or other development indicators, with similar results in several other countries.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary after opening the 2006 Nobel Peace Prize summary and press release, the 2019 Nobel economics popular information, Grameen Bank’s introduction page and its October 2026 monthly report on 14 Nov 2026."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/2006/summary/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Nobel Peace Prize 2006: Muhammad Yunus and Grameen Bank, for economic and social development from below",
+      "quote_or_value": "The Nobel Peace Prize 2006 was awarded jointly to Muhammad Yunus and Grameen Bank \"for their efforts to create economic and social development from below\"",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150647/https://www.nobelprize.org/prizes/peace/2006/summary/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel Prize summary page, opened 14 Nov 2026. The citation does not use the word microcredit; the press release does."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/2006/press-release/",
+      "type": "official",
+      "supports": "recognition",
+      "what_it_supports": "Nobel Committee press release 2006: micro-credit is one means out of poverty; Yunus developed it through Grameen Bank",
+      "quote_or_value": "Lasting peace can not be achieved unless large population groups find ways in which to break out of poverty. Micro-credit is one such means. […] From modest beginnings three decades ago, Yunus has, first and foremost through Grameen Bank, developed micro-credit into an ever more important instrument in the struggle against poverty.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150711/https://www.nobelprize.org/prizes/peace/2006/press-release/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel press release, Oslo, 13 October 2006, opened 14 Nov 2026. Names the idea."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/peace/2006/press-release/",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "Nobel Committee 2006: Grameen Bank has been a source of ideas and models for the many microcredit institutions around the world",
+      "quote_or_value": "Grameen Bank has been a source of ideas and models for the many institutions in the field of micro-credit that have sprung up around the world.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150711/https://www.nobelprize.org/prizes/peace/2006/press-release/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Nobel press release (2006). Names the spread of microcredit institutions, not a different follow-on idea."
+    },
+    {
+      "url": "https://grameenbank.org.bd/about/introduction",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Grameen Bank: the project began in 1976 in Jobra village and became a bank in 1983 (origin date)",
+      "quote_or_value": "The Grameen Bank project started in 1976 as an action research pilot project in \"Jobra\" village in Chattogram district of Bangladesh. In 1983, the pilot project was transformed into a bank with the aim of alleviating poverty and empowering the marginalized poor in Bangladesh through micro-credit. The unique feature of Grameen Bank is that no collateral is required to get the credit from the bank.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150807/https://grameenbank.org.bd/about/introduction",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Grameen Bank’s own “Introduction” page, opened 14 Nov 2026. The originating institution’s present-day account, not a 1976 record."
+    },
+    {
+      "url": "https://grameenbank.org.bd/about/introduction",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "Grameen Bank: Yunus began a research project with a national commercial bank and the University of Chittagong, extending microcredit to the rural poor",
+      "quote_or_value": "He began a research project, together with a national commercial bank and the University of Chittagong, extending microcredit to test his method for providing credit and banking services to the rural poor.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150807/https://grameenbank.org.bd/about/introduction",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Grameen Bank page. Logged for the originality reasoning; it does not say whether microcredit existed before. No band of its own."
+    },
+    {
+      "url": "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26",
+      "type": "official",
+      "supports": "reach",
+      "what_it_supports": "Grameen Bank monthly report, October 2026: 10,673,129 members (10,293,855 women) in Bangladesh",
+      "quote_or_value": "Issue Date : November 10, 2026 […] 19.0 Number of Members (f) 19.1 Female 10,293,855 19.2 Male 379,274 19.3 Total : 10,673,129",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114151239/https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Grameen Bank’s own monthly report in taka for October 2026 (issue 562, dated 10 November 2026), opened 14 Nov 2026. One lender in one country, so it is a floor for microcredit as a whole; note (f) says the count includes beggar members and higher-education loan recipients."
+    },
+    {
+      "url": "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Grameen Bank monthly report, October 2026: still lending, with over 10.6 million members (current use)",
+      "quote_or_value": "Issue Date : November 10, 2026 […] 19.3 Total : 10,673,129",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114151239/https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Grameen Bank October 2026 report, used as current-use evidence."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/economic-sciences/2019/popular-information/",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "Nobel economics 2019 popular information: field experiments found rather small positive effects on investment and no effect on consumption or other development indicators",
+      "quote_or_value": "One example is the massive introduction of microloans in various countries, which has been the source of great optimism. […] Their field experiments showed rather small positive effects on investments in existing small businesses, but they found no effects on consumption or other development indicators, neither at 18 nor at 36 months. Similar field experiments, in countries such as Bosnia-Herzegovina, Ethiopia, Morocco, Mexico and Mongolia, have found similar results.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150735/https://www.nobelprize.org/prizes/economic-sciences/2019/popular-information/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Nobel popular information for the 2019 economics prize (Banerjee, Duflo and Kremer), opened 14 Nov 2026. The committee’s summary of the field experiments; the experiments themselves were not opened."
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/economic-sciences/2019/popular-information/",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "Nobel economics 2019: the measured effects of microcredit were smaller than the optimism around it",
+      "quote_or_value": "One example is the massive introduction of microloans in various countries, which has been the source of great optimism. […] Their field experiments showed rather small positive effects on investments in existing small businesses, but they found no effects on consumption or other development indicators",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150735/https://www.nobelprize.org/prizes/economic-sciences/2019/popular-information/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same 2019 popular information, also recorded as a sourced limitation (note only, not scored)."
+    }
+  ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Originality has no band: Grameen Bank’s own present-day account dates its project to 1976, but no primary record from the 1970s was opened, and microcredit-like lending to the poor by others before 1976 has not been checked. Open a primary record (for example the Grameen Bank Ordinance 1983 or Yunus’s own early reports) and check earlier lenders before scoring.",
+    "Recognition is 61–80, not 81–100: the 2006 Nobel Peace Prize went to Yunus and Grameen Bank, but the official citation does not name microcredit; only the press release does.",
+    "Longevity is 61–80: 1976 is exactly 50 years ago, at the bottom of the 50–99 year band, and Grameen’s October 2026 report shows it still in use.",
+    "Reach is 21–40: Grameen Bank alone reports 10,673,129 members in Bangladesh (one country, one lender). A world figure for microcredit borrowers from an official body (for example the World Bank) could support a higher band.",
+    "Depth is 21–40: the 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments in several countries. That could also be read as 0–20; Damon to decide.",
+    "Enabling is 41–60: the Nobel Committee says Grameen inspired microcredit institutions worldwide, which is the spread of the same idea rather than a different follow-on.",
+    "Downside note (not scored): the 2019 Nobel committee says the measured effects were small compared with the optimism around microcredit."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
-        "band": null,
+        "band": "21-40",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26"
+        ],
+        "reason": "Grameen Bank reports 10,673,129 members in Bangladesh (October 2026): large but in one country. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "depth": {
-        "band": null,
+        "band": "21-40",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/economic-sciences/2019/popular-information/"
+        ],
+        "reason": "The 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments: a modest improvement. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "longevity": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://grameenbank.org.bd/about/introduction",
+          "https://grameenbank.org.bd/archives/monthly/monthly-report-in-bdt-october26"
+        ],
+        "reason": "Origin 1976 (Grameen Bank), 50 years ago; Grameen’s October 2026 monthly report shows it still lending. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/peace/2006/press-release/"
+        ],
+        "reason": "One documented follow-on: the Nobel Committee says Grameen was a source of ideas and models for microcredit institutions around the world. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.nobelprize.org/prizes/peace/2006/summary/",
+          "https://www.nobelprize.org/prizes/peace/2006/press-release/"
+        ],
+        "reason": "Nobel Peace Prize 2006 to Yunus and Grameen Bank; the press release names micro-credit, the citation does not. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "originality": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 31.9,
+      "high": 59.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: originality. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "recognition",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 31.9,
+          "high": 59.0
+        },
+        "edited_why": "Band call: 61–80, not 81–100, because the Nobel citation names development from below, not microcredit; only the press release names microcredit. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "longevity",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 31.9,
+          "high": 59.0
+        },
+        "edited_why": "Band call: 61–80, because 1976 is exactly 50 years ago, the bottom of the band. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 31.9,
+          "high": 59.0
+        },
+        "edited_why": "Band call: 41–60, because the Nobel press release documents the spread of microcredit institutions, not a different follow-on idea. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "reach",
+        "band_from": null,
+        "band_to": "21-40",
+        "range_from": null,
+        "range_to": {
+          "low": 31.9,
+          "high": 59.0
+        },
+        "edited_why": "Band call: 21–40, because the only official count is one lender in one country (Grameen, 10.7 million members). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "depth",
+        "band_from": null,
+        "band_to": "21-40",
+        "range_from": null,
+        "range_to": {
+          "low": 31.9,
+          "high": 59.0
+        },
+        "edited_why": "Band call: 21–40, because the 2019 Nobel committee reports only small positive effects; 0–20 is also arguable. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      }
+    ]
   }
 }

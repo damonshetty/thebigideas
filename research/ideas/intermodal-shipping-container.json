@@ -3,69 +3,267 @@
   "title": "Intermodal shipping container",
   "type": "business",
   "category_slug": "business-ideas",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A business and logistics idea with official ISO standards, which are checkable primary/official records.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 6 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "The intermodal shipping container is a standard steel box that moves between ships, trucks and trains without its cargo being unpacked. On 26 April 1956 Malcom McLean’s converted tanker Ideal X sailed from Port Newark, New Jersey, with 58 containers on its deck. The Port Authority of New York and New Jersey says McLean did not invent the shipping container, as many companies had used metal cargo boxes for decades; what he added was an entirely new way of handling freight. McLean had filed a US patent for “Apparatus for Shipping Freight” in August 1954, granted in 1958; the patent itself says moving truck-trailer bodies between land points by ship had already been proposed. The Port Authority gives the cost of loading loose cargo in 1956 as $5.86 a ton against 16 cents for a container, and says containers led to the redesign of trucks, ships, rail cars and cranes and to the world’s first all-container port at Elizabeth, New Jersey, in 1962. UNCTAD reports a global container ship fleet of 6,033 vessels in April 2025.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary after opening McLean’s US patent 2,853,968 (USPTO image copy, three of ten pages read), two Port Authority of New York and New Jersey PORTfolio articles (2015 and 2016) and the UNCTAD Review of Maritime Transport 2025 on 14 Nov 2026."
     }
   ],
-  "sources": [],
-  "rejected_or_contradicted": [],
+  "sources": [
+    {
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2853968",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "McLean, US Patent 2,853,968, “Apparatus for Shipping Freight”, filed 26 August 1954, patented 30 September 1958; says carrying truck-trailer bodies by ship had already been proposed",
+      "quote_or_value": "2,853,968 APPARATUS FOR SHIPPING FREIGHT Malcom P. McLean, Winston-Salem, N. C. Application August 26, 1954, Serial No. 452,325 […] My present invention relates to water-borne freight movements and more particularly to a means for stowing cargo aboard an otherwise single purpose vessel whereby the pay load of such vessels may be greatly augmented without materially detracting from the primary load carrying capabilities of the vessel. […] While it has heretofore been proposed to move truck-trailer bodies loaded with cargo between two land points by ship, the construction of conventional trailer bodies is inadequate to withstand the forces and corrosive substances to which they are exposed on the weather deck of a vessel.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150534/https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2853968",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Primary text: the patent as issued, from the USPTO patent image server (image-ppubs.uspto.gov), PDF downloaded 14 Nov 2026 (10 pages, no text layer). Pages 1 and 6 (drawing sheets) and page 7 (columns 1 and 2 of the specification) were read from page images; the rest was not."
+    },
+    {
+      "url": "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Port Authority of NY & NJ: Ideal X sailed from Port Newark on 26 April 1956 with 58 containers (origin date)",
+      "quote_or_value": "Before the SS Ideal X – a refitted tanker ship that was McLean’s first commercial container ship on any waterway – cast off her lines and steamed away from her berth at Port Newark, New Jersey on April 26, 1956",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150547/https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "PORTfolio article “The World in a Box: The Story Behind Modern Shipping”, posted 23 June 2015 on the Port Authority of New York and New Jersey’s own publication site, opened 14 Nov 2026. An agency article, not a primary record of the voyage."
+    },
+    {
+      "url": "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "type": "official",
+      "supports": "originality",
+      "what_it_supports": "Port Authority of NY & NJ: McLean was not the inventor of the shipping container; many companies had used metal cargo boxes for decades (earlier work)",
+      "quote_or_value": "although McLean himself was not the inventor of the shipping container. Many companies had used metal cargo boxes for decades before the SS Ideal X set sail with 58 steel containers lashed to her topside deck. McLean was the first to realize that reducing the cost of shipping products required not only a strong metal box, but also an entirely new way of handling freight.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150547/https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same PORTfolio article (2015). Earlier work by others, named in general terms only."
+    },
+    {
+      "url": "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "type": "official",
+      "supports": "depth",
+      "what_it_supports": "Port Authority of NY & NJ: in 1956 loading cost $5.86 a ton loose against 16 cents a ton by container (a 39-fold saving)",
+      "quote_or_value": "In 1956, the cost of loading a ship was $5.86 a ton compared to 16 cents, the cost to load a container onto a ship, which was a 39-fold savings.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150547/https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same PORTfolio article (2015). The article does not give a source for the figures."
+    },
+    {
+      "url": "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "Port Authority of NY & NJ: containers triggered a redesign of trucks, ships, rail cars and cranes, and the first all-container port (Elizabeth, 1962), which other ports copied",
+      "quote_or_value": "Within a few years, containerization revolutionized the shipping industry, triggering a redesign of trucks, ships, rail cars, cranes and other equipment used to transport goods. On August 15, 1962, the Port Authority opened the Elizabeth-Port Authority Marine Terminal, the world’s first all-container port facility, a prototype that prompted other modern ports to copy.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150547/https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same PORTfolio article (2015)."
+    },
+    {
+      "url": "https://portfolio.panynj.gov/2016/04/27/port-newarkmalcom-mcleans-box-changes-the-world/",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Port Authority of NY & NJ (2016): ever-larger container ships continue to this day, carrying 20,000 containers and more",
+      "quote_or_value": "Ever-larger ships continue to this day with vessels able to carry 20,000 containers and more.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150611/https://portfolio.panynj.gov/2016/04/27/port-newarkmalcom-mcleans-box-changes-the-world/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "PORTfolio article “Port Newark: How Malcom McLean Changed the World”, posted 27 April 2016, opened 14 Nov 2026. Supporting current-use evidence; the UNCTAD 2025 figure is the main one."
+    },
+    {
+      "url": "https://unctad.org/system/files/official-document/rmt2025_en.pdf",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "UNCTAD Review of Maritime Transport 2025: 6,033 container ships with 30.3 million TEU of capacity in April 2025 (current use)",
+      "quote_or_value": "By April 2025, the global container ship fleet stood at 6,033 vessels, up 7.3 per cent over April 2024 and more than 23.1 per cent higher than April 2019 (MDS Transmodal, 2025). Total capacity reached 30.3 million TEU",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150632/https://unctad.org/system/files/official-document/rmt2025_en.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official UN Trade and Development (UNCTAD) Review of Maritime Transport 2025, PDF opened 14 Nov 2026. UNCTAD cites MDS Transmodal for the fleet figures. Ships and boxes, not people, so not used for reach."
+    },
+    {
+      "url": "https://patents.google.com/patent/US2853968A/en",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Google Patents copy of US 2,853,968",
+      "quote_or_value": "",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Not opened; the USPTO image copy was used instead. Lead only."
+    }
+  ],
+  "rejected_or_contradicted": [
+    {
+      "url": "https://www.iso.org/standard/76912.html",
+      "type": "official",
+      "what_happened": "ISO 668 (Series 1 freight containers) page returned HTTP 403 on 14 Nov 2026 (also the ISO Online Browsing Platform); not used. Needed for recognition (named in an official standard).",
+      "checked_on": "2026-11-14"
+    }
+  ],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Originality is 61–80: McLean’s 1954 patent is a primary record, but the patent itself says carrying truck-trailer bodies by ship had already been proposed, and the Port Authority says many companies used metal cargo boxes for decades before 1956. Read the rest of the patent (only pages 1, 6 and 7 of 10 were read).",
+    "Longevity is 61–80: 26 April 1956 is 70 years ago, and UNCTAD shows container shipping in heavy current use.",
+    "Depth is 41–60: the Port Authority gives a measured 39-fold fall in loading cost in 1956, but does not source the figures. Find the original source (or an official one) before confirmation.",
+    "Enabling is 61–80: the Port Authority names major follow-ons (redesigned trucks, ships, rail cars and cranes, and all-container ports). No official source opened says it led to a whole class of technologies, so 81–100 is not clearly supported.",
+    "Recognition has no band: the ISO 668 page (the international container standard) was blocked (HTTP 403). Open it or another official copy.",
+    "Reach has no band: UNCTAD counts ships, boxes and tonnes, not people.",
+    "The Port Authority articles are the agency’s own magazine pieces (2015 and 2016) and recommend Marc Levinson’s book The Box; a primary record of the 1956 voyage has not been opened.",
+    "Downsides: none found in the official sources opened; none recorded."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/"
+        ],
+        "reason": "The Port Authority states a measured cost improvement: loading $5.86 a ton loose against 16 cents by container in 1956. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "longevity": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/",
+          "https://unctad.org/system/files/official-document/rmt2025_en.pdf",
+          "https://portfolio.panynj.gov/2016/04/27/port-newarkmalcom-mcleans-box-changes-the-world/"
+        ],
+        "reason": "Origin 26 April 1956 (Port Authority of NY & NJ), 70 years ago; current use shown by UNCTAD’s 2025 fleet figures (6,033 ships, 30.3 million TEU)."
       },
       "enabling": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/"
+        ],
+        "reason": "The Port Authority names major follow-ons: the redesign of trucks, ships, rail cars and cranes, and the first all-container port (1962), copied by other ports. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2853968",
+          "https://portfolio.panynj.gov/2015/06/23/the-world-in-a-box-a-quick-story-about-shipping/"
+        ],
+        "reason": "Primary record (McLean’s US patent 2,853,968, filed 1954), with earlier work acknowledged in the patent itself and by the Port Authority (metal cargo boxes used for decades). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 34.7,
+      "high": 82.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, recognition. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "originality",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 34.7,
+          "high": 82.0
+        },
+        "edited_why": "Band call: 61–80, because the patent itself and the Port Authority both record earlier work. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 34.7,
+          "high": 82.0
+        },
+        "edited_why": "Band call: 61–80, because the Port Authority names major follow-ons (redesigned transport equipment and all-container ports) but no official source says a whole class of technologies came from it. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "depth",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 34.7,
+          "high": 82.0
+        },
+        "edited_why": "Band call: 41–60, because the Port Authority gives a measured cost saving in its field, but no official source states a fundamental barrier removed or a major lasting gain, and the figures are unsourced. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      }
+    ]
   }
 }

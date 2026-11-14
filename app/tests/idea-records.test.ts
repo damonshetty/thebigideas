@@ -19,7 +19,7 @@ test('launch records load and validate', () => {
     const err = validateRecord(r)
     assert.deepEqual(err, [], r.slug)
   }
-  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 20)
+  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 24)
 })
 
 test('index lists every record', () => {
@@ -358,4 +358,62 @@ test('batch 5: concepts ranges, official or primary evidence, gaps left empty, t
   const rct: any = recs.find((x) => x.slug === 'randomized-controlled-trial')!
   assert.ok(rct.sources.some((s: any) => s.type === 'primary' && /random sampling numbers/.test(s.quote_or_value) && /1931/.test(s.quote_or_value)))
   assert.equal(rct.scoring.criteria.enabling.band, '41-60')
+})
+
+test('batch 6: business ideas ranges, official or primary evidence, sourced downsides, tagged band calls and unconfirmed facts', () => {
+  const expected: Record<string, [number, number]> = {
+    'joint-stock-limited-liability-company': [24.4, 92], 'intermodal-shipping-container': [34.7, 82], 'microcredit': [31.9, 59], 'moving-assembly-line': [32.7, 80],
+  }
+  const tag = /Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change/
+  for (const [slug, [lo, hi]] of Object.entries(expected)) {
+    const r: any = recs.find((x) => x.slug === slug)!
+    assert.equal(r.research_status, 'sourced', slug)
+    assert.deepEqual([recordBandRange(r).low, recordBandRange(r).high], [lo, hi], slug)
+    assert.deepEqual([r.scoring.range.low, r.scoring.range.high], [lo, hi], slug)
+    assert.deepEqual(validateRecord(r), [], slug)
+    assert.ok(currentSummary(r).length > 400, slug)
+    for (const [crit, c] of Object.entries<any>(r.scoring.criteria)) {
+      if (!c.band) continue
+      assert.ok(c.evidence_urls.length >= 1, `${slug} ${crit}`)
+      for (const u of c.evidence_urls) {
+        const s = (r.sources || []).find((x: any) => x.url === u && !x.context_only && x.supports === crit)
+        assert.ok(s && (s.type === 'official' || s.type === 'primary') && s.fetch_ok && !s.metadata_only, `${slug} ${crit}: ${u}`)
+      }
+    }
+    assert.ok(r.scoring.edit_history.length >= 1, slug)
+    for (const h of r.scoring.edit_history) {
+      assert.equal(h.band_from, null, slug); assert.match(h.edited_why, tag, `${slug} ${h.criterion}`)
+      assert.equal(h.band_to, r.scoring.criteria[h.criterion].band, `${slug} ${h.criterion}`)
+      assert.match(r.scoring.criteria[h.criterion].reason, tag)
+    }
+    assert.doesNotMatch(JSON.stringify(r.scoring), /landmark/, slug)
+    for (const s of r.sources || []) {
+      assert.equal(s.confirmed_by, '', slug); assert.equal(s.confirmed_at, '', slug)
+      if (s.type === 'lead') { assert.equal(s.supports, null, slug); assert.equal(s.fetch_ok, false, slug) }
+      if (s.fetch_ok && !s.metadata_only && s.type !== 'lead') assert.ok(s.archive_url && s.archive_captured_on, `${slug} snapshot ${s.url}`)
+    }
+  }
+  const ll: any = recs.find((x) => x.slug === 'joint-stock-limited-liability-company')!
+  assert.ok(ll.sources.some((s: any) => s.type === 'primary' && (s.url || '').includes('legislation.gov.uk/ukpga/Vict/18-19/133') && /Portion of his Shares not paid up/.test(s.quote_or_value)))
+  assert.ok(ll.sources.some((s: any) => s.supports === 'downside' && /taxpayer/.test(s.quote_or_value)))
+  assert.equal(ll.scoring.criteria.depth.band, null)
+  const sc: any = recs.find((x) => x.slug === 'intermodal-shipping-container')!
+  assert.ok(sc.sources.some((s: any) => s.type === 'primary' && /heretofore been proposed/.test(s.quote_or_value)))
+  assert.ok(sc.rejected_or_contradicted.some((x: any) => (x.url || '').includes('iso.org')))
+  assert.equal(sc.scoring.criteria.recognition.band, null)
+  const mc: any = recs.find((x) => x.slug === 'microcredit')!
+  assert.equal(mc.scoring.criteria.originality.band, null)
+  assert.equal(mc.scoring.criteria.recognition.band, '61-80')
+  assert.ok(mc.sources.some((s: any) => s.supports === 'downside' && /small positive effects/.test(s.quote_or_value)))
+  const al: any = recs.find((x) => x.slug === 'moving-assembly-line')!
+  assert.equal(al.scoring.criteria.originality.band, null)
+  assert.ok(al.sources.some((s: any) => s.supports === 'downside' && /380 percent/.test(s.quote_or_value)))
+  const ca: any = recs.find((x) => x.slug === 'comparative-advantage')!
+  assert.equal(ca.scoring.criteria.originality.band, null)
+  assert.ok(ca.sources.some((s: any) => s.type === 'lead' && (s.url || '').includes('books.google.com') && /not confirmed/.test(s.source_note)))
+  assert.ok(ca.sources.some((s: any) => s.type === 'lead' && (s.url || '').includes('archive.org') && /1908/.test(s.source_note)))
+  assert.ok(ca.sources.some((s: any) => (s.url || '').includes('wto.org') && /no date/.test(s.what_it_supports)))
+  const de: any = recs.find((x) => x.slug === 'double-entry-bookkeeping')!
+  assert.match(de.scoring.criteria.recognition.reason, /Highlights of the collection/)
+  assert.doesNotMatch(JSON.stringify(de), /landmark/)
 })

@@ -3,69 +3,245 @@
   "title": "Joint-stock limited liability company",
   "type": "business",
   "category_slug": "business-ideas",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A way of organising business that statute and company registries can document, rather than a product.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 6 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "A limited liability company lets people invest in a business while risking only what they put into its shares, not everything they own. In Britain, the Joint Stock Companies Act of 1844 let companies be formed simply by registering, but their members were still fully liable for the company’s debts. Before that, according to The National Archives, a company could only be incorporated by royal charter or a private Act of Parliament. The Limited Liability Act of 14 August 1855 changed this for registered joint-stock companies. It required “Limited” as the last word of the company’s name and said no shareholder could be made to pay more than the unpaid part of their shares. Companies House says limited liability “then and now” encourages companies to invest and people to start businesses, and that most UK companies would not exist without it. It also warns that it lets failing companies pass their losses to suppliers, employees, customers, banks and the taxpayer. The Companies Act 2006 still defines a “limited company”, and there were 5,485,994 companies on the UK register at the end of September 2026.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary after opening the Limited Liability Act 1855 (official copy on legislation.gov.uk, pages 1–5 of 8 read), section 3 of the Companies Act 2006, the Companies House annual report 2014/15, Companies House statistics for July to September 2026 and The National Archives research guide on companies on 14 Nov 2026."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/Vict/18-19/133/pdfs/ukpga_18550133_en.pdf",
+      "type": "primary",
+      "supports": "originality",
+      "what_it_supports": "Limited Liability Act 1855 (18 & 19 Vict. c. 133), 14 August 1855: registered joint-stock companies may limit members’ liability; “Limited” must end the name; shareholders liable only for the unpaid part of their shares",
+      "quote_or_value": "An Act for limiting the Liability of Members of certain Joint Stock Companies. [14th August 1855.] WHEREAS it is expedient to enable Members of Joint Stock Companies to limit the Liability for the Debts and Engagements of such Companies to which they are now subject […] (2.) The Word “Limited” shall be the last Word of the Name of the Company […] VIII. […] but no Shareholder shall be liable to pay in satisfaction of any One or more such Execution, Sequestration, or other Process a greater Sum than shall be equal to the Portion of his Shares not paid up",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150351/https://www.legislation.gov.uk/ukpga/Vict/18-19/133/pdfs/ukpga_18550133_en.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Primary text: King’s Printer copy of the Act as enacted, on legislation.gov.uk (The National Archives), PDF downloaded 14 Nov 2026. The PDF is a scan with no text layer; pages 1321–1325 (sections I–X, 5 of 8 pages) were read from page images. Section I applies to companies registered under the 1844 Act (7 & 8 Vict. c. 110), and section III to companies formed under private Acts of Parliament, so the Act builds on earlier forms of company."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/Vict/18-19/133/pdfs/ukpga_18550133_en.pdf",
+      "type": "primary",
+      "supports": "longevity",
+      "what_it_supports": "Limited Liability Act 1855, dated 14 August 1855 (origin date)",
+      "quote_or_value": "An Act for limiting the Liability of Members of certain Joint Stock Companies. [14th August 1855.]",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150351/https://www.legislation.gov.uk/ukpga/Vict/18-19/133/pdfs/ukpga_18550133_en.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same legislation.gov.uk scan, used for the origin date only."
+    },
+    {
+      "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/companies-and-businesses/",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "The National Archives: before the 1844 Act, incorporation was only possible by royal charter or a private Act of Parliament (earlier forms of company)",
+      "quote_or_value": "Before the Joint Stock Companies Act of 1844 incorporation was only possible by Royal Charter or a private act of Parliament. Since then, registration has been the predominant method.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150512/https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/companies-and-businesses/",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official National Archives research guide “Companies and businesses”, opened 14 Nov 2026. Logged for the originality reasoning (earlier routes to a company); it does not say whether those earlier companies had limited liability. No band of its own."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/3",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Companies Act 2006, section 3: the legal definition of a “limited company” limited by shares (current use)",
+      "quote_or_value": "(1) A company is a “limited company” if the liability of its members is limited by its constitution. It may be limited by shares or limited by guarantee. (2) If their liability is limited to the amount, if any, unpaid on the shares held by them, the company is “limited by shares”.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150404/https://www.legislation.gov.uk/ukpga/2006/46/section/3",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official text of the Companies Act 2006 on legislation.gov.uk, opened 14 Nov 2026. Current law."
+    },
+    {
+      "url": "https://www.gov.uk/government/statistics/incorporated-companies-in-the-uk-july-to-september-2026/incorporated-companies-in-the-uk-july-to-september-2026",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "Companies House official statistics: 5,485,994 companies on the UK register at the end of September 2026 (current use)",
+      "quote_or_value": "There were 5,485,994 companies on the register as of the end of September 2026",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150448/https://www.gov.uk/government/statistics/incorporated-companies-in-the-uk-july-to-september-2026/incorporated-companies-in-the-uk-july-to-september-2026",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Companies House statistics release “Incorporated companies in the UK: July to September 2026”, published 29 October 2026, opened 14 Nov 2026. The figure counts all registered companies; this release does not split limited from unlimited companies. Companies, not people, so it is not used for reach."
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2014-to-2015/companies-house-annual-report-201415",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "Companies House: limited liability encourages companies to invest and innovate and people to set up businesses; most UK companies would not exist without it",
+      "quote_or_value": "This became critically important following the Limited Liability Act of 1855. By allowing shareholders to cap their risks, limited liability then and now, encourages established companies to invest and innovate and individuals to set up new businesses. […] Without limited liability, most of the companies, large and small, which power the UK economy would not exist.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150426/https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2014-to-2015/companies-house-annual-report-201415",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Chairman’s statement in the official Companies House annual report 2014/15 on GOV.UK (updated 20 July 2015), opened 14 Nov 2026. A broad official statement; it names no specific later ideas."
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2014-to-2015/companies-house-annual-report-201415",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "Companies House: limited liability lets failing companies pass their losses to suppliers, employees, customers, banks and the taxpayer",
+      "quote_or_value": "However, allowing shareholders to cap their risks in practice means passing some risks to others. In a dynamic economy not all companies can be winners. Limited liability means that failing companies’ losses can pass on to their suppliers, employees, customers, banks and to the taxpayer, rather than shareholders.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114150426/https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2014-to-2015/companies-house-annual-report-201415",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same Companies House annual report. A sourced downside, recorded as a note only and not scored."
+    },
+    {
+      "url": "https://www.insolvencydirect.bis.gov.uk/freedomofinformationtechnical/technicalmanual/ch73-84/chapter%2075/Part%202/Part%202.htm",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Insolvency Service technical manual, “History of Companies in the British Isles” (earlier limited liability by royal charter and under the Chartered Companies Act 1837)",
+      "quote_or_value": "",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official Insolvency Service page, but it returned HTTP 403 on 14 Nov 2026, so it was not read. Lead for earlier forms of limited liability."
+    }
+  ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Originality is 61–80: the 1855 Act is a primary record of general limited liability for registered joint-stock companies, but it builds on the 1844 registration Act and covers companies already formed under private Acts. The Insolvency Service history (HTTP 403, not read) is a lead for earlier limited liability granted by royal charter and under the Chartered Companies Act 1837. Open it, or the 1837 Act, before confirmation.",
+    "Read the remaining pages of the 1855 Act (pages 1326–1328; only pages 1321–1325 were read from page images) and the Joint Stock Companies Act 1856, which Companies House and The National Archives treat as the start of companies in their modern form.",
+    "Enabling is 41–60: Companies House says most UK companies would not exist without limited liability and that it encourages investment and new businesses, but it names no specific follow-on ideas, so 61–80 is not clearly supported.",
+    "Depth has no band: the same Companies House statement (“most of the companies … would not exist”) could support 61–80 (“removed a fundamental barrier”), but it is a chairman’s statement with no measurement. Damon to decide whether that is enough.",
+    "Reach has no band: the company register counts companies, not people. An official count of people who own shares in, or work for, limited companies would be needed.",
+    "Recognition: no search for honours or official “landmark” listings has been documented yet.",
+    "This record is UK-based. Limited liability companies exist in many countries; official sources for other countries have not been opened.",
+    "Downside note (not scored): Companies House says limited liability lets failing companies pass their losses to suppliers, employees, customers, banks and the taxpayer."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "longevity": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.legislation.gov.uk/ukpga/Vict/18-19/133/pdfs/ukpga_18550133_en.pdf",
+          "https://www.legislation.gov.uk/ukpga/2006/46/section/3",
+          "https://www.gov.uk/government/statistics/incorporated-companies-in-the-uk-july-to-september-2026/incorporated-companies-in-the-uk-july-to-september-2026"
+        ],
+        "reason": "Origin 14 August 1855 (primary Act), 171 years ago; still in core use: Companies Act 2006 section 3 defines a limited company, and 5,485,994 companies were on the UK register at the end of September 2026."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.gov.uk/government/publications/companies-house-annual-report-and-accounts-2014-to-2015/companies-house-annual-report-201415"
+        ],
+        "reason": "One documented follow-on: Companies House says limited liability encourages investment and new businesses and that most UK companies would not exist without it. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "originality": {
-        "band": null,
+        "band": "61-80",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.legislation.gov.uk/ukpga/Vict/18-19/133/pdfs/ukpga_18550133_en.pdf"
+        ],
+        "reason": "Primary record (Limited Liability Act 1855), building on the 1844 registration Act and on earlier companies formed by royal charter or private Act (The National Archives; Act sections I and III). Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 24.4,
+      "high": 92.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth, recognition. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "originality",
+        "band_from": null,
+        "band_to": "61-80",
+        "range_from": null,
+        "range_to": {
+          "low": 24.4,
+          "high": 92.0
+        },
+        "edited_why": "Band call: 61–80, because the 1855 Act is a primary record but builds on the 1844 Act and earlier chartered or private-Act companies, and an official lead on earlier limited liability (Insolvency Service, HTTP 403) is unopened. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      },
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 24.4,
+          "high": 92.0
+        },
+        "edited_why": "Band call: 41–60, because the Companies House statement is broad and names no specific follow-on ideas. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      }
+    ]
   }
 }
