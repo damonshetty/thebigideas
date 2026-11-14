@@ -41,7 +41,7 @@ The details are in each record’s `open_questions` in `research/ideas/<slug>.js
 | 26 | Geneva Conventions | 7 | 35.5–95 | 2 |
 | 27 | National Health Service | 7 | 39.9–71 | 1 |
 | 28 | Magna Carta | 7 | 33.5–93 | 2 |
-| 29 | Haber-Bosch nitrogen fixation | 8 | 63–82 | 0 |
+| 29 | Haber-Bosch nitrogen fixation | 8 | 47.8–87 | 1 |
 | 30 | Pasteurization | 8 | 30.6–82 | 2 |
 | 31 | Semi-dwarf wheat | 8 | 35.8–75 | 1 |
 | 32 | Mechanical refrigeration | 8 | 18.3–98 | 4 |
@@ -244,11 +244,11 @@ The details are in each record’s `open_questions` in `research/ideas/<slug>.js
 - Single-source bands: enabling, recognition, originality.
 - Open questions for Damon: 3 (see the list below).
 
-### Haber-Bosch nitrogen fixation (batch 8): draft 63–82
+### Haber-Bosch nitrogen fixation (batch 8): draft 47.8–87
 
-- Empty bands: none.
+- Empty bands: reach.
 - Unread or part-read: Originality is 61–80 as a band call: Haber’s own lecture names Deville, Ramsay and Young, and Le Chatelier (by 1901), who published only in a French patent. Le Chatelier’s patent has not been opened.
-- Single-source bands: reach, depth, longevity, recognition, originality.
+- Single-source bands: depth, recognition, originality.
 - Open questions for Damon: 4 (see the list below).
 
 ### Pasteurization (batch 8): draft 30.6–82
@@ -273,12 +273,20 @@ The details are in each record’s `open_questions` in `research/ideas/<slug>.js
 - Open questions for Damon: 1 (see the list below).
 ## Every open question for Damon
 
-Band calls are the bot’s judgement calls. Earlier batches were tagged at Damon’s request; from batch 7 on, they were made under his standing instruction of 14 Nov 2026, as relayed. They stand until Damon reviews them. The other items are questions in the records that name Damon.
+Who made the band calls:
+
+- **Batch 2:** Damon delegated three calls to the bot on 10 Nov 2026: insulin depth, mRNA vaccines depth and public-key cryptography enabling. They are tagged “Band chosen by The Big Ideas bot at Damon's request, 10 Nov 2026; Damon can change.”
+- **Batches 3 to 6:** any calls were the bot’s own choice, tagged “Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change.” Batch 3 has none outstanding.
+- **From batch 7 on:** calls were made under the standing instruction Damon gave Big Ideas Reviewer on 14 Nov 2026, as relayed: “Yes, the bot can keep making the close scoring calls on future batches, and I’ll change any I disagree with”. They are tagged “Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change.”
+
+All calls stand as drafts until Damon reviews them. The other items below are questions in the records that name Damon.
+
+How the counts fit: the per-idea “Open questions for Damon” number above counts each band call and each Damon-named question separately, and they add up to 72. This list bundles all of an idea’s band calls into one bullet, so it has 35 bullets. The two totals measure different things and are not meant to match.
 
 - **Insulin**: review the bot’s band calls: depth 81–100.
 - **Insulin**: Depth 81–100 (bot call at Damon’s request, 10 Nov 2026) was questioned by the reviewer as a stretch of the rubric’s “prevents death at scale” wording and the lowest-band rule. Kept at 81–100 for now; Damon decides whether to keep it or drop it to 61–80 (range would go back to 41.6–93).
 - **mRNA vaccines**: review the bot’s band calls: depth 41–60.
-- **Internet Protocol / TCP**: Reach: every Internet user’s traffic travels over IP, so the World Bank/ITU 73.6% figure may arguably measure IP’s reach. It is held as context only in this draft to match the World Wide Web ruling. Damon or the reviewer to decide.
+- **Internet Protocol / TCP**: Reach: every Internet user’s traffic travels over IP, so the World Bank/ITU 73.6% figure may arguably measure IP’s reach. It is held as context only in this draft. That is a conservative draft hold, the same treatment as in the World Wide Web record (Internet users are not Web users), not a final ruling that the figure cannot count. Damon or the reviewer to decide.
 - **Public-key cryptography**: review the bot’s band calls: enabling 61–80.
 - **Powered aeroplane flight**: Enabling is 61–80, now on two official sources (NASM and NPS). “Foundation of aeronautical engineering” / “launched the aviation age” might support 81–100 (a whole field); Damon or staff to decide.
 - **Lithium-ion battery**: Depth is 41–60 (measured gains: about four volts, hundreds of cycles). The Academy’s “revolutionised our lives” might support 61–80; Damon or staff to decide.
@@ -294,7 +302,7 @@ Band calls are the bot’s judgement calls. Earlier batches were tagged at Damon
 - **Randomized controlled trial**: review the bot’s band calls: originality 61–80; enabling 41–60; recognition 41–60.
 - **Joint-stock limited liability company**: review the bot’s band calls: originality 61–80; enabling 41–60.
 - **Joint-stock limited liability company**: Depth has no band: the same Companies House statement (“most of the companies … would not exist”) could support 61–80 (“removed a fundamental barrier”), but it is a chairman’s statement with no measurement. Damon to decide whether that is enough.
-- **Intermodal shipping container**: review the bot’s band calls: originality 61–80; enabling 61–80; depth 41–60.
+- **Intermodal shipping container**: review the bot’s band calls: originality 61–80; enabling 61–80; depth 41–60 (kept as a draft band, but not confirmable on the sources opened).
 - **Microcredit**: review the bot’s band calls: recognition 61–80; longevity 61–80; enabling 41–60; reach 21–40; depth 21–40.
 - **Microcredit**: Depth is 21–40: the 2019 Nobel committee reports rather small positive effects on investment and no effect on consumption in field experiments in several countries. That could also be read as 0–20; Damon to decide. If Damon picks 0–20, the draft range becomes 26.7–54.
 - **Moving assembly line**: review the bot’s band calls: depth 41–60; enabling 41–60; recognition 41–60; originality 61–80.
@@ -305,7 +313,8 @@ Band calls are the bot’s judgement calls. Earlier batches were tagged at Damon
 - **National Health Service**: review the bot’s band calls: depth 61–80; recognition 41–60; originality 61–80.
 - **National Health Service**: Depth is 61–80 as a band call (“removed a fundamental barrier”): The National Archives says care became free and based on need, not ability to pay, and many could get treatment previously beyond their means. 41–60 is the alternative if Damon wants a measured health gain rather than removal of a cost barrier; the measured figures (prescriptions rising from 7 million to 19 million a month) count use, not health.
 - **Magna Carta**: review the bot’s band calls: enabling 61–80; recognition 61–80; originality 61–80.
-- **Haber-Bosch nitrogen fixation**: review the bot’s band calls: reach 61–80; depth 61–80; enabling 41–60; originality 61–80.
+- **Haber-Bosch nitrogen fixation**: review the bot’s band calls: depth 61–80; enabling 41–60; originality 61–80.
+- **Haber-Bosch nitrogen fixation**: Reach has no band (emptied after review, 14 Nov 2026). BASF’s “secures the food of billions of people” is an unquantified statement from the company that commercialised the process. The independent official estimate opened, a UNEP document (UNEP/GPA/IGR.4/INF/11, 2018, reproducing Our Nutrient World, 2013), says “nitrogen and other mineral fertilizer” is essential to feed around half of the world’s population; that covers all mineral fertiliser, not the process alone, so it is held as context. An FAO committee paper (CFS:2004/INF/11) repeats Smil’s academic estimate of 40 percent, which is secondary; Erisman et al. (2008) is a lead only. Open question for Damon: can the UNEP mineral-fertiliser estimate count as Haber-Bosch reach? If it supports 81–100 the draft range would be 68–87; at 61–80 it would be 63–82.
 - **Pasteurization**: review the bot’s band calls: depth 41–60; originality 41–60.
 - **Semi-dwarf wheat**: review the bot’s band calls: depth 41–60; longevity 61–80; enabling 41–60; recognition 61–80; originality 41–60.
 - **Mechanical refrigeration**: review the bot’s band calls: originality 61–80.

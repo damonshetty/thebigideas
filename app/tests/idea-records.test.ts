@@ -490,7 +490,7 @@ test('batch 7: social and political ideas ranges, official or primary evidence, 
 
 test('batch 8: food and agriculture ranges, official or primary evidence, standing-instruction tags and unconfirmed facts', () => {
   const expected: Record<string, [number, number]> = {
-    'haber-bosch-nitrogen-fixation': [63, 82], 'pasteurization': [30.6, 82], 'semi-dwarf-wheat': [35.8, 75], 'mechanical-refrigeration': [18.3, 98],
+    'haber-bosch-nitrogen-fixation': [47.8, 87], 'pasteurization': [30.6, 82], 'semi-dwarf-wheat': [35.8, 75], 'mechanical-refrigeration': [18.3, 98],
   }
   const tag = /Band judgement by The Big Ideas bot under Damon’s standing instruction of 14 Nov 2026; Damon to review and can change/
   for (const [slug, [lo, hi]] of Object.entries(expected)) {
@@ -512,10 +512,11 @@ test('batch 8: food and agriculture ranges, official or primary evidence, standi
       }
     }
     assert.ok(r.scoring.edit_history.length >= 1, slug)
-    for (const h of r.scoring.edit_history) {
-      assert.equal(h.band_from, null, slug); assert.match(h.edited_why, tag, `${slug} ${h.criterion}`)
-      assert.equal(h.band_to, r.scoring.criteria[h.criterion].band, `${slug} ${h.criterion}`)
-      assert.match(r.scoring.criteria[h.criterion].reason, tag)
+    const latest: Record<string, any> = {}
+    for (const h of r.scoring.edit_history) { assert.match(h.edited_why, tag, `${slug} ${h.criterion}`); latest[h.criterion] = h }
+    for (const [crit, h] of Object.entries<any>(latest)) {
+      assert.equal(h.band_to, r.scoring.criteria[crit].band, `${slug} ${crit}`)
+      if (h.band_to) { assert.equal(h.band_from, null, slug); assert.match(r.scoring.criteria[crit].reason, tag) }
     }
     assert.doesNotMatch(JSON.stringify(r), /Big Ideas bot, 14 Nov 2026/, slug)
     for (const s of r.sources || []) {
@@ -529,6 +530,17 @@ test('batch 8: food and agriculture ranges, official or primary evidence, standi
   assert.ok(hb.sources.some((s: any) => s.type === 'primary' && /haber-lecture\.pdf$/.test(s.url) && /Deville, Ramsay and Young/.test(s.quote_or_value)))
   assert.ok(hb.sources.some((s: any) => s.supports === 'downside'))
   assert.equal(hb.scoring.criteria.recognition.band, '81-100')
+  assert.equal(hb.scoring.criteria.reach.band, null)
+  assert.ok(hb.sources.every((s: any) => !(s.supports === 'reach')), 'no Haber-Bosch reach source is scored')
+  assert.ok(hb.sources.some((s: any) => /basf\.com/.test(s.url) && s.context_only && /billions of people/.test(s.quote_or_value)))
+  assert.ok(hb.sources.some((s: any) => /gpa_igr4_inf11/.test(s.url) && s.context_only && /other mineral fertilizer/.test(s.quote_or_value)))
+  assert.ok(hb.sources.some((s: any) => s.type === 'lead' && /ngeo325/.test(s.url)))
+  assert.ok(hb.scoring.criteria.longevity.evidence_urls.some((u: string) => u.includes('energy.gov')))
+  assert.ok(hb.sources.some((s: any) => s.supports === 'longevity' && s.url.includes('energy.gov') && /standard approach to making ammonia is the Haber-Bosch process/.test(s.quote_or_value)))
+  assert.doesNotMatch(hb.scoring.criteria.depth.reason, /crucial step/)
+  assert.deepEqual(hb.scoring.criteria.depth.evidence_urls, ['https://www.nobelprize.org/uploads/2018/06/haber-lecture.pdf'])
+  const hbReach = hb.scoring.edit_history.filter((h: any) => h.criterion === 'reach').pop()
+  assert.equal(hbReach.band_from, '61-80'); assert.equal(hbReach.band_to, null)
   assert.ok(!hb.scoring.edit_history.some((h: any) => h.criterion === 'longevity' || h.criterion === 'recognition'))
   const pa: any = recs.find((x) => x.slug === 'pasteurization')!
   assert.ok(pa.sources.some((s: any) => s.type === 'primary' && /bub_gb_87UvAQAAMAAJ/.test(s.url) && /Appert/.test(s.quote_or_value)))

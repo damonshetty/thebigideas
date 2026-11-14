@@ -108,7 +108,7 @@ Reasons:
 
 Gaps and open questions:
 
-- Reach: every Internet user’s traffic travels over IP, so the World Bank/ITU 73.6% figure may arguably measure IP’s reach. It is held as context only in this draft to match the World Wide Web ruling. Damon or the reviewer to decide.
+- Reach: every Internet user’s traffic travels over IP, so the World Bank/ITU 73.6% figure may arguably measure IP’s reach. It is held as context only in this draft. That is a conservative draft hold, the same treatment as in the World Wide Web record (Internet users are not Web users), not a final ruling that the figure cannot count. Damon or the reviewer to decide.
 - Read the 1974 Cerf and Kahn paper itself before confirmation.
 - Open ACM’s own Turing Award citation for Cerf and Kahn (currently blocked) for recognition.
 - Longevity uses 1981 (45 years, band 41–60). Using the 1974 paper as origin (52 years) would give 61–80; held at the lower band because the 1974 protocol differs from today’s IP and TCP.
