@@ -3,69 +3,195 @@
   "title": "Comparative advantage",
   "type": "concept",
   "category_slug": "concepts",
-  "research_status": "shortlist",
+  "research_status": "sourced",
   "why_picked": "A core economic idea with a primary text, distinct from a physical invention.",
-  "last_reviewed": "2026-11-06",
-  "next_review_due": "2026-12-06",
+  "last_reviewed": "2026-11-14",
+  "next_review_due": "2027-02-14",
   "summaries": [
     {
       "text": "",
-      "status": "current",
+      "status": "superseded",
       "edited_at": "2026-11-06",
-      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary."
+      "edited_why": "Placeholder only: listed for launch, not yet given a sourced summary. Superseded by the batch 5 sourced summary on 14 Nov 2026."
+    },
+    {
+      "text": "The principle of comparative advantage says that two countries can both gain from trade even if one of them is better at making everything, as long as each specialises in what it produces relatively best. The World Trade Organization credits the idea to David Ricardo, and its World Trade Report 2008 calls it “one of the most basic ideas in economics”, following Ricardo’s own presentation of his model in 1817. The WTO uses the principle today to explain the case for open trade: countries prosper by concentrating on what they produce best and trading for what others produce best. The same report says these early ideas are still relevant but not enough on their own, and that newer theories of trade have been built on top of them. It also notes that the usual case that trade benefits a whole country assumes that some income can be redistributed among its people.",
+      "status": "current",
+      "edited_at": "2026-11-14",
+      "edited_why": "First sourced summary after opening the WTO “The case for open trade” page and section II C of the WTO World Trade Report 2008 on 14 Nov 2026."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "WTO World Trade Report 2008: Ricardo presented his model in 1817 (origin date)",
+      "quote_or_value": "Comparative advantage is one of the most basic ideas in economics. […] Along the lines of Ricardo’s own presentation of his model in 1817 […] Ricardo showed that even when one of the two countries has an absolute advantage in both lines of production […] there is scope for mutually beneficial trade if both countries specialize according to their pattern of comparative advantage.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114144524/https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official WTO World Trade Report 2008, section II C “The causes of trade”, PDF opened 14 Nov 2026. Ricardo’s 1817 book itself was not opened from an official source."
+    },
+    {
+      "url": "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm",
+      "type": "official",
+      "supports": "longevity",
+      "what_it_supports": "WTO “The case for open trade”: the WTO explains trade policy today with Ricardo’s principle of comparative advantage (current use)",
+      "quote_or_value": "Simply put, the principle of ‘comparative advantage’ says that countries prosper first by taking advantage of their assets in order to concentrate on what they can produce best, and then by trading these products for products that other countries produce best.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114144456/https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Official WTO “Understanding the WTO” page, opened 14 Nov 2026. No page date was found; it is on the current WTO site."
+    },
+    {
+      "url": "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm",
+      "type": "official",
+      "supports": "enabling",
+      "what_it_supports": "WTO: the principle of comparative advantage is the basis of its case for open trade",
+      "quote_or_value": "The answer, according to Ricardo, is no. The reason is the principle of comparative advantage. It says, countries A and B still stand to benefit from trading with each other even if A is better than B at making everything.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114144456/https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same WTO page, used for one documented follow-on use (the case for liberal trade policy)."
+    },
+    {
+      "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
+      "type": "official",
+      "supports": null,
+      "what_it_supports": "WTO World Trade Report 2008: early contributions still relevant but not enough; newer theories built since",
+      "quote_or_value": "early contributions are still relevant but that they are insufficient. New theories have been developed",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114144524/https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same WTO report, conclusions of section II C. Shows later theories built on it, without naming them as caused by it; no band of its own."
+    },
+    {
+      "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
+      "type": "official",
+      "supports": "downside",
+      "what_it_supports": "WTO World Trade Report 2008: the case that trade benefits a whole country assumes income can be redistributed",
+      "quote_or_value": "most treatments of the gains from trade say that if trade could potentially benefit all members of a country’s population (assuming their preferences and income were identical), it is regarded as benefiting the country because some form of income redistribution among the country’s consumers is assumed to be feasible.",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "https://web.archive.org/web/20261114144524/https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
+      "archive_captured_on": "2026-11-14",
+      "fetch_ok": true,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Same WTO report. A sourced limitation, recorded as a note only and not scored."
+    },
+    {
+      "url": "https://www.econlib.org/library/Ricardo/ricP.html",
+      "type": "lead",
+      "supports": null,
+      "what_it_supports": "Ricardo, On the Principles of Political Economy and Taxation (1817), chapter 7, on the Library of Economics and Liberty",
+      "quote_or_value": "",
+      "checked_on": "2026-11-14",
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "archive_url": "",
+      "archive_captured_on": "",
+      "fetch_ok": false,
+      "metadata_only": false,
+      "context_only": false,
+      "source_note": "Not an official or primary-archive copy (Liberty Fund site); not used. Lead for the primary text."
+    }
+  ],
   "rejected_or_contradicted": [],
   "open_questions": [
-    "Needs official or primary sources, a specific summary, and draft score inputs before it can be a launch candidate. Wikipedia and similar pages may be used only as leads."
+    "Originality has no band: Ricardo’s 1817 text was not opened from an official or primary-archive copy, and Robert Torrens (1815) is a known lead for earlier or parallel work (no official or primary source for Torrens was opened, and the WTO page credits Ricardo without mentioning Torrens). Open both before scoring originality.",
+    "Enabling is 41–60: the WTO uses the principle as the basis for its case for open trade. The World Trade Report says newer trade theories were developed but does not say they came from comparative advantage, so 61–80 is not clearly supported.",
+    "The WTO “case for open trade” page has no date; find a dated official current statement.",
+    "Recognition, reach and depth: no official source opened gives a prize for the idea, a people count or a measured outcome. A search for recognition has not been documented.",
+    "Downside note (not scored): the WTO report says the case that trade benefits a whole country assumes income can be redistributed among its people."
   ],
   "scoring": {
     "method_version": "0.1",
-    "status": "not_started",
+    "status": "draft",
     "criteria": {
       "reach": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "depth": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "longevity": {
-        "band": null,
+        "band": "81-100",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2c_e.pdf",
+          "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm"
+        ],
+        "reason": "Origin 1817 (WTO World Trade Report 2008), 209 years ago; the WTO still uses the principle to explain the case for open trade."
       },
       "enabling": {
-        "band": null,
+        "band": "41-60",
         "value": null,
-        "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "evidence_urls": [
+          "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact3_e.htm"
+        ],
+        "reason": "One documented follow-on use: the WTO’s case for open trade rests on the principle of comparative advantage. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
       },
       "recognition": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       },
       "originality": {
         "band": null,
         "value": null,
         "evidence_urls": [],
-        "reason": "Not yet sourced."
+        "reason": "No sourced data."
       }
     },
     "resulting_score": null,
     "range": {
-      "low": 0,
-      "high": 100
+      "low": 18.3,
+      "high": 94.0
     },
-    "tie_break_notes": "No bands yet. A missing criterion counts 0–100, so the range is the full 0–100 scale."
+    "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth, recognition, originality. No headline score until all six criteria have a band and staff have confirmed the facts.",
+    "edit_history": [
+      {
+        "edited_at": "2026-11-14",
+        "criterion": "enabling",
+        "band_from": null,
+        "band_to": "41-60",
+        "range_from": null,
+        "range_to": {
+          "low": 18.3,
+          "high": 94.0
+        },
+        "edited_why": "Band call: 41–60, because the WTO documents one major use (the case for open trade) but does not name follow-on ideas it directly enabled. Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change."
+      }
+    ]
   }
 }

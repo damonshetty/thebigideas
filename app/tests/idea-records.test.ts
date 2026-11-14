@@ -19,7 +19,7 @@ test('launch records load and validate', () => {
     const err = validateRecord(r)
     assert.deepEqual(err, [], r.slug)
   }
-  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 16)
+  assert.equal(recs.filter((r) => r.research_status === 'sourced').length, 20)
 })
 
 test('index lists every record', () => {
@@ -305,4 +305,57 @@ test('batch 4: ranges, official or primary evidence, context-only figures, tagge
   assert.ok(tb.sources.some((s: any) => /Berliner klinische Wochenschrift issue \(Nr\. 15\) has not been opened/.test(s.source_note)))
   const fl: any = recs.find((x) => x.slug === 'powered-aeroplane-flight')!
   assert.match(currentSummary(fl), /57 seconds/); assert.match(currentSummary(fl), /59 seconds/)
+})
+
+test('batch 5: concepts ranges, official or primary evidence, gaps left empty, tagged band calls and unconfirmed facts', () => {
+  const expected: Record<string, [number, number]> = {
+    'game-theory': [32.5, 92], 'double-entry-bookkeeping': [25.4, 93], 'comparative-advantage': [18.3, 94], 'randomized-controlled-trial': [25.5, 85],
+  }
+  const tag = /Band judgement by The Big Ideas bot, 14 Nov 2026; Damon to review and can change/
+  for (const [slug, [lo, hi]] of Object.entries(expected)) {
+    const r: any = recs.find((x) => x.slug === slug)!
+    assert.equal(r.research_status, 'sourced', slug)
+    assert.deepEqual([recordBandRange(r).low, recordBandRange(r).high], [lo, hi], slug)
+    assert.deepEqual([r.scoring.range.low, r.scoring.range.high], [lo, hi], slug)
+    assert.deepEqual(validateRecord(r), [], slug)
+    assert.ok(currentSummary(r).length > 400, slug)
+    for (const [crit, c] of Object.entries<any>(r.scoring.criteria)) {
+      if (!c.band) continue
+      assert.ok(c.evidence_urls.length >= 1, `${slug} ${crit}`)
+      for (const u of c.evidence_urls) {
+        const s = (r.sources || []).find((x: any) => x.url === u && !x.context_only && x.supports === crit)
+        assert.ok(s && (s.type === 'official' || s.type === 'primary') && s.fetch_ok && !s.metadata_only, `${slug} ${crit}: ${u}`)
+      }
+    }
+    assert.ok(r.scoring.edit_history.length >= 1, slug)
+    for (const h of r.scoring.edit_history) {
+      assert.equal(h.band_from, null, slug); assert.match(h.edited_why, tag, `${slug} ${h.criterion}`)
+      assert.equal(h.band_to, r.scoring.criteria[h.criterion].band, `${slug} ${h.criterion}`)
+      assert.match(r.scoring.criteria[h.criterion].reason, tag)
+    }
+    for (const s of r.sources || []) {
+      assert.equal(s.confirmed_by, '', slug); assert.equal(s.confirmed_at, '', slug)
+      if (s.metadata_only) assert.match(s.source_note, /Needs a full read of the paper before this fact can be confirmed/, slug)
+      if (s.type === 'lead') assert.equal(s.supports, null, slug)
+      if (s.fetch_ok && !s.metadata_only && s.type !== 'lead') assert.ok(s.archive_url && s.archive_captured_on, `${slug} snapshot ${s.url}`)
+    }
+    assert.equal(r.scoring.criteria.reach.band, null, slug)
+    assert.equal(r.scoring.criteria.depth.band, null, slug)
+  }
+  const gt: any = recs.find((x) => x.slug === 'game-theory')!
+  assert.equal(gt.scoring.criteria.recognition.band, '81-100')
+  assert.equal(gt.scoring.criteria.originality.band, '61-80')
+  assert.equal(gt.scoring.criteria.longevity.band, '61-80')
+  assert.ok(gt.sources.some((s: any) => /Borel/.test(s.what_it_supports) && s.metadata_only && !s.supports))
+  const de: any = recs.find((x) => x.slug === 'double-entry-bookkeeping')!
+  assert.equal(de.scoring.criteria.originality.band, null)
+  assert.equal(de.scoring.criteria.longevity.band, '81-100')
+  const ca: any = recs.find((x) => x.slug === 'comparative-advantage')!
+  assert.equal(ca.scoring.criteria.originality.band, null)
+  assert.equal(ca.scoring.criteria.recognition.band, null)
+  assert.ok(ca.sources.some((s: any) => s.supports === 'downside' && /redistribution/.test(s.quote_or_value)))
+  assert.ok(ca.sources.some((s: any) => s.type === 'lead' && (s.url || '').includes('econlib.org') && !s.fetch_ok))
+  const rct: any = recs.find((x) => x.slug === 'randomized-controlled-trial')!
+  assert.ok(rct.sources.some((s: any) => s.type === 'primary' && /random sampling numbers/.test(s.quote_or_value) && /1931/.test(s.quote_or_value)))
+  assert.equal(rct.scoring.criteria.enabling.band, '41-60')
 })
