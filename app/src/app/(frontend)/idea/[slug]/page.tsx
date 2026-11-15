@@ -12,6 +12,7 @@ import { Breadcrumbs, JsonLd } from '../../seo-ui'
 import { db } from '@/lib/payload'
 import { currentMethod, currentUser, howStats, peoples, scoreFor, scoreHistory } from '@/lib/data'
 import { HowItWorks } from '../../HowItWorks'
+import { countHowFacts } from '@/lib/howItWorks'
 import { badgeHtml, citations, confidence, publicCredits, scoreChanges, uncertaintyText } from '@/lib/insights'
 import { SITE } from '@/lib/payload'
 import CopyBox from '../../CopyBox'
@@ -62,6 +63,7 @@ export default async function Idea({ params, searchParams }: any) {
   const s = isNew ? null : await scoreFor(i.id)
   const pr = (await peoples([i.id])).get(String(i.id))!
   const hs = await howStats([i.id]); const curM: any = s ? s.method : await currentMethod()
+  const hf = countHowFacts(all.map((f) => ({ kind: f.kind, confirmedAt: f.confirmedAt, isExample: i.isExample })))
   const me = await currentUser()
   const hist = s ? scoreChanges(await scoreHistory(i.id)) : []
   const conf = s ? confidence(s.calc, facts.length) : null
@@ -118,7 +120,7 @@ export default async function Idea({ params, searchParams }: any) {
         {pf ? <p className="small muted">Voting is turned off in portfolio mode.</p> : isDraft ? <p className="small muted">Voting is off in draft preview.</p> : <VoteButton ideaId={i.id} signedIn={!!me} />}
       </section>
     </div>
-    <HowItWorks kind="idea" scored={!!s} method={curM} confirmedFacts={all.length} dates={[...all.map((f) => f.confirmedAt), s?.doc.computedAt, hs.lastBallot]} ballots={pr.ballots} minBallots={siteConfig.minBallots} votingOff={pf} />
+    <HowItWorks kind="idea" scored={!!s} method={curM} example={!!i.isExample} confirmedFacts={hf.n} dates={[hf.last, i.isExample || s?.doc.isExample ? null : s?.doc.computedAt, hs.lastBallot]} ballots={pr.ballots} minBallots={siteConfig.minBallots} votingOff={pf} />
     {owid.length > 0 && <section aria-labelledby="h-owid"><h2 id="h-owid">Context from Our World in Data</h2>
       {owid.map((c, n) => <figure key={n} className="owid">
         <OwidEmbed src={c.src} title={c.title} />

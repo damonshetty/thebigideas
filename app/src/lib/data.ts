@@ -1,4 +1,5 @@
 import { db } from './payload'
+import { countHowFacts } from './howItWorks'
 import { computeScore } from './scoring'
 export const dynamicOpts = { revalidate: 0 }
 export async function liveCategories() {
@@ -91,8 +92,9 @@ export async function topScored(n = 10) {
 export async function howStats(ids: (number | string)[]) {
   if (!ids.length) return { facts: 0, lastFact: null as string | null, ballots: 0, lastBallot: null as string | null }
   const p = await db(); const pool = (p.db as any).pool; const n = ids.map(Number)
-  const f = (await pool.query(`SELECT count(*)::int n, max(confirmed_at) last FROM facts WHERE status='confirmed' AND source_type IN ('official','primary','secondary') AND idea_id = ANY($1)`, [n])).rows[0]
+  const rows = (await pool.query(`SELECT f.kind::text AS kind, f.confirmed_at, i.is_example FROM facts f JOIN ideas i ON i.id = f.idea_id WHERE f.status='confirmed' AND f.source_type IN ('official','primary','secondary') AND f.idea_id = ANY($1)`, [n])).rows
+  const f = countHowFacts(rows.map((r: any) => ({ kind: r.kind, confirmedAt: r.confirmed_at, isExample: r.is_example })))
   const v = (await pool.query('SELECT count(*)::int n, max(created_at) last FROM votes WHERE idea_id = ANY($1)', [n])).rows[0]
   const iso = (d: any) => (d ? new Date(d).toISOString() : null)
-  return { facts: f.n as number, lastFact: iso(f.last), ballots: v.n as number, lastBallot: iso(v.last) }
+  return { facts: f.n, lastFact: f.last, ballots: v.n as number, lastBallot: iso(v.last) }
 }

@@ -91,7 +91,7 @@ details.reply{display:inline-block;margin:6px 0}details.reply>summary{list-style
 .subbars{list-style:none;padding:0;margin:8px 0}.subbars li{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 40px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
 .subbars .sb-v.muted{grid-column:2 / span 2}.sb-v{text-align:right}
 @media (max-width:420px){.subbars li{grid-template-columns:1fr 40px}.subbars .sb-l{grid-column:1 / -1}.subbars .sb-v.muted{grid-column:1 / -1;text-align:left}}
-h3.small-h{font:600 15px var(--sans);margin:14px 0 4px}.mini-score{font:700 22px var(--serif)}
+h3.small-h,h2.small-h{font:600 15px var(--sans);margin:14px 0 4px}.mini-score{font:700 22px var(--serif)}
 /* credits, cite, timeline, submit helpers */
 .credits{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.credits li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 details.cite,details.prior-art{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px}details.cite summary,details.prior-art summary{cursor:pointer;font-weight:600;color:var(--accent)}

@@ -4,21 +4,9 @@
     "kind": "site",
     "title": "Portfolio mode added (off by default)",
     "text": "A switch that turns the site into a read-only showcase. It shows only ideas and facts the editor has confirmed, and turns off sign-up, sign-in, voting, comments and submissions.",
-    "commits": ["a3dcebb"]
-  },
-  {
-    "date": "2026-11-14",
-    "kind": "correction",
-    "title": "Draft research records corrected after independent review",
-    "text": "An independent reviewer checked the draft research records for the launch ideas. Doubtful sources were flagged, some bands were changed or left empty, and quotes were matched to the exact wording of their sources. These records are drafts: none of them is published, and no public fact changed.",
-    "commits": ["205c4b0", "47e1717", "e034034", "9691681", "86b79b2", "d0c5fa6", "5c2f39d"]
-  },
-  {
-    "date": "2026-11-06",
-    "kind": "correction",
-    "title": "Draft research records corrected after review",
-    "text": "Fixes from a review of the draft research records: some figures were marked as context only and not used for scoring, and sources where only the catalogue record was read were labelled. No public fact changed.",
-    "commits": ["ceb9aeb"]
+    "commits": [
+      "a3dcebb"
+    ]
   },
   {
     "date": "2026-11-01",
@@ -26,6 +14,8 @@
     "title": "Scoring method v0.1 published as a trial",
     "text": "The six criteria and their weights were accepted by Damon as a trial, to review. Harms are shown as a sourced Downsides section and are not scored.",
     "method": "0.1",
-    "commits": ["b2137f6"]
+    "commits": [
+      "b2137f6"
+    ]
   }
 ]
