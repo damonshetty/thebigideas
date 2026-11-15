@@ -87,3 +87,12 @@ export async function topScored(n = 10) {
   rows.sort((a, b) => (b.s!.calc.total ?? b.s!.calc.low) - (a.s!.calc.total ?? a.s!.calc.low))
   return rows.slice(0, n)
 }
+/** Real counts for the "How this ranking works" box: publicly shown confirmed facts, ballots, and their latest dates. */
+export async function howStats(ids: (number | string)[]) {
+  if (!ids.length) return { facts: 0, lastFact: null as string | null, ballots: 0, lastBallot: null as string | null }
+  const p = await db(); const pool = (p.db as any).pool; const n = ids.map(Number)
+  const f = (await pool.query(`SELECT count(*)::int n, max(confirmed_at) last FROM facts WHERE status='confirmed' AND source_type IN ('official','primary','secondary') AND idea_id = ANY($1)`, [n])).rows[0]
+  const v = (await pool.query('SELECT count(*)::int n, max(created_at) last FROM votes WHERE idea_id = ANY($1)', [n])).rows[0]
+  const iso = (d: any) => (d ? new Date(d).toISOString() : null)
+  return { facts: f.n as number, lastFact: iso(f.last), ballots: v.n as number, lastBallot: iso(v.last) }
+}

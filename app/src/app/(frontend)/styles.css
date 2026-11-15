@@ -139,3 +139,6 @@ a.vlink{display:inline-block;min-width:44px;min-height:44px;line-height:44px;tex
 @media print{.no-print,.crumbs{display:none!important}.teachers .pack-cards{grid-template-columns:1fr 1fr}.pack-card{break-inside:avoid;page-break-inside:avoid;border-color:#000}.teachers a{color:#000;text-decoration:none}body{background:#fff}}
 .wrap-long{overflow-wrap:anywhere;hyphens:auto}.crumbs li{overflow-wrap:anywhere}
 .fix-link{display:inline-flex;align-items:center;min-height:44px;margin-left:4px}
+
+.how{margin:18px 0}.how ul{margin:.4em 0 0;padding-left:1.2em}.how li{margin:.2em 0}
+.changes{list-style:none;padding:0}.changes>li{border-top:1px solid var(--line);padding:12px 0}

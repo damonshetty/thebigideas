@@ -30,6 +30,7 @@ export default async function Method() {
       </ul>
     </>}
     <h2>Changelog</h2>
+    <p className="small">Changes to the site and corrections are listed with their dates on <Link href="/changes">What has changed</Link>.</p>
     <div className="table-scroll" role="region" aria-label="Changelog" tabIndex={0}><table><caption>Method changelog</caption><thead><tr><th>Version</th><th>Status</th><th>Approved</th><th>Note</th></tr></thead><tbody>
       {ms.map((m) => <tr key={m.id}><td><Link className="vlink" href={methodPath(m.version)}>v{m.version}</Link>{m.previousVersion ? <span className="small muted"> (from v{m.previousVersion})</span> : null}</td><td>{methodLabel(m.status)}</td><td>{m.approvedAt ? new Date(m.approvedAt).toLocaleDateString('en-GB') : '—'}</td><td>{m.changelog}</td></tr>)}
     </tbody></table></div>
