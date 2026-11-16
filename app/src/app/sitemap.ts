@@ -5,6 +5,8 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { db, SITE } from '@/lib/payload'
 import { legalTitles as titles } from '@/lib/legal'
+import { sitemapStaticPaths } from '@/lib/sitemapPaths'
+import { portfolioMode } from '@/lib/portfolio'
 export const dynamic = 'force-dynamic'
 /** Indexable pages only, each with a real lastmod. Not submitted anywhere until launch (robots.txt still disallows everything).
  *  Left out: /submit, auth/account/search/staff pages, EXAMPLE-only or empty categories, EXAMPLE ideas. See docs/LAUNCH-INDEXING.md. */
@@ -22,7 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const ideasMod = latest([...ideas.map((i) => i.updatedAt), methodMod])
   const fileMod = async (f: string) => { try { return (await fs.stat(f)).mtime.toISOString() } catch { return undefined } }
   const legal = await Promise.all(Object.keys(titles).map(async (s) => u(`/legal/${s}`, await fileMod(path.join(process.cwd(), 'content/legal', `${s}.md`)))))
-  return [u('/', ideasMod), u('/ranking', ideasMod), u('/peoples-rank', ideasMod), u('/score-vs-crowd', ideasMod), u('/teachers', ideasMod), u('/new-ideas', ideasMod), u('/method', methodMod),
+  // In portfolio mode the ideas query above already returns only published, confirmed, non-EXAMPLE ideas (access rules).
+  const fixed = sitemapStaticPaths({ portfolio: portfolioMode(), hasIdeas: ideas.length > 0 })
+  return [...fixed.map((x) => u(x, x === '/method' ? methodMod : ideasMod)),
     u('/about', await fileMod(path.join(process.cwd(), 'src/app/(frontend)/about/page.tsx'))),
     ...realCats.map((c) => u(`/category/${c.slug}`, latest([c.updatedAt, ...catIdeas(c).map((i) => i.updatedAt)]))),
     ...methods.map((m) => u(methodPath(m.version), m.updatedAt)),
