@@ -39,7 +39,9 @@ All four must be done and ticked before anything else happens.
 - Data: restore from the dump taken in step 0 with `pg_restore --clean --no-owner`. Rehearse on a scratch database first; `restore-test.sh` does exactly that.
 
 ## Content Security Policy (plan, before launch)
-There is no CSP header yet. Before launch, add one in `next.config` headers, start it in `Content-Security-Policy-Report-Only` for a week, then enforce it:
+**Status (16 Nov 2026): added, Report-Only.** `src/lib/csp.ts` builds the policy and `src/proxy.ts` sends it on every page with a fresh script nonce (it lives in the proxy rather than `next.config` headers because the nonce must change per request). `/admin` gets `script-src 'self' 'unsafe-inline'` because Payload's admin adds inline scripts without a nonce. Checked locally on 16 Nov 2026: 0 reports on 16 pages including /admin's login page, the chart button and an OWID frame; a negative control was reported as expected. There is no report endpoint, so check the browser console. After a clean week live, set `TBI_CSP_ENFORCE=on` to enforce it. Not yet checked: the signed-in admin dashboard.
+
+Original plan:
 - `default-src 'self'`; `img-src 'self' data:`; `style-src 'self' 'unsafe-inline'` (inline styles are used); `script-src 'self'` plus a nonce for Next.js inline scripts (via middleware).
 - `frame-src https://ourworldindata.org` (the only third-party frame: click-to-load OWID charts); `frame-ancestors 'none'`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `connect-src 'self'`.
 - Check: a11y, e2e, the OWID facade (load a chart), the admin panel (/admin may need its own looser policy), and the browser console for violations.

@@ -10,6 +10,7 @@ import SignOut from './SignOut'
 import SearchPalette from './SearchPalette'
 import MenuToggle from './MenuToggle'
 import { portfolioMode } from '@/lib/portfolio'
+import { headers } from 'next/headers'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -28,10 +29,11 @@ const legalGroups: [string, [string, string][]][] = [
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const pf = portfolioMode()
+  const nonce = (await headers()).get('x-nonce') ?? undefined
   const me = pf ? null : await currentUser()
   return (
     <html lang="en-GB" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-menu')" }} /></head>
+      <head><script nonce={nonce} dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-menu')" }} /></head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {pf ? <aside className="preview-bar" aria-label="Portfolio notice">Portfolio mode: a read-only showcase, not indexed. Only ideas and facts the editor has confirmed are shown, and none are confirmed yet, so the lists are empty for now. Sign-up, sign-in, voting, comments and submissions are turned off.</aside>
