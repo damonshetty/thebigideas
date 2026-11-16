@@ -88,7 +88,7 @@
       "supports": "longevity",
       "what_it_supports": "World Bank (ICAO data): air passengers carried worldwide, 2023 (evidence of current use)",
       "quote_or_value": "Air transport, passengers carried, World, 2023, value 4268984474.03796",
-      "checked_on": "2026-11-10",
+      "checked_on": "2026-11-16",
       "confirmed_by": "",
       "confirmed_at": "",
       "archive_url": "https://web.archive.org/web/20261110144405/https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1",
@@ -96,7 +96,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": false,
-      "source_note": "World Bank indicator IS.AIR.PSGR, read 10 Nov 2026. Shows powered aeroplanes are still in core use. Used only as current-use evidence for longevity."
+      "source_note": "World Bank indicator IS.AIR.PSGR, read 10 Nov 2026. Shows powered aeroplanes are still in core use. Used only as current-use evidence for longevity. Re-opened 16 Nov 2026 after the 16 Nov link check timed out: same value (2023, 4268984474.03796; API lastupdated 2026-11-11)."
     },
     {
       "url": "https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1",
@@ -104,7 +104,7 @@
       "supports": null,
       "what_it_supports": "Air passengers carried, 2023: about 4.27 billion (context only for reach)",
       "quote_or_value": "Air transport, passengers carried, World, 2023, value 4268984474.03796",
-      "checked_on": "2026-11-10",
+      "checked_on": "2026-11-16",
       "confirmed_by": "",
       "confirmed_at": "",
       "archive_url": "https://web.archive.org/web/20261110144405/https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&mrnev=1",
@@ -112,7 +112,7 @@
       "fetch_ok": true,
       "metadata_only": false,
       "context_only": true,
-      "source_note": "Counts passenger trips, not distinct people, and is the rubric’s own example of a context figure. context_only=true: fills no reach band."
+      "source_note": "Counts passenger trips, not distinct people, and is the rubric’s own example of a context figure. context_only=true: fills no reach band. Re-opened 16 Nov 2026 after the 16 Nov link check timed out: same value (2023, 4268984474.03796; API lastupdated 2026-11-11)."
     },
     {
       "url": "https://history.house.gov/Institution/Gold-Medal/Gold-Medal-Recipients/",
