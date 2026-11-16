@@ -62,7 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <p><Link href="/teachers">Teachers’ pack</Link> · <Link href="/score-vs-crowd">Score vs crowd</Link> · <Link href="/changes">What has changed</Link></p>
           <p>thebigideas.org is an unofficial, independent listing. People’s rank is opinion. Legal pages are drafts, not legal advice.</p>
         </div></footer>
-        <HitPing />
+        {!pf && <HitPing />}
       </body>
     </html>
   )

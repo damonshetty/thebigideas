@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { allowHit, isBotUA } from '@/lib/hits'
 import { db } from '@/lib/payload'
 import { clientIp } from '@/lib/ratelimit'
+import { portfolioMode } from '@/lib/portfolio'
 export async function POST(req: NextRequest) {
+  // Portfolio mode keeps no visit counts and no IP-keyed throttle rows.
+  if (portfolioMode()) return new NextResponse(null, { status: 204 })
   const ua = req.headers.get('user-agent')
   if (isBotUA(ua)) return new NextResponse(null, { status: 204 })
   const ip = clientIp(req.headers)
