@@ -44,3 +44,10 @@ export const ldJson = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c')
 
 /** Metadata for anything that renders the 404 page (missing ideas, staff pages for non-staff). robots: null leaves only Next.js's own noindex tag. */
 export const NOT_FOUND_META: Metadata = { title: 'Page not found', description: 'This page does not exist on The Big Ideas.', robots: null }
+/** ItemList for a ranking page, in the order shown. Real ranked ideas only: returns null when there are none (no empty or EXAMPLE lists). */
+export function rankingItemListLd(name: string, path: string, items: { title: string; slug: string; isExample?: boolean | null }[]) {
+  const real = items.filter((i) => !i.isExample)
+  if (!real.length) return null
+  return { '@context': 'https://schema.org', '@type': 'ItemList', name, url: abs(path), itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: real.length,
+    itemListElement: real.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.title, url: abs(`/idea/${i.slug}`) })) }
+}

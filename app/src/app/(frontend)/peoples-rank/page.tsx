@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { pageMeta } from '@/lib/seo'
-import { Breadcrumbs } from '../seo-ui'
+import { Breadcrumbs, JsonLd } from '../seo-ui'
+import { rankingItemListLd } from '@/lib/seo'
 import { ballotsFor, currentMethod, howStats, peoples, publishedIdeas, sortPeoples } from '@/lib/data'
 import { HowItWorks } from '../HowItWorks'
 import { movers } from '@/lib/compare'
@@ -20,6 +21,7 @@ export default async function PR() {
   return (<>
     <span className="tag opinion">Opinion</span>
     {portfolioMode() && <p className="small muted" role="note">Voting is turned off in portfolio mode, so the People’s rank is not being collected.</p>}
+    {(() => { const ld = rankingItemListLd('People’s rank (opinion)', '/peoples-rank', ideas.filter((i) => pm.get(String(i.id))?.shown)); return ld ? <JsonLd data={ld} /> : null })()}
     <Breadcrumbs crumbs={[{ name: 'People’s rank' }]} here='/peoples-rank' /><h1>People’s rank</h1>
     <p className="lede">How signed-in members vote. This is opinion, kept fully separate from the Big Ideas Score. <Link href="/score-vs-crowd">See score vs crowd</Link>.</p>
     <p className="small muted">Votes fade with age (a vote counts half after {siteConfig.voteHalfLifeDays} days). An idea’s People’s rank shows once it has {siteConfig.minBallots} ballots. Votes only count from accounts at least {siteConfig.minAccountAgeHours} hours old.</p>
