@@ -1,4 +1,5 @@
 import { pageMeta } from '@/lib/seo'
+import { explorerOn } from '@/lib/weightExplorer'
 import { Breadcrumbs } from '../seo-ui'
 import { allMethods } from '@/lib/data'
 import Link from 'next/link'
@@ -17,6 +18,7 @@ export default async function Method() {
       {isProvisional(cur.status) && <DraftMethodBanner version={cur.version} />}
       <h2>Method <Link className="vlink" href={methodPath(cur.version)}>v{cur.version}</Link> <span className={`tag ${isProvisional(cur.status) ? 'draft' : ''}`}>{methodLabel(cur.status)}</span></h2>
       <MethodTable m={cur} />
+      {explorerOn() && <p><Link className="btn ghost" href="/method/explore">Try your own weights</Link> <span className="small muted">See how the ranking would change. Your version, not the official ranking.</span></p>}
       <h2>Rules</h2>
       <ul>
         <li>Only facts confirmed by staff count. Each needs a source link, a checked-on date and a named reviewer. Only official or primary sources count towards the Score. Reliable secondary sources may be shown with a label; aggregators and Wikipedia are leads only, never published.</li>
