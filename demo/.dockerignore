@@ -1,0 +1,6 @@
+.env
+data
+db-init
+src/app/node_modules
+src/app/.next
+src/app/.mail

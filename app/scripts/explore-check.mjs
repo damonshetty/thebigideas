@@ -2,7 +2,7 @@
 // Needs the server running with TBI_WEIGHT_EXPLORER=on (or =draft for local draft data). --expect-empty checks the portfolio-mode empty state.
 import { chromium } from 'playwright'
 const B = process.env.BASE || 'http://127.0.0.1:3210'
-if (!/^http:\/\/(127\.0\.0\.1|localhost):3210$/.test(B)) { console.error('explore-check: local :3210 only'); process.exit(2) }
+if (!/^http:\/\/(127\.0\.0\.1|localhost):(3210|8090)$/.test(B)) { console.error('explore-check: local :3210 or the :8090 demo only'); process.exit(2) }
 const emptyMode = process.argv.includes('--expect-empty')
 const fail = (m) => { console.error('explore-check FAIL:', m); process.exitCode = 1 }
 const br = await chromium.launch(); const ctx = await br.newContext({ userAgent: 'tbi-explore-check-bot', reducedMotion: 'reduce' }); const pg = await ctx.newPage()

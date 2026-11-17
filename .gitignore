@@ -11,3 +11,7 @@ backups/
 .mail/
 *.dump
 *.dump.sha256
+
+# offline demo package output (secrets, dumps)
+demo/private/
+demo/out/

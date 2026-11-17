@@ -1,0 +1,43 @@
+# The Big Ideas offline demo (local only, never deploy). Start with ..\start-demo.ps1, or: docker compose up -d --build
+# Site: http://localhost:8090   Admin: http://localhost:8090/admin (demo login in ..\private\demo-admin.txt)
+# Switches (set by start-demo.ps1): TBI_DEMO_PORTFOLIO=true|false, TBI_DEMO_SLIDERS=draft|on|off
+name: tbi-demo
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tbi
+      POSTGRES_USER: tbi
+      POSTGRES_PASSWORD: ${TBI_DEMO_DB_PASSWORD:?run start-demo.ps1 or copy .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d:ro   # restores data/thebigideas-demo.dump, only when the volume is empty
+      - ./data:/demo-data:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tbi", "-d", "tbi"]   # TCP only answers once the restore is done
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  app:
+    build:
+      context: .
+    image: tbi-demo-app:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://tbi:${TBI_DEMO_DB_PASSWORD}@db:5432/tbi
+      PAYLOAD_SECRET: ${TBI_DEMO_PAYLOAD_SECRET:?run start-demo.ps1 or copy .env}
+      NEXT_PUBLIC_SITE_URL: http://localhost:8090
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      MAIL_PROVIDER: file          # mail is written to files inside the container; nothing is sent
+      TBI_TURNSTILE: "off"
+      PORTFOLIO_MODE: ${TBI_DEMO_PORTFOLIO:-false}
+      TBI_WEIGHT_EXPLORER: ${TBI_DEMO_SLIDERS:-draft}
+    ports:
+      - "127.0.0.1:8090:3000"
+volumes:
+  db-data:
