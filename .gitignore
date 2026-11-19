@@ -15,3 +15,7 @@ backups/
 # offline demo package output (secrets, dumps)
 demo/private/
 demo/out/
+
+# .NET build output for the local MCP server
+mcp/**/bin/
+mcp/**/obj/
