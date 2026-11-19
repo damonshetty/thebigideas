@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { isInjected } from './guard.mjs'
+import { isInjected, normaliseForGuard } from './guard.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 
@@ -77,7 +77,8 @@ export function sourceIsCitable(s) {
 }
 
 export function sourceUntrusted(s) {
-  return isInjected(`${s?.quote_or_value || ''}\n${s?.what_it_supports || ''}`)
+  const raw = normaliseForGuard(`${s?.quote_or_value || ''}\n${s?.what_it_supports || ''}`)
+  return isInjected(raw)
 }
 
 export function passagesFromRecord(record) {
