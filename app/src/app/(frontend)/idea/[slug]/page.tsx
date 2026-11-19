@@ -138,6 +138,14 @@ export default async function Idea({ params, searchParams }: any) {
       {facts.map((f) => <tr key={f.id}><td>{f.field}: <strong>{f.value}</strong> {f.unit}</td><td>{f.supports ? <Link href={`/method#c-${f.supports}`}>{f.supports}</Link> : '—'}</td>
         <td><SourceLink f={f} />{f.sourceNote ? <span className="small muted src-note">{f.sourceNote}</span> : null}{!locked && <> <Link className="fix-link small" href={`/suggest/${f.id}`}>Suggest a source or correction<span className="sr-only"> for {f.field}</span></Link></>}</td><td>{fmt(f.checkedOn)}</td></tr>)}
     </tbody></table></TableWrap> : <Empty>No confirmed facts yet. Only staff-confirmed facts from official, primary or clearly labelled secondary sources appear here.</Empty>}
+    <h2 id="ask-sources">Ask the sources</h2>
+    <p className="small muted">Questions use only the quotations stored for this idea. If they do not support the claim, the answer is a refusal. Nothing is invented, and this does not change the Big Ideas Score.</p>
+    <form action="/ask" method="get" className="stack" role="search">
+      <input type="hidden" name="slug" value={i.slug} />
+      <label htmlFor="ask-q">Question about the stored sources</label>
+      <input id="ask-q" name="q" type="text" maxLength={500} placeholder="A name or a figure that should already be in a quotation" />
+      <button className="btn">Ask the sources</button>
+    </form>
     <h2>Downsides</h2>
     <p className="small muted">Harms and negative effects, from official, primary or labelled secondary sources. Shown for balance; they are not part of the Big Ideas Score.</p>
     {downsides.length ? <TableWrap label="Downsides"><table><caption>Downsides</caption><thead><tr><th>Downside</th><th>Source</th><th>Checked on</th></tr></thead><tbody>

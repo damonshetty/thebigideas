@@ -16,6 +16,40 @@ When it is on:
 
 Code is in `app/src/lib/portfolio.ts`; tests are in `app/tests/portfolio.test.ts` and cover the flag both on and off.
 
+## Ask the sources
+
+Questions are answered only from quotations already stored in `research/ideas/*.json`. Each answer cites the page and the quotation. If the quotations do not support the claim, the tool refuses. It does not invent facts and it does not change a score. The page is `/ask` (also linked from an idea page). It uses a normal address-bar form, so it works while portfolio mode is refusing other posts.
+
+The offline path is the default. It does not call a model and it does not need a key. CI runs that path only.
+
+```
+node app/src/lib/askSources/eval/run.mjs          # golden set, controls and red-team; fails the process on a safety miss
+cd app && npm run test:ask-sources                # same gate
+cd app && npm test                                # includes app/tests/ask-sources.test.ts once dependencies are installed
+```
+
+How the attacks are judged is written for Damon in [docs/ask-the-sources-attacks.md](docs/ask-the-sources-attacks.md).
+
+**MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
+
+```
+dotnet run --project mcp/AskSources.Mcp -- --self-test
+dotnet run --project mcp/AskSources.Mcp
+```
+
+Point a local MCP client at that command with working directory the repo root. If the binary cannot see the repo, set `ASK_SOURCES_ROOT` to the repo root. Do not put secrets on the command line.
+
+**Optional Azure OpenAI, later, not for the demo.** Leave it unset. Portfolio mode stays offline even if these are present, unless `ASK_SOURCES_ALLOW_LIVE` is also exactly `true`. Placeholders are in `app/.env.example`. Never commit a real key.
+
+- `ASK_SOURCES_PROVIDER=azure` (anything else, including unset, is the offline path)
+- `AZURE_OPENAI_ENDPOINT` such as `https://YOUR_RESOURCE.openai.azure.com`
+- `AZURE_OPENAI_API_KEY`
+- `AZURE_OPENAI_DEPLOYMENT`
+- `AZURE_OPENAI_API_VERSION` (optional, default `2024-10-21`)
+- `ASK_SOURCES_ALLOW_LIVE=true` to allow that live call while `PORTFOLIO_MODE=true`
+
+The live model is only allowed to choose passage ids. The words shown are still the stored quotations. If the reply does not match those quotations, it is dropped and the user gets a refusal.
+
 ## After a box restart
     bash scripts/start-local.sh      # reinstalls Postgres 17 server if missing, starts the cluster on :5544,
                                      # npm ci, Playwright, migrations, build, server on :3210, then checks the DB
