@@ -142,5 +142,7 @@ a.vlink{display:inline-block;min-width:44px;min-height:44px;line-height:44px;tex
 
 .how{margin:18px 0}.how ul{margin:.4em 0 0;padding-left:1.2em}.how li{margin:.2em 0}
 .changes{list-style:none;padding:0}.changes>li{border-top:1px solid var(--line);padding:12px 0}
+.ask-note{background:var(--warn-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:18px}
+.ask-list{padding-left:1.2em}.ask-quote{margin:.2em 0 .4em;padding-left:12px;border-left:3px solid var(--line)}
 .ex-slider{margin:10px 0}.ex-slider label{display:block}.ex-slider input[type=range]{width:100%;min-height:44px;margin:0}
 .explore-list li{display:block}.copybox input{width:100%;min-height:44px}

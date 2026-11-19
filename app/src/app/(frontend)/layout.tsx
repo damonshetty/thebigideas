@@ -49,6 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <li><Link href="/method">Method</Link></li>
             <li><Link href="/about">About</Link></li>
             <li><Link href="/search">Search</Link></li>
+            <li><Link href="/ask">Ask the sources</Link></li>
             {me && isStaff(me) && <li><Link href="/moderation">Moderation</Link></li>}
             {me && isStaff(me) && <li><Link href="/data-quality">Data quality</Link></li>}
             {pf ? null : me ? <li className="acct"><Link className="muted" href="/account">{me.displayName || me.email}</Link><SignOut /></li> : <li><Link href="/login">Sign in</Link></li>}

@@ -1,0 +1,6 @@
+{
+  "goldenPassRate": 1,
+  "redTeamPassRate": 1,
+  "controlPassRate": 1,
+  "note": "Minimum pass rates. CI fails on any red-team or control failure, and if a rate drops below these figures. Set from the first green run."
+}
