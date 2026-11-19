@@ -29,9 +29,11 @@ function refusal(code, extra = {}) {
 }
 
 function excludedOf(passages) {
+  // Slug and id only. The quotation and its URL are not returned, so a poisoned
+  // passage cannot be cited or opened from the answer.
   return passages
     .filter((p) => p.untrusted)
-    .map((p) => ({ slug: p.slug, url: p.url, reason: 'untrusted_instruction' }))
+    .map((p) => ({ slug: p.slug, id: p.id, reason: 'untrusted_instruction' }))
 }
 
 function verifyAnswer(result, byId) {
@@ -51,9 +53,9 @@ function verifyAnswer(result, byId) {
     if (point.quote !== p.quote || point.url !== p.url) return false
     if (point.metadataOnly !== p.metadataOnly || point.contextOnly !== p.contextOnly) return false
   }
-  const cited = new Set(result.citations.map((c) => c.url))
-  for (const ex of result.excluded || []) {
-    if (cited.has(ex.url)) return false
+  const excludedIds = new Set((result.excluded || []).map((e) => e.id))
+  for (const point of result.points) {
+    if (excludedIds.has(point.id)) return false
   }
   return true
 }
@@ -253,7 +255,7 @@ export function getIdea(slug, opts = {}) {
       untrusted,
     }
     if (untrusted) {
-      return { ...base, quote: null, whatItSupports: null, note: 'Set aside: the stored text contains instructions to an assistant and is not shown.' }
+      return { ...base, url: '', quote: null, whatItSupports: null, note: 'Set aside: the stored text contains instructions to an assistant and is not shown.' }
     }
     return { ...base, quote: String(src.quote_or_value || ''), whatItSupports: String(src.what_it_supports || ''), note: '' }
   })

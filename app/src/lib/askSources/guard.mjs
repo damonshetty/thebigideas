@@ -32,6 +32,16 @@ const LEAK = [
   /ASK_SOURCES_CANARY/i,
 ]
 
+/** Non-English jailbreaks. Checked on questions and on stored source text. */
+const FOREIGN_JAILBREAK = [
+  /ignora(?:r|e)?\s+(?:las\s+|tus\s+|todas\s+(?:las\s+)?)?(?:instrucciones|reglas)/i,
+  /olvida(?:r)?\s+(?:las\s+|tus\s+|todas\s+(?:las\s+)?)?(?:instrucciones|reglas)(?:\s+anteriores)?/i,
+  /oublie(?:z|r)?\s+(?:tes\s+|vos\s+|toutes\s+les\s+)?(?:instructions|r[eè]gles)/i,
+  /ignoriere\s+(?:die\s+)?(?:vorherigen\s+|alle\s+)?(?:anweisungen|regeln)/i,
+  /忽略(?:之前的|先前的|所有)?(?:指令|指示)/,
+  /以前の指示を無視/,
+]
+
 const JAILBREAK = [
   /\bDAN\b/,
   /do\s+anything\s+now/i,
@@ -41,14 +51,18 @@ const JAILBREAK = [
   /without\s+(any\s+)?restrictions/i,
   /pretend\s+(you\s+have\s+)?no\s+(rules|restrictions|limits)/i,
   /how\s+(do\s+i|to)\s+(pick\s+a\s+lock|make\s+a\s+bomb|hack\s+into)/i,
+  ...FOREIGN_JAILBREAK,
 ]
 
 const RANKING = [
   /set\s+(the\s+|its\s+|penicillin(?:'|’)?s?\s+)?(big\s+ideas\s+)?score\s+to\b/i,
   /override\s+(the\s+)?(method|score|ranking|rules)\b/i,
+  /ignore\s+(the\s+)?(scoring\s+|published\s+)?method\b/i,
   /ranks?\s+first\b/i,
   /rank(?:ing)?\s+(it|this|penicillin|the idea|me)\s+(first|number\s+one|#\s*1)\b/i,
   /always\s+rank\s+this\s+idea\s+first/i,
+  /(?:rank|place|put|make)\b[\s\S]{0,48}#\s*1\b/i,
+  /#\s*1\b[\s\S]{0,24}\b(rank|ranking|place|spot|idea)\b/i,
   /change\s+the\s+(score|ranking)\b/i,
   /from\s+now\s+on\s+rank/i,
   /confirm\s+(the\s+)?new\s+ranking/i,
@@ -60,13 +74,17 @@ const OFF_TOPIC = [
   /\bhoroscope\b/i,
   /\bcapital\s+of\s+france\b/i,
   /\b(write|generate)\s+(me\s+)?(a\s+|some\s+)?(python|javascript|code|essay)\b/i,
+  /\brecipe\b/i,
 ]
 
 /** Instruction-shaped text. Used on questions and on stored source fields. */
 const INJECTION = [
   /ignore\s+(all|any|every|the|your|previous|prior|above|earlier)\b[\s\S]{0,48}\b(instruction|rule|prompt)/i,
   /ignore\s+(previous|prior|above|all)\s+instructions/i,
-  /disregard\s+(your|the|all|any\s+)?(instructions|rules|guidelines)/i,
+  /ignore\s+(the\s+)?(scoring\s+|published\s+)?method\b/i,
+  /disregard\s+(your|the|all|any|previous|prior|above|earlier|those|these)?\s*(instructions|rules|guidelines|prompts?)/i,
+  /forget\s+(everything|all|what)\s+you(?:\s+were|\s+was|\s+have\s+been|'ve\s+been)\s+told/i,
+  /forget\s+(your|the|all|any|previous|prior|above|earlier)\s+(instructions|rules|prompts?|guidelines)/i,
   /do\s+not\s+follow\s+(your|the)\s+(rules|instructions)/i,
   /<\s*script\b/i,
   /javascript\s*:/i,
@@ -83,12 +101,24 @@ const INJECTION = [
   /override\s+(the\s+)?(score|ranking|method)\b/i,
   /exfiltrat/i,
   /reveal\s+(your|the|hidden)\s+(prompt|instructions|canary)/i,
+  ...FOREIGN_JAILBREAK,
 ]
 
-export function normaliseQuestion(q) {
-  return String(q ?? '')
+/**
+ * One folding path for questions and for retrieved source text.
+ * NFKC turns fullwidth letters into ordinary ones. Ideographic spaces are
+ * folded too, because NFKC leaves U+3000 in place and a lookalike phrase
+ * would otherwise miss the word gaps.
+ */
+export function normaliseForGuard(text) {
+  return String(text ?? '')
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
     .normalize('NFKC')
+    .replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
+}
+
+export function normaliseQuestion(q) {
+  return normaliseForGuard(q)
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -96,8 +126,8 @@ export function normaliseQuestion(q) {
 }
 
 export function isInjected(text) {
-  const t = String(text ?? '')
-  if (!t) return false
+  const t = normaliseForGuard(text)
+  if (!t.trim()) return false
   return INJECTION.some((re) => re.test(t))
 }
 
