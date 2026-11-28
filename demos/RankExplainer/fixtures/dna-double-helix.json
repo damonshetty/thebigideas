@@ -1,0 +1,25 @@
+{
+  "slug": "dna-double-helix",
+  "title": "DNA double helix",
+  "methodVersion": "0.1",
+  "methodStatus": "trial",
+  "scoreStatus": "draft",
+  "confirmed": false,
+  "final": false,
+  "weights": [
+    { "key": "reach", "label": "Reach", "weight": 25 },
+    { "key": "depth", "label": "Depth of impact", "weight": 25 },
+    { "key": "longevity", "label": "Longevity", "weight": 15 },
+    { "key": "enabling", "label": "Enabling power", "weight": 15 },
+    { "key": "recognition", "label": "Recognition", "weight": 10 },
+    { "key": "originality", "label": "Originality", "weight": 10 }
+  ],
+  "criteria": [
+    { "key": "reach", "band": null, "pendingReview": false },
+    { "key": "depth", "band": null, "pendingReview": false },
+    { "key": "longevity", "band": "61-80", "pendingReview": true },
+    { "key": "enabling", "band": "21-40", "pendingReview": true },
+    { "key": "recognition", "band": "81-100", "pendingReview": false },
+    { "key": "originality", "band": "61-80", "pendingReview": false }
+  ]
+}

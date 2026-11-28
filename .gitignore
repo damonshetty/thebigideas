@@ -16,9 +16,11 @@ backups/
 demo/private/
 demo/out/
 
-# .NET build output for the local MCP server
+# .NET build output for the local MCP server and the rank explainer demo
 mcp/**/bin/
 mcp/**/obj/
+demos/**/bin/
+demos/**/obj/
 
 # downloaded local embedding weights (not a secret; rebuilt by the reindex script)
 app/.cache/
