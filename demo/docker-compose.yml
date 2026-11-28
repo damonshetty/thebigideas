@@ -4,7 +4,9 @@
 name: tbi-demo
 services:
   db:
-    image: postgres:17
+    # pgvector ships in this image, so CREATE EXTENSION vector works. Postgres 17, same major as local dev.
+    # The demo app reaches this service as db:5432. The host development cluster stays on 127.0.0.1:5544.
+    image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
       POSTGRES_DB: tbi
