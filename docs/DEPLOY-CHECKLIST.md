@@ -46,10 +46,9 @@ Original plan:
 - `frame-src https://ourworldindata.org` (the only third-party frame: click-to-load OWID charts); `frame-ancestors 'none'`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `connect-src 'self'`.
 - Check: a11y, e2e, the OWID facade (load a chart), the admin panel (/admin may need its own looser policy), and the browser console for violations.
 
-## Supabase (when we move there)
+## Supabase on the free plan (Vercel deploy)
 
-- [ ] Turn on **daily backups** as soon as the project is created. They come with Pro and above; check the retention days on the plan.
-- [ ] Turn on **Point-in-Time Recovery (PITR)** if the plan allows it. Damon decides this, because PITR is a paid add-on.
-- [ ] Keep running step 0 anyway. Our own `pg_dump` plus the off-box copy is the backup we control. Supabase backups are an extra layer, not a replacement.
-- [ ] Point `DATABASE_URL` at the Supabase connection string (use the session pooler or a direct connection for `pg_dump`). Never commit that string.
-- [ ] Do a test restore of a Supabase backup into a scratch project once, and write down how long it took.
+Follow `docs/deploy-vercel-supabase.md`. The free plan does not include Pro daily backups or point-in-time recovery, and turning those on is a paid choice. Do not upgrade the organisation, add the IPv4 add-on, or enable PITR unless Damon decides to pay.
+
+- [ ] The backup we control is still our own `pg_dump`, copied only to `%USERPROFILE%\Documents\thebigideas-backup`. For the hosted database use `scripts/backup-supabase.sh` with `MIGRATE_DATABASE_URL` (direct connection or session pooler, port 5432). Never commit a dump or put one on a cloud drive.
+- [ ] The running site uses the transaction pooler (port 6543) as `DATABASE_URL`. Migrations and dumps use port 5432. Never commit either string.

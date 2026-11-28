@@ -51,3 +51,6 @@ node_modules/
 .env
 .local-admin-credentials
 .mail
+
+# Copied from ../research/ideas by scripts/copy-ask-corpus.mjs during `npm run build`.
+/ask-corpus

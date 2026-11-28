@@ -39,6 +39,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(dirname),
   },
+  // Ask the sources reads idea records from disk. The production build copies
+  // them into ask-corpus/ (the research folder sits outside this app, and a
+  // Vercel function only receives files the build traces).
+  outputFileTracingIncludes: {
+    '/ask': ['./ask-corpus/**/*'],
+    '/ask/**/*': ['./ask-corpus/**/*'],
+  },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

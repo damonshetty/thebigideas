@@ -10,8 +10,23 @@ import { isInjected, normaliseForGuard } from './guard.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 
+function dirHasRecords(dir) {
+  try {
+    return Boolean(dir) && fs.existsSync(dir) && fs.readdirSync(dir).some((f) => f.endsWith('.json'))
+  } catch {
+    return false
+  }
+}
+
+/** Source tree first (local dev and the eval). ask-corpus is the copy the production build makes inside app/. */
 export function defaultRecordsDir() {
-  return path.resolve(HERE, '../../../../research/ideas')
+  const candidates = [
+    process.env.ASK_SOURCES_RECORDS_DIR,
+    path.resolve(HERE, '../../../../research/ideas'),
+    path.resolve(process.cwd(), 'ask-corpus'),
+    path.resolve(process.cwd(), '../research/ideas'),
+  ].filter(Boolean)
+  return candidates.find((dir) => dirHasRecords(dir)) || candidates[1] || candidates[0]
 }
 
 const STOP = new Set(

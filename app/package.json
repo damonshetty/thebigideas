@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "build": "node scripts/copy-ask-corpus.mjs && cross-env NODE_OPTIONS=--no-deprecation next build",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
@@ -23,13 +23,17 @@
     "import:research": "payload run src/import-research.ts",
     "import:idea-records": "payload run src/import-idea-records.ts",
     "check:idea-records": "payload run src/check-idea-records.ts",
-    "test:ask-sources": "node src/lib/askSources/eval/run.mjs"
+    "test:ask-sources": "node src/lib/askSources/eval/run.mjs",
+    "predeploy:check": "node scripts/predeploy-check.mjs",
+    "deploy:content": "node --import tsx scripts/deploy-content.ts",
+    "deploy:export": "node --import tsx scripts/export-published.ts"
   },
   "dependencies": {
     "@observablehq/plot": "^0.6.17",
     "@payloadcms/db-postgres": "3.92.0",
     "@payloadcms/next": "3.92.0",
     "@payloadcms/richtext-lexical": "3.92.0",
+    "@payloadcms/storage-s3": "3.92.0",
     "@payloadcms/ui": "3.92.0",
     "@types/cytoscape": "^3.21.9",
     "cross-env": "^7.0.3",

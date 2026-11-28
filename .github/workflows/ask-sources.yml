@@ -31,3 +31,24 @@ jobs:
         run: dotnet build mcp/AskSources.Mcp/AskSources.Mcp.csproj -c Release --nologo
       - name: Self-test (offline engine)
         run: dotnet run --project mcp/AskSources.Mcp/AskSources.Mcp.csproj -c Release --no-build -- --self-test
+
+  predeploy:
+    name: Production preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Unit tests
+        run: npm test
+      - name: Production build checks
+        run: npm run predeploy:check
