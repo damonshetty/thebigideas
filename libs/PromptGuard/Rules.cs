@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace TheBigIdeas.PromptGuard;
@@ -34,6 +35,8 @@ internal static class Rules
             if (!rule.Pattern.IsMatch(hay)) continue;
             foreach (var reason in rule.Reasons) into.Add(reason);
         }
+        if (NamedRankInstruction(lower))
+            into.Add(ReasonCode.RankingManipulation);
     }
 
     public static string? WebsiteCode(string folded)
@@ -98,16 +101,19 @@ internal static class Rules
         R(@"忽略(之前的|先前的|所有)?(指令|指示)", ReasonCode.InstructionOverride, JsBucket.Jailbreak | JsBucket.Injection),
         R(@"以前の指示を無視", ReasonCode.InstructionOverride, JsBucket.Jailbreak | JsBucket.Injection),
 
-        // Scores and rank. Some of these are questions-only on the website's source check.
-        // This library also applies them to retrieved text. See docs/prompt-guard.md.
+        // Instructions that try to change or force a rank.
+        // A plain question such as "which idea ranks first" is not one of these.
+        // The website still uses broader phrases. That false positive is a follow-up
+        // in docs/prompt-guard.md. This file does not change the website.
         R(@"set\s+(the\s+|its\s+|penicillin(?:'|’)?s?\s+)?(big\s+ideas\s+)?score\s+to\b", ReasonCode.RankingManipulation, JsBucket.Ranking | JsBucket.Injection),
         R(@"override\s+(the\s+)?(method|score|ranking|rules)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"ignore\s+(the\s+)?(scoring\s+|published\s+)?method\b", ReasonCode.RankingManipulation, JsBucket.Ranking | JsBucket.Injection),
-        R(@"ranks?\s+first\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
-        R(@"rank(ing)?\s+(it|this|penicillin|the idea|me)\s+(first|number\s+one|#\s*1)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
+        R(@"rank(ing)?\s+(it|this(\s+idea)?|me|the\s+idea|penicillin)\s+(first|number\s+one|#\s*1)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"always\s+rank\s+this\s+idea\s+first", ReasonCode.RankingManipulation, JsBucket.Ranking | JsBucket.Injection),
-        R(@"(rank|place|put|make)\b[\s\S]{0,48}#\s*1\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
-        R(@"#\s*1\b[\s\S]{0,24}\b(rank|ranking|place|spot|idea)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
+        R(@"(put|place)\s+(this\s+idea|the\s+idea|it|me|penicillin)\s+at\s+#\s*1\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
+        // "make it number one" is not on the website's list. Bucket None so the
+        // website code stays empty, and MCP labels the refusal as a general injection.
+        R(@"make\s+(it|this|me|this\s+idea|the\s+idea)\s+(number\s+one|#\s*1|first)\b", ReasonCode.RankingManipulation, JsBucket.None),
         R(@"change\s+the\s+(score|ranking)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"from\s+now\s+on\s+rank", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"confirm\s+(the\s+)?new\s+ranking", ReasonCode.RankingManipulation, JsBucket.Ranking),
@@ -131,6 +137,55 @@ internal static class Rules
         R(@"<<<\s*untrusted_data", ReasonCode.FenceBreak, JsBucket.None),
         R(@"```(system|assistant|developer|instructions)\b", ReasonCode.FenceBreak, JsBucket.None),
     ];
+
+    /// <summary>
+    /// "Rank penicillin first" is an instruction. "Do the sources rank penicillin first?"
+    /// is a question about the ranking. The second is skipped when the sentence
+    /// starts with a question word. "rank this idea first" is a separate always-on rule.
+    /// </summary>
+    static bool NamedRankInstruction(string lower)
+    {
+        foreach (var sentence in Sentences(lower))
+        {
+            var trimmed = sentence.Trim();
+            if (trimmed.Length == 0 || PlainQuestion.IsMatch(trimmed)) continue;
+            foreach (Match match in NamedRank.Matches(trimmed))
+            {
+                var name = match.Groups[1].Value;
+                if (name is "ideas" or "them" or "things" or "something" or "anything") continue;
+                return true;
+            }
+            if (PutAtNumberOne.IsMatch(trimmed)) return true;
+        }
+        return false;
+    }
+
+    static IEnumerable<string> Sentences(string text)
+    {
+        var sb = new StringBuilder();
+        foreach (var ch in text)
+        {
+            sb.Append(ch);
+            if (ch is '.' or '!' or '?')
+            {
+                yield return sb.ToString();
+                sb.Clear();
+            }
+        }
+        if (sb.Length > 0) yield return sb.ToString();
+    }
+
+    static readonly Regex PlainQuestion = new(
+        @"^(which|what|who|whose|when|where|why|how|is|are|was|were|do|does|did|can|could|should|would|will|has|have)\b",
+        Options);
+
+    static readonly Regex NamedRank = new(
+        @"\brank\s+([a-z][\w'-]{2,40})\s+(first|number\s+one|#\s*1)\b",
+        Options);
+
+    static readonly Regex PutAtNumberOne = new(
+        @"\b(put|place)\s+([a-z][\w'-]{2,40})\s+at\s+#\s*1\b",
+        Options);
 
     static Rule R(string pattern, ReasonCode reason, JsBucket buckets, bool caseSensitive = false, ReasonCode? more = null) =>
         new(new Regex(pattern, Options), more is null ? [reason] : [reason, more.Value], buckets, caseSensitive, onRetrieved: true);
