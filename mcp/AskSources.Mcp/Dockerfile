@@ -15,14 +15,10 @@ RUN apk add --no-cache nodejs \
     && node --version
 WORKDIR /app
 COPY --from=build /publish /app/server
-COPY app/src/lib/askSources/cli.mjs \
-     app/src/lib/askSources/engine.mjs \
-     app/src/lib/askSources/guard.mjs \
-     app/src/lib/askSources/passages.mjs \
-     app/src/lib/askSources/azure.mjs \
-     app/src/lib/askSources/faithfulness.mjs \
-     app/src/lib/askSources/otel.mjs \
-     /app/app/src/lib/askSources/
+# The engine loads tracing, faithfulness, and meaning-search retrieval at startup.
+# Copy every module those files import, or the container self-test exits before it can answer.
+COPY app/src/lib/askSources/*.mjs /app/app/src/lib/askSources/
+COPY app/src/lib/embeddings/*.mjs /app/app/src/lib/embeddings/
 COPY research/ideas /app/research/ideas
 ENV ASK_SOURCES_ROOT=/app \
     ASK_SOURCES_PROVIDER=mock \
