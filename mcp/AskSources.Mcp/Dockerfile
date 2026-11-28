@@ -13,17 +13,19 @@ RUN apk add --no-cache nodejs \
     && node --version
 WORKDIR /app
 COPY --from=build /publish /app/server
-COPY app/src/lib/askSources/cli.mjs \
-     app/src/lib/askSources/engine.mjs \
-     app/src/lib/askSources/guard.mjs \
-     app/src/lib/askSources/passages.mjs \
-     app/src/lib/askSources/azure.mjs \
-     /app/app/src/lib/askSources/
+# The whole library, not a fixed file list. A new import then comes along
+# instead of crashing the self-test with a missing module.
+COPY app/src/lib/askSources /app/app/src/lib/askSources
+COPY mcp/AskSources.Mcp/check-imports.mjs /tmp/check-imports.mjs
+RUN node /tmp/check-imports.mjs /app/app/src/lib/askSources && rm /tmp/check-imports.mjs
 COPY research/ideas /app/research/ideas
+# Tracing stays in memory for this image. No trace file, and no Azure export.
 ENV ASK_SOURCES_ROOT=/app \
     ASK_SOURCES_PROVIDER=mock \
     PORTFOLIO_MODE=true \
     ASK_SOURCES_ALLOW_LIVE=false \
+    ASK_SOURCES_TRACE_LOCAL=false \
+    ASK_SOURCES_OTEL_EXPORTER=local \
     DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 \
     ASPNETCORE_URLS= \
     ASPNETCORE_HTTP_PORTS= \
