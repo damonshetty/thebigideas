@@ -11,9 +11,10 @@ import { isStaff } from '@/lib/access'
 import { CRITERIA_KEYS, gapTotals, quality } from '@/lib/quality'
 import { TableWrap } from '../components'
 import { scoreEvidenceProblems } from '@/lib/scoreEvidence'
+import { AiQuality } from './AiQuality'
 export const dynamic = 'force-dynamic'
 // Non-staff get the generic 404 metadata (the page itself calls notFound()).
-export async function generateMetadata() { const me = await currentUser(); return me && isStaff(me) ? pageMeta({ path: '/data-quality', title: 'Data quality (staff)', description: 'Staff view of missing criteria, unconfirmed facts and evidence gaps for each idea.', alwaysNoindex: true }) : NOT_FOUND_META }
+export async function generateMetadata() { const me = await currentUser(); return me && isStaff(me) ? pageMeta({ path: '/data-quality', title: 'Data quality (staff)', description: 'Staff view of missing criteria, unconfirmed facts, evidence gaps and Ask the sources quality.', alwaysNoindex: true }) : NOT_FOUND_META }
 const LABEL: Record<string, string> = { reach: 'Reach', depth: 'Depth', longevity: 'Longevity', enabling: 'Enabling', recognition: 'Recognition', originality: 'Originality' }
 export default async function DataQuality({ searchParams }: any) {
   const me = await currentUser(); if (!me || !isStaff(me)) notFound()
@@ -45,6 +46,7 @@ export default async function DataQuality({ searchParams }: any) {
   return (<article>
     <Breadcrumbs crumbs={[{ name: 'Data quality' }]} here='/data-quality' /><h1>Data quality</h1>
     <p className="small muted">Staff only. Counts confirmed facts per scoring criterion for every idea{showEx ? '' : ' (EXAMPLE records hidden)'}. Sorted by fewest criteria covered. Nothing here is scored.</p>
+    <AiQuality />
     <nav aria-label="Filter by missing criterion"><ul className="chips">
       <li><Link href="/data-quality" aria-current={!gap ? 'page' : undefined}>All ({all.length})</Link></li>
       {CRITERIA_KEYS.map((k) => <li key={k}><Link href={`/data-quality?missing=${k}`} aria-current={gap === k ? 'page' : undefined}>{`Missing ${LABEL[k]} (${totals[k]})`}</Link></li>)}
