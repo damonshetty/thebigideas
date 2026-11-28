@@ -38,6 +38,7 @@ const payload = await getPayload({ config })
 
 const idOf = (value: unknown) => (value && typeof value === 'object' ? (value as { id?: number | string }).id : value) as number | string | undefined
 const text = (value: unknown) => (value == null || value === '' ? undefined : String(value))
+const asRows = (docs: unknown) => docs as Record<string, unknown>[]
 
 const methods = await payload.find({ collection: 'method-versions', where: { status: { in: ['trial', 'approved', 'retired'] } }, limit: 100, depth: 0, overrideAccess: true, pagination: false })
 const categories = await payload.find({ collection: 'categories', limit: 200, depth: 0, overrideAccess: true, pagination: false })
@@ -88,7 +89,7 @@ const catalogue: Catalogue = {
   format: 1,
   exportedAt: new Date().toISOString().slice(0, 10),
   note: 'Sanitised export of published, non-EXAMPLE ideas and the public catalogue. No users, passwords, sessions or emails.',
-  methodVersions: (methods.docs as Record<string, unknown>[]).map((doc) => ({
+  methodVersions: asRows(methods.docs).map((doc) => ({
     version: String(doc.version),
     previousVersion: text(doc.previousVersion),
     scope: String(doc.scope || 'global'),
@@ -101,7 +102,7 @@ const catalogue: Catalogue = {
     approvedAt: text(doc.approvedAt)?.slice(0, 10),
     changelog: text(doc.changelog),
   })),
-  categories: (categories.docs as Record<string, unknown>[]).map((doc) => ({
+  categories: asRows(categories.docs).map((doc) => ({
     name: String(doc.name),
     slug: String(doc.slug),
     kind: String(doc.kind || 'scored'),
@@ -111,7 +112,7 @@ const catalogue: Catalogue = {
     status: String(doc.status || 'draft'),
     methodVersion: methodVersion.get(String(idOf(doc.activeMethodVersion))),
   })),
-  ideas: (ideas.docs as Record<string, unknown>[]).map((doc) => ({
+  ideas: asRows(ideas.docs).map((doc) => ({
     title: String(doc.title),
     slug: String(doc.slug),
     isExample: false,

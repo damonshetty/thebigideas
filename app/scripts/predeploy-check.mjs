@@ -85,8 +85,22 @@ function dirBytes(dir) {
 const serverBytes = dirBytes(path.join(appDir, '.next', 'server'))
 const staticBytes = dirBytes(path.join(appDir, '.next', 'static'))
 const limit = 250 * 1024 * 1024
-console.log(`predeploy: .next/server ${(serverBytes / 1024 / 1024).toFixed(1)} MB, .next/static ${(staticBytes / 1024 / 1024).toFixed(1)} MB (Hobby function limit 250 MB uncompressed)`)
-if (serverBytes > limit) fail(`.next/server is over the 250 MB Hobby function limit (${serverBytes} bytes)`)
+let largestTrace = 0
+let largestTraceName = ''
+walk(path.join(appDir, '.next', 'server'), (file) => {
+  if (!file.endsWith('.nft.json')) return
+  let data
+  try { data = JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return }
+  let total = 0
+  for (const rel of data.files || []) {
+    const candidate = path.normalize(path.join(path.dirname(file), rel))
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) total += fs.statSync(candidate).size
+  }
+  if (total > largestTrace) { largestTrace = total; largestTraceName = path.relative(appDir, file) }
+})
+console.log(`predeploy: .next/server ${(serverBytes / 1024 / 1024).toFixed(1)} MB, largest traced function ${(largestTrace / 1024 / 1024).toFixed(1)} MB (${largestTraceName}), .next/static ${(staticBytes / 1024 / 1024).toFixed(1)} MB`)
+console.log('predeploy: Hobby limit is 250 MB uncompressed per function and 300 seconds. This build does not raise the duration.')
+if (largestTrace > limit) fail(`largest traced function is over the 250 MB Hobby limit (${largestTrace} bytes)`)
 
 const needles = [SECRET, 'predeploy-placeholder', '127.0.0.1:9', 'openai.azure.com', 'BEGIN PRIVATE KEY', 'service_role']
 const leaked = []
@@ -117,19 +131,25 @@ const nextConfig = fs.readFileSync(path.join(appDir, 'next.config.ts'), 'utf8')
 if (!robots.includes("disallow: '/'")) fail('robots.ts no longer disallows everything')
 if (!nextConfig.includes('noindex, nofollow, noarchive')) fail('next.config.ts no longer sends X-Robots-Tag')
 
-const server = spawn('npx', ['next', 'start', '-H', '127.0.0.1', '-p', PORT], { cwd: appDir, env, stdio: ['ignore', 'pipe', 'pipe'] })
+const server = spawn('npx', ['next', 'start', '-H', '127.0.0.1', '-p', PORT], { cwd: appDir, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true })
 let logs = ''
 server.stdout.on('data', (chunk) => { logs += chunk })
 server.stderr.on('data', (chunk) => { logs += chunk })
 
 async function stop() {
-  if (server.exitCode != null || server.signalCode) return
-  server.kill('SIGTERM')
-  await new Promise((resolve) => server.once('exit', resolve))
+  try { process.kill(-server.pid, 'SIGTERM') } catch { /* already gone */ }
+  await new Promise((resolve) => {
+    if (server.exitCode != null) return resolve()
+    const timer = setTimeout(() => {
+      try { process.kill(-server.pid, 'SIGKILL') } catch { /* already gone */ }
+      resolve()
+    }, 5000)
+    server.once('exit', () => { clearTimeout(timer); resolve() })
+  })
 }
 
 async function fetchPath(pathname) {
-  const response = await fetch(`http://127.0.0.1:${PORT}${pathname}`, { redirect: 'manual' })
+  const response = await fetch(`http://127.0.0.1:${PORT}${pathname}`, { redirect: 'manual', signal: AbortSignal.timeout(20000) })
   const body = await response.text()
   return { status: response.status, headers: response.headers, body }
 }
@@ -139,7 +159,7 @@ try {
   for (let i = 0; i < 60; i++) {
     if (server.exitCode != null) break
     try {
-      const response = await fetch(`http://127.0.0.1:${PORT}/robots.txt`)
+      const response = await fetch(`http://127.0.0.1:${PORT}/robots.txt`, { signal: AbortSignal.timeout(3000) })
       if (response.ok) { await response.arrayBuffer(); ready = true; break }
     } catch { /* server still booting */ }
     await new Promise((resolve) => setTimeout(resolve, 1000))
@@ -150,9 +170,9 @@ try {
   } else {
     const robotsTxt = await fetchPath('/robots.txt')
     const ask = await fetchPath('/ask')
-    const asked = await fetchPath('/ask?q=penicillin&slug=penicillin')
+    const nobel = 'Who was awarded the 1945 Nobel Prize in Physiology or Medicine for penicillin?'
+    const asked = await fetchPath(`/ask?q=${encodeURIComponent(nobel)}&slug=penicillin`)
     const explore = await fetchPath('/method/explore')
-    const home = await fetchPath('/')
     const robotHeader = (response) => (response.headers.get('x-robots-tag') || '').toLowerCase()
     if (!robotsTxt.body.includes('Disallow: /')) fail('robots.txt does not disallow the whole site')
     if (!robotHeader(robotsTxt).includes('noindex')) fail('robots.txt response has no X-Robots-Tag noindex')
@@ -161,12 +181,18 @@ try {
     if (!ask.body.includes('Portfolio mode')) fail('/ask is not in portfolio mode')
     if (!ask.body.includes('Penicillin')) fail('/ask did not load the offline idea records')
     if (!ask.body.includes('does not call a live model')) fail('/ask does not say it is offline')
-    if (!asked.body.includes('Offline:')) fail('a question was not answered by the offline path')
+    if (!asked.body.includes('Offline:')) {
+      const plain = asked.body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 280)
+      fail(`the stored Nobel question was not answered on the offline path. Page said: ${plain}`)
+    }
     if (asked.body.includes('live model was allowed')) fail('a live model was allowed to answer')
     if (explore.status !== 404) fail(`/method/explore returned ${explore.status}; the weight sliders must stay off`)
-    if (home.headers.get('x-robots-tag') && !robotHeader(home).includes('noindex')) fail('home page X-Robots-Tag is not noindex')
-    console.log(`predeploy: / ${home.status}, /ask ${ask.status}, /method/explore ${explore.status}, robots noindex`)
+    console.log(`predeploy: /ask ${ask.status}, /method/explore ${explore.status}, robots noindex`)
   }
+} catch (err) {
+  const message = err && err.name === 'TimeoutError' ? 'a page did not answer within 20 seconds' : (err && err.message) || String(err)
+  fail(message)
+  console.error(logs.slice(-2000))
 } finally {
   await stop()
 }

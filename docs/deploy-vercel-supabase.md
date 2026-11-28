@@ -61,7 +61,7 @@ Hobby functions run for up to **300 seconds**, with **2 GB** of memory, and the 
 
 `vercel.json` sets one thing: the function region **`lhr1`** (London). The default is Washington, D.C. The database is in London, and Hobby allows a single region. Static files are still served from the CDN near the visitor.
 
-`npm run predeploy:check` builds the app the way production will, prints the size of `.next/server`, and fails if that folder is over 250 MB. The measured size from this preparation is **SERVER_MB**.
+`npm run predeploy:check` builds the app the way production will and measures each traced server function. On 28 Nov 2026 that build’s largest function trace was about **38 MB**, and the whole `.next/server` folder was **82 MB**. Hobby’s limit is 250 MB uncompressed per function. Both are under it. The check fails if a traced function grows past 250 MB.
 
 ## What stays switched off
 
