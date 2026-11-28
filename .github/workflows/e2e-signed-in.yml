@@ -1,0 +1,56 @@
+name: Signed-in browser checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  e2e:
+    name: Suggest form and moderation queue
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: tbi_e2e
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d tbi_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres@127.0.0.1:5432/tbi_e2e?sslmode=disable
+      TBI_E2E_THROWAY: "1"
+      TBI_E2E_EXTERNAL_DB: "1"
+      NEXT_PUBLIC_SITE_URL: http://localhost:3310
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ""
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ""
+      TBI_E2E_BASE_URL: http://localhost:3310
+      TBI_E2E_PORTFOLIO_URL: http://localhost:3311
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Browser checks
+        run: bash app/scripts/e2e-signed-in.sh
+      - name: Save traces and screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-in-e2e-failure
+          path: |
+            app/test-results
+            app/playwright-report
+          if-no-files-found: ignore
+          retention-days: 14
