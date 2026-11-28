@@ -1,0 +1,25 @@
+name: Source checker
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Offline source checker
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/source-checker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Test
+        run: dotnet test SourceChecker.sln -c Release --nologo
+      - name: Fixture report (no network, no database)
+        run: dotnet run --project src/SourceChecker/SourceChecker.csproj -c Release --no-build -- --fixtures --out ${{ runner.temp }}/source-check --name ci
