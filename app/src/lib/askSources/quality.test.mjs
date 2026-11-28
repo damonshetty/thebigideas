@@ -236,6 +236,30 @@ test('tracing: a guard refusal still records the refusal rate and no question te
   assert.equal(requests.sum.dataPoints[0].asInt, '1')
 })
 
+test('tracing: a local collector header is sent and is not copied onto the timeline', async () => {
+  const key = 'local-dashboard-key'
+  const seen = []
+  await ask(`What is the weather in ${SECRET}?`, {
+    otlpFetch: async (url, init) => {
+      seen.push({ url, headers: init.headers, body: init.body })
+      return { ok: true }
+    },
+    env: {
+      OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890',
+      OTEL_EXPORTER_OTLP_HEADERS: `x-otlp-api-key=${key}`,
+      ASK_SOURCES_TRACE_QUESTION: 'true',
+      NODE_ENV: 'development',
+    },
+  })
+  assert.equal(seen.length, 2)
+  for (const call of seen) {
+    assert.equal(call.headers['x-otlp-api-key'], key)
+    assert.equal(String(call.body).includes(SECRET), false)
+    assert.equal(String(call.body).includes(key), false)
+    assert.equal(String(call.body).includes('ask.question.text'), false)
+  }
+})
+
 test('tracing: local export is a no-op when disabled, and a post when a local collector is set', async () => {
   assert.equal(localOtlpConfig({}), null)
   assert.equal(localOtlpConfig({ OTEL_SDK_DISABLED: 'true', OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890' }), null)
