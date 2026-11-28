@@ -105,6 +105,7 @@ fieldset.decl{border:1px solid var(--line);border-radius:10px;padding:8px 16px 1
 .banner.gate{background:#eef1fb;color:var(--ink);border-color:#c8d3f5}.banner.gate p{margin:.3em 0}
 .banner details summary{cursor:pointer;text-decoration:underline}
 .family{padding-left:1.1em}.family li{margin:.35em 0}
+.score-narrowing{margin:1.2em 0 1.6em}.score-narrowing ul{padding-left:1.2em}.score-narrowing li{margin:.45em 0}
 .graph-wrap{margin:.5em 0 1em}.graph{height:340px;border:1px solid var(--line,#d0d4da);border-radius:8px;margin-top:.5em;background:#fff}
 .fa{display:grid;gap:1em;grid-template-columns:1fr 1fr}@media (max-width:640px){.fa{grid-template-columns:1fr}}
 .fa-col h3{margin:.2em 0}.fa-list{list-style:none;padding:0}.fa-list li{border-left:3px solid var(--line,#d0d4da);padding:.3em .6em;margin:.5em 0}
