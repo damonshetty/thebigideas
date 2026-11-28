@@ -10,6 +10,8 @@ import SignOut from './SignOut'
 import SearchPalette from './SearchPalette'
 import MenuToggle from './MenuToggle'
 import { portfolioMode } from '@/lib/portfolio'
+import { measurementIdFromEnv } from '@/lib/analyticsConsent'
+import CookieConsent from './CookieConsent'
 import { headers } from 'next/headers'
 
 export const metadata: Metadata = {
@@ -60,6 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="site"><div className="wrap">
           <nav aria-label="Legal" className="foot-groups">{legalGroups.map(([g, links]) => <div key={g}><h2 className="foot-h">{g}</h2>
             <ul>{links.map(([s, l]) => <li key={s}><Link href={s.startsWith('../') ? `/${s.slice(3)}` : `/legal/${s}`}>{l}</Link></li>)}</ul></div>)}</nav>
+          <CookieConsent measurementId={measurementIdFromEnv()} nonce={nonce} />
           <p><Link href="/teachers">Teachers’ pack</Link> · <Link href="/score-vs-crowd">Score vs crowd</Link> · <Link href="/changes">What has changed</Link></p>
           <p>thebigideas.org is an unofficial, independent listing. People’s rank is opinion. Legal pages are drafts, not legal advice.</p>
         </div></footer>
