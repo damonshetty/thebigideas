@@ -72,7 +72,7 @@ Related pages: [Privacy for young people](/legal/young-people) · [Privacy polic
 
 **The standard:** do not use children's data in ways shown to be detrimental to their wellbeing or that go against industry codes or government advice.
 
-**What we do:** no engagement-maximising features: no streaks, badges, notifications, infinite scroll, or "you might also like" feeds based on personal data. Votes fade with age so that piling on does not dominate. Stats are a cookieless daily page count with no personal data.
+**What we do:** no engagement-maximising features: no streaks, badges, notifications, infinite scroll, or "you might also like" feeds based on personal data. Votes fade with age so that piling on does not dominate. Stats are a cookieless daily page count with no personal data. Optional Google Analytics is separate. It stays off unless the person presses Accept analytics, and it is not used to recommend content or to advertise.
 
 **Actions:** keep under review whenever a feature is added.
 
@@ -104,7 +104,7 @@ Related pages: [Privacy for young people](/legal/young-people) · [Privacy polic
 
 **The standard:** do not disclose children's data unless you can show a compelling reason, taking their best interests into account.
 
-**What we do:** no sale or sharing of personal data. The only sharing is with processors needed to run the site (hosting, email, the optional bot check).
+**What we do:** no sale of personal data. Sharing is with processors needed to run the site (hosting, email, the optional bot check) and, only if the person presses Accept analytics, Google for Google Analytics. Analytics is off until that accept. See the [Privacy policy](/legal/privacy-policy).
 
 **Actions:** name each processor in the privacy policy once chosen, with contracts in place. Status: **partly met**.
 
@@ -124,13 +124,13 @@ Related pages: [Privacy for young people](/legal/young-people) · [Privacy polic
 
 **The standard:** profiling should be off by default and only allowed with appropriate protections.
 
-**What we do:** no profiling, no personalised recommendations, no advertising. The People's rank uses vote counts per idea, not a profile of the voter.
+**What we do:** no profiling, no personalised recommendations, no advertising. The People's rank uses vote counts per idea, not a profile of the voter. Optional analytics counts pages only after Accept and does not change what the site shows.
 
 ## 13. Nudge techniques
 
 **The standard:** do not use nudge techniques to lead children to give unnecessary data or weaken their privacy.
 
-**What we do:** no dark patterns. Optional fields are clearly marked. Deleting an account is as easy as joining: it is on the account page, needs only the password and the word "DELETE", and takes effect at once. Members can download a copy of their data.
+**What we do:** no dark patterns. Optional fields are clearly marked. Deleting an account is as easy as joining: it is on the account page, needs only the password and the word "DELETE", and takes effect at once. Members can download a copy of their data. The analytics banner has two equal buttons, Accept analytics and Reject analytics. Nothing is pre-ticked. Analytics does not load before a choice.
 
 ## 14. Connected toys and devices
 
