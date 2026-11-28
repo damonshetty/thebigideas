@@ -12,6 +12,7 @@ public sealed class HttpListenOptions
     public const int DefaultRatePerMinute = 60;
     public const string DefaultBind = "127.0.0.1";
     public const string McpPath = "/mcp";
+    public const string HealthPath = "/health";
 
     public required string? Token { get; init; }
     public required string BindAddress { get; init; }

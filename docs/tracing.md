@@ -46,6 +46,8 @@ Then choose **Metrics**. That page is the counts: how long questions took, how o
 
 Port 4317 is not used. This repo already leaves that port for something else.
 
+You can also start the website, the database, the assistant tool, and this timeline together. That command is in [aspire-apphost.md](aspire-apphost.md). It sets the collector address for you. The compose file on this page is still the way to open only the timeline, when you start the programs yourself. Do not run both at once. They both listen for traces on port 18890.
+
 ## What the pictures show
 
 The first picture is one trace. The outer step is the assistant tool. The inner steps are the checks in the shared code. The question itself is not on the screen. The yellow strip at the top is the dashboard saying this page has no password. That is acceptable only because the page is on this computer. Do not open those ports to the network.
@@ -133,6 +135,8 @@ Stop the viewer with:
 ```bash
 docker compose --profile otel -f otel/docker-compose.yml down
 ```
+
+If you started the whole stack with the AppHost instead, stop that window with Ctrl+C. That leaves the database files in place. The detail is in [aspire-apphost.md](aspire-apphost.md).
 
 If the assistant tool itself is running in Docker, point it at the host rather than at `127.0.0.1` inside the container:
 
