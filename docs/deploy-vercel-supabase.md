@@ -41,7 +41,7 @@ Supabase:
 - [Free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing) — a quiet free project is paused after about a week.
 - [Storage size](https://supabase.com/docs/guides/platform/manage-your-usage/storage-size) — 1 GB included on the free plan.
 - [S3 authentication](https://supabase.com/docs/guides/storage/s3/authentication) — endpoint `https://<project-ref>.storage.supabase.co/storage/v1/s3`, `forcePathStyle`, keys for the server only.
-- [pgvector](https://supabase.com/docs/guides/database/extensions/pgvector) — the extension is named `vector`. This deploy does not turn it on. If a later change adds it, enable `vector` in the Supabase dashboard before that migration. Do not wait on that change for this deploy.
+- [pgvector](https://supabase.com/docs/guides/database/extensions/pgvector) — the extension is named `vector`. The migration `20261128_153200_search_embeddings` runs `CREATE EXTENSION IF NOT EXISTS vector` and creates `search_embeddings`. Supabase includes this extension on the free plan.
 
 ## Where uploads go, and why
 
@@ -61,7 +61,7 @@ Hobby functions run for up to **300 seconds**, with **2 GB** of memory, and the 
 
 `vercel.json` sets one thing: the function region **`lhr1`** (London). The default is Washington, D.C. The database is in London, and Hobby allows a single region. Static files are still served from the CDN near the visitor.
 
-`npm run predeploy:check` builds the app the way production will and measures each traced server function. On 28 Nov 2026 that build’s largest function trace was about **38 MB**, and the whole `.next/server` folder was **82 MB**. Hobby’s limit is 250 MB uncompressed per function. Both are under it. The check fails if a traced function grows past 250 MB.
+`npm run predeploy:check` builds the app the way production will and measures each traced server function. After merging meaning search, the largest traced function was about **72 MB** (the Ask page, which can load the local embedding runtime) and `.next/server` was **82 MB**. Hobby’s limit is 250 MB uncompressed per function. Both are under it. The check fails if a traced function grows past 250 MB.
 
 ## What stays switched off
 
@@ -98,6 +98,19 @@ Leave every one of them unset on your local machine. Placeholders only appear in
 | `AZURE_OPENAI_DEPLOYMENT` | leave unset | Do not create | No |
 | `AZURE_OPENAI_API_VERSION` | leave unset | Do not create | No |
 | `TBI_WEIGHT_EXPLORER` | leave unset | Set to `on` only after five ideas are confirmed | No |
+| `EMBEDDINGS_PROVIDER` | `local`, or leave unset | Vercel Production and Preview. The free local model. Do not set `azure`. | No |
+| `EMBEDDINGS_ALLOW_LIVE` | leave unset | Must not be `true`. Portfolio mode would stay local anyway. | No |
+| `EMBEDDINGS_CACHE_DIR` | `/tmp/transformers` | Vercel Production and Preview. The function disk is read-only. `/tmp` is the writable place for the model files. | No |
+| `EMBEDDINGS_OFFLINE` | leave unset | Do not set `1` on Vercel. The model is not packed into the function. The first search on an instance downloads the public model into `/tmp`. | No |
+| `AZURE_OPENAI_EMBEDDINGS_ENDPOINT` | leave unset | Do not create | Yes if set |
+| `AZURE_OPENAI_EMBEDDINGS_API_KEY` | leave unset | Do not create | Yes |
+| `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` | leave unset | Do not create | No |
+| `AZURE_OPENAI_EMBEDDINGS_API_VERSION` | leave unset | Do not create | No |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | empty, until you want the tag. The public ID is `G-ZQQ4WZ7BN0` | Vercel Production and Preview, only if you want Google Analytics. It is not a secret. Next.js bakes it in at build time, so changing it needs a new deploy. See `docs/analytics-and-cookies.md`. | No |
+| `ASK_SOURCES_OTEL_EXPORTER` | leave unset, or `local` | Do not set `azure`. Quality traces stay on the server. They are not sent to Azure Monitor. | No |
+| `ASK_SOURCES_TRACE_DIR` | `/tmp/ask-traces` | Optional. Vercel can write here for the life of one instance. It is not a backup. | No |
+| `APPLICATIONINSIGHTS_CONNECTION_STRING` | leave unset | Do not create | Yes |
+| `ASK_SOURCES_AZURE_OTLP_TRACES_URL` | leave unset | Do not create | Yes if it is a real endpoint |
 | `MAIL_PROVIDER` | leave unset | Stays the local file transport, which sends nothing | No |
 | `RESEND_API_KEY` | leave unset | Do not create | Yes |
 | `TBI_TURNSTILE` | leave unset | Off | No |
@@ -178,6 +191,8 @@ Save that `PAYLOAD_SECRET` in your password manager. You will paste the same val
 
 The command refuses port 6543. It runs Payload’s migrations, then loads `app/deploy/published-content.json`.
 
+One of those migrations is `20261128_153200_search_embeddings`. It turns on the pgvector extension (`CREATE EXTENSION IF NOT EXISTS vector`) and creates the empty table `search_embeddings`, with an HNSW index for idea rows and another for passages. Each vector is 384 numbers. The table stays empty until the next step. If the migration stops with a permission error on the extension, open Database → Extensions, enable **vector**, and run the command again. That extension is included on the free plan.
+
 That file has method v0.1 and the categories, so `/method` and the category list work. It has **no ideas**. None of the 32 researched ideas is published or confirmed, and the file deliberately leaves out the EXAMPLE layout ideas. It has no users and no passwords.
 
 To see what it would do without touching a database:
@@ -191,6 +206,23 @@ If the local database later has published, non-EXAMPLE ideas you want copied, ru
 ```bash
 npm run deploy:export
 ```
+
+### 4a. Build the meaning-search vectors, on your machine, with the local model
+
+Do this after step 4, still in `app/`, with the same port 5432 URL. Do not set any Azure variable.
+
+```bash
+export MIGRATE_DATABASE_URL='postgresql://postgres:YOUR_DATABASE_PASSWORD@db.YOUR_PROJECT_REF.supabase.co:5432/postgres'
+npm run embeddings:reindex -- --allow-remote
+```
+
+This refuses port 6543, and it refuses to run if `EMBEDDINGS_PROVIDER` is `azure`. The numbers come from the free local model `Xenova/all-MiniLM-L6-v2` (Apache-2.0, 384 numbers per text). The first run on a machine downloads that public model once. No key is used. A second run should report that nothing changed.
+
+The website embeds the visitor’s search text with that same local model. It does not call Azure. Portfolio mode forces the local model even if someone later sets the Azure switch without `EMBEDDINGS_ALLOW_LIVE=true`. Until this reindex has run, search still works as spelling search only.
+
+On Vercel, set `EMBEDDINGS_CACHE_DIR=/tmp/transformers` and leave `EMBEDDINGS_PROVIDER` unset or `local`. The function disk cannot store the model. The first search on a fresh instance downloads it into `/tmp`. If that download fails, spelling search still answers.
+
+Do not mix Azure vectors into this table. A later switch to Azure would need a fresh reindex and a deployment that returns exactly 384 numbers. That is not part of this launch.
 
 ### 5. Take the first backup, onto your PC only
 
@@ -220,8 +252,8 @@ The local database still uses `scripts/backup.sh`. Do not point that script at S
 2. Import **damonshetty/thebigideas**. If Vercel asks for a team on the Pro plan, stop.
 3. Set the root directory to **`app`**. The framework is Next.js. Leave the install command as `npm ci` and the build command as `npm run build`. Do not replace the build with a bare `next build`: the build copies the Ask the sources records into the function.
 4. Node.js 22.
-5. Add every Vercel row from the table above, for Production and for Preview. Paste `DATABASE_URL` (port 6543), `PAYLOAD_SECRET`, the five `S3_` values, `PORTFOLIO_MODE=true`, `NEXT_PUBLIC_SITE_URL=https://thebigideas.org`, and `TBI_CLIENT_IP_HEADER=x-forwarded-for`.
-6. Do not add `MIGRATE_DATABASE_URL`. Do not add Azure, Resend, or Turnstile.
+5. Add every Vercel row from the table above, for Production and for Preview. Paste `DATABASE_URL` (port 6543), `PAYLOAD_SECRET`, the five `S3_` values, `PORTFOLIO_MODE=true`, `NEXT_PUBLIC_SITE_URL=https://thebigideas.org`, `TBI_CLIENT_IP_HEADER=x-forwarded-for`, and `EMBEDDINGS_CACHE_DIR=/tmp/transformers`.
+6. Leave `NEXT_PUBLIC_GA_MEASUREMENT_ID` empty unless you have decided the first deploy should load Google Analytics. The public ID, when you want it, is `G-ZQQ4WZ7BN0`. Changing it later needs a new deploy. Do not add `MIGRATE_DATABASE_URL`. Do not add Azure, Resend, Turnstile, or Application Insights.
 7. Deploy.
 
 The first build does not migrate the database. You already did that in step 4.
@@ -292,12 +324,16 @@ If it does pause: Supabase → the paused project → **Resume project**. You ha
 
 A paused project does not count towards the two free projects. Do not unpause the other paused project as well, or you will be over the free limit.
 
-## pgvector
+## Meaning search and Google Analytics
 
-Supabase can enable the `vector` extension. This deploy does not. The catalogue and the migrations in this repo do not need it. If another change adds pgvector later, enable `vector` in Database → Extensions, then run that migration with `MIGRATE_DATABASE_URL`. Until that exists, ignore it.
+Meaning search is on this branch. The migration creates the empty `search_embeddings` table. Step 4a fills it with the local model. The running site uses that same model for the words someone types. Azure embeddings stay off.
+
+Google Analytics stays off until `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set and the site is rebuilt. The consent banner and the tag are described in `docs/analytics-and-cookies.md`. The Google account steps in that file are still yours. This preparation does not sign in to Google.
+
+The Ask quality figures on `/data-quality` read a trace file on the server. Leave the exporter local. `/tmp/ask-traces` lasts only as long as that function instance. Do not send those traces to Azure.
 
 ## After it is up
 
-- `npm run predeploy:check` is in GitHub Actions (the “Production preflight” job). It builds with portfolio mode on, the mock Ask path, no sliders, and no secrets, then checks noindex, `/ask`, and `/method/explore`.
+- `npm run predeploy:check` is in GitHub Actions (the “Production preflight” job). It builds with portfolio mode on, the mock Ask path, the local embedding model, no Google tag, no sliders, and no secrets, then checks noindex, `/ask`, and `/method/explore`.
 - Do not follow `docs/LAUNCH-INDEXING.md` until you say the site may be indexed.
 - The admin login, the first real published idea, and turning the sliders on are separate decisions. None of them is required for this preview.

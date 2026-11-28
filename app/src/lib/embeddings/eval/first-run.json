@@ -1,0 +1,13 @@
+{
+  "when": "first run, 28 Nov 2026, local Postgres 16 with pgvector 0.6, quantized Xenova/all-MiniLM-L6-v2",
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "licence": "Apache-2.0",
+  "dims": 384,
+  "questions": 22,
+  "scores": {
+    "keyword": { "recallAt5": 0.2727272727272727, "mrr": 0.2727272727272727 },
+    "vector": { "recallAt5": 1, "mrr": 0.9772727272727273 },
+    "hybrid": { "recallAt5": 1, "mrr": 0.9772727272727273 }
+  },
+  "note": "Keyword is Postgres full-text on title, summary, category and aliases. Vector is cosine distance. Hybrid is reciprocal rank fusion of those two lists. Six questions were found by keywords. The other sixteen, including 'jabs' for smallpox vaccination, were found by meaning. 'survival of the fittest' was second, still inside the top five. Hybrid matched the vector scores and did not fall behind."
+}

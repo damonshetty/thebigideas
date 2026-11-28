@@ -9,6 +9,7 @@ import { catalogueProblem, catalogueSummary, loadCatalogue } from '../src/lib/de
 import { mediaStoragePlugins } from '../src/lib/mediaStorage'
 import { defaultRecordsDir } from '../src/lib/askSources/passages.mjs'
 import { clientIp } from '../src/lib/ratelimit'
+import { reindexPlan } from '../scripts/embeddings-reindex.mjs'
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -86,6 +87,30 @@ test('Vercel client IP is the first address in x-forwarded-for', () => {
   assert.equal(clientIp(new Headers({ 'x-forwarded-for': '203.0.113.5, 10.0.0.1' }), 'x-forwarded-for'), '203.0.113.5')
   assert.equal(clientIp(new Headers({ 'x-real-ip': '203.0.113.5' }), 'x-real-ip'), '203.0.113.5')
   assert.equal(clientIp(new Headers({ 'x-forwarded-for': '6.6.6.6' }), 'cf-connecting-ip'), 'unknown')
+})
+
+test('embedding reindex stays on the local model and refuses the transaction pooler', () => {
+  const local = reindexPlan({ DATABASE_URL: 'postgresql://tbi@127.0.0.1:5544/thebigideas' }, ['node', 'embeddings-reindex.mjs'])
+  assert.equal(local.error, undefined)
+  assert.match(local.connectionString, /:5544\//)
+  const otherPort = reindexPlan({ DATABASE_URL: 'postgresql://tbi@127.0.0.1:5432/thebigideas' }, ['node', 'embeddings-reindex.mjs'])
+  assert.match(otherPort.error, /5544/)
+  const remote = reindexPlan(
+    { MIGRATE_DATABASE_URL: 'postgresql://postgres:placeholder@db.example.supabase.co:5432/postgres', EMBEDDINGS_PROVIDER: 'local' },
+    ['node', 'embeddings-reindex.mjs', '--allow-remote'],
+  )
+  assert.equal(remote.error, undefined)
+  assert.match(remote.connectionString, /:5432\//)
+  const pooler = reindexPlan(
+    { MIGRATE_DATABASE_URL: 'postgresql://postgres.example:placeholder@aws-0-eu-west-2.pooler.supabase.com:6543/postgres' },
+    ['node', 'embeddings-reindex.mjs', '--allow-remote'],
+  )
+  assert.match(pooler.error, /6543/)
+  const azure = reindexPlan(
+    { MIGRATE_DATABASE_URL: 'postgresql://postgres:placeholder@db.example.supabase.co:5432/postgres', EMBEDDINGS_PROVIDER: 'azure', EMBEDDINGS_ALLOW_LIVE: 'true' },
+    ['node', 'embeddings-reindex.mjs', '--allow-remote'],
+  )
+  assert.match(azure.error, /local model/)
 })
 
 test('deploy:content dry-run writes nothing and needs no database', () => {

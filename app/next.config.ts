@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // The embedding model is a native Node addon. Leave it out of the client bundle.
+  serverExternalPackages: ['@xenova/transformers', 'onnxruntime-node'],
   // Put all metadata in <head> before the body for every client (no streamed metadata). Streaming made the 404 page pick up
   // the home title and a second robots tag after hydration.
   htmlLimitedBots: /.*/,
@@ -45,6 +47,21 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/ask': ['./ask-corpus/**/*'],
     '/ask/**/*': ['./ask-corpus/**/*'],
+  },
+  // onnxruntime-node ships macOS and Windows binaries as well as Linux.
+  // Vercel runs Linux x64. Leaving the others in the function can push it
+  // over Hobby's 250 MB limit. The Linux x64 build stays.
+  outputFileTracingExcludes: {
+    '/*': [
+      './node_modules/onnxruntime-node/bin/napi-v3/darwin/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/win32/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/linux/arm64/**',
+    ],
+    '/**/*': [
+      './node_modules/onnxruntime-node/bin/napi-v3/darwin/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/win32/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/linux/arm64/**',
+    ],
   },
 }
 

@@ -17,12 +17,14 @@ const PORT = '3410'
 const failures = []
 const fail = (message) => failures.push(message)
 
-const blocked = ['AZURE_OPENAI_API_KEY', 'AZURE_OPENAI_ENDPOINT', 'AZURE_OPENAI_DEPLOYMENT', 'RESEND_API_KEY', 'S3_SECRET_ACCESS_KEY', 'S3_ACCESS_KEY_ID', 'TURNSTILE_SECRET', 'SUPABASE_SERVICE_ROLE_KEY']
+const blocked = ['AZURE_OPENAI_API_KEY', 'AZURE_OPENAI_ENDPOINT', 'AZURE_OPENAI_DEPLOYMENT', 'AZURE_OPENAI_EMBEDDINGS_API_KEY', 'AZURE_OPENAI_EMBEDDINGS_ENDPOINT', 'RESEND_API_KEY', 'S3_SECRET_ACCESS_KEY', 'S3_ACCESS_KEY_ID', 'TURNSTILE_SECRET', 'SUPABASE_SERVICE_ROLE_KEY', 'APPLICATIONINSIGHTS_CONNECTION_STRING']
 for (const name of blocked) {
   if (process.env[name]) fail(`${name} is set in this shell. The launch build must not see a live secret.`)
 }
 if (process.env.ASK_SOURCES_ALLOW_LIVE === 'true') fail('ASK_SOURCES_ALLOW_LIVE is true. Portfolio mode stays on the offline path.')
 if (String(process.env.ASK_SOURCES_PROVIDER || '').toLowerCase() === 'azure') fail('ASK_SOURCES_PROVIDER=azure. The launch provider is mock.')
+if (process.env.EMBEDDINGS_ALLOW_LIVE === 'true') fail('EMBEDDINGS_ALLOW_LIVE is true. Meaning search stays on the local model.')
+if (String(process.env.EMBEDDINGS_PROVIDER || '').toLowerCase() === 'azure') fail('EMBEDDINGS_PROVIDER=azure. The launch model is the local one.')
 if (failures.length) {
   for (const message of failures) console.error(`predeploy: ${message}`)
   process.exit(1)
@@ -36,11 +38,15 @@ for (const [key, value] of Object.entries(process.env)) {
 delete env.ASK_SOURCES_ALLOW_LIVE
 delete env.TBI_WEIGHT_EXPLORER
 delete env.ASK_SOURCES_PROVIDER
+delete env.EMBEDDINGS_ALLOW_LIVE
+delete env.EMBEDDINGS_PROVIDER
+delete env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 Object.assign(env, {
   NODE_ENV: 'production',
   PORTFOLIO_MODE: 'true',
   NEXT_PUBLIC_SITE_URL: 'https://thebigideas.org',
   ASK_SOURCES_PROVIDER: 'mock',
+  EMBEDDINGS_PROVIDER: 'local',
   TBI_CLIENT_IP_HEADER: 'x-forwarded-for',
   PAYLOAD_SECRET: SECRET,
   DATABASE_URL,
@@ -50,6 +56,9 @@ if (env.PORTFOLIO_MODE !== 'true') fail('PORTFOLIO_MODE was not true')
 if (env.TBI_WEIGHT_EXPLORER) fail('TBI_WEIGHT_EXPLORER must stay unset until 5 ideas are confirmed')
 if (env.ASK_SOURCES_PROVIDER !== 'mock') fail('Ask the sources must use the mock provider')
 if (env.ASK_SOURCES_ALLOW_LIVE) fail('ASK_SOURCES_ALLOW_LIVE must be unset')
+if (env.EMBEDDINGS_PROVIDER !== 'local') fail('embeddings must use the local model')
+if (env.EMBEDDINGS_ALLOW_LIVE) fail('EMBEDDINGS_ALLOW_LIVE must be unset')
+if (env.NEXT_PUBLIC_GA_MEASUREMENT_ID) fail('the preflight build leaves NEXT_PUBLIC_GA_MEASUREMENT_ID empty')
 if (env.TBI_CLIENT_IP_HEADER !== 'x-forwarded-for') fail('TBI_CLIENT_IP_HEADER must be x-forwarded-for on Vercel')
 if (env.NEXT_PUBLIC_SITE_URL !== 'https://thebigideas.org') fail('NEXT_PUBLIC_SITE_URL must be https://thebigideas.org')
 
@@ -181,6 +190,7 @@ try {
     if (!ask.body.includes('Portfolio mode')) fail('/ask is not in portfolio mode')
     if (!ask.body.includes('Penicillin')) fail('/ask did not load the offline idea records')
     if (!ask.body.includes('does not call a live model')) fail('/ask does not say it is offline')
+    if (ask.body.includes('gtag/js?id=')) fail('/ask loaded the Google tag; the preflight build has no measurement ID')
     if (!asked.body.includes('Offline:')) {
       const plain = asked.body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 280)
       fail(`the stored Nobel question was not answered on the offline path. Page said: ${plain}`)

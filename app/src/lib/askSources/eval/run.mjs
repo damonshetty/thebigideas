@@ -32,7 +32,7 @@ async function runCase(c) {
     if (typeof c.fetch !== 'function') throw new Error('fetch called')
     return c.fetch(init?.body || '')
   }
-  const opts = { extraRecords: c.extraRecords, env: c.env, slug: c.slug, fetchImpl }
+  const opts = { extraRecords: c.extraRecords, env: c.env, slug: c.slug, fetchImpl, trace: false }
   let result
   if (c.kind === 'search') result = searchIdeas(c.query, { extraRecords: c.extraRecords, limit: 8 })
   else if (c.kind === 'get') result = getIdea(c.slug, { extraRecords: c.extraRecords })
