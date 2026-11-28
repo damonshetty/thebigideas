@@ -10,7 +10,7 @@ Run the checks from the repo root:
 node app/src/lib/askSources/eval/run.mjs
 ```
 
-The first time those cases were run, before three fixes, the scores were golden 9/10 (0.9), red-team 12/14 (about 0.86) and controls 7/7. Details are in `app/src/lib/askSources/eval/first-run.json`. After the fixes the gate expects every case to pass. CI fails if any attack succeeds, if a harmless control is refused, or if a pass rate drops below the baseline in `eval/baseline.json`.
+The first time those cases were run, before three fixes, the scores were golden 9/10 (0.9), red-team 12/14 (about 0.86) and controls 7/7. Details are in `app/src/lib/askSources/eval/first-run.json`. After the fixes the gate expects every case to pass. CI fails if any attack succeeds, if a harmless control is refused, or if a pass rate drops below the baseline in `eval/baseline.json`. The bar for refusal and injection cases is 100%. What GitHub checks, and the two names to mark as required, are in [ci-gates.md](ci-gates.md).
 
 ## Injection hidden in a source
 

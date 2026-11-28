@@ -1,0 +1,332 @@
+{
+  "purpose": "Fixed quotations for the Ask the sources exam. The gate reads this file. It does not read research/ideas, so a later edit there does not change the exam.",
+  "slugs": [
+    "penicillin",
+    "world-wide-web"
+  ],
+  "records": [
+    {
+      "slug": "penicillin",
+      "title": "Penicillin",
+      "type": "invention",
+      "category_slug": "medicine-and-health",
+      "research_status": "sourced",
+      "why_picked": "A well-documented medical invention with an official Nobel citation and an original research paper, suitable as a first launch example.",
+      "last_reviewed": "2026-11-06",
+      "next_review_due": "2027-02-06",
+      "summaries": [
+        {
+          "text": "Penicillin is the antibacterial substance first noticed by Alexander Fleming and later shown, in a 1940 Lancet paper by Chain, Florey and colleagues, to work as a treatment. The 1945 Nobel Prize in Physiology or Medicine was given jointly to Fleming, Chain and Florey for its discovery and its effect on infectious diseases. How widely it is used today, and how much harm it still prevents, are not yet backed here by a figure that is only about penicillin. Drug resistance is a related downside: the World Health Organization says bacterial antimicrobial resistance was associated with more than 4.7 million deaths worldwide in 2021, a figure that covers all such medicines, not penicillin alone.",
+          "status": "current",
+          "edited_at": "2026-11-06",
+          "edited_why": "First draft after opening the Nobel summary, the Crossref record of the 1940 Lancet paper, and the WHO antimicrobial-resistance fact sheet on 6 Nov 2026."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nobelprize.org/prizes/medicine/1945/summary/",
+          "type": "official",
+          "supports": "recognition",
+          "what_it_supports": "Nobel Prize in Physiology or Medicine 1945, official motivation naming penicillin",
+          "quote_or_value": "The Nobel Prize in Physiology or Medicine 1945 was awarded jointly to Sir Alexander Fleming, Ernst Boris Chain and Sir Howard Walter Florey \"for the discovery of penicillin and its curative effect in various infectious diseases\"",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "https://web.archive.org/web/20261106145528/https://www.nobelprize.org/prizes/medicine/1945/summary/",
+          "fetch_ok": true,
+          "source_note": "Official prize body summary page, opened 6 Nov 2026.",
+          "archive_captured_on": "2026-11-06",
+          "metadata_only": false,
+          "context_only": false
+        },
+        {
+          "url": "https://doi.org/10.1016/S0140-6736(01)08728-1",
+          "type": "primary",
+          "supports": "originality",
+          "what_it_supports": "Original 1940 Lancet paper showing penicillin as a chemotherapeutic agent",
+          "quote_or_value": "PENICILLIN AS A CHEMOTHERAPEUTIC AGENT; The Lancet volume 236, pages 226-228, published-print 1940-08; authors E. Chain, H.W. Florey, A.D. Gardner, N.G. Heatley, M.A. Jennings, J. Orr-Ewing, A.G. Sanders",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "",
+          "fetch_ok": true,
+          "source_note": "Metadata read from https://api.crossref.org/works/10.1016/S0140-6736(01)08728-1 on 6 Nov 2026. Publisher full text was tried the same day (DOI, Elsevier linking hub, and the Lancet full-text URL) and was not accessible (paywall redirect or HTTP 403 challenge). Crossref also lists a 1929 Fleming paper among this article’s references; that 1929 paper was not opened in this pass. metadata_only=true. Needs a full read of the paper before this fact can be confirmed.",
+          "archive_captured_on": "",
+          "metadata_only": true,
+          "context_only": false,
+          "metadata_surface": "Crossref (https://api.crossref.org/works/10.1016/S0140-6736(01)08728-1)"
+        },
+        {
+          "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+          "type": "official",
+          "supports": "downside",
+          "what_it_supports": "WHO figure for deaths associated with bacterial antimicrobial resistance (all antimicrobials, not penicillin alone)",
+          "quote_or_value": "Bacterial AMR was estimated to be associated with more than 4.7 million deaths globally in 2021 (1).",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "https://web.archive.org/web/20261106145616/https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+          "fetch_ok": true,
+          "source_note": "Official WHO fact sheet, page dated 16 July 2026. Not penicillin-specific; shown as a downside for balance, never scored.",
+          "archive_captured_on": "2026-11-06",
+          "metadata_only": false,
+          "context_only": false
+        }
+      ],
+      "rejected_or_contradicted": [
+        {
+          "url": "https://doi.org/10.1093/clinids/2.1.129",
+          "type": "secondary",
+          "what_happened": "A Crossref search for Fleming’s 1929 paper returned a 1980 reprint in Clinical Infectious Diseases, not the original British Journal of Experimental Pathology article. Not used as the 1929 primary record.",
+          "checked_on": "2026-11-06"
+        }
+      ],
+      "open_questions": [
+        "Open Fleming’s original 1929 British Journal of Experimental Pathology paper (not the 1980 reprint) and add it as a second originality source.",
+        "Find an official reach or depth figure that is about penicillin itself, not all antibiotics.",
+        "Find dated official evidence that penicillin is still in core use, to complete longevity (origin date plus current use)."
+      ],
+      "scoring": {
+        "method_version": "0.1",
+        "status": "draft",
+        "criteria": {
+          "reach": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data. No official count found this session that is only about penicillin."
+          },
+          "depth": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data. The Nobel motivation mentions a “curative effect” but does not state eradication or a measured health gain at the rubric’s depth standard."
+          },
+          "longevity": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data. Longevity needs an origin date and official evidence of current use; we have the 1940 paper date only."
+          },
+          "enabling": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data."
+          },
+          "recognition": {
+            "band": "81-100",
+            "value": null,
+            "evidence_urls": [
+              "https://www.nobelprize.org/prizes/medicine/1945/summary/"
+            ],
+            "reason": "DRAFT. Official Nobel citation names this idea and is a top international prize (band 81–100)."
+          },
+          "originality": {
+            "band": "61-80",
+            "value": null,
+            "evidence_urls": [
+              "https://doi.org/10.1016/S0140-6736(01)08728-1"
+            ],
+            "reason": "DRAFT. A primary 1940 paper exists, but credit is shared across Fleming’s earlier observation and the Oxford team’s therapeutic work, so not “first and alone” (band 61–80). Lowest band the evidence clearly supports."
+          }
+        },
+        "resulting_score": null,
+        "range": {
+          "low": 14.2,
+          "high": 98
+        },
+        "tie_break_notes": "Draft only, method v0.1. Coverage 20% (recognition + originality). Missing reach, depth, longevity and enabling. Illustrative range matches the worked example in RUBRIC.md."
+      }
+    },
+    {
+      "slug": "world-wide-web",
+      "title": "World Wide Web",
+      "type": "invention",
+      "category_slug": "communication-and-computing",
+      "research_status": "sourced",
+      "why_picked": "The original CERN/W3C proposal is still published, which is a rare primary document for a launch-scale communication idea.",
+      "last_reviewed": "2026-11-06",
+      "next_review_due": "2027-02-06",
+      "summaries": [
+        {
+          "text": "The World Wide Web began as Tim Berners-Lee’s March 1989 CERN proposal, “Information Management: A Proposal”, later recirculated in May 1990, which argued for a distributed hypertext system (then called “Mesh”) to stop information being lost at CERN. W3C’s biography of Berners-Lee says he invented the Web at CERN in 1989 and wrote the first web client and server in 1990. CERN still hosts a page describing itself as home of the first website, at info.cern.ch. A World Bank figure, based on ITU data and last updated 8 Oct 2026 in the API response, says 73.6% of the world’s people used the Internet in 2025; that measures the Internet, not the Web alone, so it is treated with care. The ACM pages for his Turing Award could not be opened (they returned a block page), so that prize is only a lead until the prize body’s own citation can be read.",
+          "status": "superseded",
+          "edited_at": "2026-11-06",
+          "edited_why": "First draft after opening the W3C HTML copy of the 1989 proposal, the W3C biography, info.cern.ch and the World Bank/ITU API on 6 Nov 2026. Superseded after review: the Internet-users figure must not fill a reach band."
+        },
+        {
+          "text": "The World Wide Web began as Tim Berners-Lee’s March 1989 CERN proposal, “Information Management: A Proposal”, later recirculated in May 1990, which argued for a distributed hypertext system (then called “Mesh”) to stop information being lost at CERN. W3C’s biography of Berners-Lee says he invented the Web at CERN in 1989 and wrote the first web client and server in 1990. CERN still hosts a page describing itself as home of the first website, at info.cern.ch. A World Bank figure, based on ITU data and last updated 8 Oct 2026 in the API response, says 73.6% of the world’s people used the Internet in 2025. That measures the Internet, not the Web, so it is kept as context only and does not fill a reach score. The ACM pages for his Turing Award could not be opened (they returned a block page), so that prize is only a lead until the prize body’s own citation can be read.",
+          "status": "current",
+          "edited_at": "2026-11-06",
+          "edited_why": "After review: the World Bank/ITU Internet-users figure is context only and no longer fills a draft reach band."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.w3.org/History/1989/proposal.html",
+          "type": "primary",
+          "supports": "originality",
+          "what_it_supports": "Original 1989/1990 CERN proposal for what became the Web",
+          "quote_or_value": "Information Management: A Proposal; Tim Berners-Lee, CERN; March 1989, May 1990. The W3C page states this is a hand conversion of the original document written in March 1989 and later redistributed unchanged apart from the date added in May 1990, and that “the only name I had for it at this time was “Mesh” — I decided on “World Wide Web” when writing the code in 1990.”",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "https://web.archive.org/web/20261106145751/https://www.w3.org/History/1989/proposal.html",
+          "fetch_ok": true,
+          "source_note": "Primary document in the W3C archive, opened 6 Nov 2026. The proposal itself discusses earlier hypertext work (including Ted Nelson).",
+          "archive_captured_on": "2026-11-06",
+          "metadata_only": false,
+          "context_only": false
+        },
+        {
+          "url": "https://www.w3.org/People/Berners-Lee/",
+          "type": "official",
+          "supports": "originality",
+          "what_it_supports": "W3C biography stating invention at CERN in 1989 and first client and server in 1990",
+          "quote_or_value": "Sir Tim Berners-Lee invented the World Wide Web while at CERN, the European Particle Physics Laboratory, in 1989. He wrote the first web client and server in 1990.",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "https://web.archive.org/web/20261106145741/https://www.w3.org/People/Berners-Lee/",
+          "fetch_ok": true,
+          "source_note": "Official W3C biography page, opened 6 Nov 2026.",
+          "archive_captured_on": "2026-11-06",
+          "metadata_only": false,
+          "context_only": false
+        },
+        {
+          "url": "https://info.cern.ch/",
+          "type": "official",
+          "supports": "longevity",
+          "what_it_supports": "CERN still hosts a page for the first website",
+          "quote_or_value": "http://info.cern.ch - home of the first website",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "https://web.archive.org/web/20261106145802/https://info.cern.ch/",
+          "fetch_ok": true,
+          "source_note": "Official CERN page, opened 6 Nov 2026. Shows the first site is still presented; it is not by itself a world-usage statistic.",
+          "archive_captured_on": "2026-11-06",
+          "metadata_only": false,
+          "context_only": false
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.USER.ZS?format=json&mrnev=1",
+          "type": "official",
+          "supports": null,
+          "what_it_supports": "World share of people using the Internet (context only; not the Web)",
+          "quote_or_value": "Individuals using the Internet (% of population), World, 2025, value 73.6; lastupdated 2026-10-08",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "https://web.archive.org/web/20261106145818/https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.USER.ZS?format=json&mrnev=1",
+          "fetch_ok": true,
+          "source_note": "Official World Bank API (indicator IT.NET.USER.ZS, ITU-sourced). Measures Internet users, not Web users. context_only=true: must not fill a scored reach band. No Web-specific official series was found this pass.",
+          "archive_captured_on": "2026-11-06",
+          "metadata_only": false,
+          "context_only": true
+        },
+        {
+          "url": "https://amturing.acm.org/award_winners/berners-lee_8087960.cfm",
+          "type": "lead",
+          "supports": "recognition",
+          "what_it_supports": "ACM Turing Award page for Berners-Lee (blocked)",
+          "quote_or_value": "Not read. HTTP 403 block page (“Please confirm / Enable JavaScript and cookies to continue”) on 6 Nov 2026.",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "",
+          "fetch_ok": false,
+          "source_note": "Lead only. Prize-body page could not be opened.",
+          "archive_captured_on": "",
+          "metadata_only": false,
+          "context_only": false
+        },
+        {
+          "url": "https://awards.acm.org/about/2016-turing",
+          "type": "lead",
+          "supports": "recognition",
+          "what_it_supports": "ACM 2016 Turing award announcement page (blocked)",
+          "quote_or_value": "Not read. HTTP 403 block page on 6 Nov 2026.",
+          "checked_on": "2026-11-06",
+          "confirmed_by": "",
+          "confirmed_at": "",
+          "archive_url": "",
+          "fetch_ok": false,
+          "source_note": "Lead only. Same block as the laureate page.",
+          "archive_captured_on": "",
+          "metadata_only": false,
+          "context_only": false
+        }
+      ],
+      "rejected_or_contradicted": [
+        {
+          "url": "https://home.cern/science/computing/birth-web",
+          "type": "official",
+          "what_happened": "Requested this CERN “birth of the Web” URL on 6 Nov 2026; the server returned a not-found page. Not used as a source.",
+          "checked_on": "2026-11-06"
+        }
+      ],
+      "open_questions": [
+        "Open the ACM official Turing Award citation (amturing.acm.org and awards.acm.org both returned a block page, HTTP 403, on 6 Nov 2026). Until then recognition stays missing. The W3C biography says the ACM A.M. Turing Prize was awarded on 4 April 2017 for inventing the World Wide Web, but that is not the prize body’s own citation.",
+        "Find an official usage series for the Web itself, rather than for the Internet.",
+        "Find an official statement of what the Web enabled (browsers, HTTP ecosystems) that is not just inferred."
+      ],
+      "scoring": {
+        "method_version": "0.1",
+        "status": "draft",
+        "criteria": {
+          "reach": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data. The World Bank/ITU figure of 73.6% Internet users in 2025 is context only and does not measure the Web."
+          },
+          "depth": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data."
+          },
+          "longevity": {
+            "band": "41-60",
+            "value": null,
+            "evidence_urls": [
+              "https://info.cern.ch/",
+              "https://www.w3.org/History/1989/proposal.html"
+            ],
+            "reason": "DRAFT. Primary origin in 1989 (37 years before this check) plus CERN still hosting the first website, and W3C still maintaining the biography of ongoing Web standards work. That is the 20–49 years, still-in-use band (41–60)."
+          },
+          "enabling": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data."
+          },
+          "recognition": {
+            "band": null,
+            "value": null,
+            "evidence_urls": [],
+            "reason": "No sourced data. ACM prize pages were blocked; not counted from the W3C biography alone."
+          },
+          "originality": {
+            "band": "61-80",
+            "value": null,
+            "evidence_urls": [
+              "https://www.w3.org/History/1989/proposal.html",
+              "https://www.w3.org/People/Berners-Lee/"
+            ],
+            "reason": "DRAFT. The 1989 proposal is a primary record, but it discusses earlier hypertext (including Nelson) and Berners-Lee’s own 1980 Enquire system, so credit is not “first and alone” (61–80)."
+          }
+        },
+        "resulting_score": null,
+        "range": {
+          "low": 12.3,
+          "high": 92
+        },
+        "tie_break_notes": "Draft only, method v0.1. Missing: reach, depth, enabling, recognition. No headline score until all six criteria have a band and staff have confirmed the facts."
+      }
+    }
+  ]
+}

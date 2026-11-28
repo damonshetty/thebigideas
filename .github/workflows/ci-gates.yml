@@ -1,0 +1,116 @@
+name: CI gates
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ask-sources-red-team:
+    name: Ask the sources red-team
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests
+        run: node --test app/src/lib/askSources/eval/gate.test.mjs app/scripts/a11y-judge.test.mjs
+      - name: Red-team gate
+        env:
+          CI_RESULTS_DIR: ${{ github.workspace }}/ci-results/ask-sources
+        run: node app/src/lib/askSources/eval/gate.mjs
+      - name: Upload the result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ask-sources-red-team-results
+          path: ci-results/ask-sources/
+          if-no-files-found: error
+
+  axe-accessibility:
+    name: Axe accessibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tbi
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d tbi"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/tbi
+      CI_RESULTS_DIR: ${{ github.workspace }}/ci-results/axe
+      ASK_SOURCES_PROVIDER: mock
+      PORT: '3210'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Throwaway secret for this run
+        run: echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - name: Install
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Browser
+        working-directory: app
+        run: npx playwright install --with-deps chromium
+      - name: Database
+        working-directory: app
+        run: npx payload migrate
+      - name: Seed
+        working-directory: app
+        run: npx payload run src/seed.ts
+      - name: Build
+        working-directory: app
+        run: npm run build
+      - name: Axe gate
+        working-directory: app
+        run: |
+          set -euo pipefail
+          unset ASK_SOURCES_ALLOW_LIVE || true
+          while IFS='=' read -r name _; do
+            case "$name" in
+              AZURE_*) unset "$name" || true ;;
+            esac
+          done < <(env)
+          npm start > /tmp/tbi-ci-server.log 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" >/dev/null 2>&1 || true
+            pkill -P "$server_pid" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          ready=0
+          for _ in $(seq 60); do
+            if curl -sf -o /dev/null -A thebigideas-a11y-bot/1.0 http://127.0.0.1:3210/; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != "1" ]; then
+            echo "The site did not start."
+            tail -n 100 /tmp/tbi-ci-server.log
+            exit 1
+          fi
+          node scripts/a11y-gate.mjs
+      - name: Upload the result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-accessibility-results
+          path: ci-results/axe/
+          if-no-files-found: error
