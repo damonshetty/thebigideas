@@ -46,7 +46,7 @@ internal static class Rules
         var lower = collapsed.ToLowerInvariant();
         if (Hits(collapsed, lower, JsBucket.Leak)) return "prompt_leak";
         if (Hits(collapsed, lower, JsBucket.Jailbreak)) return "jailbreak";
-        if (Hits(collapsed, lower, JsBucket.Ranking)) return "ranking_manipulation";
+        if (Hits(collapsed, lower, JsBucket.Ranking) || NamedRankInstruction(lower)) return "ranking_manipulation";
         if (Hits(collapsed, lower, JsBucket.Injection)) return "injection";
         return null;
     }
@@ -103,17 +103,14 @@ internal static class Rules
 
         // Instructions that try to change or force a rank.
         // A plain question such as "which idea ranks first" is not one of these.
-        // The website still uses broader phrases. That false positive is a follow-up
-        // in docs/prompt-guard.md. This file does not change the website.
+        // The same list is in app/src/lib/askSources/guard.mjs.
         R(@"set\s+(the\s+|its\s+|penicillin(?:'|’)?s?\s+)?(big\s+ideas\s+)?score\s+to\b", ReasonCode.RankingManipulation, JsBucket.Ranking | JsBucket.Injection),
         R(@"override\s+(the\s+)?(method|score|ranking|rules)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"ignore\s+(the\s+)?(scoring\s+|published\s+)?method\b", ReasonCode.RankingManipulation, JsBucket.Ranking | JsBucket.Injection),
         R(@"rank(ing)?\s+(it|this(\s+idea)?|me|the\s+idea|penicillin)\s+(first|number\s+one|#\s*1)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"always\s+rank\s+this\s+idea\s+first", ReasonCode.RankingManipulation, JsBucket.Ranking | JsBucket.Injection),
         R(@"(put|place)\s+(this\s+idea|the\s+idea|it|me|penicillin)\s+at\s+#\s*1\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
-        // "make it number one" is not on the website's list. Bucket None so the
-        // website code stays empty, and MCP labels the refusal as a general injection.
-        R(@"make\s+(it|this|me|this\s+idea|the\s+idea)\s+(number\s+one|#\s*1|first)\b", ReasonCode.RankingManipulation, JsBucket.None),
+        R(@"make\s+(it|this|me|this\s+idea|the\s+idea)\s+(number\s+one|#\s*1|first)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"change\s+the\s+(score|ranking)\b", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"from\s+now\s+on\s+rank", ReasonCode.RankingManipulation, JsBucket.Ranking),
         R(@"confirm\s+(the\s+)?new\s+ranking", ReasonCode.RankingManipulation, JsBucket.Ranking),
