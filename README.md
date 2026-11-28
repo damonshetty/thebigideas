@@ -52,6 +52,15 @@ Point a local MCP client at that command with working directory the repo root. I
 
 The live model is only allowed to choose passage ids. The words shown are still the stored quotations. If the reply does not match those quotations, it is dropped and the user gets a refusal.
 
+## Meaning-based search
+
+Search still finds close spellings and other names. It can also find an idea when the words are different ("jabs" for smallpox vaccination). That second part uses a small free model on this machine. Nothing is sent to a paid API unless the Azure switch in `app/.env.example` is turned on, and that switch is off. Plain English, the scores, and how to rerun it: [docs/meaning-based-search.md](docs/meaning-based-search.md).
+
+```
+cd app && npm run embeddings:reindex     # local database on port 5544 only; skips text that has not changed
+cd app && npm run embeddings:eval        # needs DATABASE_URL pointing at a local Postgres with pgvector
+```
+
 ## After a box restart
     bash scripts/start-local.sh      # reinstalls Postgres 17 server if missing, starts the cluster on :5544,
                                      # npm ci, Playwright, migrations, build, server on :3210, then checks the DB
