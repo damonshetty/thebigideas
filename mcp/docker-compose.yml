@@ -1,0 +1,31 @@
+# Local only. Do not put this on a public host.
+# The process inside the container listens on 0.0.0.0 so Docker can forward the port.
+# On the host the port is bound to 127.0.0.1 only.
+# Address: http://127.0.0.1:8741/mcp
+#
+# Set a token in the shell first. Do not commit it and do not write it into this file.
+#   bash:        export ASK_SOURCES_MCP_TOKEN="$(openssl rand -base64 32 | tr -d '\n')"
+#   PowerShell:  $env:ASK_SOURCES_MCP_TOKEN = [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Max 256 }))
+#   docker compose -f mcp/docker-compose.yml up --build
+name: ask-sources-mcp
+services:
+  ask-sources-mcp:
+    build:
+      context: ..
+      dockerfile: mcp/AskSources.Mcp/Dockerfile
+    image: ask-sources-mcp:local
+    environment:
+      ASK_SOURCES_MCP_TOKEN: ${ASK_SOURCES_MCP_TOKEN:?Set ASK_SOURCES_MCP_TOKEN in the shell. Do not commit it.}
+      ASK_SOURCES_MCP_BIND: 0.0.0.0
+      ASK_SOURCES_MCP_PORT: "8741"
+      ASK_SOURCES_PROVIDER: mock
+      PORTFOLIO_MODE: "true"
+      ASK_SOURCES_ALLOW_LIVE: "false"
+    ports:
+      - "127.0.0.1:8741:8741"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

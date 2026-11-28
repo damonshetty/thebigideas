@@ -17,7 +17,7 @@ jobs:
         run: node app/src/lib/askSources/eval/run.mjs
 
   mcp:
-    name: MCP server build and self-test
+    name: MCP server tests and image
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,5 +29,11 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Build
         run: dotnet build mcp/AskSources.Mcp/AskSources.Mcp.csproj -c Release --nologo
+      - name: Unit tests
+        run: dotnet test mcp/AskSources.Mcp.Tests/AskSources.Mcp.Tests.csproj -c Release --nologo --verbosity minimal
       - name: Self-test (offline engine)
         run: dotnet run --project mcp/AskSources.Mcp/AskSources.Mcp.csproj -c Release --no-build -- --self-test
+      - name: Docker image
+        run: docker build -f mcp/AskSources.Mcp/Dockerfile -t ask-sources-mcp:ci .
+      - name: Docker self-test
+        run: docker run --rm ask-sources-mcp:ci --self-test
