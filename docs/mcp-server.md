@@ -157,7 +157,7 @@ $env:ASK_SOURCES_MCP_TOKEN = [Convert]::ToBase64String((1..32 | ForEach-Object {
 docker compose -f mcp/docker-compose.yml up --build
 ```
 
-Then the server is at `http://127.0.0.1:8741/mcp`. Send `Authorization: Bearer` and the token you just made. There is no token in the image and none in git. The container runs as a non-root user. It includes Node only so it can run the same offline checker as the website.
+Then the server is at `http://127.0.0.1:8741/mcp`. Send `Authorization: Bearer` and the token you just made. There is no token in the image and none in git. The container runs as a non-root user. It includes Node and the whole `app/src/lib/askSources/` library, so it runs the same offline checker as the website. The image build fails if that library imports a file that was not copied. Tracing does not write a file and does not call out to Azure from this container. The staff dashboard is unchanged and still keeps its own traces.
 
 To stop it: `docker compose -f mcp/docker-compose.yml down`.
 

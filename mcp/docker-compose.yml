@@ -21,6 +21,8 @@ services:
       ASK_SOURCES_PROVIDER: mock
       PORTFOLIO_MODE: "true"
       ASK_SOURCES_ALLOW_LIVE: "false"
+      ASK_SOURCES_TRACE_LOCAL: "false"
+      ASK_SOURCES_OTEL_EXPORTER: local
     ports:
       - "127.0.0.1:8741:8741"
     init: true
