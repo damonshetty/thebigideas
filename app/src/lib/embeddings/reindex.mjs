@@ -108,7 +108,9 @@ export async function reindex(db, opts) {
   await applyStatements(db, SEARCH_EMBEDDINGS_UP)
   const records = corpusRecords({ recordsDir: opts.recordsDir })
   const aliasMap = loadAliasMap(opts.aliasFile)
-  const dbIdeas = await loadDbIdeas(db)
+  // The 22-question ranking stays on the research files. The labelled cutoff gate
+  // turns this back on so published database rows are part of the catalogue.
+  const dbIdeas = opts.useDbIdeas === false ? [] : await loadDbIdeas(db)
   const ideas = buildIdeaDocs({ records, aliasMap, dbIdeas, model })
   const ideaStats = await syncKind(db, 'idea', ideas, opts.embed, model)
   let passageStats = { seen: 0, embedded: 0, unchanged: 0, removed: 0 }

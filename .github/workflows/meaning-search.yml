@@ -34,7 +34,7 @@ jobs:
       - name: Install
         working-directory: app
         run: npm ci --no-audit --no-fund
-      - name: Retrieval eval
+      - name: Retrieval eval and no-match cutoff
         working-directory: app
         env:
           DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/tbi
