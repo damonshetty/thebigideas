@@ -20,6 +20,8 @@ COPY app/src/lib/askSources/cli.mjs \
      app/src/lib/askSources/guard.mjs \
      app/src/lib/askSources/passages.mjs \
      app/src/lib/askSources/azure.mjs \
+     app/src/lib/askSources/faithfulness.mjs \
+     app/src/lib/askSources/otel.mjs \
      /app/app/src/lib/askSources/
 COPY research/ideas /app/research/ideas
 ENV ASK_SOURCES_ROOT=/app \
