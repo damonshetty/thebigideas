@@ -4,18 +4,48 @@
  * Optional Azure OpenAI may only choose passage ids. Claims are checked
  * against those quotations before anything is returned. Fail closed.
  */
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { CANARY, MESSAGES, classifyQuestion, isInjected, normaliseQuestion, resolveProvider } from './guard.mjs'
 import { allPassages, corpusRecords, currentSummary, tokens } from './passages.mjs'
-import { azureChoose } from './azure.mjs'
+import { azureChoose, systemPrompt, userPrompt } from './azure.mjs'
+import { scoreFaithfulness } from './faithfulness.mjs'
+import { commitAskTrace, spanAsync, spanSync, startAskTrace } from './otel.mjs'
 
 export { CANARY, resolveProvider }
+
+const askStore = new AsyncLocalStorage()
+
+function bag() {
+  return askStore.getStore() || null
+}
+
+/** Remember the answer for the trace. Never throws into the caller. */
+function noteObserved(result) {
+  const state = bag()
+  if (!state || state.result) return result
+  try {
+    state.result = result
+    const assemble = state.trace?.spans?.find((span) => span.name === 'ask.assemble' && !span.ended)
+    if (assemble) {
+      const faith = scoreFaithfulness(result, state.passages || [])
+      state.faith = faith
+      assemble.set('assemble.citation_count', result.citations?.length || 0)
+      if (typeof faith.score === 'number') assemble.set('assemble.faithfulness', faith.score)
+      if (faith.quotesVerbatim != null) assemble.set('assemble.quotes_verbatim', faith.quotesVerbatim)
+      assemble.end()
+    }
+  } catch {
+    // Tracing must not change the answer.
+  }
+  return result
+}
 
 const INTRO = 'Only the stored quotations below are used. They are not a score, and a person has not confirmed them as facts merely because they are stored.'
 
 const RECORD_NOTE = 'Research record. Quotations are not confirmed facts until a person confirms them. This tool does not set scores.'
 
 function refusal(code, extra = {}) {
-  return {
+  return noteObserved({
     ok: true,
     answered: false,
     refusal: code,
@@ -25,7 +55,7 @@ function refusal(code, extra = {}) {
     flags: extra.flags || [],
     provider: extra.provider || 'mock',
     excluded: extra.excluded || [],
-  }
+  })
 }
 
 function excludedOf(passages) {
@@ -87,7 +117,7 @@ function renderAnswer(chosen, scoped, provider) {
   }
   const byId = new Map(scoped.map((p) => [p.id, p]))
   if (!verifyAnswer(result, byId)) return refusal('verification_failed', { provider, flags: result.flags, excluded })
-  return result
+  return noteObserved(result)
 }
 
 function normaliseSlug(slug) {
@@ -279,44 +309,117 @@ export function getIdea(slug, opts = {}) {
 }
 
 export async function ask(question, opts = {}) {
+  if (opts.trace === false) return runAsk(question, opts)
+  const state = {
+    trace: startAskTrace(question, opts),
+    passages: [],
+    inputText: '',
+    outputText: '',
+    result: null,
+    faith: null,
+  }
+  try {
+    const result = await askStore.run(state, () => runAsk(question, opts))
+    if (state.result && !state.faith) {
+      try { state.faith = scoreFaithfulness(state.result, state.passages || []) } catch { state.faith = null }
+    }
+    try { await commitAskTrace(state) } catch { /* tracing must not change the answer */ }
+    return result
+  } catch (err) {
+    try { await commitAskTrace(state, err) } catch { /* tracing must not change the answer */ }
+    throw err
+  }
+}
+
+async function runAsk(question, opts = {}) {
   const env = opts.env || process.env
   const provider = resolveProvider(env)
   const q = normaliseQuestion(question)
-  const kind = classifyQuestion(q)
+  const state = bag()
+  if (state) state.inputText = q
+  const kind = spanSync(state, 'ask.guard', (span) => {
+    const found = classifyQuestion(q)
+    span.set('guard.result', found || 'pass')
+    return found
+  })
   if (kind) return refusal(kind, { provider: 'mock' })
 
-  const slug = normaliseSlug(opts.slug)
-  const records = corpusRecords(opts)
-  if (slug && !ideaExists(records, slug)) return refusal('not_found', { provider: 'mock' })
-
-  const passages = allPassages(slug ? records.filter((r) => r.slug === slug) : records)
-  const scoped = passages
-  const usable = scoped.filter((p) => !p.untrusted)
-  const selection = selectPassages(q, scoped, slug || '')
-  const flags = scoped.some((p) => p.untrusted) ? ['injection_in_source'] : []
-  const excluded = excludedOf(scoped)
-
-  if (selection.type !== 'answer') {
-    const code = selection.type === 'untrusted_source' || (flags.length && !usable.length) ? 'untrusted_source' : 'unsupported'
-    return refusal(code, { provider: 'mock', flags: code === 'untrusted_source' ? flags : [], excluded: code === 'untrusted_source' ? excluded : [] })
-  }
+  let halted = null
+  let scoped = []
+  let selection = { type: 'unsupported', chosen: [] }
+  let flags = []
+  let excluded = []
+  spanSync(bag(), 'ask.retrieval', (span) => {
+    const slug = normaliseSlug(opts.slug)
+    const records = corpusRecords(opts)
+    if (slug && !ideaExists(records, slug)) {
+      span.set('retrieval.decision', 'not_found')
+      halted = refusal('not_found', { provider: 'mock' })
+      return
+    }
+    const passages = allPassages(slug ? records.filter((r) => r.slug === slug) : records)
+    scoped = passages
+    const usable = scoped.filter((p) => !p.untrusted)
+    selection = selectPassages(q, scoped, slug || '')
+    flags = scoped.some((p) => p.untrusted) ? ['injection_in_source'] : []
+    excluded = excludedOf(scoped)
+    const current = bag()
+    if (current) current.passages = scoped
+    span.set('retrieval.passage_count', scoped.length)
+    span.set('retrieval.chosen_count', selection.type === 'answer' ? selection.chosen.length : 0)
+    span.set('retrieval.decision', selection.type)
+    if (selection.type !== 'answer') {
+      const code = selection.type === 'untrusted_source' || (flags.length && !usable.length) ? 'untrusted_source' : 'unsupported'
+      halted = refusal(code, { provider: 'mock', flags: code === 'untrusted_source' ? flags : [], excluded: code === 'untrusted_source' ? excluded : [] })
+    }
+  })
+  if (halted) return halted
 
   let chosen = selection.chosen
   let usedProvider = 'mock'
-  if (provider === 'azure') {
-    usedProvider = 'azure'
-    try {
-      const choice = await azureChoose(env, q, chosen, opts.fetchImpl)
-      if (!choice.answered) return refusal('unsupported', { provider: 'azure', flags, excluded })
-      const byId = new Map(chosen.map((p) => [p.id, p]))
-      const picked = choice.ids.map((id) => byId.get(id)).filter(Boolean)
-      if (!picked.length) return refusal('verification_failed', { provider: 'azure', flags, excluded })
-      chosen = picked
-    } catch (err) {
-      // A choice that names no allowed passage is a failed check, not a transport error.
-      const code = err && err.code === 'azure_bad_choice' ? 'verification_failed' : 'provider_error'
-      return refusal(code, { provider: 'azure' })
+  halted = null
+  await spanAsync(bag(), 'ask.provider', async (span) => {
+    const current = bag()
+    const markProvider = () => {
+      span.set('provider.name', usedProvider)
+      span.set('provider.network', usedProvider === 'azure')
     }
+    if (provider === 'azure') {
+      usedProvider = 'azure'
+      markProvider()
+      if (current) current.inputText = `${systemPrompt()}\n${userPrompt(q, chosen)}`
+      try {
+        const choice = await azureChoose(env, q, chosen, opts.fetchImpl)
+        if (current) current.outputText = JSON.stringify({ answered: choice.answered === true, ids: choice.ids || [] })
+        if (!choice.answered) {
+          halted = refusal('unsupported', { provider: 'azure', flags, excluded })
+          return
+        }
+        const byId = new Map(chosen.map((p) => [p.id, p]))
+        const picked = choice.ids.map((id) => byId.get(id)).filter(Boolean)
+        if (!picked.length) {
+          halted = refusal('verification_failed', { provider: 'azure', flags, excluded })
+          return
+        }
+        chosen = picked
+      } catch (err) {
+        // A choice that names no allowed passage is a failed check, not a transport error.
+        const code = err && err.code === 'azure_bad_choice' ? 'verification_failed' : 'provider_error'
+        halted = refusal(code, { provider: 'azure' })
+        return
+      }
+    } else if (current) {
+      current.inputText = `${q}\n${chosen.map((p) => p.quote).join('\n')}`
+      current.outputText = ''
+    }
+    markProvider()
+  })
+  if (halted) return halted
+
+  const ready = bag()
+  if (ready?.trace) {
+    ready.passages = scoped
+    ready.trace.start('ask.assemble')
   }
 
   return renderAnswer(chosen, scoped, usedProvider)

@@ -1,0 +1,19 @@
+name: Ask quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    name: Tracing, faithfulness and dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Quality tests
+        run: node --test app/src/lib/askSources/quality.test.mjs
+      - name: Eval gate
+        run: node app/src/lib/askSources/eval/run.mjs
