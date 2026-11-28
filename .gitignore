@@ -16,6 +16,8 @@ backups/
 demo/private/
 demo/out/
 
-# .NET build output for the local MCP server
+# .NET build output for the local MCP server and the prompt guard
 mcp/**/bin/
 mcp/**/obj/
+libs/**/bin/
+libs/**/obj/
