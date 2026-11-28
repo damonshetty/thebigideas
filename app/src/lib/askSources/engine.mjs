@@ -321,3 +321,6 @@ export async function ask(question, opts = {}) {
 
   return renderAnswer(chosen, scoped, usedProvider)
 }
+
+/** Rank stored passages for a question. The quote on each result is the stored quotation, never model text. ask() does not use this; callers that do must still show passage.quote. */
+export { retrievePassages } from './retrieve.mjs'

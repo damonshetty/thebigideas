@@ -1,0 +1,7 @@
+{
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "dims": 384,
+  "hybridRecallAt5": 1,
+  "hybridMrr": 0.9772727272727273,
+  "note": "Minimum hybrid scores. CI fails if either figure drops. Set from the first green run on 22 questions."
+}
