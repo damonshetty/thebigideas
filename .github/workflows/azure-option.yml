@@ -1,0 +1,43 @@
+# One possible option, not deployed. The chosen plan is in PR #5.
+# Compiles and lints the Bicep sketch. Does not sign in, run what-if, or deploy.
+
+name: Azure option checks
+
+on:
+  pull_request:
+    paths:
+      - 'infra/azure-option/**'
+      - 'docs/azure-hosting-option.md'
+      - '.github/workflows/azure-option.yml'
+  push:
+    paths:
+      - 'infra/azure-option/**'
+      - 'docs/azure-hosting-option.md'
+      - '.github/workflows/azure-option.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Bicep build, lint, and PSRule
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Bicep CLI 0.49.2
+        run: |
+          curl -fsSL -o bicep "https://github.com/Azure/bicep/releases/download/v0.49.2/bicep-linux-x64"
+          chmod +x bicep
+          sudo mv bicep /usr/local/bin/bicep
+          bicep --version
+
+      - name: Install PSRule for Azure 1.47.0
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name PSRule.Rules.Azure -RequiredVersion 1.47.0 -Scope CurrentUser -Force
+          Import-Module PSRule.Rules.Azure -RequiredVersion 1.47.0
+
+      - name: Compile, lint, and analyse
+        run: infra/azure-option/check.sh
