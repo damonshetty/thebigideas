@@ -28,11 +28,13 @@ type QualityView = {
   traceFileLabel: string
 }
 
+function readView(): QualityView | null {
+  try { return loadAskQuality() as QualityView } catch { return null }
+}
+
 export async function AiQuality() {
-  let view: QualityView
-  try {
-    view = loadAskQuality() as QualityView
-  } catch {
+  const view = readView()
+  if (!view) {
     return <section id="ask-quality" aria-labelledby="ask-quality-title"><h2 id="ask-quality-title">Ask the sources</h2><p>The quality figures could not be read. The questions people asked are not shown here.</p></section>
   }
   const empty = view.total === 0
