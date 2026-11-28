@@ -36,7 +36,7 @@ Twenty-two real questions were run over the ideas already in `research/ideas/`. 
 | Meaning only | 1.000 | 0.977 |
 | Both together (hybrid) | 1.000 | 0.977 |
 
-Keyword search found 6 of the 22, including "aeroplane", "internet protocols" and "splitting the atom". It missed "jabs". Meaning search found every question inside the top 5. "Survival of the fittest" came second (just behind germ theory) and everything else came first. Putting the two together did not make the meaning results worse.
+On that first run, keyword search found 6 of the 22, including "aeroplane", "internet protocols" and "splitting the atom", and missed "jabs". Meaning search found every question inside the top 5. "Survival of the fittest" came second (just behind germ theory) and everything else came first. Putting the two together did not make the meaning results worse. "Jabs" is now also a saved other name, because its meaning distance ties with nonsense (see [Where search draws the line](search-cutoff.md)), so a fresh keyword run finds it as well. The floor above is the original hybrid score and has not been raised.
 
 These hybrid figures are the line in the sand. The build fails if a later change drops either number. The record of this first run is `app/src/lib/embeddings/eval/first-run.json`. The line itself is `app/src/lib/embeddings/eval/baseline.json`.
 
@@ -76,6 +76,6 @@ No API key is read. The test fails the process if the hybrid scores fall below t
 - **Leave the Azure switch off.** It is in `app/.env.example` as placeholders only. Turning it on later needs an Azure deployment that returns exactly 384 numbers, a key that stays out of git, and a fresh reindex. Do not mix Azure numbers with the local model's numbers in the same table.
 - **Portfolio mode stays on the local model** unless `EMBEDDINGS_ALLOW_LIVE` is also set to exactly `true`. Same idea as Ask the sources.
 - **Run `npm run embeddings:reindex` after ideas change**, on the local database. Until the first reindex, the site keeps the spelling search it already had.
-- **The nonsense cutoff is deliberate.** The site ignores a meaning match that is too weak, so "zzqqxx" stays empty while "jabs" still hits. The 22-question test does not use that cutoff. It ranks the whole list. If real paraphrases start disappearing from the page, that cutoff is the knob, and it should be retuned on purpose.
+- **The nonsense cutoff is 0.55 cosine distance.** The old line of 0.80 let "zzqqxx" match mobile phones on the demo list. The measurement, the new line, and the plain-English note are in [docs/search-cutoff.md](search-cutoff.md). "Jabs" is a saved name, so it still finds smallpox vaccination. The 22-question test does not use the cutoff. It ranks the whole list.
 - **Changing the model means a new baseline.** The test refuses to pass if the model name in the baseline file does not match the model in the code.
 - **noindex is untouched.** This does not turn indexing on.

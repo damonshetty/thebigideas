@@ -60,11 +60,12 @@ The live model is only allowed to choose passage ids. The words shown are still 
 
 ## Meaning-based search
 
-Search still finds close spellings and other names. It can also find an idea when the words are different ("jabs" for smallpox vaccination). That second part uses a small free model on this machine. Nothing is sent to a paid API unless the Azure switch in `app/.env.example` is turned on, and that switch is off. Plain English, the scores, and how to rerun it: [docs/meaning-based-search.md](docs/meaning-based-search.md).
+Search still finds close spellings and other names. "Jabs" is a saved name for smallpox vaccination. Meaning search uses a small free model on this machine, and it only joins in when the match is close enough. The line, and why gibberish such as "zzqqxx" shows nothing, is in [docs/search-cutoff.md](docs/search-cutoff.md). Nothing is sent to a paid API unless the Azure switch in `app/.env.example` is turned on, and that switch is off. Plain English, the scores, and how to rerun it: [docs/meaning-based-search.md](docs/meaning-based-search.md).
 
 ```
 cd app && npm run embeddings:reindex     # local database on port 5544 only; skips text that has not changed
 cd app && npm run embeddings:eval        # needs DATABASE_URL pointing at a local Postgres with pgvector
+```
 
 ## Smart submissions
 
@@ -73,7 +74,6 @@ The New Ideas form can warn about a near-duplicate, a missing one-line summary o
 ```
 cd app && node --import tsx --test tests/smart-submissions.test.ts
 cd app && npm run submissions:eval
-```
 ```
 
 ## After a box restart

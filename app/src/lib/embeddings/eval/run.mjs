@@ -13,6 +13,7 @@ import { reindex } from '../reindex.mjs'
 import { keywordIds, vectorIds } from '../rank.mjs'
 import { rrf } from '../rrf.mjs'
 import { cases } from './cases.mjs'
+import { printCutoff, runCutoffEval } from './cutoff.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const BASELINE_PATH = path.join(HERE, 'baseline.json')
@@ -60,7 +61,7 @@ function round(n) {
 }
 
 export async function runEval(pool) {
-  await reindex(pool, { embed: embedLocal, includePassages: false })
+  await reindex(pool, { embed: embedLocal, includePassages: false, useDbIdeas: false })
   const vectors = await embedLocal(cases.map((item) => item.query))
   const rows = []
   for (let i = 0; i < cases.length; i++) {
@@ -125,11 +126,19 @@ if (isMain) {
   try {
     const report = await runEval(pool)
     printReport(report)
+    const cutoff = await runCutoffEval(pool)
+    printCutoff(cutoff)
     if (process.argv.includes('--json')) {
-      process.stdout.write(`${JSON.stringify({ model: report.model, dims: report.dims, scores: report.scores, queries: report.queries }, null, 2)}\n`)
+      process.stdout.write(`${JSON.stringify({
+        model: report.model,
+        dims: report.dims,
+        scores: report.scores,
+        queries: report.queries,
+        cutoff: { cutoff: cutoff.cutoff, scores: cutoff.scores, distribution: cutoff.distribution },
+      }, null, 2)}\n`)
     }
-    if (!report.ok) {
-      process.stderr.write(`${JSON.stringify({ failures: report.failures }, null, 2)}\n`)
+    if (!report.ok || !cutoff.ok) {
+      process.stderr.write(`${JSON.stringify({ failures: [...report.failures, ...cutoff.failures] }, null, 2)}\n`)
       process.exit(1)
     }
   } finally {

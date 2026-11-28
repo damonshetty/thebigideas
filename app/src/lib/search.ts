@@ -11,8 +11,16 @@ export const normaliseQuery = (q: unknown) => String(q ?? '').normalize('NFKC').
 export type Hit = { slug: string; title: string; summary: string | null; isExample: boolean; matchedAlias: string | null; score: number }
 
 async function lexicalSearch(db: Q, q: string, portfolio: boolean): Promise<Hit[]> {
+  // A multi-word query that is not contained in the title, summary or alias is kept
+  // only when every content word is itself close to that text. Otherwise "nuclear family"
+  // matches nuclear fission on the one shared word. A saved alias or a full phrase still counts.
   const { rows } = await db.query(`
     WITH q AS (SELECT lower(unaccent($1)) AS t),
+    toks AS (
+      SELECT tok FROM regexp_split_to_table((SELECT t FROM q), '[^a-z0-9]+') AS tok
+      WHERE char_length(tok) > 2
+        AND tok NOT IN ('the','and','for','that','with','from','this','are','was','were','into','about','you','can','how','not','but','its','their','who','what','when','where','have','has','had','been','they','them','your','our','than','then')
+    ),
     al AS (SELECT a._parent_id AS id, a.name, word_similarity((SELECT t FROM q), lower(unaccent(a.name))) AS s,
                   (lower(unaccent(a.name)) LIKE '%' || (SELECT t FROM q) || '%') AS sub FROM ideas_aliases a),
     best AS (SELECT DISTINCT ON (id) id, name, s, sub FROM al ORDER BY id, sub DESC, s DESC)
@@ -27,8 +35,21 @@ async function lexicalSearch(db: Q, q: string, portfolio: boolean): Promise<Hit[
       )::float AS score
     FROM ideas i LEFT JOIN best b ON b.id = i.id
     WHERE i.status = 'published'${portfolio ? ` AND ${portfolioIdeaSql('i')}` : ''}
+      AND NOT (
+        (SELECT count(*) FROM toks) >= 2
+        AND lower(unaccent(i.title)) NOT LIKE '%' || (SELECT t FROM q) || '%'
+        AND lower(unaccent(coalesce(i.summary, ''))) NOT LIKE '%' || (SELECT t FROM q) || '%'
+        AND NOT COALESCE(b.sub, false)
+        AND EXISTS (
+          SELECT 1 FROM toks
+          WHERE word_similarity(tok, lower(unaccent(i.title || ' ' || coalesce(i.summary, '') || ' ' || coalesce(b.name, '')))) < 0.45
+            AND strpos(lower(unaccent(i.title || ' ' || coalesce(i.summary, '') || ' ' || coalesce(b.name, ''))), tok) = 0
+        )
+      )
     ORDER BY score DESC, i.title LIMIT 200`, [q])
-  return rows.filter((r) => r.score >= 0.45)
+  // 0.50 is where the nonsense word "blorp" matches "blood". The misspellings we keep
+  // (penicilin, telegrafe, pasterization, and a two-word typo such as "wireles widgit") score 0.60 or higher.
+  return rows.filter((r) => r.score >= 0.55)
 }
 
 async function meaningLists(db: Q, q: string, portfolio: boolean) {

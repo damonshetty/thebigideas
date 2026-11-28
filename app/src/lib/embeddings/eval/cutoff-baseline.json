@@ -1,0 +1,9 @@
+{
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "cutoff": 0.55,
+  "precisionAt5": 0.907292,
+  "recallAt10": 1,
+  "mrr": 1,
+  "falseMatchRate": 0,
+  "note": "Floors for the labelled site-search gate. precision@5, recall@10 and MRR are means over the 32 positive queries. falseMatchRate is the share of the 27 hard negatives that return any idea, and it must stay at 0. The cosine cutoff is SITE_VECTOR_MAX_DISTANCE. Figures rounded to 6 decimal places."
+}
