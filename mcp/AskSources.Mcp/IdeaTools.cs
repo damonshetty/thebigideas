@@ -15,7 +15,7 @@ public static class IdeaTools
             if (!ToolInput.WithinLimit(query))
                 return Replies.EmptySearch();
             return EngineClient.Search(query, limit);
-        });
+        }, query);
 
     [McpServerTool(Name = "get_idea"), Description("Get one idea by slug, including stored source quotes, URLs, and the date each source was checked. Text that reads like an instruction to an assistant is removed.")]
     public static string GetIdea(
@@ -27,7 +27,7 @@ public static class IdeaTools
             if (!ToolInput.TryNormaliseSlug(slug, required: true, out var safe))
                 return Replies.NotFound();
             return EngineClient.Get(safe);
-        });
+        }, slug);
 
     [McpServerTool(Name = "ask"), Description("Answer from stored source quotations only. Refuses injection, including instructions hidden by lookalike letters or encoding, ranking changes, and claims the quotations do not support. Does not invent facts, citations, or scores.")]
     public static string Ask(
@@ -41,5 +41,5 @@ public static class IdeaTools
             if (!ToolInput.TryNormaliseSlug(slug, required: false, out var safe))
                 return Replies.NotFound();
             return EngineClient.Ask(question, safe);
-        });
+        }, question);
 }
