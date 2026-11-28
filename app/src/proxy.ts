@@ -3,7 +3,9 @@ import { portfolioBlocks, portfolioRefusal } from './lib/portfolio'
 import { buildCsp, cspHeaderName, newNonce } from './lib/csp'
 /** CSRF protection for every form/JSON POST under /actions: the request must come from this site's own origin.
  *  Browsers always send Origin on POST (and Sec-Fetch-Site); a cross-site form or fetch gets 403 before any handler runs. */
-/** Adds the Content Security Policy (with a fresh script nonce) to the request, so Next.js tags its own scripts, and to the response. */
+/** Adds the Content Security Policy (with a fresh script nonce) to the request, so Next.js tags its own scripts, and to the response.
+ *  Report-Only unless TBI_CSP_ENFORCE=on. Public pages allow www.googletagmanager.com scripts and
+ *  *.google-analytics.com / *.analytics.google.com connections. /admin does not. The allowlist is in src/lib/csp.ts. */
 function withCsp(req: NextRequest) {
   const p = req.nextUrl.pathname, nonce = newNonce(), name = cspHeaderName()
   const policy = buildCsp({ nonce, admin: p.startsWith('/admin'), dev: process.env.NODE_ENV !== 'production', turnstile: process.env.TBI_TURNSTILE === 'on' })

@@ -30,6 +30,8 @@ cd app && npm test                                # includes app/tests/ask-sourc
 
 How the attacks are judged is written for Damon in [docs/ask-the-sources-attacks.md](docs/ask-the-sources-attacks.md).
 
+Staff see totals, refusals, speed, faithfulness, estimated cost and the eval scores on `/data-quality`. What each number means, and how to turn Azure Monitor on later: [docs/ai-quality-dashboard.md](docs/ai-quality-dashboard.md).
+
 **MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
 
 ```

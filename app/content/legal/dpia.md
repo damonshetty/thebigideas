@@ -24,8 +24,9 @@ The Site lets people aged 13 and over create an account, vote, comment, add opin
 | Reports and moderation log | Safety and legal duties | Legal obligation / legitimate interests | [RETENTION PERIOD, TODO] |
 | Rate-limit records (request key and time) | Abuse prevention | Legitimate interests | Pruned after 24 hours |
 | Page view counts (day, path, count only) | Aggregate statistics | Legitimate interests | Contains no personal data |
+| Optional Google Analytics 4, only after Accept (page path, device and browser data Google describes, a random id in the `_ga` cookie, coarse location Google says it derives from the IP) | Count which pages are read | Consent | Google's retention setting, which the owner still has to save. Recommendation: 2 months. Cookies deleted when consent is withdrawn. The choice is remembered about 6 months in local storage on the device. |
 
-**Not collected:** date of birth, location, photos, private messages, contact lists, advertising identifiers, cross-site tracking cookies. Members aged 13–17 are shown publicly as "Member", not by display name.
+**Not collected:** date of birth, location, photos, private messages, contact lists, and advertising identifiers. We do not use advertising cookies. Optional Google Analytics cookies are set only after the visitor accepts, as in the row above. Members aged 13–17 are shown publicly as "Member", not by display name.
 
 ## 3. Consultation
 
@@ -37,7 +38,7 @@ The Site lets people aged 13 and over create an account, vote, comment, add opin
 - High-privacy defaults for everyone; no profiling for content or adverts.
 - Under-18 comments and all opinion points are moderated before they appear.
 - Members can export and delete their account themselves (Account page).
-- Processors: [HOSTING PROVIDER, EMAIL PROVIDER, TODO] with data processing agreements [TODO].
+- Processors: [HOSTING PROVIDER, EMAIL PROVIDER, TODO] with data processing agreements [TODO]. Google Analytics is an additional processor only after a visitor accepts. The owner still has to confirm Google's processing terms. Not signed off.
 
 ## 5. Risks and measures
 
@@ -50,6 +51,7 @@ The Site lets people aged 13 and over create an account, vote, comment, add opin
 | Account takeover | Possible / moderate | Hashed passwords, login rate limits, email confirmation, reset tokens | Low |
 | Over-retention | Possible / minimal | Rate-limit pruning; account deletion; automatic purge of dealt-with fact suggestions after 12 months; aggregate-only page counts | Low (other retention periods still TODO) |
 | A reader's IP address and browser details go to a third party (Our World in Data) when they load an embedded chart | Likely when used / minimal | Click-to-load: nothing is fetched from ourworldindata.org until the reader clicks. The iframe uses `referrerpolicy="no-referrer"` and a sandbox. Only `https://ourworldindata.org/grapher/...` links are allowed (staff-only field). Explained in the privacy policy, with a plain link as an alternative | Low |
+| A visitor's page views and a random client id go to Google if they accept analytics | Only after Accept | The Google tag is not loaded before Accept. Reject leaves it off. Withdrawing consent sets analytics storage to denied and deletes `_ga` cookies. Ads signals stay off in the tag. The page path is sent without the query string. Retention, Google signals and the processing contract still have to be set by the owner in Google Analytics. | Low once those admin steps are done. Not signed off. |
 | Misleading information presented as fact | Possible / moderate | Only staff-confirmed facts are shown, each with a source link, checked-on date and named reviewer. Sources are official or primary, or reliable secondary sources shown with a visible “Secondary source” label (Damon's decision, 1 Nov 2026); leads are never shown; opinions labelled | Low |
 
 ## 6. Sign-off and outcomes
