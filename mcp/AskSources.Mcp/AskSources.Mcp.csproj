@@ -6,9 +6,13 @@
     <Nullable>enable</Nullable>
     <RootNamespace>AskSources.Mcp</RootNamespace>
     <AssemblyName>AskSources.Mcp</AssemblyName>
+    <!-- Alpine runtime image has no ICU. Slugs are ASCII; the engine does the rest. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
     <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
   </ItemGroup>
 </Project>
