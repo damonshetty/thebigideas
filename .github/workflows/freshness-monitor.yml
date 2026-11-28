@@ -1,0 +1,43 @@
+name: Freshness monitor
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Offline freshness monitor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Start Azurite
+        run: |
+          nohup npx --yes azurite@3.33.0 --silent --location "$RUNNER_TEMP/azurite" \
+            --blobHost 127.0.0.1 --queueHost 127.0.0.1 --tableHost 127.0.0.1 \
+            --skipApiVersionCheck > "$RUNNER_TEMP/azurite.log" 2>&1 &
+          for i in $(seq 1 40); do
+            if (echo >/dev/tcp/127.0.0.1/10000) >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/azurite.log"
+          exit 1
+      - name: Source checker tests
+        working-directory: tools/source-checker
+        run: dotnet test SourceChecker.sln -c Release --nologo
+      - name: Build the freshness monitor
+        working-directory: tools/freshness-monitor
+        run: dotnet build FreshnessMonitor.sln -c Release --nologo
+      - name: Freshness monitor tests
+        working-directory: tools/freshness-monitor
+        run: dotnet test FreshnessMonitor.sln -c Release --no-build --nologo

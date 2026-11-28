@@ -1,0 +1,5 @@
+bin/
+obj/
+.azurite/
+reports/
+local.settings.json
