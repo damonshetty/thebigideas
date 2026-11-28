@@ -22,3 +22,6 @@ mcp/**/obj/
 
 # downloaded local embedding weights (not a secret; rebuilt by the reindex script)
 app/.cache/
+
+# CI gate results (rewritten on each run; GitHub keeps a copy as an artifact)
+ci-results/
