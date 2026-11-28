@@ -19,3 +19,6 @@ demo/out/
 # .NET build output for the local MCP server
 mcp/**/bin/
 mcp/**/obj/
+
+# downloaded local embedding weights (not a secret; rebuilt by the reindex script)
+app/.cache/

@@ -14,6 +14,7 @@ import * as migration_20261101_092641_source_checks from './20261101_092641_sour
 import * as migration_20261101_092722_owid_charts from './20261101_092722_owid_charts';
 import * as migration_20261102_153124_fact_corrections from './20261102_153124_fact_corrections';
 import * as migration_20261106_125522_fact_correction_dealt_at from './20261106_125522_fact_correction_dealt_at';
+import * as migration_20261128_153200_search_embeddings from './20261128_153200_search_embeddings';
 
 export const migrations = [
   {
@@ -95,5 +96,10 @@ export const migrations = [
     up: migration_20261106_125522_fact_correction_dealt_at.up,
     down: migration_20261106_125522_fact_correction_dealt_at.down,
     name: '20261106_125522_fact_correction_dealt_at'
+  },
+  {
+    up: migration_20261128_153200_search_embeddings.up,
+    down: migration_20261128_153200_search_embeddings.down,
+    name: '20261128_153200_search_embeddings',
   },
 ];
