@@ -2,6 +2,8 @@
 
 Prepared 16 Nov 2026 for Damon. The case: The Big Ideas goes live in read-only `PORTFOLIO_MODE`, run by Damon as an individual. There are no public accounts, no analytics and no tracking cookies. The only answer that counts is the ICO's own self-assessment at https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/. It takes a few minutes, and only Damon can complete it, because it asks about him.
 
+**Update, 28 Nov 2026.** The site can now load Google Analytics 4, but only after a visitor presses Accept analytics, and only if `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set at build time. Nothing is live from that change. If Damon switches it on, Google receives analytics data and he should answer the ICO's questions with that included. See [analytics-and-cookies.md](analytics-and-cookies.md). The conclusion below (a fee is still likely) does not become an exemption because of this.
+
 ## Conclusion
 **Likely yes: Damon would need to pay the fee, probably tier 1 (£52 a year, or £5 less by direct debit).** The reasons:
 1. A public website isn't "purely personal or household". The ICO says data protection law doesn't apply to "purely personal or household activity, with no connection to a professional or commercial activity". It also says that posting to "a public account, viewable by an indefinite number of people... is likely to go beyond personal use". A site open to everyone is in the second group. It is also part of Damon's portfolio for job applications, which ties it to professional activity.

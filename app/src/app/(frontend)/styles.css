@@ -146,3 +146,31 @@ a.vlink{display:inline-block;min-width:44px;min-height:44px;line-height:44px;tex
 .ask-list{padding-left:1.2em}.ask-quote{margin:.2em 0 .4em;padding-left:12px;border-left:3px solid var(--line)}
 .ex-slider{margin:10px 0}.ex-slider label{display:block}.ex-slider input[type=range]{width:100%;min-height:44px;margin:0}
 .explore-list li{display:block}.copybox input{width:100%;min-height:44px}
+
+/* Cookie banner. Both choices share .cookie-choice (same fill, border, type size). Text #14161a on #fff is well above WCAG AA. Links use the site accent #1f4fd6 on #fff, same as the rest of the site. */
+.cookie-banner{position:fixed;z-index:40;left:0;right:0;bottom:0;background:#fff;color:#14161a;border-top:2px solid #14161a;box-shadow:0 -8px 24px rgba(20,22,26,.12);padding:16px 0 calc(16px + env(safe-area-inset-bottom));font-size:16px}
+.cookie-banner .wrap{display:flex;gap:20px;align-items:flex-end;justify-content:space-between}
+.cookie-banner h2{font:700 1.125rem var(--sans);margin:0 0 6px;color:#14161a}
+.cookie-banner p{margin:0 0 8px;max-width:65ch;color:#14161a;font-size:16px;line-height:1.5}
+.cookie-actions{display:flex;flex-wrap:wrap;gap:10px;flex:0 0 auto}
+.cookie-choice{min-height:44px;min-width:12.5rem;padding:10px 16px;font:600 16px/1.2 var(--sans);color:#14161a;background:#fff;border:2px solid #14161a;border-radius:8px;cursor:pointer}
+.cookie-choice:hover{background:#f4f2ec}
+.cookie-settings-row{margin:8px 0}
+.cookie-settings{background:none;border:0;padding:0;min-height:44px;font:inherit;color:#1f4fd6;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:760px){.cookie-banner .wrap{flex-direction:column;align-items:stretch}.cookie-actions{flex-direction:column}.cookie-choice{width:100%;min-width:0}}
+html.cookie-open body{padding-bottom:240px}
+@media (max-width:760px){html.cookie-open body{padding-bottom:420px}}
+@media print{.cookie-banner{display:none!important}html.cookie-open body{padding-bottom:0}}
+
+.ai-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:10px;margin:12px 0}
+.ai-stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ai-stats dt{font-size:14px;color:var(--muted);margin:0}
+.ai-stats dd{font:700 clamp(22px,4vw,28px)/1.15 var(--serif);margin:4px 0 0;overflow-wrap:anywhere}
+.ai-chart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.ai-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;padding:0;list-style:none}
+.ai-legend li{display:flex;align-items:center;gap:8px;min-height:24px}
+.ai-swatch{width:18px;height:18px;border-radius:3px;flex:0 0 auto}
+.ai-swatch.answered{background:#1f4fd6}
+.ai-swatch.refused{background:#7a3e00;background-image:repeating-linear-gradient(135deg,#fff 0 2px,#7a3e00 2px 5px)}
+#ask-quality figure{margin:8px 0 16px}
+@media (max-width:760px){#ask-quality .ai-stats dd{font-size:22px}}

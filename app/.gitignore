@@ -42,6 +42,9 @@ next-env.d.ts
 
 /media
 
+# Ask-the-sources traces for the staff quality dashboard. Not committed.
+.ask-traces/
+
 # Playwright
 node_modules/
 /test-results/
