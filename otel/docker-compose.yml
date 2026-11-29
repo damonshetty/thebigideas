@@ -1,0 +1,31 @@
+# Local timeline viewer for Ask the sources.
+# This is the standalone .NET Aspire dashboard. It runs on this computer only.
+# There is no account, no key, and nothing is sent to Azure.
+#
+# The site and the assistant tool do not talk to it unless you set
+# OTEL_EXPORTER_OTLP_ENDPOINT. Leave that unset and they behave as before.
+#
+# Start:  docker compose --profile otel -f otel/docker-compose.yml up
+# Stop:   docker compose --profile otel -f otel/docker-compose.yml down
+# Page:   http://127.0.0.1:18888
+# Traces arrive at http://127.0.0.1:18890
+#
+# Port 4317 is left alone. This repo already treats that port as belonging to something else.
+name: thebigideas-otel
+
+services:
+  aspire-dashboard:
+    profiles: ["otel"]
+    # Pinned so a later "latest" cannot move the ports. This is the image checked with this guide.
+    image: mcr.microsoft.com/aspire/dashboard@sha256:69b9b095610997cc2b5a3c265acd5c9f8d6b6b5040ef8cfdccc8a66efff0252d
+    ports:
+      - "127.0.0.1:18888:18888"
+      - "127.0.0.1:18890:18890"
+    environment:
+      # This page is bound to 127.0.0.1. Anonymous is so you are not hunting a token.
+      # Do not publish 18888 or 18890 on a public address.
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+      DASHBOARD__OTLP__AUTHMODE: Unsecured
+      DASHBOARD__FRONTEND__AUTHMODE: Unsecured
+      ASPNETCORE_URLS: http://+:18888
+      ASPIRE_DASHBOARD_OTLP_HTTP_ENDPOINT_URL: http://+:18890

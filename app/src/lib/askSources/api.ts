@@ -32,7 +32,7 @@ export type AskResult = {
 export type IdeaListItem = { slug: string; title: string }
 
 export function ask(question: string, opts?: { slug?: string }): Promise<AskResult> {
-  return askRaw(question, opts)
+  return askRaw(question, { ...opts, surface: 'next' })
 }
 
 export function listIdeas(): IdeaListItem[] {
