@@ -38,6 +38,8 @@ dotnet test libs/PromptGuard.Tests/TheBigIdeas.PromptGuard.Tests.csproj -c Relea
 
 Staff see totals, refusals, speed, faithfulness, estimated cost and the eval scores on `/data-quality`. What each number means, and how to turn Azure Monitor on later: [docs/ai-quality-dashboard.md](docs/ai-quality-dashboard.md).
 
+A separate local timeline, for one question moving through the site and the assistant tool, can be shown in the Aspire dashboard on this machine. It is off until you set an address. No account and no key. Plain English: [docs/tracing.md](docs/tracing.md).
+
 **MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It screens the question with the prompt guard, then calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
 
 ```

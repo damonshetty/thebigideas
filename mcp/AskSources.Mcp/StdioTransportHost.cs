@@ -15,6 +15,7 @@ public static class StdioTransportHost
         builder.Logging.AddProvider(new RedactingLoggerProvider(secret: null));
         builder.Logging.SetMinimumLevel(LogLevel.Information);
         builder.Services.AddAskSources().WithStdioServerTransport();
+        builder.Services.AddAskSourcesTelemetry();
         await builder.Build().RunAsync();
     }
 }

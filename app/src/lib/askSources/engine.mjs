@@ -25,13 +25,32 @@ function noteObserved(result) {
   if (!state || state.result) return result
   try {
     state.result = result
-    const assemble = state.trace?.spans?.find((span) => span.name === 'ask.assemble' && !span.ended)
-    if (assemble) {
+    const trace = state.trace
+    if (trace && result?.answered === false && !state.refusalSpan) {
+      state.refusalSpan = true
+      const refusal = trace.start('ask.refusal')
+      refusal.set('refusal.code', result.refusal || '')
+      refusal.end()
+    }
+    if (trace && !state.faithSpan) {
+      state.faithSpan = true
       const faith = scoreFaithfulness(result, state.passages || [])
       state.faith = faith
+      const span = trace.start('ask.faithfulness')
+      span.set('faithfulness.scored', typeof faith.score === 'number')
+      if (typeof faith.score === 'number') span.set('faithfulness.score', faith.score)
+      if (faith.quotesVerbatim != null) span.set('faithfulness.quotes_verbatim', faith.quotesVerbatim)
+      span.set('faithfulness.backed_sentences', faith.backedSentences || 0)
+      span.set('faithfulness.answer_sentences', faith.answerSentences || 0)
+      if (result?.answered === false) span.set('faithfulness.reason', 'refused')
+      span.end()
+    }
+    const assemble = trace?.spans?.find((span) => span.name === 'ask.assemble' && !span.ended)
+    if (assemble) {
+      const faith = state.faith
       assemble.set('assemble.citation_count', result.citations?.length || 0)
-      if (typeof faith.score === 'number') assemble.set('assemble.faithfulness', faith.score)
-      if (faith.quotesVerbatim != null) assemble.set('assemble.quotes_verbatim', faith.quotesVerbatim)
+      if (typeof faith?.score === 'number') assemble.set('assemble.faithfulness', faith.score)
+      if (faith?.quotesVerbatim != null) assemble.set('assemble.quotes_verbatim', faith.quotesVerbatim)
       assemble.end()
     }
   } catch {
@@ -383,6 +402,7 @@ async function runAsk(question, opts = {}) {
     const markProvider = () => {
       span.set('provider.name', usedProvider)
       span.set('provider.network', usedProvider === 'azure')
+      span.set('model.kind', usedProvider === 'azure' ? 'live' : 'mock')
     }
     if (provider === 'azure') {
       usedProvider = 'azure'
