@@ -1,0 +1,8 @@
+{
+  "pagesSha256": "19a1ef1f7300d13454eab34d87583b324ad7ecf1924a40d7e2ba9e53454e95e7",
+  "publicPages": 25,
+  "signedInPages": 6,
+  "seriousMax": 0,
+  "criticalMax": 0,
+  "note": "Fingerprint for a11y-pages.json. CI fails if the page list changes and this pin is not updated. Serious and critical axe violations stay at zero."
+}

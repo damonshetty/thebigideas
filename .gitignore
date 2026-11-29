@@ -17,10 +17,16 @@ demo/private/
 demo/out/
 
 # .NET build output for the local MCP server and the rank explainer demo
+# .NET build output for the local MCP server and the prompt guard
 mcp/**/bin/
 mcp/**/obj/
 demos/**/bin/
 demos/**/obj/
+libs/**/bin/
+libs/**/obj/
 
 # downloaded local embedding weights (not a secret; rebuilt by the reindex script)
 app/.cache/
+
+# CI gate results (rewritten on each run; GitHub keeps a copy as an artifact)
+ci-results/

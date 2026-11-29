@@ -1,0 +1,41 @@
+{
+  "userAgent": "thebigideas-a11y-bot/1.0",
+  "base": "http://localhost:3210",
+  "mobileWidth": 375,
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
+  "pages": [
+    "/",
+    "/ranking",
+    "/peoples-rank",
+    "/new-ideas",
+    "/method",
+    "/method/v/0.1",
+    "/score-vs-crowd",
+    "/teachers",
+    "/who-invented/example-scored-idea",
+    "/search?q=example",
+    "/idea/example-scored-idea",
+    "/idea/example-missing-data",
+    "/category/medicine-and-health",
+    "/submit",
+    "/suggest/1",
+    "/signup",
+    "/login",
+    "/forgot-password",
+    "/legal/privacy-policy",
+    "/legal/online-safety-risk-assessment",
+    "/legal/complaints",
+    "/legal/young-people",
+    "/legal/childrens-code-assessment",
+    "/legal/dpia",
+    "/no-such-page"
+  ],
+  "signedIn": [
+    "/account",
+    "/moderation",
+    "/idea/example-scored-idea",
+    "/idea/public-key-cryptography?preview=1",
+    "/idea/penicillin?preview=1",
+    "/data-quality"
+  ]
+}
