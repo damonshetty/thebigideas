@@ -25,6 +25,13 @@ demos/**/obj/
 libs/**/bin/
 libs/**/obj/
 
+# Freshness monitor: local Functions settings and generated output
+tools/freshness-monitor/**/local.settings.json
+tools/freshness-monitor/**/bin/
+tools/freshness-monitor/**/obj/
+tools/freshness-monitor/**/.azurite/
+tools/freshness-monitor/**/reports/
+
 # downloaded local embedding weights (not a secret; rebuilt by the reindex script)
 app/.cache/
 
