@@ -1,0 +1,25 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "FreshnessSchedule": "0 0 6 * * 1",
+    "FRESHNESS_PER_HOST_INTERVAL_SECONDS": "5",
+    "FRESHNESS_GLOBAL_CONCURRENCY": "2",
+    "FRESHNESS_TIMEOUT_SECONDS": "15",
+    "FRESHNESS_MAX_RETRIES": "2",
+    "FRESHNESS_RETRY_BACKOFF_SECONDS": "2",
+    "FRESHNESS_USER_AGENT": "TheBigIdeasSourceCheck/0.1 (+https://thebigideas.org/about/source-checks)",
+    "FRESHNESS_INCLUDE_EXAMPLES": "false",
+    "FRESHNESS_STORAGE": "blob",
+    "FRESHNESS_BLOB_CONTAINER": "freshness-reports",
+    "FRESHNESS_REPORT_FOLDER": "tools/freshness-monitor/reports",
+    "SOURCE_CHECKER_DATABASE_URL": "postgresql://reader@127.0.0.1:5544/thebigideas",
+    "SOURCE_CHECKER_ALLOW_REMOTE": "false",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "",
+    "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf"
+  },
+  "Host": {
+    "LocalHttpPort": 7071
+  }
+}
