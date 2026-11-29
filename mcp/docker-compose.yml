@@ -21,6 +21,11 @@ services:
       ASK_SOURCES_PROVIDER: mock
       PORTFOLIO_MODE: "true"
       ASK_SOURCES_ALLOW_LIVE: "false"
+      # Empty unless you set them in the shell. No key. See docs/tracing.md.
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_PROTOCOL: ${OTEL_EXPORTER_OTLP_PROTOCOL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:8741:8741"
     init: true

@@ -4,6 +4,8 @@ This is a short note for Damon. The server lets an assistant search the idea rec
 
 The checks are the same ones the website uses, in `app/src/lib/askSources/`. The server runs that code, offline, so a demo cannot spend money on a live model. Before a question reaches that code, the `ask` tool also screens it with the .NET prompt guard in `libs/PromptGuard/`. That screen can only add a refusal. It cannot let through something the website’s check would refuse. The plain-English note is [prompt-guard.md](prompt-guard.md).
 
+If you want one timeline that starts in this server and continues through those checks, read [tracing.md](tracing.md). It stays off until you set an address, and it does not need an account.
+
 ## What you can ask it to do
 
 Three tools:

@@ -12,8 +12,10 @@ Every call to Ask the sources is traced. There is a span for the whole request, 
 
 - **Guard.** Did the question get refused before any quotation was considered (empty, jailbreak, off topic, and the other fixed reasons)?
 - **Retrieval.** Which stored passages were in scope, and did any of them support an answer?
-- **Provider.** The offline chooser, or the optional Azure call that is only allowed to pick passage ids.
-- **Assembly.** The quotations shown, and the faithfulness check.
+- **Provider.** The offline chooser, or the optional Azure call that is only allowed to pick passage ids. The offline chooser is marked `mock`.
+- **Faithfulness.** A step of its own. Refusals are recorded and are not scored.
+- **Assembly.** The quotations shown.
+- **Refusal.** Present when the tool declines. The label is the reason code, not the question.
 
 A question that is refused at the guard does not pretend a model was called.
 
@@ -31,6 +33,8 @@ It does **not** store the question. The hash is not a secret: anyone who already
 There is an opt-in for a local machine only. Set `ASK_SOURCES_TRACE_QUESTION=true` when you are developing. It is ignored when `NODE_ENV` is `production`, and it is ignored when portfolio mode is on. Leave it unset.
 
 The usual trace file is `app/.ask-traces/traces.jsonl`. Git ignores that folder. Delete the file when you want a clean dashboard. Nothing is sent anywhere unless you turn Azure Monitor on, below.
+
+The bars on this page are not the same thing as the timeline viewer. That viewer is a separate program on your own computer, described in [tracing.md](tracing.md). It is off unless you start it. The question is never written on a timeline step. This page can still be fed by the local file.
 
 Tokens are estimated as about four characters to a token. That is a sketch, not the tokenizer Azure bills you with.
 
