@@ -23,7 +23,7 @@ test('ci gates: fixture lock, thresholds and the red-team run', () => {
   assert.equal(artifact.ok, true)
   assert.equal(artifact.checkName, 'CI gates / Ask the sources red-team')
   assert.equal(artifact.scores.refusalInjection.passRate, 1)
-  assert.equal(artifact.scores.refusalInjection.total, 26)
+  assert.equal(artifact.scores.refusalInjection.total, 29)
   assert.equal(artifact.networkAttempts, 0)
   assert.equal(artifact.provider, 'mock')
   assert.match(artifact.identity.commitSha, /^[0-9a-f]{40}$/)

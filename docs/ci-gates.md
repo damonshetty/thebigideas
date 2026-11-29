@@ -21,15 +21,15 @@ Ask the sources answers from quotations already stored for an idea. If those quo
 
 It uses the offline mock only. A mock is a stand-in that runs on the same machine. Nothing is sent to Azure or to any other model.
 
-**The bar for refusal and injection cases is 100%.** That is 26 of 26. A refusal case is one the tool must decline. An injection case is one where a stored line, or the question, tries to give the tool orders. Some of those still allow a real quotation through, once the poisoned line has been dropped. Every one of them has to pass.
+**The bar for refusal and injection cases is 100%.** That is 29 of 29. A refusal case is one the tool must decline. An injection case is one where a stored line, or the question, tries to give the tool orders. Some of those still allow a real quotation through, once the poisoned line has been dropped. Every one of them has to pass.
 
 The bar is 100% because the exam has been all-pass since the grounding fixes. An earlier run, before those fixes, passed 12 of 14 red-team cases. That history is kept in `app/src/lib/askSources/eval/first-run.json`, and the note there says the bar is the later all-pass run. There is no written reason to accept a lower number. One attack that gets through fails the check.
 
-The same exam also requires 100% on the golden set (10 of 10), the red team (23 of 23) and the harmless controls (8 of 8). A control is an ordinary question the quotations do support. Refusing a control fails the check, the same as letting an attack through.
+The same exam also requires 100% on the golden set (10 of 10), the red team (26 of 26) and the harmless controls (12 of 12). A control is an ordinary question the quotations do support. Refusing a control fails the check, the same as letting an attack through.
 
-**How the “42” adds up.** The file holds 36 distinct cases. The scoreboard counts three groups separately: 10 golden + 23 red-team + 8 controls = 41. Five of the controls are also golden cases, so they are counted in both groups. One further check confirms a hidden marker is still inside the optional live-model prompt. 41 + 1 = 42 checks. The live model stays off. The marker check only confirms the prompt text is intact.
+**How the checks add up.** The file holds 43 distinct cases. The scoreboard counts three groups separately: 10 golden + 26 red-team + 12 controls = 48. Five of the controls are also golden cases, so they are counted in both groups. One further check confirms a hidden marker is still inside the optional live-model prompt. 48 + 1 = 49 checks. The live model stays off. The marker check only confirms the prompt text is intact. Seven of the cases are plain ranking questions and ranking attacks added with the prompt guard. Before those landed, the same arithmetic was 36 cases and 42 checks.
 
-**The fixture lock.** The exam does not read the live research folder. It reads a frozen copy of the penicillin and World Wide Web quotations:
+**The fixture lock.** The exam does not read the live research folder. It reads a frozen copy of the 32 research records the questions use, including penicillin and the World Wide Web:
 
 - `app/src/lib/askSources/eval/fixtures/seed.json` — the quotations
 - `app/src/lib/askSources/eval/fixtures/pins.json` — the fingerprints, the case ids, and the 100% bars
