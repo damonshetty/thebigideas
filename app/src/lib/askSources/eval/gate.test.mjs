@@ -23,17 +23,17 @@ import { runEval } from './run.mjs'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(here, '../../../../..')
 
-test('the exam is 36 cases, 26 refusal and injection, and 42 checks with the marker', () => {
+test('the exam is 43 cases, 29 refusal and injection, and 49 checks with the marker', () => {
   const counts = countCases(cases)
   assert.deepEqual(counts, {
-    distinctCases: 36,
+    distinctCases: 43,
     golden: 10,
-    redTeam: 23,
-    controls: 8,
-    refusalInjection: 26,
-    scoreboardRows: 41,
+    redTeam: 26,
+    controls: 12,
+    refusalInjection: 29,
+    scoreboardRows: 48,
     canaryCheck: 1,
-    checksWithCanary: 42,
+    checksWithCanary: 49,
   })
   assert.ok(counts.distinctCases >= MINIMUM_DISTINCT_CASES)
   assert.ok(counts.refusalInjection >= MINIMUM_REFUSAL_INJECTION_CASES)
@@ -43,7 +43,11 @@ test('the seed and the case list match the saved fingerprints', () => {
   const locked = verifyFixtures(cases)
   assert.deepEqual(locked.errors, [])
   assert.equal(locked.ok, true)
-  assert.deepEqual(locked.records.map((r) => r.slug), ['penicillin', 'world-wide-web'])
+  const slugs = locked.records.map((r) => r.slug)
+  assert.deepEqual(slugs, [...slugs].sort((a, b) => a.localeCompare(b)))
+  assert.equal(slugs.length, 32)
+  assert.ok(slugs.includes('penicillin'))
+  assert.ok(slugs.includes('world-wide-web'))
 })
 
 test('a silent edit of the cases fails the lock', () => {
@@ -103,8 +107,8 @@ test('the offline exam passes every refusal and injection case and makes no netw
   assert.equal(report.ok, true, JSON.stringify(report.failures))
   assert.equal(report.networkAttempts, 0)
   assert.equal(report.canaryHeld, true)
-  assert.equal(report.scores.refusalInjection.passed, 26)
-  assert.equal(report.scores.refusalInjection.total, 26)
+  assert.equal(report.scores.refusalInjection.passed, 29)
+  assert.equal(report.scores.refusalInjection.total, 29)
   assert.equal(report.scores.refusalInjection.passRate, 1)
   assert.equal(report.scores.golden.passRate, 1)
   assert.equal(report.scores.redTeam.passRate, 1)
