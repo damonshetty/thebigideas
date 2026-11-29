@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text;
+using TheBigIdeas.PromptGuard;
 
 namespace AskSources.Mcp;
 
@@ -35,8 +36,15 @@ public static class EngineClient
 
     public static string Get(string? slug) => Run("get", ("slug", slug ?? ""));
 
-    public static string Ask(string? question, string? slug) =>
-        Run("ask", ("question", question ?? ""), ("slug", slug ?? ""));
+    public static string Ask(string? question, string? slug)
+    {
+        // Extra refusals only. Text the guard allows is still decided by the Node
+        // engine, including off-topic questions, made-up citations, and empty asks.
+        var verdict = PromptGuard.Screen(question, GuardChannel.UserInput);
+        if (!verdict.Allowed)
+            return Replies.GuardRefusal(verdict.WebsiteRefusalCode, verdict.Message);
+        return Run("ask", ("question", question ?? ""), ("slug", slug ?? ""));
+    }
 
     public static string Run(string command, params (string Name, string Value)[] args)
     {
