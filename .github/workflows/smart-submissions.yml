@@ -1,0 +1,32 @@
+name: Smart submissions
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    name: Unit tests and example submissions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: app/.cache/transformers
+          key: xenova-all-MiniLM-L6-v2-quantized
+      - name: Install
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Unit tests
+        working-directory: app
+        run: node --import tsx --test tests/smart-submissions.test.ts
+      - name: Example submissions
+        working-directory: app
+        env:
+          EMBEDDINGS_PROVIDER: local
+          SUBMISSIONS_ASSIST_PROVIDER: mock
+          EMBEDDINGS_CACHE_DIR: ${{ github.workspace }}/app/.cache/transformers
+        run: npm run submissions:eval

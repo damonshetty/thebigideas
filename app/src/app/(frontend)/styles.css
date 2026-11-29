@@ -101,6 +101,8 @@ ol.timeline li::before{content:"";position:absolute;left:-8px;top:14px;width:12p
 .tl-chart{margin:12px 0;overflow-x:auto}.tl-chart svg{max-width:100%;height:auto}
 .counter{margin:4px 0 0;color:var(--muted)}.counter.near{color:var(--warn);font-weight:600}
 .similar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 16px;margin:10px 0}
+.suggest-cat{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.suggest-cat .btn{padding:4px 10px}
 fieldset.decl{border:1px solid var(--line);border-radius:10px;padding:8px 16px 12px;margin-top:20px;background:#fff}fieldset.decl legend{font-weight:600;padding:0 6px}
 .banner.gate{background:#eef1fb;color:var(--ink);border-color:#c8d3f5}.banner.gate p{margin:.3em 0}
 .banner details summary{cursor:pointer;text-decoration:underline}

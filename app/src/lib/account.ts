@@ -13,7 +13,8 @@ export async function exportAccount(db: Client, userId: number) {
   return {
     format: 'thebigideas-account-export', version: EXPORT_VERSION, exportedAt: new Date().toISOString(),
     notes: ['Password hashes, security tokens and login-attempt counters are not included (security data).',
-      'We do not store your date of birth, location or IP-address history. Short-lived rate-limit counters expire within hours.'],
+      'We do not store your date of birth, location or IP-address history. Short-lived rate-limit counters expire within hours.',
+      'A list of numbers made from a submitted idea, and the moderator’s check notes, are not included. The numbers are deleted with that submission. The words you wrote are included above.'],
     account: user,
     arguments: await one(`SELECT a.created_at, a.side, a.text, a.status, i.slug AS idea FROM arguments a JOIN ideas i ON i.id = a.idea_id WHERE a.user_id = $1 ORDER BY a.created_at`),
     votes: await one(`SELECT v.created_at, i.slug AS idea, i.title AS idea_title FROM votes v JOIN ideas i ON i.id = v.idea_id WHERE v.user_id = $1 ORDER BY v.created_at`),
@@ -38,6 +39,10 @@ export async function deleteAccount(pool: Pool, userId: number): Promise<DeleteS
     const commentsAnonymised = n(await c.query(`UPDATE comments SET user_id = NULL, author_name = 'Former member', body = '[Removed: the member deleted their account.]', updated_at = now()
       WHERE user_id = $1 AND EXISTS (SELECT 1 FROM comments r WHERE r.parent_id = comments.id)`, [userId]))
     const commentsDeleted = n(await c.query('DELETE FROM comments WHERE user_id = $1', [userId]))
+    // Unpublished submission vectors go with those rows. Published ones stay with the licensed text. The table is missing until the migration has run.
+    if ((await c.query(`SELECT to_regclass('public.submission_embeddings') AS name`)).rows[0]?.name) {
+      await c.query(`DELETE FROM submission_embeddings WHERE submission_id IN (SELECT id FROM submissions WHERE submitter_id = $1 AND moderation_status IS DISTINCT FROM 'published')`, [userId])
+    }
     // Published submissions are licensed under the Submission Licence: keep the idea, unlink the person.
     const submissionsKeptUnderLicence = n(await c.query(`UPDATE submissions SET submitter_id = NULL, updated_at = now() WHERE submitter_id = $1 AND moderation_status = 'published'`, [userId]))
     const submissionsDeleted = n(await c.query('DELETE FROM submissions WHERE submitter_id = $1', [userId]))
