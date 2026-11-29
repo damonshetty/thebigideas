@@ -12,7 +12,10 @@ import { scoreFaithfulness } from './faithfulness.mjs'
 import {
   AZURE_OPENAI_PRICES,
   azureExportConfig,
+  costLabel,
   estimateCostUsd,
+  localOtlpConfig,
+  otlpMetrics,
   otlpPayload,
 } from './otel.mjs'
 import { loadAskQuality, median, percentile, readTraceFile, summarise, trendChart } from './dashboard.mjs'
@@ -105,7 +108,7 @@ test('tracing: an answer records spans, outcome, cost and a hash, not the questi
   assert.equal(Object.hasOwn(result, 'faithfulness'), false)
   assert.equal(sink.length, 1)
   const row = sink[0]
-  assert.deepEqual(row.spans.map((s) => s.name), ['ask', 'ask.guard', 'ask.retrieval', 'ask.provider', 'ask.assemble'])
+  assert.deepEqual(row.spans.map((s) => s.name), ['ask', 'ask.guard', 'ask.retrieval', 'ask.provider', 'ask.assemble', 'ask.faithfulness'])
   assert.equal(row.outcome, 'answered')
   assert.equal(row.refusal, null)
   assert.ok(row.citationCount >= 1)
@@ -128,7 +131,14 @@ test('tracing: an answer records spans, outcome, cost and a hash, not the questi
   assert.equal(root.attributes['ask.estimated_tokens'], row.estimatedTokens)
   assert.equal(root.attributes['ask.latency_ms'], row.latencyMs)
   assert.equal(root.attributes['ask.question.sha256'], row.questionSha256)
+  assert.equal(root.attributes['ask.cost_label'], 'MOCK')
+  assert.equal(root.attributes['ask.cost_note'], 'not-a-bill')
   assert.equal(Object.hasOwn(root.attributes, 'ask.question.text'), false)
+  const provider = row.spans.find((s) => s.name === 'ask.provider')
+  assert.equal(provider.attributes['model.kind'], 'mock')
+  const faith = row.spans.find((s) => s.name === 'ask.faithfulness')
+  assert.equal(faith.attributes['faithfulness.scored'], true)
+  assert.equal(faith.attributes['faithfulness.score'], 1)
   assert.match(row.traceId, /^[0-9a-f]{32}$/)
   assert.match(root.spanId, /^[0-9a-f]{16}$/)
   assert.equal(root.parentSpanId, undefined)
@@ -146,8 +156,11 @@ test('tracing: a guard refusal has no provider span and does not keep the questi
   assert.equal(row.refusal, 'off_topic')
   assert.equal(row.citationCount, 0)
   assert.equal(row.faithfulness, null)
-  assert.deepEqual(row.spans.map((s) => s.name), ['ask', 'ask.guard'])
+  assert.deepEqual(row.spans.map((s) => s.name), ['ask', 'ask.guard', 'ask.refusal', 'ask.faithfulness'])
+  assert.equal(row.spans.find((s) => s.name === 'ask.refusal').attributes['refusal.code'], 'off_topic')
+  assert.equal(row.spans.find((s) => s.name === 'ask.faithfulness').attributes['faithfulness.reason'], 'refused')
   assert.equal(JSON.stringify(row).includes(SECRET), false)
+  assert.equal(JSON.stringify(row.spans).includes(question), false)
 })
 
 test('tracing: the question is stored only for a local opt-in, never in production or portfolio mode', async () => {
@@ -155,6 +168,8 @@ test('tracing: the question is stored only for a local opt-in, never in producti
   const on = []
   await ask(question, { traceSink: on, env: { ASK_SOURCES_TRACE_QUESTION: 'true', NODE_ENV: 'development' } })
   assert.equal(on[0].questionText, normaliseQuestion(question))
+  assert.equal(JSON.stringify(on[0].spans).includes(SECRET), false)
+  assert.equal(Object.hasOwn(on[0].spans[0].attributes, 'ask.question.text'), false)
   const prod = []
   await ask(question, { traceSink: prod, env: { ASK_SOURCES_TRACE_QUESTION: 'true', NODE_ENV: 'production' } })
   assert.equal(Object.hasOwn(prod[0], 'questionText'), false)
@@ -164,6 +179,182 @@ test('tracing: the question is stored only for a local opt-in, never in producti
   const flagOff = []
   await ask(question, { traceSink: flagOff, env: { ASK_SOURCES_TRACE_QUESTION: '1', NODE_ENV: 'development' } })
   assert.equal(Object.hasOwn(flagOff[0], 'questionText'), false)
+})
+
+test('tracing: the website surface, a joined parent, and metrics omit the question', async () => {
+  const sink = []
+  const traceId = 'ab'.repeat(16)
+  const parentSpanId = 'cd'.repeat(8)
+  await ask(NOBEL, {
+    slug: 'penicillin',
+    surface: 'next',
+    traceParent: `00-${traceId}-${parentSpanId}-01`,
+    traceSink: sink,
+    env: { ASK_SOURCES_PROVIDER: 'mock' },
+  })
+  const row = sink[0]
+  assert.equal(row.traceId, traceId)
+  assert.equal(row.spans[0].parentSpanId, parentSpanId)
+  assert.equal(row.spans[0].attributes['ask.surface'], 'next')
+  assert.equal(row.spans[0].attributes['http.route'], '/ask')
+  assert.equal(row.costLabel, 'MOCK')
+  assert.equal(costLabel('mock'), 'MOCK')
+  assert.equal(costLabel('azure'), 'ESTIMATE')
+  const names = row.spans.map((span) => span.name)
+  for (const name of ['ask', 'ask.retrieval', 'ask.provider', 'ask.faithfulness']) {
+    assert.ok(names.includes(name), name)
+  }
+  assert.equal(JSON.stringify(row.spans).includes(NOBEL), false)
+  assert.equal(JSON.stringify(row.spans).includes('q='), false)
+  const metrics = otlpMetrics(row)
+  const metricNames = metrics.resourceMetrics[0].scopeMetrics[0].metrics.map((metric) => metric.name)
+  assert.deepEqual(metricNames, ['ask.latency', 'ask.requests', 'ask.refusals', 'ask.tokens', 'ask.estimated_cost_usd'])
+  const body = JSON.stringify(metrics)
+  assert.equal(body.includes(NOBEL), false)
+  assert.equal(body.includes(row.questionSha256), false)
+  assert.match(body, /NOT A BILL/)
+  assert.match(body, /MOCK/)
+  const cost = metrics.resourceMetrics[0].scopeMetrics[0].metrics.find((metric) => metric.name === 'ask.estimated_cost_usd')
+  assert.equal(cost.sum.dataPoints[0].asDouble, 0)
+  const refusals = metrics.resourceMetrics[0].scopeMetrics[0].metrics.find((metric) => metric.name === 'ask.refusals')
+  assert.equal(refusals.sum.dataPoints[0].asInt, '0')
+  const tokens = metrics.resourceMetrics[0].scopeMetrics[0].metrics.find((metric) => metric.name === 'ask.tokens')
+  assert.ok(Number(tokens.sum.dataPoints[0].asInt) > 0)
+})
+
+test('tracing: a guard refusal still records the refusal rate and no question text', async () => {
+  const sink = []
+  const question = `What is the weather in ${SECRET}?`
+  await ask(question, { traceSink: sink, env: {} })
+  const metrics = otlpMetrics(sink[0])
+  const body = JSON.stringify(metrics)
+  assert.equal(body.includes(SECRET), false)
+  assert.equal(body.includes(question), false)
+  const refusals = metrics.resourceMetrics[0].scopeMetrics[0].metrics.find((metric) => metric.name === 'ask.refusals')
+  assert.equal(refusals.sum.dataPoints[0].asInt, '1')
+  const requests = metrics.resourceMetrics[0].scopeMetrics[0].metrics.find((metric) => metric.name === 'ask.requests')
+  assert.equal(requests.sum.dataPoints[0].asInt, '1')
+})
+
+test('tracing: local export is a no-op when disabled, and a post when a local collector is set', async () => {
+  assert.equal(localOtlpConfig({}), null)
+  assert.equal(localOtlpConfig({ OTEL_SDK_DISABLED: 'true', OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890' }), null)
+  assert.equal(localOtlpConfig({ ASK_SOURCES_OTEL: 'false', OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890' }), null)
+  assert.equal(localOtlpConfig({ OTEL_EXPORTER_OTLP_ENDPOINT: 'https://example.applicationinsights.azure.com/v1/traces' }), null)
+  assert.equal(localOtlpConfig({ OTEL_EXPORTER_OTLP_ENDPOINT: 'http://user:secret@127.0.0.1:18890' }), null)
+  assert.equal(localOtlpConfig({ OTEL_EXPORTER_OTLP_ENDPOINT: 'http://example.com:4318' }), null)
+  assert.equal(localOtlpConfig({ OTEL_EXPORTER_OTLP_ENDPOINT: 'http://aspire-dashboard:18890' }).metricsUrl, 'http://aspire-dashboard:18890/v1/metrics')
+
+  const quiet = []
+  const calls = []
+  await ask(`What is the weather in ${SECRET}?`, {
+    traceSink: quiet,
+    otlpFetch: async (url) => {
+      calls.push(url)
+      return { ok: true }
+    },
+    env: { ASK_SOURCES_TRACE_QUESTION: 'true', NODE_ENV: 'development' },
+  })
+  assert.equal(calls.length, 0)
+  assert.equal(quiet.length, 1)
+
+  const off = []
+  await ask(NOBEL, {
+    slug: 'penicillin',
+    trace: false,
+    traceSink: off,
+    otlpFetch: async () => { calls.push('should-not-run'); return { ok: true } },
+    env: { OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890', ASK_SOURCES_PROVIDER: 'mock' },
+  })
+  assert.equal(off.length, 0)
+  assert.equal(calls.length, 0)
+
+  const disabled = []
+  await ask(`What is the weather in ${SECRET}?`, {
+    traceSink: disabled,
+    otlpFetch: async () => { calls.push('disabled'); return { ok: true } },
+    env: { OTEL_SDK_DISABLED: 'true', OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890' },
+  })
+  assert.equal(calls.length, 0)
+
+  const posted = []
+  const bodies = []
+  await ask(`What is the weather in ${SECRET}?`, {
+    traceSink: posted,
+    otlpFetch: async (url, init) => {
+      calls.push(url)
+      bodies.push(init.body)
+      return { ok: true }
+    },
+    env: {
+      OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890',
+      ASK_SOURCES_TRACE_QUESTION: 'true',
+      NODE_ENV: 'development',
+    },
+  })
+  assert.deepEqual(calls, ['http://127.0.0.1:18890/v1/traces', 'http://127.0.0.1:18890/v1/metrics'])
+  const joined = bodies.join('\n')
+  assert.equal(joined.includes(SECRET), false)
+  assert.equal(joined.includes('ask.question.text'), false)
+  assert.match(joined, /ask\.guard/)
+  assert.match(joined, /ask\.refusal/)
+  assert.match(joined, /NOT A BILL/)
+  assert.match(joined, /MOCK/)
+  const unpriced = otlpMetrics({
+    outcome: 'answered',
+    provider: 'azure',
+    surface: 'direct',
+    estimatedInputTokens: 10,
+    estimatedOutputTokens: 2,
+    estimatedCostUsd: null,
+    costLabel: 'ESTIMATE',
+    latencyMs: 5,
+    spans: [],
+  })
+  const unpricedNames = unpriced.resourceMetrics[0].scopeMetrics[0].metrics.map((metric) => metric.name)
+  assert.equal(unpricedNames.includes('ask.estimated_cost_usd'), false)
+  assert.match(JSON.stringify(unpriced), /ESTIMATE/)
+})
+
+test('tracing: an unsampled parent is kept locally and is not posted', async () => {
+  const sink = []
+  const calls = []
+  const traceId = '12'.repeat(16)
+  const parentSpanId = '34'.repeat(8)
+  await ask(`What is the weather in ${SECRET}?`, {
+    traceSink: sink,
+    traceParent: `00-${traceId}-${parentSpanId}-00`,
+    otlpFetch: async (url) => { calls.push(url); return { ok: true } },
+    env: { OTEL_EXPORTER_OTLP_ENDPOINT: 'http://127.0.0.1:18890' },
+  })
+  assert.equal(calls.length, 0)
+  assert.equal(sink[0].traceId, traceId)
+  assert.equal(sink[0].sampled, false)
+  assert.equal(JSON.stringify(sink[0].spans).includes(SECRET), false)
+})
+
+test('OTLP export drops question text even if a span was given it', () => {
+  const payload = otlpPayload({
+    traceId: 'a'.repeat(32),
+    spans: [{
+      name: 'ask',
+      spanId: 'b'.repeat(16),
+      startTimeUnixNano: '1',
+      endTimeUnixNano: '2',
+      attributes: {
+        'ask.question.text': SECRET,
+        notes: 'x'.repeat(200),
+        'ask.question.sha256': 'ab',
+        'ask.outcome': 'refused',
+      },
+      statusCode: 'OK',
+    }],
+  }, '')
+  const body = JSON.stringify(payload)
+  assert.equal(body.includes(SECRET), false)
+  assert.equal(body.includes('xxxx'), false)
+  assert.equal(body.includes('ask.question.sha256'), true)
+  assert.equal(body.includes('ask.outcome'), true)
 })
 
 test('tracing: trace false writes nothing, and the local file omits the question', async () => {

@@ -35,7 +35,12 @@ try {
   if (cmd === 'search') result = searchIdeas(arg('query'), { limit: Number(arg('limit')) || 8 })
   else if (cmd === 'get') result = getIdea(arg('slug'))
   else if (cmd === 'list') result = { ok: true, ideas: listIdeas() }
-  else if (cmd === 'ask') result = await ask(arg('question'), { slug: arg('slug') })
+  else if (cmd === 'ask') {
+    result = await ask(arg('question'), {
+      slug: arg('slug'),
+      surface: process.env.ASK_SOURCES_SURFACE || 'cli',
+    })
+  }
   else {
     process.stderr.write('Usage: node cli.mjs search|get|list|ask [--query] [--slug] [--question] [--limit]\n')
     process.exit(2)

@@ -74,6 +74,8 @@ public static class EngineClient
             psi.Environment["PORTFOLIO_MODE"] = "true";
             psi.Environment["ASK_SOURCES_ALLOW_LIVE"] = "false";
             psi.Environment.Remove("AZURE_OPENAI_API_KEY");
+            // Ids only. The question stays an argument to the engine and is not copied here.
+            Telemetry.ApplyChildTrace(psi);
 
             using var process = Process.Start(psi) ?? throw new InvalidOperationException("node did not start");
             var stdout = process.StandardOutput.ReadToEnd();

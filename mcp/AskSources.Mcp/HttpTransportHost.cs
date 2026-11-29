@@ -90,6 +90,7 @@ public static class HttpTransportHost
             {
                 http.Stateless = true;
             });
+        builder.Services.AddAskSourcesTelemetry();
 
         var app = builder.Build();
         app.UseHostFiltering();
