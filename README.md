@@ -28,11 +28,17 @@ cd app && npm run test:ask-sources                # same gate
 cd app && npm test                                # includes app/tests/ask-sources.test.ts once dependencies are installed
 ```
 
-How the attacks are judged is written for Damon in [docs/ask-the-sources-attacks.md](docs/ask-the-sources-attacks.md).
+How the attacks are judged is written for Damon in [docs/ask-the-sources-attacks.md](docs/ask-the-sources-attacks.md). The GitHub gates, the 100% bar, and the check names to mark as required are in [docs/ci-gates.md](docs/ci-gates.md).
+
+**Prompt guard (C# / .NET 8).** `libs/PromptGuard/` screens a question or a retrieved passage for hidden instructions. The MCP `ask` tool runs it before the Node check. It can only add a refusal. The note for Damon is [docs/prompt-guard.md](docs/prompt-guard.md).
+
+```
+dotnet test libs/PromptGuard.Tests/TheBigIdeas.PromptGuard.Tests.csproj -c Release
+```
 
 Staff see totals, refusals, speed, faithfulness, estimated cost and the eval scores on `/data-quality`. What each number means, and how to turn Azure Monitor on later: [docs/ai-quality-dashboard.md](docs/ai-quality-dashboard.md).
 
-**MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
+**MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It screens the question with the prompt guard, then calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
 
 ```
 dotnet run --project mcp/AskSources.Mcp -- --self-test
@@ -59,6 +65,15 @@ Search still finds close spellings and other names. It can also find an idea whe
 ```
 cd app && npm run embeddings:reindex     # local database on port 5544 only; skips text that has not changed
 cd app && npm run embeddings:eval        # needs DATABASE_URL pointing at a local Postgres with pgvector
+
+## Smart submissions
+
+The New Ideas form can warn about a near-duplicate, a missing one-line summary or a missing problem, and it can suggest a category. A second check marks possible spam, personal details, harmful content or text that tries to instruct the software. None of this publishes an idea or rejects it. A moderator decides. The checks run on this machine. Plain English, retention, and the choices: [docs/smart-submissions.md](docs/smart-submissions.md).
+
+```
+cd app && node --import tsx --test tests/smart-submissions.test.ts
+cd app && npm run submissions:eval
+```
 ```
 
 ## After a box restart
@@ -108,7 +123,7 @@ Only the header named in `TBI_CLIENT_IP_HEADER` (default `cf-connecting-ip`) is 
 Schema auto-push is off. After changing collections: `npx payload migrate:create <name>`, review the file in `src/migrations/`, then `npx payload migrate`. A fresh DB is built with `npx payload migrate` then `npx payload run src/seed.ts`.
 
 ## Front-end checks
-- `node scripts/a11y.mjs` — axe (WCAG 2.2 AA) on 18 pages at desktop and 375px, plus signed-in pages and the mobile menu open.
+- `node scripts/a11y.mjs` — axe (WCAG 2.2 AA) on the pinned page list at desktop and 375px, plus signed-in pages and the mobile menu open. The GitHub job fails on any serious or critical axe issue. See [docs/ci-gates.md](docs/ci-gates.md).
 - `node scripts/taptargets.mjs` — every link/button/control at least 44px tall at 375px on 13 public pages.
 - `node scripts/linkcheck.mjs [--no-net] [--only <url-prefix>] [--no-files]`: reads the external source sites (HEAD, or GET if refused) for every fact, credit, idea link and lead URL, and lists facts with checkedOn older than 12 months. It writes the results to the local DB (`source_checks`, shown to staff on /data-quality) and to docs/reports/linkcheck-YYYYMMDD.md and .csv. It never edits content and sends nothing.
 - `node scripts/notfound-meta.mjs`: checks that 404 pages (and staff pages for non-staff) have the generic title and one noindex robots tag after hydration.

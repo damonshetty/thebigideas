@@ -1,0 +1,78 @@
+# One possible option, not deployed. The chosen plan is in PR #5.
+#
+# Offline analysis only. This file does not sign in to Azure, expand Key Vault
+# references, run what-if, or deploy.
+#
+# The names below are the ones produced when check.sh analyses prefix "tbi",
+# environment "exam", resource group "ps-rule-test-rg", and the PSRule test
+# subscription. They are not live resources.
+
+binding:
+  preferTargetInfo: true
+
+configuration:
+  AZURE_BICEP_FILE_EXPANSION: false
+  AZURE_PARAMETER_FILE_EXPANSION: false
+
+execution:
+  unprocessedObject: Ignore
+
+output:
+  culture:
+    - en-GB
+
+suppression:
+  # UK South is the default this option was asked for. The rule wants the
+  # resource group's region instead, so a template can be dropped into any region.
+  Azure.Template.LocationDefault:
+    - /tmp/thebigideas-azure-option.json
+  # Parameters and outputs have descriptions. This Bicep version does not put a
+  # description on each resource. The plain-English list is docs/azure-hosting-option.md.
+  Azure.Template.UseDescriptions:
+    - /tmp/thebigideas-azure-option.json
+  # Basic registry. A private endpoint needs Premium, which this option does not choose.
+  # Admin sign-in is off and the export policy is disabled. The registry stays on the public endpoint.
+  Azure.ACR.MinSku:
+    - crtbiexam5f3e65
+  Azure.ACR.GeoReplica:
+    - crtbiexam5f3e65
+  Azure.ACR.ExportPolicy:
+    - crtbiexam5f3e65
+  # The website code on master posts the instrumentation key. It does not send an Entra token.
+  # Turning local authentication off would make that path fail. The identity can still publish later.
+  Azure.AppInsights.LocalAuth:
+    - appi-tbi-exam-5f3e65
+  # Flex Consumption has no standing worker count. PSRule 1.47.0 still applies the dedicated-plan rules.
+  Azure.AppService.AvailabilityZone:
+    - plan-tbi-exam-5f3e65
+  Azure.AppService.PlanInstanceCount:
+    - plan-tbi-exam-5f3e65
+  # Zone redundancy, a second region of logs, and extra database copies are not selected.
+  Azure.ContainerApp.AvailabilityZone:
+    - cae-tbi-exam-5f3e65
+  Azure.Log.Replication:
+    - log-tbi-exam-5f3e65
+  Azure.PostgreSQL.GeoRedundantBackup:
+    - psql-tbi-exam-5f3e65
+  Azure.PostgreSQL.ZoneRedundantHA:
+    - psql-tbi-exam-5f3e65
+  Azure.Storage.UseReplication:
+    - sttbiexam5f3e65
+  # Minimum replicas stay at 0 in the example so a deploy would not keep two copies running.
+  Azure.ContainerApp.MinReplicas:
+    - ca-web-tbi-exam-5f3e65
+    - ca-mcp-tbi-exam-5f3e65
+  # The website needs a public HTTPS front door. The MCP app is internal to the environment.
+  # There is no visitor IP list, because the site is for the public.
+  Azure.ContainerApp.PublicAccess:
+    - cae-tbi-exam-5f3e65
+  Azure.ContainerApp.RestrictIngress:
+    - ca-web-tbi-exam-5f3e65
+    - ca-mcp-tbi-exam-5f3e65
+  # Payload connects with a password. Entra authentication is also switched on, and an administrator id is required.
+  Azure.PostgreSQL.AADOnly:
+    - psql-tbi-exam-5f3e65
+  # Delegated subnets for Container Apps, PostgreSQL, and Functions have platform rules this sketch has not been deployed to test.
+  # A broad allow-all NSG failed the lateral-movement check, so no NSG is attached.
+  Azure.VNET.UseNSGs:
+    - vnet-tbi-exam-5f3e65

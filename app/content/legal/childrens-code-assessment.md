@@ -96,7 +96,7 @@ Related pages: [Privacy for young people](/legal/young-people) · [Privacy polic
 
 **The standard:** collect and keep only the minimum personal data needed for each element of the service.
 
-**What we do:** we collect an email address, a password (stored as a hash), a display name and an age group. No date of birth, no real name, no photo, no location. Rate-limit records hold a short key (which can include an IP address) and old entries for a key are removed each time that key is checked; a scheduled clean-up of idle keys is still to do. IP addresses are not stored with content.
+**What we do:** we collect an email address, a password (stored as a hash), a display name and an age group. No date of birth, no real name, no photo, no location. Rate-limit records hold a short key (which can include an IP address) and old entries for a key are removed each time that key is checked; a scheduled clean-up of idle keys is still to do. IP addresses are not stored with content. A submitted idea can also be stored as a list of 384 numbers so duplicates can be spotted. That list is made from the title and description only, it is not made for text that was not submitted, and it is deleted with the submission.
 
 **Actions:** confirm retention periods in the DPIA and privacy policy.
 
