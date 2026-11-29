@@ -1,0 +1,22 @@
+name: Aspire AppHost
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  apphost:
+    name: AppHost model, Postgres, and MCP
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Install Aspire CLI 17.0.0
+        run: dotnet tool install -g Aspire.Cli --version 17.0.0
+      - name: Unit tests and the local stack
+        run: dotnet test aspire/TheBigIdeas.AppHost.Tests/TheBigIdeas.AppHost.Tests.csproj -c Release --nologo --verbosity minimal --filter "Category!=FullSite"

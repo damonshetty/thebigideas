@@ -53,6 +53,22 @@ public class HttpAuthTests
     }
 
     [Fact]
+    public async Task Health_is_open_and_does_not_echo_the_token()
+    {
+        await using var server = await RunningMcp.Start(Token);
+        using var http = new HttpClient();
+        var health = await http.GetAsync(server.BaseUrl + "/health");
+        Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+        var body = await health.Content.ReadAsStringAsync();
+        Assert.Contains("ok", body);
+        Assert.DoesNotContain(Token, body);
+
+        var mcp = await http.GetAsync(server.BaseUrl + "/mcp");
+        Assert.Equal(HttpStatusCode.Unauthorized, mcp.StatusCode);
+        Assert.DoesNotContain(Token, await mcp.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task Other_paths_are_not_the_mcp_endpoint()
     {
         await using var server = await RunningMcp.Start(Token);

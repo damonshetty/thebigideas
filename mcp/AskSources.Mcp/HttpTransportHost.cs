@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -94,6 +95,19 @@ public static class HttpTransportHost
 
         var app = builder.Build();
         app.UseHostFiltering();
+        // Before the token gate, and before the rate limit, so a local health probe cannot lock the tool out.
+        app.Use(async (context, next) =>
+        {
+            if (HttpMethods.IsGet(context.Request.Method)
+                && (context.Request.Path.Value ?? "").Equals(HttpListenOptions.HealthPath, StringComparison.Ordinal))
+            {
+                context.Response.StatusCode = StatusCodes.Status200OK;
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsync("""{"status":"ok"}""");
+                return;
+            }
+            await next(context);
+        });
         app.UseMiddleware<HttpGuardMiddleware>();
         app.MapMcp(HttpListenOptions.McpPath);
         return app;

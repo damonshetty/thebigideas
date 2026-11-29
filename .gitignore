@@ -16,14 +16,19 @@ backups/
 demo/private/
 demo/out/
 
-# .NET build output for the local MCP server and the rank explainer demo
-# .NET build output for the local MCP server and the prompt guard
+# .NET build output for the local MCP server, the prompt guard, the rank explainer demo, and the Aspire AppHost
 mcp/**/bin/
 mcp/**/obj/
 demos/**/bin/
 demos/**/obj/
 libs/**/bin/
 libs/**/obj/
+aspire/**/bin/
+aspire/**/obj/
+aspire/**/.aspire/
+aspire/**/appsettings.Development.json
+aspire/**/appsettings.*.local.json
+aspire/**/*-data/
 
 # Freshness monitor: local Functions settings and generated output
 tools/freshness-monitor/**/local.settings.json

@@ -40,6 +40,8 @@ Staff see totals, refusals, speed, faithfulness, estimated cost and the eval sco
 
 A separate local timeline, for one question moving through the site and the assistant tool, can be shown in the Aspire dashboard on this machine. It is off until you set an address. No account and no key. Plain English: [docs/tracing.md](docs/tracing.md).
 
+To start the database, the website, the assistant tool, and that timeline with one command: [docs/aspire-apphost.md](docs/aspire-apphost.md).
+
 **MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It screens the question with the prompt guard, then calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
 
 ```

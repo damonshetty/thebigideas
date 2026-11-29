@@ -494,11 +494,32 @@ export function otlpMetrics(record) {
   }
 }
 
-async function postJson(fetchFn, url, body) {
+function otlpRequestHeaders(env) {
+  const headers = { 'content-type': 'application/json' }
+  const raw = String(env?.OTEL_EXPORTER_OTLP_HEADERS || '').trim()
+  if (!raw) return headers
+  for (const part of raw.split(',')) {
+    const eq = part.indexOf('=')
+    if (eq <= 0) continue
+    let name
+    let value
+    try {
+      name = decodeURIComponent(part.slice(0, eq).trim())
+      value = decodeURIComponent(part.slice(eq + 1).trim())
+    } catch {
+      continue
+    }
+    if (!name || /[\r\n:]/.test(name) || /[\r\n]/.test(value)) continue
+    headers[name.toLowerCase()] = value
+  }
+  return headers
+}
+
+async function postJson(fetchFn, url, body, headers) {
   try {
     const res = await fetchFn(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers,
       body: JSON.stringify(body),
       redirect: 'error',
       signal: AbortSignal.timeout(800),
@@ -516,9 +537,10 @@ export async function maybeExportLocalOtlp(record, env, fetchImpl) {
   if (record.sampled === false) return { sent: false, reason: 'not-sampled' }
   const fetchFn = fetchImpl || globalThis.fetch
   if (typeof fetchFn !== 'function') return { sent: false, reason: 'no-fetch' }
+  const headers = otlpRequestHeaders(env)
   const results = await Promise.allSettled([
-    postJson(fetchFn, cfg.tracesUrl, otlpPayload(record, '')),
-    postJson(fetchFn, cfg.metricsUrl, otlpMetrics(record)),
+    postJson(fetchFn, cfg.tracesUrl, otlpPayload(record, ''), headers),
+    postJson(fetchFn, cfg.metricsUrl, otlpMetrics(record), headers),
   ])
   const sent = results.map((item) => item.status === 'fulfilled' && item.value === true)
   return { sent: sent.every(Boolean), traces: sent[0], metrics: sent[1] }
