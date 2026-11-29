@@ -7,6 +7,8 @@ import { db } from '@/lib/payload'
 import { currentUser, peoples } from '@/lib/data'
 import { isStaff } from '@/lib/access'
 import { Empty } from '../components'
+import { flagLabelList } from '@/lib/submissions/constants.mjs'
+import { asMatches, loadMatchTitles } from '@/lib/submissions/db.mjs'
 export const dynamic = 'force-dynamic'
 // Non-staff get the generic 404 metadata (the page itself calls notFound()).
 export async function generateMetadata() { const me = await currentUser(); return me && isStaff(me) ? pageMeta({ path: '/moderation', title: 'Moderation queue', description: 'Staff moderation queue for comments, points, submissions and reports.', alwaysNoindex: true }) : NOT_FOUND_META }
@@ -32,6 +34,9 @@ export default async function Moderation() {
   ])
   const pm = await peoples(ideas.docs.map((i: any) => i.id))
   const flagged = ideas.docs.filter((i: any) => pm.get(String(i.id))?.anomaly.flagged)
+  const matchRows = subs.docs.flatMap((s: any) => asMatches(s.duplicateMatches))
+  let matchTitles = new Map<string, string>()
+  try { matchTitles = await loadMatchTitles((p.db as any).pool, matchRows) } catch { /* the queue still shows the id */ }
   return (<div className="queue">
     <Breadcrumbs crumbs={[{ name: 'Moderation' }]} here='/moderation' /><h1>Moderation queue</h1>
     <p className="muted">Staff only. Every decision is written to the moderation log. Full records are in the <Link href="/admin">admin panel</Link>.</p>
@@ -46,10 +51,23 @@ export default async function Moderation() {
         <td><Link href={`/idea/${a.idea?.slug}`}>{a.idea?.title}</Link></td><td className="small">{fmt(a.createdAt)}</td>
         <td><Act c="arguments" id={a.id} opts={[['published', 'Approve'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
     <h2>Submissions awaiting review ({subs.totalDocs})</h2>
-    {subs.docs.length ? <table><caption>Submissions awaiting review</caption><thead><tr><th>Idea</th><th>Licence</th><th>When</th><th>Action</th></tr></thead><tbody>
-      {subs.docs.map((s: any) => <tr key={s.id}><td><strong>{s.title}</strong><br /><span className="small">{s.description}</span></td>
+    <p className="small muted">Automatic checks are a note for you. They never publish an idea and they never reject one. You decide.</p>
+    {subs.docs.length ? <table><caption>Submissions awaiting review</caption><thead><tr><th>Idea</th><th>Checks</th><th>Licence</th><th>When</th><th>Action</th></tr></thead><tbody>
+      {subs.docs.map((s: any) => {
+        const labels = flagLabelList(s.screenFlags)
+        const matches = asMatches(s.duplicateMatches)
+        return <tr key={s.id}><td><strong>{s.title}</strong><br /><span className="small">{s.description}</span></td>
+        <td className="small">{labels.length ? labels.map((label) => <span key={label} className="tag" style={{ margin: '0 4px 4px 0' }}>{label}</span>) : '—'}
+          {s.suggestedCategorySlug && <><br />Suggested category: {s.suggestedCategorySlug} (not applied)</>}
+          {matches.length > 0 && <ul>{matches.map((m: any, n: number) => {
+            const key = m.kind === 'submission' ? `submission:${m.id}` : `idea:${m.slug}`
+            const label = matchTitles.get(key) || (m.kind === 'submission' ? `Submission #${m.id}` : m.slug)
+            const place = m.kind === 'new-ideas' ? 'New Ideas' : m.kind === 'submission' ? 'another submission' : 'main list'
+            return <li key={key + n}>{m.slug ? <Link href={`/idea/${m.slug}`}>{label}</Link> : label} <span className="muted">({place})</span></li>
+          })}</ul>}</td>
         <td className="small">{s.licenceVersion}<br />declarations ✓</td><td className="small">{fmt(s.createdAt)}</td>
-        <td><Act c="submissions" id={s.id} opts={[['published', 'Publish to New Ideas'], ['changes_requested', 'Ask for changes'], ['rejected', 'Reject']]} /></td></tr>)}</tbody></table> : <Empty>Nothing waiting.</Empty>}
+        <td><Act c="submissions" id={s.id} opts={[['published', 'Publish to New Ideas'], ['changes_requested', 'Ask for changes'], ['rejected', 'Reject']]} /></td></tr>
+      })}</tbody></table> : <Empty>Nothing waiting.</Empty>}
     <h2>Open reports ({reports.totalDocs})</h2>
     {reports.docs.length ? <table><caption>Open reports</caption><thead><tr><th>Target</th><th>Reason</th><th>Details</th><th>Action</th></tr></thead><tbody>
       {reports.docs.map((r: any) => <tr key={r.id}><td className="small">{r.targetCollection} #{r.targetId}</td><td>{r.reason}</td><td className="small">{r.details || '—'}</td>

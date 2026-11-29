@@ -65,6 +65,15 @@ Search still finds close spellings and other names. It can also find an idea whe
 ```
 cd app && npm run embeddings:reindex     # local database on port 5544 only; skips text that has not changed
 cd app && npm run embeddings:eval        # needs DATABASE_URL pointing at a local Postgres with pgvector
+
+## Smart submissions
+
+The New Ideas form can warn about a near-duplicate, a missing one-line summary or a missing problem, and it can suggest a category. A second check marks possible spam, personal details, harmful content or text that tries to instruct the software. None of this publishes an idea or rejects it. A moderator decides. The checks run on this machine. Plain English, retention, and the choices: [docs/smart-submissions.md](docs/smart-submissions.md).
+
+```
+cd app && node --import tsx --test tests/smart-submissions.test.ts
+cd app && npm run submissions:eval
+```
 ```
 
 ## After a box restart
