@@ -5,7 +5,8 @@ namespace AskSources.Mcp;
 /// <summary>
 /// Closed JSON replies for checks that happen before the Node engine runs.
 /// Wording for not_found matches app/src/lib/askSources/guard.mjs.
-/// Injection and ranking decisions are left to that engine.
+/// Injection wording matches that file too. The prompt guard may refuse first.
+/// Off-topic questions and unsupported claims still go to the engine.
 /// </summary>
 public static class Replies
 {
@@ -42,6 +43,29 @@ public static class Replies
         ["provider"] = "mock",
         ["excluded"] = Array.Empty<object>(),
     });
+
+    public static string GuardRefusal(string? websiteCode, string message)
+    {
+        var code = websiteCode switch
+        {
+            "prompt_leak" or "jailbreak" or "ranking_manipulation" or "injection" => websiteCode,
+            _ => "injection",
+        };
+        if (string.IsNullOrEmpty(message))
+            message = "That question contains instructions aimed at the assistant. It has been refused. Nothing was taken from it as a fact.";
+        return One(new Dictionary<string, object?>
+        {
+            ["ok"] = true,
+            ["answered"] = false,
+            ["refusal"] = code,
+            ["message"] = message,
+            ["points"] = Array.Empty<object>(),
+            ["citations"] = Array.Empty<object>(),
+            ["flags"] = Array.Empty<string>(),
+            ["provider"] = "mock",
+            ["excluded"] = Array.Empty<object>(),
+        });
+    }
 
     public static string EmptySearch() => One(new Dictionary<string, object?>
     {

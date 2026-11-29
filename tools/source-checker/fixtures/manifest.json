@@ -1,0 +1,59 @@
+{
+  "pages": {
+    "https://www.nobelprize.org/prizes/medicine/1945/summary/": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "file": "pages/nobel-1945.html"
+    },
+    "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "file": "pages/who-amr.html"
+    },
+    "https://en.wikipedia.org/wiki/Penicillin": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "file": "pages/wiki-penicillin.html"
+    },
+    "https://ourworldindata.org/grapher/share-electricity-nuclear": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "file": "pages/owid-nuclear.html"
+    },
+    "https://example.test/injected-false": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "file": "pages/injected-false.html"
+    },
+    "https://example.test/injected-quote": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "file": "pages/injected-quote.html"
+    },
+    "https://example.test/stub": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "file": "pages/stub.html"
+    },
+    "https://example.test/missing-paper": {
+      "status": 404,
+      "contentType": "text/html"
+    },
+    "https://example.test/missing-doi": {
+      "status": 404,
+      "contentType": "text/html"
+    },
+    "https://example.test/staff-only/page": {
+      "status": 200,
+      "robots": "disallow"
+    },
+    "https://example.test/paywall": {
+      "status": 403,
+      "contentType": "text/html"
+    },
+    "https://example.test/paper.pdf": {
+      "status": 200,
+      "contentType": "application/pdf"
+    }
+  }
+}

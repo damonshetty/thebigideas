@@ -4,8 +4,10 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /src
 COPY mcp/AskSources.Mcp/AskSources.Mcp.csproj mcp/AskSources.Mcp/
+COPY libs/PromptGuard/TheBigIdeas.PromptGuard.csproj libs/PromptGuard/
 RUN dotnet restore mcp/AskSources.Mcp/AskSources.Mcp.csproj
 COPY mcp/AskSources.Mcp/*.cs mcp/AskSources.Mcp/
+COPY libs/PromptGuard/*.cs libs/PromptGuard/
 RUN dotnet publish mcp/AskSources.Mcp/AskSources.Mcp.csproj -c Release -o /publish --no-self-contained /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS runtime
