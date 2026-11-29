@@ -38,16 +38,18 @@ test('a member can complete the submit form with the keyboard only', async ({ pa
   await tabUntil(page, '#title')
   await page.keyboard.type(run.submissionTitle)
   await expect(page.getByText('Check prior art (patent searches)')).toBeVisible()
-  await expect(page.locator('.similar')).toBeVisible()
+  // The form can show more than one note. Wait for the similar-ideas note, not every note.
+  await expect(page.getByRole('status').filter({ hasText: /No similar ideas found|Similar ideas already listed|very close to an idea/ })).toBeVisible()
   await tabUntil(page, '#description')
-  await page.keyboard.type('A keyboard-only sample. It is not a real idea and it asks for nothing confidential.')
+  await page.keyboard.type('A keyboard-only sample that solves the problem of sending a form without a mouse. It is not a real idea and it asks for nothing confidential.')
+  await expect(page.getByText('You may want to add')).toHaveCount(0)
   await tabUntil(page, '#category')
   await tabUntil(page, '#link')
   for (let n = 0; n < 4; n++) {
     await tabUntil(page, 'input[type="checkbox"]:not(:checked)')
     await page.keyboard.press('Space')
   }
-  await tabUntil(page, 'form.stack button.btn')
+  await tabUntil(page, 'form.stack button.btn:not(.ghost)')
   const label = await page.evaluate(() => document.activeElement?.textContent || '')
   expect(label).toContain('Submit for moderation')
   await page.keyboard.press('Enter')
