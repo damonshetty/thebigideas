@@ -65,10 +65,19 @@ Your choice is remembered on this device for about 6 months (in local storage, u
 ## Charts from Our World in Data (only if you click)
 Some idea pages can show a chart from Our World in Data (ourworldindata.org). The chart does not load until you click "Load chart". When you click, your browser connects directly to Our World in Data. They then receive your IP address and the usual browser information (such as browser type and the page you came from, where your browser sends it; we ask it not to). Our World in Data is not our processor; it handles that data under its own [privacy policy](https://ourworldindata.org/privacy-policy). If you don't click, nothing is sent to them. Every chart also has a plain link to the chart on their site.
 
+## Checks when you submit an idea
+
+When you submit an idea, this site runs checks on the computer that hosts it. They do not publish the idea and they do not reject it. A person still decides.
+
+One check turns the title and the description into a list of 384 numbers so we can see whether the idea is very close to one already on the site. We do not keep a list made from words you only typed and did not send. We keep the list for an idea you actually submit, and only so later submissions can be checked for duplicates. It is deleted when that submission is deleted. If the idea is published, the submission stays up under the Submission Licence without your name, and the list stays with that text. The list is not a score. It is not used to choose what you see, and it is not used for advertising. Your download includes the words you wrote. It does not include the numbers, or the moderator’s check notes.
+
+The other check looks for a missing one-line title, a missing explanation of the problem, and signs of spam, personal details, harmful content, or text that tries to instruct the software. It may suggest a category. It does not change your words. Anything it marks is shown to a moderator.
+
 ## How long we keep it
 - Account data: while your account is open. When you delete your account, it is removed within [30] days. Backups are overwritten within [90] days.
 - Posts: until you or we delete them. On account deletion they may be anonymised rather than removed, so that discussions still make sense.
 - Source or correction suggestions on facts: deleted with your account, or otherwise 12 months after a moderator has dealt with them (kept as a lead or rejected), then deleted automatically. Suggestions still waiting are not deleted by that timer. (Damon decided 6 Nov 2026.)
+- The list of numbers made from a submitted idea: kept only while that submission exists, then deleted with it. Not made for text you did not submit. A published submission kept under the Submission Licence keeps the list with the text, with your name removed.
 - IP addresses and logs: up to [12] months.
 - Moderation and legal records: up to [2] years, or longer if needed for a legal claim.
 
