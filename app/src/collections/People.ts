@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
-import { isStaff, ownOrStaff, signedIn, staffOnly, adminOnly, publishedContentOrStaff } from '../lib/access'
+import { isStaff, ownOrStaff, signedIn, staffOnly, adminOnly, publishedContentOrStaff, staffField } from '../lib/access'
+import { screenOnCreate, storeEmbeddingOnCreate } from '../lib/submissions/hooks'
 const setUser = ({ req, data, operation }: any) => {
   if (operation === 'create' && req.user && !isStaff(req.user)) data.user = req.user.id
   return data
@@ -60,6 +61,11 @@ export const Submissions: CollectionConfig = {
     { name: 'moderationStatus', type: 'select', defaultValue: 'pending', options: ['pending', 'changes_requested', 'published', 'rejected', 'withdrawn'],
       access: { create: ({ req }) => isStaff(req.user as any), update: ({ req }) => isStaff(req.user as any) } },
     { name: 'moderatorNotes', type: 'textarea', access: { read: ({ req }) => isStaff(req.user as any) } },
+    { name: 'screenFlags', type: 'text', access: { read: staffField, update: staffField }, admin: { readOnly: true, description: 'Automatic notes for the moderator. They never publish or reject the idea.' } },
+    { name: 'suggestedCategorySlug', type: 'text', access: { read: staffField, update: staffField }, admin: { readOnly: true, description: 'Nearest category from the local check. Not applied to the idea, and not a score.' } },
+    { name: 'duplicateMatches', type: 'json', access: { read: staffField, update: staffField }, admin: { readOnly: true, description: 'Likely duplicates: a public slug, or another submission’s id. No extra copy of the words.' } },
+    { name: 'screenVersion', type: 'text', access: { read: staffField, update: staffField }, admin: { readOnly: true, description: 'Which version of the local checks ran.' } },
+    { name: 'embeddingStored', type: 'checkbox', defaultValue: false, access: { read: staffField, update: staffField }, admin: { readOnly: true, description: 'A vector of the title and description is stored until this submission is deleted.' } },
   ],
   hooks: {
     beforeValidate: [({ req, data, operation }: any) => {
@@ -68,7 +74,8 @@ export const Submissions: CollectionConfig = {
         throw new Error('All declarations and the IP warning must be accepted.')
       return data
     }],
-    afterChange: [logStatus('submissions', 'moderationStatus')],
+    beforeChange: [screenOnCreate],
+    afterChange: [storeEmbeddingOnCreate, logStatus('submissions', 'moderationStatus')],
   },
 }
 export const Reports: CollectionConfig = {

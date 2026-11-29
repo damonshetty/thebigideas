@@ -13,7 +13,7 @@ export const PORTFOLIO_MESSAGE =
   'Sorry, this is turned off. The site is in portfolio mode: a read-only showcase, so sign-up, sign-in, voting, comments and submissions are switched off. Nothing was saved.'
 
 /** POST routes under /actions that portfolio mode refuses. Account export and delete stay on (data rights). */
-export const PORTFOLIO_BLOCKED_ACTIONS = ['signup', 'vote', 'comment', 'argument', 'submit', 'correction', 'report', 'forgot-password', 'similar', 'confirm-fact', 'moderate']
+export const PORTFOLIO_BLOCKED_ACTIONS = ['signup', 'vote', 'comment', 'argument', 'submit', 'submit-check', 'correction', 'report', 'forgot-password', 'similar', 'confirm-fact', 'moderate']
 
 /** True when portfolio mode must refuse this request. */
 export function portfolioBlocks(method: string, pathname: string, env?: Record<string, string | undefined>) {

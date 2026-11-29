@@ -77,7 +77,7 @@ This assessment is recorded here and reviewed annually or when there is a signif
 ## C. Children's safety measures in place
 1. Minimum age 13; age group (13–17 / 18+) captured at sign-up; unknown treated as under 18.
 2. High-privacy defaults locked for under-18s: display name only, no public profile, no DMs, no location, no personalised ads or profiling.
-3. All comments from under-18s pre-moderated; all submissions pre-moderated for everyone.
+3. All comments from under-18s pre-moderated; all submissions pre-moderated for everyone. A local check can mark possible spam, personal details, harmful content or an attempt to instruct the software, and a likely duplicate. That mark is only a note. It never publishes a submission and it never rejects one.
 4. Report button on every idea, comment and submission; moderation queue and log; response target [48 hours].
 5. Rate limits and vote anti-rigging checks; Turnstile bot check before launch.
 6. Age-appropriate privacy information (short version for young people in the Privacy Policy).
