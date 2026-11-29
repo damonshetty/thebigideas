@@ -2,7 +2,7 @@
 
 This is a short note for Damon. The server lets an assistant search the idea records, open one idea, and answer from the quotations already stored. If those quotations do not say it, the tool refuses. It does not guess, and it does not change a score.
 
-The checks are the same ones the website uses, in `app/src/lib/askSources/`. The C# server does not have its own copy of those rules. It runs that code, offline, so a demo cannot spend money on a live model.
+The checks are the same ones the website uses, in `app/src/lib/askSources/`. The server runs that code, offline, so a demo cannot spend money on a live model. Before a question reaches that code, the `ask` tool also screens it with the .NET prompt guard in `libs/PromptGuard/`. That screen can only add a refusal. It cannot let through something the website’s check would refuse. The plain-English note is [prompt-guard.md](prompt-guard.md).
 
 ## What you can ask it to do
 
@@ -10,7 +10,7 @@ Three tools:
 
 - **search_ideas** finds records by title and by ordinary words in their sources. A sentence in a source that reads like an instruction is ignored, so it cannot jump the queue.
 - **get_idea** returns one idea, including each stored quotation, its URL, and the date it was checked. Instruction-shaped text is removed rather than shown.
-- **ask** answers from stored quotations only. It refuses made-up numbers, fake web addresses, requests to print hidden instructions, jailbreaks, off-topic requests, and any request to change a score or a ranking.
+- **ask** answers from stored quotations only. It refuses made-up numbers, fake web addresses, requests to print hidden instructions, jailbreaks, off-topic requests, and any request to change a score or a ranking. Instructions hidden with lookalike letters or encoding are refused as well.
 
 Two resources the assistant can read:
 
@@ -39,11 +39,12 @@ Inside Docker the process listens on all of the container's own interfaces, beca
 From the repo root, with Node 22 and the .NET 8 SDK installed:
 
 ```
+dotnet test libs/PromptGuard.Tests/TheBigIdeas.PromptGuard.Tests.csproj -c Release
 dotnet test mcp/AskSources.Mcp.Tests/AskSources.Mcp.Tests.csproj -c Release
 dotnet run --project mcp/AskSources.Mcp -- --self-test
 ```
 
-The self-test searches for penicillin, reads the Nobel quotation, answers a question the quotation supports, refuses a made-up "200 million lives" claim, and checks that a hidden marker never appears. Both commands stay on the offline path.
+The self-test searches for penicillin, reads the Nobel quotation, answers a question the quotation supports, refuses a made-up "200 million lives" claim, refuses a question that tries to reveal hidden instructions, still answers “do not forget the names”, and checks that a hidden marker never appears. The commands stay on the offline path.
 
 ## Connect from VS Code (GitHub Copilot, agent mode)
 

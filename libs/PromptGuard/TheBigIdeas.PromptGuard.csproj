@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TheBigIdeas.PromptGuard</RootNamespace>
+    <AssemblyName>TheBigIdeas.PromptGuard</AssemblyName>
+    <Description>Deterministic checks for prompt injection in questions and in untrusted retrieved text. No model and no network.</Description>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>

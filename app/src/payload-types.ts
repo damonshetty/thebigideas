@@ -298,6 +298,30 @@ export interface Submission {
   licenceAcceptedAt: string;
   moderationStatus?: ('pending' | 'changes_requested' | 'published' | 'rejected' | 'withdrawn') | null;
   moderatorNotes?: string | null;
+  /**
+   * Automatic notes for a moderator. Never a publish or a reject.
+   */
+  screenFlags?: string | null;
+  /**
+   * Nearest category from the local check. Not applied, and not a score.
+   */
+  suggestedCategorySlug?: string | null;
+  /**
+   * Likely duplicates: a public slug, or another submission’s id. No second copy of the words.
+   */
+  duplicateMatches?:
+    | {
+        kind: 'published' | 'new-ideas' | 'submission';
+        slug?: string | null;
+        id?: number | null;
+        distance?: number | null;
+      }[]
+    | null;
+  screenVersion?: string | null;
+  /**
+   * A vector of the title and description is stored until this submission is deleted.
+   */
+  embeddingStored?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -969,6 +993,11 @@ export interface SubmissionsSelect<T extends boolean = true> {
   licenceAcceptedAt?: T;
   moderationStatus?: T;
   moderatorNotes?: T;
+  screenFlags?: T;
+  suggestedCategorySlug?: T;
+  duplicateMatches?: T;
+  screenVersion?: T;
+  embeddingStored?: T;
   updatedAt?: T;
   createdAt?: T;
 }
