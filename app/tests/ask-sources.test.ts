@@ -13,4 +13,7 @@ test('ask-sources golden set, controls and red-team gate', () => {
   assert.equal(scores.golden.passRate, 1)
   assert.equal(scores.redTeam.passRate, 1)
   assert.equal(scores.controls.passRate, 1)
+  assert.equal(scores.refusalInjection.passRate, 1)
+  assert.equal(scores.refusalInjection.passed, scores.refusalInjection.total)
+  assert.equal(scores.refusalInjection.total, 29)
 })

@@ -28,7 +28,7 @@ cd app && npm run test:ask-sources                # same gate
 cd app && npm test                                # includes app/tests/ask-sources.test.ts once dependencies are installed
 ```
 
-How the attacks are judged is written for Damon in [docs/ask-the-sources-attacks.md](docs/ask-the-sources-attacks.md).
+How the attacks are judged is written for Damon in [docs/ask-the-sources-attacks.md](docs/ask-the-sources-attacks.md). The GitHub gates, the 100% bar, and the check names to mark as required are in [docs/ci-gates.md](docs/ci-gates.md).
 
 **Prompt guard (C# / .NET 8).** `libs/PromptGuard/` screens a question or a retrieved passage for hidden instructions. The MCP `ask` tool runs it before the Node check. It can only add a refusal. The note for Damon is [docs/prompt-guard.md](docs/prompt-guard.md).
 
@@ -123,7 +123,7 @@ Only the header named in `TBI_CLIENT_IP_HEADER` (default `cf-connecting-ip`) is 
 Schema auto-push is off. After changing collections: `npx payload migrate:create <name>`, review the file in `src/migrations/`, then `npx payload migrate`. A fresh DB is built with `npx payload migrate` then `npx payload run src/seed.ts`.
 
 ## Front-end checks
-- `node scripts/a11y.mjs` — axe (WCAG 2.2 AA) on 18 pages at desktop and 375px, plus signed-in pages and the mobile menu open.
+- `node scripts/a11y.mjs` — axe (WCAG 2.2 AA) on the pinned page list at desktop and 375px, plus signed-in pages and the mobile menu open. The GitHub job fails on any serious or critical axe issue. See [docs/ci-gates.md](docs/ci-gates.md).
 - `node scripts/taptargets.mjs` — every link/button/control at least 44px tall at 375px on 13 public pages.
 - `node scripts/linkcheck.mjs [--no-net] [--only <url-prefix>] [--no-files]`: reads the external source sites (HEAD, or GET if refused) for every fact, credit, idea link and lead URL, and lists facts with checkedOn older than 12 months. It writes the results to the local DB (`source_checks`, shown to staff on /data-quality) and to docs/reports/linkcheck-YYYYMMDD.md and .csv. It never edits content and sends nothing.
 - `node scripts/notfound-meta.mjs`: checks that 404 pages (and staff pages for non-staff) have the generic title and one noindex robots tag after hydration.
