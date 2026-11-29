@@ -56,6 +56,7 @@ export type IdeaRecord = {
     resulting_score?: number | null
     range?: { low: number; high: number }
     tie_break_notes?: string
+    edit_history?: { edited_at?: string; criterion?: string; band_from?: string | null; band_to?: string | null; edited_why?: string }[]
   }
 }
 
@@ -69,7 +70,7 @@ export function currentSummary(r: IdeaRecord): string {
 }
 
 /** Band range for method v0.1. Missing criteria add 0 to the low end and their full weight to the high end. */
-export function computeBandRange(bands: Record<string, [number, number] | null | undefined>, criteria = METHOD_V01) {
+export function computeBandRange(bands: Record<string, [number, number] | null | undefined>, criteria: readonly { key: string; weight: number }[] = METHOD_V01) {
   const totalW = criteria.reduce((s, c) => s + c.weight, 0)
   if (totalW !== 100) throw new Error(`weights must total 100, got ${totalW}`)
   let low = 0, high = 0
@@ -125,6 +126,15 @@ export function validateRecord(r: IdeaRecord): string[] {
 export function loadRecords(dir: string): IdeaRecord[] {
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
   return files.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as IdeaRecord)
+}
+
+const RECORD_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+/** One research record by slug. Refuses anything that is not a plain slug, and returns null when the file is missing or unreadable. */
+export function readIdeaRecord(dir: string, slug: string): IdeaRecord | null {
+  if (!RECORD_SLUG.test(slug)) return null
+  const file = path.join(path.resolve(dir), `${slug}.json`)
+  if (!fs.existsSync(file)) return null
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')) as IdeaRecord } catch { return null }
 }
 
 export function archiveDateFromUrl(url?: string): string {

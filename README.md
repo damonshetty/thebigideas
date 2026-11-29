@@ -30,9 +30,15 @@ cd app && npm test                                # includes app/tests/ask-sourc
 
 How the attacks are judged is written for Damon in [docs/ask-the-sources-attacks.md](docs/ask-the-sources-attacks.md).
 
+**Prompt guard (C# / .NET 8).** `libs/PromptGuard/` screens a question or a retrieved passage for hidden instructions. The MCP `ask` tool runs it before the Node check. It can only add a refusal. The note for Damon is [docs/prompt-guard.md](docs/prompt-guard.md).
+
+```
+dotnet test libs/PromptGuard.Tests/TheBigIdeas.PromptGuard.Tests.csproj -c Release
+```
+
 Staff see totals, refusals, speed, faithfulness, estimated cost and the eval scores on `/data-quality`. What each number means, and how to turn Azure Monitor on later: [docs/ai-quality-dashboard.md](docs/ai-quality-dashboard.md).
 
-**MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
+**MCP server (stdio, local).** C# / .NET 8, official `ModelContextProtocol` SDK, tools `search_ideas`, `get_idea` and `ask`. It screens the question with the prompt guard, then calls the same Node engine and forces the offline path, so the server process does not spend on a live model. Needs Node on `PATH` and the .NET 8 SDK.
 
 ```
 dotnet run --project mcp/AskSources.Mcp -- --self-test
@@ -59,6 +65,15 @@ Search still finds close spellings and other names. It can also find an idea whe
 ```
 cd app && npm run embeddings:reindex     # local database on port 5544 only; skips text that has not changed
 cd app && npm run embeddings:eval        # needs DATABASE_URL pointing at a local Postgres with pgvector
+
+## Smart submissions
+
+The New Ideas form can warn about a near-duplicate, a missing one-line summary or a missing problem, and it can suggest a category. A second check marks possible spam, personal details, harmful content or text that tries to instruct the software. None of this publishes an idea or rejects it. A moderator decides. The checks run on this machine. Plain English, retention, and the choices: [docs/smart-submissions.md](docs/smart-submissions.md).
+
+```
+cd app && node --import tsx --test tests/smart-submissions.test.ts
+cd app && npm run submissions:eval
+```
 ```
 
 ## After a box restart
