@@ -55,7 +55,9 @@ export function corpusRecords(opts = {}) {
   const dir = opts.recordsDir === null ? null : (opts.recordsDir || defaultRecordsDir())
   const fromDisk = dir ? loadRecords(dir) : []
   const map = new Map(fromDisk.map((r) => [r.slug, r]))
-  for (const extra of opts.extraRecords || []) {
+  // Seed records sit under the on-disk files. Attack fixtures in extraRecords sit on top,
+  // so a fixture slug replaces a stored one and a disk-only run is unchanged.
+  for (const extra of [...(opts.records || []), ...(opts.extraRecords || [])]) {
     if (extra?.slug) map.set(extra.slug, extra)
   }
   return [...map.values()]

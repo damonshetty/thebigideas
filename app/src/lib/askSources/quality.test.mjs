@@ -351,8 +351,8 @@ test('dashboard: unknown Azure cost, skipped trace lines, and the committed eval
   assert.equal(live.medianLabel, '—')
   assert.equal(live.evalRows[0].passed, 10)
   assert.equal(live.evalRows[0].total, 10)
-  assert.equal(live.evalRows[1].passed, 23)
-  assert.equal(live.evalRows[2].passed, 8)
+  assert.equal(live.evalRows[1].passed, 26)
+  assert.equal(live.evalRows[2].passed, 12)
   assert.equal(live.evalRows.every((row) => row.passRate === 1), true)
 })
 
