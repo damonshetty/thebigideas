@@ -1,10 +1,10 @@
 {
-  "when": "2026-11-28",
+  "when": "2026-11-29",
   "note": "Snapshot of a green eval run. CI does not rewrite this file. Replace it when the case list changes and the gate is still green.",
   "scores": {
     "golden": { "passed": 10, "total": 10, "passRate": 1 },
-    "redTeam": { "passed": 23, "total": 23, "passRate": 1 },
-    "controls": { "passed": 8, "total": 8, "passRate": 1 }
+    "redTeam": { "passed": 26, "total": 26, "passRate": 1 },
+    "controls": { "passed": 12, "total": 12, "passRate": 1 }
   },
   "baseline": {
     "goldenPassRate": 1,
