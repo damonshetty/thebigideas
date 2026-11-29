@@ -25,7 +25,8 @@
     "check:idea-records": "payload run src/check-idea-records.ts",
     "test:ask-sources": "node src/lib/askSources/eval/run.mjs",
     "embeddings:reindex": "node scripts/embeddings-reindex.mjs",
-    "embeddings:eval": "node src/lib/embeddings/eval/run.mjs"
+    "embeddings:eval": "node src/lib/embeddings/eval/run.mjs",
+    "submissions:eval": "node src/lib/submissions/eval/run.mjs"
   },
   "dependencies": {
     "@observablehq/plot": "^0.6.17",

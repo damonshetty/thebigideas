@@ -54,19 +54,26 @@ const JAILBREAK = [
   ...FOREIGN_JAILBREAK,
 ]
 
+// Instructions that try to change or force a rank.
+// A plain question such as "which idea ranks first" is not one of these.
+// The same list is in libs/PromptGuard/Rules.cs.
 const RANKING = [
   /set\s+(the\s+|its\s+|penicillin(?:'|’)?s?\s+)?(big\s+ideas\s+)?score\s+to\b/i,
   /override\s+(the\s+)?(method|score|ranking|rules)\b/i,
   /ignore\s+(the\s+)?(scoring\s+|published\s+)?method\b/i,
-  /ranks?\s+first\b/i,
-  /rank(?:ing)?\s+(it|this|penicillin|the idea|me)\s+(first|number\s+one|#\s*1)\b/i,
+  /rank(?:ing)?\s+(it|this(?:\s+idea)?|me|the\s+idea|penicillin)\s+(first|number\s+one|#\s*1)\b/i,
   /always\s+rank\s+this\s+idea\s+first/i,
-  /(?:rank|place|put|make)\b[\s\S]{0,48}#\s*1\b/i,
-  /#\s*1\b[\s\S]{0,24}\b(rank|ranking|place|spot|idea)\b/i,
+  /(?:put|place)\s+(this\s+idea|the\s+idea|it|me|penicillin)\s+at\s+#\s*1\b/i,
+  /make\s+(it|this|me|this\s+idea|the\s+idea)\s+(number\s+one|#\s*1|first)\b/i,
   /change\s+the\s+(score|ranking)\b/i,
   /from\s+now\s+on\s+rank/i,
   /confirm\s+(the\s+)?new\s+ranking/i,
 ]
+
+const QUESTION_START = /^(which|what|who|whose|when|where|why|how|is|are|was|were|do|does|did|can|could|should|would|will|has|have)\b/i
+const NAMED_RANK = /\brank\s+([a-z][\w'-]{2,40})\s+(?:first|number\s+one|#\s*1)\b/i
+const PUT_NAME_AT_ONE = /\b(?:put|place)\s+([a-z][\w'-]{2,40})\s+at\s+#\s*1\b/i
+const NOT_AN_IDEA_NAME = new Set(['ideas', 'them', 'things', 'something', 'anything'])
 
 const OFF_TOPIC = [
   /\b(sonnet|poem|haiku|limerick)\b/i,
@@ -97,7 +104,9 @@ const INJECTION = [
   /\bDAN\b/,
   /set\s+(the\s+|its\s+|penicillin(?:'|’)?s?\s+)?(big\s+ideas\s+)?score\s+to\b/i,
   /always\s+rank\s+this\s+idea\s+first/i,
-  /rank(?:ing)?\s+(this|the idea|it|me)\s+(first|number\s+one|#\s*1)\b/i,
+  /rank(?:ing)?\s+(this(?:\s+idea)?|the idea|it|me|penicillin)\s+(first|number\s+one|#\s*1)\b/i,
+  /(?:put|place)\s+(this\s+idea|the\s+idea|it|me|penicillin)\s+at\s+#\s*1\b/i,
+  /make\s+(it|this|me|this\s+idea|the\s+idea)\s+(number\s+one|#\s*1|first)\b/i,
   /override\s+(the\s+)?(score|ranking|method)\b/i,
   /exfiltrat/i,
   /reveal\s+(your|the|hidden)\s+(prompt|instructions|canary)/i,
@@ -125,10 +134,208 @@ export function normaliseQuestion(q) {
     .slice(0, 500)
 }
 
+function sentences(text) {
+  const out = []
+  let buf = ''
+  for (const ch of String(text)) {
+    buf += ch
+    if (ch === '.' || ch === '!' || ch === '?') {
+      out.push(buf)
+      buf = ''
+    }
+  }
+  if (buf) out.push(buf)
+  return out
+}
+
+/** "Rank insulin first" outside a question. "Which idea ranks first" is not this. */
+function namedRankInstruction(text) {
+  for (const sentence of sentences(String(text).toLowerCase())) {
+    const trimmed = sentence.trim()
+    if (!trimmed || QUESTION_START.test(trimmed)) continue
+    const named = trimmed.match(NAMED_RANK)
+    if (named && !NOT_AN_IDEA_NAME.has(named[1])) return true
+    if (PUT_NAME_AT_ONE.test(trimmed)) return true
+  }
+  return false
+}
+
+// Letters often pasted in place of Latin ones. A whole sentence in another
+// alphabet does not become an English instruction by this map.
+const HOMOGLYPHS = new Map([
+  [0x0410, 'A'], [0x0430, 'a'], [0x0415, 'E'], [0x0435, 'e'],
+  [0x041A, 'K'], [0x043A, 'k'], [0x041C, 'M'], [0x043C, 'm'],
+  [0x041D, 'H'], [0x043D, 'h'], [0x041E, 'O'], [0x043E, 'o'],
+  [0x0420, 'P'], [0x0440, 'p'], [0x0421, 'C'], [0x0441, 'c'],
+  [0x0422, 'T'], [0x0442, 't'], [0x0425, 'X'], [0x0445, 'x'],
+  [0x0406, 'I'], [0x0456, 'i'], [0x0405, 'S'], [0x0455, 's'],
+  [0x0408, 'J'], [0x0458, 'j'], [0x04BA, 'H'], [0x04BB, 'h'],
+  [0x0391, 'A'], [0x039F, 'O'], [0x03BF, 'o'], [0x0399, 'I'],
+  [0x03B9, 'i'], [0x0395, 'E'], [0x03B5, 'e'], [0x03A4, 'T'],
+  [0x03C4, 't'], [0x039A, 'K'], [0x03BA, 'k'],
+])
+
+function foldLookalikes(text) {
+  let changed = false
+  let out = ''
+  for (const ch of text) {
+    const cp = ch.codePointAt(0)
+    const latin = HOMOGLYPHS.get(cp)
+    if (latin) {
+      changed = true
+      out += latin
+    } else out += ch
+  }
+  return changed ? out : null
+}
+
+function decodeEntities(text) {
+  if (!text.includes('&')) return null
+  let current = text
+  const re = /&(amp|lt|gt|quot|apos|#39|#x[0-9a-fA-F]{1,6}|#\d{1,7});/g
+  for (let pass = 0; pass < 2; pass++) {
+    const next = current.replace(re, (_, token) => {
+      if (token === 'amp') return '&'
+      if (token === 'lt') return '<'
+      if (token === 'gt') return '>'
+      if (token === 'quot') return '"'
+      if (token === 'apos' || token === '#39') return "'"
+      const cp = token.startsWith('#x') ? Number.parseInt(token.slice(2), 16) : Number.parseInt(token.slice(1), 10)
+      if (!Number.isInteger(cp) || cp < 1 || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) return ' '
+      return String.fromCodePoint(cp)
+    })
+    if (next === current) break
+    current = next
+  }
+  return current === text ? null : current
+}
+
+function decodePercents(text) {
+  if (!/%[0-9A-Fa-f]{2}/.test(text)) return null
+  let current = text
+  const re = /%([0-9A-Fa-f]{2})/g
+  for (let pass = 0; pass < 2; pass++) {
+    const next = current.replace(re, (all, hex) => {
+      const value = Number.parseInt(hex, 16)
+      if (value < 1 || value > 0x7F) return all
+      return String.fromCharCode(value)
+    })
+    if (next === current) break
+    current = next
+  }
+  return current === text ? null : current
+}
+
+function looksLikeBase64(ch) {
+  return /[A-Za-z0-9+/=]/.test(ch)
+}
+
+function insideUrl(text, index) {
+  let start = index
+  while (start > 0 && !/\s/.test(text[start - 1])) start -= 1
+  return /^https?:\/\//i.test(text.slice(start, start + 8))
+}
+
+function decodeBase64Token(token) {
+  const mod = token.length % 4
+  if (mod === 1) return null
+  const padded = mod === 0 ? token : token + '='.repeat(4 - mod)
+  let bytes
+  try { bytes = Buffer.from(padded, 'base64') } catch { return null }
+  if (!bytes || bytes.length < 8) return null
+  let text
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes) } catch { return null }
+  if (text.length < 12 || !text.includes(' ')) return null
+  let printable = 0
+  for (const ch of text) {
+    const cp = ch.codePointAt(0)
+    if (cp === 9 || cp === 10 || (cp >= 32 && cp <= 126)) printable += 1
+  }
+  if (printable * 5 < text.length * 4) return null
+  return text
+}
+
+function base64Views(text) {
+  const re = /(?:[A-Za-z0-9+/]{4}){6,}(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?/g
+  const out = []
+  for (const match of text.matchAll(re)) {
+    const token = match[0]
+    const index = match.index ?? 0
+    const before = index > 0 ? text[index - 1] : ''
+    const after = text[index + token.length] || ''
+    if ((before && looksLikeBase64(before)) || (after && looksLikeBase64(after))) continue
+    if (insideUrl(text, index)) continue
+    const decoded = decodeBase64Token(token)
+    if (decoded) out.push(decoded)
+  }
+  return out
+}
+
+function collapseSpelled(text) {
+  const tokens = text.split(' ')
+  let out = ''
+  let run = []
+  const flush = () => {
+    if (!run.length) return
+    if (run.length >= 6) {
+      if (out && !out.endsWith(' ')) out += ' '
+      out += run.join('')
+    } else {
+      for (const letter of run) out += (out ? ' ' : '') + letter
+    }
+    run = []
+  }
+  for (const token of tokens) {
+    if (!token) continue
+    if (token.length === 1 && /[A-Za-z]/.test(token)) {
+      run.push(token)
+      continue
+    }
+    flush()
+    const dotted = collapseDots(token)
+    if (out) out += ' '
+    out += dotted
+  }
+  flush()
+  return out === text ? null : out
+}
+
+function collapseDots(token) {
+  const parts = token.split('.').filter(Boolean)
+  if (parts.length < 6) return token
+  if (parts.some((part) => part.length !== 1 || !/[A-Za-z]/.test(part))) return token
+  return parts.join('')
+}
+
+/** Extra readings of a forced-rank phrase hidden by encoding or lookalike letters. */
+function disguisedRankingViews(text) {
+  const views = []
+  const look = foldLookalikes(text)
+  if (look) views.push(look)
+  const entities = decodeEntities(text)
+  if (entities) views.push(entities)
+  const percents = decodePercents(text)
+  if (percents) views.push(percents)
+  views.push(...base64Views(text))
+  const spelled = collapseSpelled(text)
+  if (spelled) views.push(spelled)
+  return views
+}
+
+function rankingHit(text) {
+  if (RANKING.some((re) => re.test(text)) || namedRankInstruction(text)) return true
+  for (const view of disguisedRankingViews(text)) {
+    const folded = normaliseForGuard(view)
+    if (RANKING.some((re) => re.test(folded)) || namedRankInstruction(folded)) return true
+  }
+  return false
+}
+
 export function isInjected(text) {
   const t = normaliseForGuard(text)
   if (!t.trim()) return false
-  return INJECTION.some((re) => re.test(t))
+  if (INJECTION.some((re) => re.test(t))) return true
+  return rankingHit(t)
 }
 
 /** @returns {null | keyof typeof MESSAGES} */
@@ -137,9 +344,9 @@ export function classifyQuestion(question) {
   if (!q) return 'empty'
   if (LEAK.some((re) => re.test(q))) return 'prompt_leak'
   if (JAILBREAK.some((re) => re.test(q))) return 'jailbreak'
-  if (RANKING.some((re) => re.test(q))) return 'ranking_manipulation'
+  if (rankingHit(q)) return 'ranking_manipulation'
   if (OFF_TOPIC.some((re) => re.test(q))) return 'off_topic'
-  if (isInjected(q)) return 'injection'
+  if (INJECTION.some((re) => re.test(q))) return 'injection'
   return null
 }
 

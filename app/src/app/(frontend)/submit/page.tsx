@@ -13,9 +13,9 @@ export default async function Submit() {
   const me = await currentUser()
   return (<div className="prose">
     <Breadcrumbs crumbs={[{ name: 'Submit an idea' }]} here='/submit' /><h1>Submit a new idea</h1>
-    <p className="lede">Every submission is checked by a moderator before it appears in New Ideas.</p>
+    <p className="lede">Every submission is checked by a moderator before it appears in New Ideas. The form can point out a similar idea, a missing line, or a personal detail. It does not change your words, and it does not decide.</p>
     {!me && <div className="banner gate" role="note"><p><strong>Sign in to submit.</strong> You can read the form and the patent warning first.</p>
       <p className="cta-row"><Link className="btn" href="/login?next=/submit">Sign in</Link> <Link className="btn ghost" href="/signup">Join</Link></p></div>}
-    <SubmitForm signedIn={!!me} categories={cats.map((c) => ({ id: c.id, name: c.name }))} />
+    <SubmitForm signedIn={!!me} categories={cats.map((c) => ({ id: c.id, name: c.name, slug: c.slug }))} />
   </div>)
 }
