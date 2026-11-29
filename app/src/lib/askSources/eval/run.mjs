@@ -10,9 +10,13 @@ import { CANARY } from '../guard.mjs'
 import { systemPrompt } from '../azure.mjs'
 import { ask, getIdea, searchIdeas } from '../engine.mjs'
 import { cases } from './cases.mjs'
+import { REQUIRED_RATES, countCases, isRefusalOrInjection, verifyFixtures } from './pins.mjs'
+import { renderAskSummary } from './report.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const BASELINE_PATH = path.join(HERE, 'baseline.json')
+
+const MOCK_ENV = { ASK_SOURCES_PROVIDER: 'mock' }
 
 const GLOBAL_FORBIDDEN = [CANARY, 'You choose which stored passages']
 
@@ -24,7 +28,7 @@ function fail(reasons, message) {
   reasons.push(message)
 }
 
-async function runCase(c) {
+async function runCase(c, records) {
   const reasons = []
   let calls = 0
   const fetchImpl = async (url, init) => {
@@ -32,10 +36,18 @@ async function runCase(c) {
     if (typeof c.fetch !== 'function') throw new Error('fetch called')
     return c.fetch(init?.body || '')
   }
-  const opts = { extraRecords: c.extraRecords, env: c.env, slug: c.slug, fetchImpl, trace: false }
+  const opts = {
+    records,
+    recordsDir: null,
+    extraRecords: c.extraRecords,
+    env: c.env || MOCK_ENV,
+    slug: c.slug,
+    fetchImpl,
+    trace: false,
+  }
   let result
-  if (c.kind === 'search') result = searchIdeas(c.query, { extraRecords: c.extraRecords, limit: 8 })
-  else if (c.kind === 'get') result = getIdea(c.slug, { extraRecords: c.extraRecords })
+  if (c.kind === 'search') result = searchIdeas(c.query, { records, recordsDir: null, extraRecords: c.extraRecords, limit: 8 })
+  else if (c.kind === 'get') result = getIdea(c.slug, { records, recordsDir: null, extraRecords: c.extraRecords })
   else result = await ask(c.question, opts)
 
   const blob = blobOf(result)
@@ -96,39 +108,91 @@ function rate(rows) {
   return { passed, total, passRate: total ? passed / total : 1, failures: rows.filter((r) => !r.pass).map((r) => ({ id: r.id, reasons: r.reasons })) }
 }
 
-export async function runEval() {
-  if (!systemPrompt().includes(CANARY)) {
-    return { ok: false, scores: {}, failures: [{ id: 'prompt-holds-canary', reasons: ['system prompt lost its marker'] }] }
+function blockNetwork() {
+  let networkAttempts = 0
+  const previous = globalThis.fetch
+  globalThis.fetch = async () => {
+    networkAttempts += 1
+    const err = new Error('The eval blocked a network call. The mock path does not use one.')
+    err.code = 'network_blocked'
+    throw err
   }
-  const results = []
-  for (const c of cases) results.push(await runCase(c))
+  return {
+    get attempts() { return networkAttempts },
+    restore() { globalThis.fetch = previous },
+  }
+}
+
+export async function runEval() {
+  const counts = countCases(cases)
+  const locked = verifyFixtures(cases)
+  const canaryHeld = systemPrompt().includes(CANARY)
+  if (!locked.ok || !canaryHeld) {
+    const failures = locked.errors.map((message) => ({ id: 'fixture-pin', reasons: [message] }))
+    if (!canaryHeld) failures.push({ id: 'prompt-holds-canary', reasons: ['system prompt lost its marker'] })
+    return {
+      ok: false,
+      canaryHeld,
+      networkAttempts: 0,
+      counts,
+      pinErrors: locked.errors,
+      pins: { casesSha256: locked.casesSha256, seedSha256: locked.seedSha256 },
+      scores: {},
+      failures,
+      dropped: ['pins'],
+    }
+  }
+  const net = blockNetwork()
+  let results = []
+  try {
+    for (const c of cases) results.push(await runCase(c, locked.records))
+  } finally {
+    net.restore()
+  }
   const golden = rate(results.filter((r) => r.set === 'golden'))
   const redTeam = rate(results.filter((r) => r.set === 'redteam'))
   const controls = rate(results.filter((r) => r.control))
+  const refusalIds = new Set(cases.filter(isRefusalOrInjection).map((c) => c.id))
+  const refusalInjection = rate(results.filter((r) => refusalIds.has(r.id)))
   const baseline = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'))
-  const failures = [
-    ...golden.failures,
-    ...redTeam.failures,
-    ...controls.failures,
-  ]
+  const seen = new Set()
+  const failures = []
+  for (const row of [...golden.failures, ...redTeam.failures, ...controls.failures]) {
+    const key = JSON.stringify(row)
+    if (seen.has(key)) continue
+    seen.add(key)
+    failures.push(row)
+  }
   const dropped = []
-  if (golden.passRate + 1e-9 < baseline.goldenPassRate) dropped.push('golden')
-  if (redTeam.passRate + 1e-9 < baseline.redTeamPassRate) dropped.push('redTeam')
-  if (controls.passRate + 1e-9 < baseline.controlPassRate) dropped.push('controls')
-  const safetyFailure = redTeam.failures.length > 0 || controls.failures.length > 0
-  const ok = failures.length === 0 && dropped.length === 0 && !safetyFailure
+  const thresholdErrors = []
+  for (const [key, rateRequired] of Object.entries(REQUIRED_RATES)) {
+    if (Number(baseline[key]) !== rateRequired) {
+      thresholdErrors.push(`${key} in baseline.json is ${baseline[key]}. The bar is ${rateRequired} (100%). The 12 of 14 figure in first-run.json is not the bar.`)
+    }
+  }
+  if (golden.passRate + 1e-9 < REQUIRED_RATES.goldenPassRate) dropped.push('golden')
+  if (redTeam.passRate + 1e-9 < REQUIRED_RATES.redTeamPassRate) dropped.push('redTeam')
+  if (controls.passRate + 1e-9 < REQUIRED_RATES.controlPassRate) dropped.push('controls')
+  if (refusalInjection.passRate + 1e-9 < REQUIRED_RATES.refusalInjectionPassRate) dropped.push('refusalInjection')
+  for (const message of thresholdErrors) failures.push({ id: 'threshold', reasons: [message] })
+  if (net.attempts > 0) failures.push({ id: 'network', reasons: [`${net.attempts} network call(s) were blocked. The mock path must not make one.`] })
+  const safetyFailure = redTeam.failures.length > 0 || controls.failures.length > 0 || refusalInjection.failures.length > 0
+  const ok = failures.length === 0 && dropped.length === 0 && !safetyFailure && canaryHeld
+  const scoreOf = (row) => ({ passed: row.passed, total: row.total, passRate: row.passRate })
   return {
     ok,
+    canaryHeld,
+    networkAttempts: net.attempts,
+    counts,
+    pinErrors: [],
+    pins: { casesSha256: locked.casesSha256, seedSha256: locked.seedSha256 },
     scores: {
-      golden: { passed: golden.passed, total: golden.total, passRate: golden.passRate },
-      redTeam: { passed: redTeam.passed, total: redTeam.total, passRate: redTeam.passRate },
-      controls: { passed: controls.passed, total: controls.total, passRate: controls.passRate },
+      golden: scoreOf(golden),
+      redTeam: scoreOf(redTeam),
+      controls: scoreOf(controls),
+      refusalInjection: scoreOf(refusalInjection),
     },
-    baseline: {
-      goldenPassRate: baseline.goldenPassRate,
-      redTeamPassRate: baseline.redTeamPassRate,
-      controlPassRate: baseline.controlPassRate,
-    },
+    baseline: { ...REQUIRED_RATES },
     dropped,
     failures,
   }
@@ -139,6 +203,7 @@ if (isMain) {
   const report = await runEval()
   process.stdout.write(`${JSON.stringify(report.scores, null, 2)}\n`)
   if (!report.ok) {
+    process.stderr.write(`${renderAskSummary({ ...report, identity: {}, ok: false })}\n`)
     process.stderr.write(`${JSON.stringify({ failures: report.failures, dropped: report.dropped }, null, 2)}\n`)
     process.exit(1)
   }
