@@ -42,3 +42,6 @@ app/.cache/
 
 # CI gate results (rewritten on each run; GitHub keeps a copy as an artifact)
 ci-results/
+
+# Local output of infra/azure-appservice/check-b1-memory.sh
+infra/azure-appservice/memory-check-last.txt

@@ -1,4 +1,6 @@
 # thebigideas.org: LOCAL build (private preview, not deployed)
+
+The chosen live hosting plan (not applied yet) is Azure App Service B1 Linux in UK South with a free Supabase database. Steps: [docs/deploy-azure-appservice.md](docs/deploy-azure-appservice.md).
 A public reference site that ranks humanity's big ideas in two ways: an evidence-based **Big Ideas Score**, worked out from human-confirmed, sourced facts using a published and versioned method (v0.1, trial), and a separate, opinion-based **People's rank** from member votes. It is built with Next.js 16, Payload CMS v3 and PostgreSQL, a local cluster standing in for Supabase.
 
 **For recruiters and hiring managers:** read [docs/case-study.md](docs/case-study.md). It covers the architecture, the scoring method, the sourcing pipeline, the tests, the reviewer loop, the UK compliance work and the backups, and marks what is still planned.

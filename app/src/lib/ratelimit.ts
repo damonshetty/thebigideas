@@ -67,10 +67,10 @@ export async function limit(key: string, max: number, windowSec: number, now = D
 
 /** Trust ONLY the configured client-IP header.
  *  Default is CF-Connecting-IP, which Cloudflare sets and a visitor cannot forge.
- *  On Vercel set TBI_CLIENT_IP_HEADER=x-forwarded-for. Vercel overwrites that
- *  header with the visitor's public IP (x-real-ip is the same address). The
- *  first address in the list is the one we keep. A missing or malformed value
- *  shares the 'unknown' bucket. */
+ *  On Vercel or Azure App Service set TBI_CLIENT_IP_HEADER=x-forwarded-for.
+ *  Both platforms set that header to the visitor's public IP (on Vercel,
+ *  x-real-ip is the same address). The first address in the list is the one
+ *  we keep. A missing or malformed value shares the 'unknown' bucket. */
 export const clientIpHeader = () => (process.env.TBI_CLIENT_IP_HEADER || 'cf-connecting-ip').toLowerCase()
 export const clientIp = (h: Headers, header = clientIpHeader()) => {
   const v = (h.get(header) || '').split(',')[0].trim()

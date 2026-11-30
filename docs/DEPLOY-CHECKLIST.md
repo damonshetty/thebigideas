@@ -29,6 +29,7 @@ All four must be done and ticked before anything else happens.
 
 ## 2. Deploy
 
+- [ ] For the chosen Azure App Service plan, follow `docs/deploy-azure-appservice.md`. Do not create Azure resources until Damon has confirmed the monthly cost.
 - [ ] Run migrations against the target database, but only after step 0 has been done for **that** database.
 - [ ] Deploy the commit you noted. Smoke test the home page, one idea page, sign-in and `/robots.txt`.
 - [ ] Record what was deployed and when: the commit, the dump name, its sha256 and the time (UK).

@@ -1,10 +1,10 @@
 # An Azure sketch for The Big Ideas
 
-One possible option, not deployed. The chosen plan is in PR #5.
+This folder is a larger Container Apps and Azure Postgres drawing. It has not been deployed, and it is **not** the chosen plan.
 
-This note is for Damon. It describes a drawing of one way the site could run on Microsoft Azure. The drawing is in `infra/azure-option/`. Nothing in that folder has been created in Azure. No one signed in. No subscription was used. No money has been spent. The website itself is unchanged.
+The chosen plan, from 30 November 2026, is Linux App Service B1 in UK South with a free Supabase database. The steps for that plan are in `docs/deploy-azure-appservice.md`. The slim Bicep is in `infra/azure-appservice/`. Do not apply `infra/azure-option/` for that deploy.
 
-Draft pull request 5 is still the plan for going live. That draft prepares Vercel’s Hobby plan and a Supabase Postgres project in London. This note does not replace it, and it does not change any file that draft owns.
+This note is for Damon. It describes a drawing of one way the site could run on Microsoft Azure Container Apps with Azure Database for PostgreSQL. The drawing is in `infra/azure-option/`. Nothing in that folder has been created in Azure. No one signed in. No subscription was used. No money has been spent.
 
 ## What each part is for
 

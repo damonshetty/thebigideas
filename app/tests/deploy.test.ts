@@ -37,6 +37,24 @@ test('Supabase transaction pooler and Vercel use one SSL connection', () => {
   assert.equal(direct.ssl?.rejectUnauthorized, false)
 })
 
+test('Azure App Service uses a small SSL pool of five, including the session pooler', () => {
+  const session = 'postgresql://postgres.example:placeholder@aws-0-eu-west-2.pooler.supabase.com:5432/postgres'
+  const azureSession = databasePoolConfig({ WEBSITE_INSTANCE_ID: 'instance-1', DATABASE_URL: session })
+  assert.equal(azureSession.max, 5)
+  assert.equal(azureSession.idleTimeoutMillis, 30_000)
+  assert.equal(azureSession.ssl?.rejectUnauthorized, false)
+  const azureTx = databasePoolConfig({
+    WEBSITE_INSTANCE_ID: 'instance-1',
+    DATABASE_URL: 'postgresql://postgres.example:placeholder@aws-0-eu-west-2.pooler.supabase.com:6543/postgres',
+  })
+  assert.equal(azureTx.max, 5)
+  // A missing Azure marker still keeps the serverless one-connection pool on 6543.
+  assert.equal(
+    databasePoolConfig({ DATABASE_URL: 'postgresql://postgres.example:placeholder@aws-0-eu-west-2.pooler.supabase.com:6543/postgres' }).max,
+    1,
+  )
+})
+
 test('migrations reject the transaction pooler', () => {
   assert.match(migrationTargetProblem(''), /port 6543/)
   assert.match(migrationTargetProblem('postgresql://postgres.example:placeholder@aws-0-eu-west-2.pooler.supabase.com:6543/postgres'), /port 6543/)
@@ -118,4 +136,25 @@ test('deploy:content dry-run writes nothing and needs no database', () => {
   assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`)
   assert.match(r.stdout, /dry-run/)
   assert.match(r.stdout, /published ideas: 0/)
+})
+
+test('the production Dockerfile and slim Bicep do not contain secrets or a live deploy', () => {
+  const repo = path.resolve(appDir, '..')
+  const dockerfile = fs.readFileSync(path.join(repo, 'app/Dockerfile'), 'utf8')
+  const bicep = fs.readFileSync(path.join(repo, 'infra/azure-appservice/main.bicep'), 'utf8')
+  const workflow = fs.readFileSync(path.join(repo, '.github/workflows/ghcr-web.yml'), 'utf8')
+  const script = fs.readFileSync(path.join(repo, 'infra/azure-appservice/deploy.sh'), 'utf8')
+  for (const text of [dockerfile, bicep, workflow, script]) {
+    assert.doesNotMatch(text, /postgresql:\/\/[^\s:]+:[^\s@]+@/i)
+    assert.doesNotMatch(text, /ghp_[A-Za-z0-9]+/)
+    assert.doesNotMatch(text, /AZURE_OPENAI_API_KEY=./)
+  }
+  assert.match(dockerfile, /onnxruntime|@xenova\/transformers|EMBEDDINGS_CACHE_DIR/)
+  assert.match(bicep, /sku:[\s\S]*name: 'B1'/)
+  assert.match(bicep, /PORTFOLIO_MODE/)
+  assert.match(bicep, /x-forwarded-for/)
+  assert.doesNotMatch(bicep, /AZURE_OPENAI_/)
+  assert.match(workflow, /workflow_dispatch/)
+  assert.doesNotMatch(workflow, /az login|azure\/login|deploy\.sh/)
+  assert.match(script, /GITHUB_ACTIONS/)
 })

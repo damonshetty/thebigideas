@@ -1,0 +1,77 @@
+# Build and push the production website image to GHCR.
+# Does not deploy to Azure, sign in to Azure, or change DNS.
+# Manual dispatch or a tbi-web-v* tag only, so ordinary pushes and pull
+# requests do not spend GitHub Actions minutes on this heavy build.
+
+name: GHCR web image
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Image tag. Leave empty to use the short commit SHA.'
+        required: false
+        type: string
+      site_url:
+        description: 'NEXT_PUBLIC_SITE_URL baked into the client bundle.'
+        required: false
+        default: 'https://thebigideas.org'
+        type: string
+      ga_measurement_id:
+        description: 'Leave empty unless Damon wants the Google tag on this build.'
+        required: false
+        default: ''
+        type: string
+  push:
+    tags:
+      - 'tbi-web-v*'
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ghcr-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and push
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/damonshetty/thebigideas-web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Choose tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="$(echo "${GITHUB_SHA}" | cut -c1-12)"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "image=${IMAGE}:${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: app/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.image }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ github.event_name == 'workflow_dispatch' && inputs.site_url || 'https://thebigideas.org' }}
+            NEXT_PUBLIC_GA_MEASUREMENT_ID=${{ github.event_name == 'workflow_dispatch' && inputs.ga_measurement_id || '' }}

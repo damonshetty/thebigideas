@@ -1,16 +1,25 @@
 /**
- * Postgres pool settings for local Postgres and for Supabase on Vercel.
+ * Postgres pool settings for local Postgres and for Supabase on Vercel or
+ * Azure App Service.
  *
  * Local development (127.0.0.1:5544, or any localhost URL) gets only the
  * connection string, which is what the app has always used.
  *
- * On Vercel, or whenever the URL is Supabase's transaction pooler (port 6543),
- * the pool is one connection per warm function, idle connections are dropped
- * quickly, and SSL is required. Supabase's shared transaction pooler does not
- * keep session state. Payload uses node-postgres (`pg`) through Drizzle. `pg`
- * has no `prepare: false` switch (that option belongs to Postgres.js). It sends
- * an unnamed statement per query. Migrations must not use port 6543; they need
- * the direct connection or the session pooler.
+ * Remote URLs always use SSL. On Vercel, or whenever the URL is Supabase's
+ * transaction pooler (port 6543) and the process is not Azure App Service, the
+ * pool is one connection, idle connections are dropped quickly. That fits a
+ * short-lived serverless function.
+ *
+ * On Azure App Service (`WEBSITE_INSTANCE_ID` is set) the Node process stays
+ * up, so the pool keeps a few connections (five). Prefer the session pooler
+ * (port 5432 on the pooler host) for DATABASE_URL there. The transaction
+ * pooler still works, with the same small pool.
+ *
+ * Supabase's shared transaction pooler does not keep session state. Payload
+ * uses node-postgres (`pg`) through Drizzle. `pg` has no `prepare: false`
+ * switch (that option belongs to Postgres.js). It sends an unnamed statement
+ * per query. Migrations must not use port 6543; they need the direct
+ * connection or the session pooler.
  */
 export type DatabasePoolConfig = {
   connectionString: string
@@ -49,7 +58,7 @@ export function migrationTargetProblem(connectionString: string): string {
     return 'Set MIGRATE_DATABASE_URL or pass --database-url. Use the direct connection (port 5432 on db.<project-ref>.supabase.co) or the session pooler (port 5432 on the pooler host). Do not use the transaction pooler (port 6543).'
   }
   if (isTransactionPooler(connectionString)) {
-    return 'That URL is the transaction pooler (port 6543). Migrations, pg_dump and pg_restore need a direct connection or the session pooler, both on port 5432. The running site on Vercel is the only place that should use port 6543.'
+    return 'That URL is the transaction pooler (port 6543). Migrations, pg_dump and pg_restore need a direct connection or the session pooler, both on port 5432. The running site may use port 6543; Azure App Service should prefer the session pooler.'
   }
   return ''
 }
@@ -64,12 +73,24 @@ export function databasePoolConfig(env: Env = process.env): DatabasePoolConfig {
   // Supabase dashboard, which is not stored in git.
   pool.ssl = { rejectUnauthorized: false }
   pool.connectionTimeoutMillis = 10_000
+  if (isAzureAppService(env)) {
+    // One always-on B1 instance. Five connections is enough for this site and
+    // stays kind to Supabase's pooler.
+    pool.max = 5
+    pool.idleTimeoutMillis = 30_000
+    return pool
+  }
   if (readEnv(env, 'VERCEL') === '1' || isTransactionPooler(connectionString)) {
     pool.max = 1
     pool.idleTimeoutMillis = 1_000
     pool.allowExitOnIdle = true
   }
   return pool
+}
+
+/** Azure App Service sets this on every instance. */
+export function isAzureAppService(env: Env = process.env): boolean {
+  return Boolean(readEnv(env, 'WEBSITE_INSTANCE_ID'))
 }
 
 function databaseHost(connectionString: string): string {
