@@ -10,7 +10,8 @@
 # NEXT_PUBLIC_* values are fixed at build time.
 
 # Node 22 matches the app engines field and CI.
-FROM node:22-bookworm-slim AS deps
+# Digest recorded 30 November 2026 (linux/amd64 and the multi-arch index).
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS deps
 WORKDIR /srv/app
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates python3 make g++ \
@@ -49,7 +50,7 @@ RUN PAYLOAD_SECRET=build-only-not-secret \
     npm run build \
  && npm prune --omit=dev --no-audit --no-fund
 
-FROM node:22-bookworm-slim AS runner
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS runner
 WORKDIR /srv/app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
@@ -78,5 +79,9 @@ COPY --from=build --chown=node:node /srv/app/next.config.ts ./next.config.ts
 COPY --from=bake --chown=node:node /srv/app/.cache/transformers /srv/app/.cache/transformers
 USER node
 EXPOSE 3000
+# Cheap check that does not need the database or the local model. App Service
+# also uses /robots.txt as healthCheckPath in the Bicep template.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/robots.txt').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 # Azure App Service sets WEBSITES_PORT to this same port. PORT may also be set.
 CMD ["sh", "-c", "exec ./node_modules/.bin/next start -H 0.0.0.0 -p ${PORT:-3000}"]

@@ -32,6 +32,10 @@ param registryPassword string
 param databaseUrl string
 
 @secure()
+@description('Supabase project SSL CA (PEM). Used to verify the database certificate. Supply at deploy time. Do not commit it.')
+param databaseSslCa string = ''
+
+@secure()
 @description('Payload secret. The same value used for npm run deploy:content. Supply at deploy time. Do not commit it.')
 param payloadSecret string
 
@@ -101,6 +105,7 @@ var appSettings = [
   { name: 'NEXT_PUBLIC_SITE_URL', value: siteUrl }
   { name: 'TBI_CLIENT_IP_HEADER', value: 'x-forwarded-for' }
   { name: 'DATABASE_URL', value: databaseUrl }
+  { name: 'DATABASE_SSL_CA', value: databaseSslCa }
   { name: 'PAYLOAD_SECRET', value: payloadSecret }
   { name: 'EMBEDDINGS_PROVIDER', value: 'local' }
   { name: 'EMBEDDINGS_CACHE_DIR', value: '/srv/app/.cache/transformers' }
@@ -128,8 +133,27 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
       http20Enabled: true
       minTlsVersion: '1.2'
       acrUseManagedIdentityCreds: false
+      healthCheckPath: '/robots.txt'
       appSettings: appSettings
     }
+  }
+}
+
+// Stop SCM (Kudu) and FTP publishing credentials, so app settings cannot be
+// read with those credentials.
+resource scmBasicAuth 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
+  parent: webApp
+  name: 'scm'
+  properties: {
+    allow: false
+  }
+}
+
+resource ftpBasicAuth 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
+  parent: webApp
+  name: 'ftp'
+  properties: {
+    allow: false
   }
 }
 

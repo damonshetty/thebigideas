@@ -36,6 +36,11 @@ IMAGE="$TBI_WEB_IMAGE"
 need DATABASE_URL
 need PAYLOAD_SECRET
 need TBI_GHCR_READ_TOKEN
+if [[ -z "${DATABASE_SSL_CA:-}" && -n "${DATABASE_SSL_CA_FILE:-}" ]]; then
+  DATABASE_SSL_CA="$(cat "$DATABASE_SSL_CA_FILE")"
+  export DATABASE_SSL_CA
+fi
+need DATABASE_SSL_CA
 
 if [[ -z "${S3_ENDPOINT:-}" || -z "${S3_ACCESS_KEY_ID:-}" || -z "${S3_SECRET_ACCESS_KEY:-}" ]]; then
   echo "deploy.sh: set S3_ENDPOINT, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY for Supabase Storage." >&2
@@ -55,6 +60,20 @@ az deployment group create \
   --parameters "$ROOT/main.example.bicepparam" \
   --parameters image="$IMAGE" \
   --name "tbi-appservice"
+
+APP_NAME="$(az deployment group show --resource-group "$RESOURCE_GROUP" --name tbi-appservice --query properties.outputs.webAppName.value -o tsv)"
+# Also turn these off here, in case a later Bicep change drops the policy resources.
+# Do not print app settings or other secrets.
+for policy in scm ftp; do
+  az resource update \
+    --resource-group "$RESOURCE_GROUP" \
+    --namespace Microsoft.Web \
+    --resource-type basicPublishingCredentialsPolicies \
+    --name "$policy" \
+    --parent "sites/${APP_NAME}" \
+    --set properties.allow=false >/dev/null
+done
+echo "deploy.sh: SCM and FTP basic publishing credentials are off."
 
 echo "deploy.sh: done. The default hostname is in the deployment outputs. Do not change DNS until the preview looks right."
 echo "deploy.sh: load the content and reindex from this machine next (see docs/deploy-azure-appservice.md)."

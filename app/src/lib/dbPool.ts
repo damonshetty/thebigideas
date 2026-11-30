@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+
 /**
  * Postgres pool settings for local Postgres and for Supabase on Vercel or
  * Azure App Service.
@@ -27,7 +29,7 @@ export type DatabasePoolConfig = {
   idleTimeoutMillis?: number
   allowExitOnIdle?: boolean
   connectionTimeoutMillis?: number
-  ssl?: { rejectUnauthorized: boolean }
+  ssl?: { rejectUnauthorized: boolean; ca?: string }
 }
 
 type Env = Record<string, string | undefined>
@@ -67,11 +69,11 @@ export function databasePoolConfig(env: Env = process.env): DatabasePoolConfig {
   const connectionString = readEnv(env, 'DATABASE_URL')
   const pool: DatabasePoolConfig = { connectionString }
   if (isLocalDatabaseUrl(connectionString)) return pool
-  // Encrypt the connection. This matches Supabase's sslmode=require: the
-  // driver refuses a plaintext fallback and does not verify the server
-  // certificate. Verifying it needs the project root certificate from the
-  // Supabase dashboard, which is not stored in git.
-  pool.ssl = { rejectUnauthorized: false }
+  // Encrypt the connection. When the project CA is supplied (DATABASE_SSL_CA,
+  // a PEM or a file path; or DATABASE_SSL_CA_FILE / PGSSLROOTCERT), verify the
+  // server certificate. The CA is not stored in git. Without it this matches
+  // Supabase's sslmode=require: encrypted, but the certificate is not checked.
+  pool.ssl = sslConfig(env)
   pool.connectionTimeoutMillis = 10_000
   if (isAzureAppService(env)) {
     // One always-on B1 instance. Five connections is enough for this site and
@@ -91,6 +93,22 @@ export function databasePoolConfig(env: Env = process.env): DatabasePoolConfig {
 /** Azure App Service sets this on every instance. */
 export function isAzureAppService(env: Env = process.env): boolean {
   return Boolean(readEnv(env, 'WEBSITE_INSTANCE_ID'))
+}
+
+
+function sslConfig(env: Env): NonNullable<DatabasePoolConfig['ssl']> {
+  const ca = readSslCa(env)
+  if (ca) return { rejectUnauthorized: true, ca }
+  return { rejectUnauthorized: false }
+}
+
+/** PEM text, or a path to a PEM file. Empty when nothing was supplied. */
+export function readSslCa(env: Env = process.env): string {
+  const raw = readEnv(env, 'DATABASE_SSL_CA')
+  if (raw.includes('BEGIN CERTIFICATE')) return raw
+  const file = (raw && !raw.includes('\n') ? raw : '') || readEnv(env, 'DATABASE_SSL_CA_FILE') || readEnv(env, 'PGSSLROOTCERT')
+  if (!file) return ''
+  return fs.readFileSync(file, 'utf8')
 }
 
 function databaseHost(connectionString: string): string {

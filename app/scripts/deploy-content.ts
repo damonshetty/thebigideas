@@ -5,7 +5,9 @@
  *   MIGRATE_DATABASE_URL='postgresql://…' PAYLOAD_SECRET='…' npm run deploy:content
  *
  * The target must be a direct connection or the session pooler (port 5432).
- * The transaction pooler (port 6543) is for the running site only.
+ * Do not use the transaction pooler (port 6543). On Azure App Service the
+ * running site also uses port 5432 (the session pooler). Port 6543 is only
+ * for a Vercel serverless site.
  * Dry-run reads the export file and writes nothing. It does not connect.
  */
 import { spawnSync } from 'node:child_process'
@@ -41,7 +43,7 @@ if (problem) {
 }
 const secret = process.env.PAYLOAD_SECRET || ''
 if (secret.length < 16 || /your_secret_here|predeploy-placeholder|change-me/i.test(secret)) {
-  console.error('Set PAYLOAD_SECRET in the environment to the same long random value you will put in Vercel. Do not commit it.')
+  console.error('Set PAYLOAD_SECRET in the environment to the same long random value you will put in Azure (or Vercel). Do not commit it.')
   process.exit(1)
 }
 

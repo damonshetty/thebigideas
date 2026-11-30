@@ -10,6 +10,7 @@ param image = 'ghcr.io/damonshetty/thebigideas-web:replace-with-tag'
 param registryUsername = 'damonshetty'
 param registryPassword = readEnvironmentVariable('TBI_GHCR_READ_TOKEN', '')
 param databaseUrl = readEnvironmentVariable('DATABASE_URL', '')
+param databaseSslCa = readEnvironmentVariable('DATABASE_SSL_CA', '')
 param payloadSecret = readEnvironmentVariable('PAYLOAD_SECRET', '')
 param s3AccessKeyId = readEnvironmentVariable('S3_ACCESS_KEY_ID', '')
 param s3SecretAccessKey = readEnvironmentVariable('S3_SECRET_ACCESS_KEY', '')

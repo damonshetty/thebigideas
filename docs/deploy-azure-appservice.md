@@ -47,6 +47,7 @@ Use your existing organisation **damonshetty's Org**. You may have two active fr
    - **Direct connection**, port **5432**, host `db.<project-ref>.supabase.co`, for migrations and the embeddings reindex from your PC. If that fails because your network has no IPv6, use the session pooler for those steps too.
 5. Do not use the transaction pooler (port 6543) for this App Service. The container stays running, so the session pooler is the better fit.
 6. Storage → New bucket named **`media`**, left private. Turn the S3 protocol on, create an access key, and copy the key id, the secret (shown once), the endpoint `https://<project-ref>.storage.supabase.co/storage/v1/s3`, and the region (expect `eu-west-2`).
+7. From the project's Database settings, download the **SSL certificate**. Save the PEM next to your other secrets, not in git. You will pass it to the app as `DATABASE_SSL_CA` so the container verifies the database certificate.
 
 ### 4. Build the image in GitHub, then make a read token
 
@@ -69,6 +70,16 @@ npm run embeddings:reindex -- --allow-remote
 
 Save `PAYLOAD_SECRET` in your password manager. You will paste the same value into Azure. The commands refuse port 6543 and refuse Azure embeddings. If the `vector` extension needs a permission, enable **vector** under Database → Extensions and run the content load again.
 
+Then take a dump of the hosted database and copy it only to your PC, at `C:\Users\damon\Documents\thebigideas-backup`. Do not put the dump on GitHub or a cloud drive.
+
+```bash
+BACKUP_DIR='/c/Users/damon/Documents/thebigideas-backup' \
+  MIGRATE_DATABASE_URL='postgresql://postgres:YOUR_DATABASE_PASSWORD@db.YOUR_PROJECT_REF.supabase.co:5432/postgres' \
+  bash scripts/backup-supabase.sh
+```
+
+If that folder is not visible from the shell, write the dump somewhere temporary and copy the `.dump` and `.sha256` files to `C:\Users\damon\Documents\thebigideas-backup` yourself. Check the hash there (in PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
+
 ### 6. Sign in and run the script
 
 1. Install the Azure CLI if you need it, then `az login` as damonerazer@hotmail.com.
@@ -79,17 +90,25 @@ Save `PAYLOAD_SECRET` in your password manager. You will paste the same value in
 export TBI_WEB_IMAGE='ghcr.io/damonshetty/thebigideas-web:YOUR_TAG'
 export TBI_GHCR_READ_TOKEN='YOUR_READ_TOKEN'
 export DATABASE_URL='postgresql://postgres.YOUR_PROJECT_REF:YOUR_DATABASE_PASSWORD@aws-0-eu-west-2.pooler.supabase.com:5432/postgres'
+export DATABASE_SSL_CA_FILE='/path/to/supabase-project-ca.crt'
 export PAYLOAD_SECRET='THE_SAME_SECRET_AS_THE_CONTENT_LOAD'
 export S3_ENDPOINT='https://YOUR_PROJECT_REF.storage.supabase.co/storage/v1/s3'
 export S3_ACCESS_KEY_ID='YOUR_ACCESS_KEY_ID'
 export S3_SECRET_ACCESS_KEY='YOUR_SECRET_ACCESS_KEY'
 # Copy the real pooler host from the Supabase Connect dialog. Do not invent it.
+# DATABASE_SSL_CA_FILE is the certificate you downloaded in step 3. The script
+# reads it into DATABASE_SSL_CA and does not print it.
 ./infra/azure-appservice/deploy.sh
 ```
 
-The script creates `rg-thebigideas-uk-south` if it is missing, then a B1 Linux plan and the web app. It sets `PORTFOLIO_MODE=true`, `TBI_CLIENT_IP_HEADER=x-forwarded-for` (App Service puts the visitor IP in that header), and the local-model paths. It does **not** set any `AZURE_OPENAI_*` key, `ASK_SOURCES_ALLOW_LIVE`, `EMBEDDINGS_ALLOW_LIVE`, or Application Insights. noindex stays on in the app itself (`X-Robots-Tag` in `app/next.config.ts`).
+The script creates `rg-thebigideas-uk-south` if it is missing, then a B1 Linux plan and the web app. It sets `PORTFOLIO_MODE=true`, `TBI_CLIENT_IP_HEADER=x-forwarded-for` (the app uses the rightmost address, which is the one App Service appends), `DATABASE_SSL_CA`, and the local-model paths. It turns off SCM and FTP basic publishing credentials. It does **not** set any `AZURE_OPENAI_*` key, `ASK_SOURCES_ALLOW_LIVE`, `EMBEDDINGS_ALLOW_LIVE`, or Application Insights. noindex stays on in the app itself (`X-Robots-Tag` in `app/next.config.ts`). Health checks use `/robots.txt`.
 
-4. Open the `azurewebsites.net` hostname from the script output. Check that the site loads, that it is still read-only, and that search works.
+4. Open the `azurewebsites.net` hostname from the script output. Check all of these:
+   - the home page loads
+   - the site is still read-only (portfolio mode)
+   - search works
+   - `/robots.txt` still disallows crawlers
+   - the UK legal pages load: `/legal/privacy-policy`, `/legal/terms-of-service`, `/legal/cookie-notice`, `/legal/community-guidelines`, `/legal/copyright-takedown`, `/legal/online-safety-risk-assessment`, `/legal/disclaimer`, `/legal/complaints`, `/legal/young-people`, `/legal/childrens-code-assessment`, `/legal/dpia`, `/legal/submission-licence`
 
 ### 7. DNS last
 

@@ -55,6 +55,17 @@ test('Azure App Service uses a small SSL pool of five, including the session poo
   )
 })
 
+test('a supplied Postgres CA turns certificate verification on', () => {
+  const url = 'postgresql://postgres.example:placeholder@aws-0-eu-west-2.pooler.supabase.com:5432/postgres'
+  const ca = '-----BEGIN CERTIFICATE-----\nMIIBfake\n-----END CERTIFICATE-----'
+  const withCa = databasePoolConfig({ DATABASE_URL: url, DATABASE_SSL_CA: ca, WEBSITE_INSTANCE_ID: 'instance-1' })
+  assert.equal(withCa.ssl?.rejectUnauthorized, true)
+  assert.equal(withCa.ssl?.ca, ca)
+  const without = databasePoolConfig({ DATABASE_URL: url })
+  assert.equal(without.ssl?.rejectUnauthorized, false)
+  assert.equal(without.ssl?.ca, undefined)
+})
+
 test('migrations reject the transaction pooler', () => {
   assert.match(migrationTargetProblem(''), /port 6543/)
   assert.match(migrationTargetProblem('postgresql://postgres.example:placeholder@aws-0-eu-west-2.pooler.supabase.com:6543/postgres'), /port 6543/)
@@ -102,9 +113,22 @@ test('Ask the sources still finds the research records from the source tree', ()
 })
 
 test('Vercel client IP is the first address in x-forwarded-for', () => {
-  assert.equal(clientIp(new Headers({ 'x-forwarded-for': '203.0.113.5, 10.0.0.1' }), 'x-forwarded-for'), '203.0.113.5')
-  assert.equal(clientIp(new Headers({ 'x-real-ip': '203.0.113.5' }), 'x-real-ip'), '203.0.113.5')
-  assert.equal(clientIp(new Headers({ 'x-forwarded-for': '6.6.6.6' }), 'cf-connecting-ip'), 'unknown')
+  const env = {}
+  assert.equal(clientIp(new Headers({ 'x-forwarded-for': '203.0.113.5, 10.0.0.1' }), 'x-forwarded-for', env), '203.0.113.5')
+  assert.equal(clientIp(new Headers({ 'x-real-ip': '203.0.113.5' }), 'x-real-ip', env), '203.0.113.5')
+  assert.equal(clientIp(new Headers({ 'x-forwarded-for': '6.6.6.6' }), 'cf-connecting-ip', env), 'unknown')
+})
+
+test('Azure App Service rate limits use the rightmost x-forwarded-for hop', () => {
+  const azure = { WEBSITE_INSTANCE_ID: 'instance-1' }
+  assert.equal(
+    clientIp(new Headers({ 'x-forwarded-for': '203.0.113.5, 198.51.100.7' }), 'x-forwarded-for', azure),
+    '198.51.100.7',
+  )
+  assert.equal(
+    clientIp(new Headers({ 'x-forwarded-for': '198.51.100.7' }), 'x-forwarded-for', azure),
+    '198.51.100.7',
+  )
 })
 
 test('embedding reindex stays on the local model and refuses the transaction pooler', () => {
@@ -154,11 +178,29 @@ test('the production Dockerfile and slim Bicep do not contain secrets or a live 
     assert.doesNotMatch(text, /AZURE_OPENAI_API_KEY=./)
   }
   assert.match(dockerfile, /onnxruntime|@xenova\/transformers|EMBEDDINGS_CACHE_DIR/)
+  assert.match(dockerfile, /node:22-bookworm-slim@sha256:[a-f0-9]{64}/)
+  assert.match(dockerfile, /HEALTHCHECK/)
   assert.match(bicep, /sku:[\s\S]*name: 'B1'/)
   assert.match(bicep, /PORTFOLIO_MODE/)
   assert.match(bicep, /x-forwarded-for/)
+  assert.match(bicep, /healthCheckPath: '\/robots\.txt'/)
+  assert.match(bicep, /basicPublishingCredentialsPolicies/)
   assert.doesNotMatch(bicep, /AZURE_OPENAI_/)
   assert.match(workflow, /workflow_dispatch/)
+  assert.match(workflow, /actions\/checkout@[0-9a-f]{40}/)
+  assert.match(workflow, /docker\/setup-buildx-action@[0-9a-f]{40}/)
+  assert.match(workflow, /docker\/login-action@[0-9a-f]{40}/)
+  assert.match(workflow, /docker\/build-push-action@[0-9a-f]{40}/)
+  assert.match(workflow, /\^\[A-Za-z0-9\._-\]\{1,128\}\$/)
   assert.doesNotMatch(workflow, /az login|azure\/login|deploy\.sh/)
   assert.match(script, /GITHUB_ACTIONS/)
+  assert.match(script, /basicPublishingCredentialsPolicies/)
+  assert.match(script, /DATABASE_SSL_CA/)
+  const checklist = fs.readFileSync(path.join(repo, 'docs/DEPLOY-CHECKLIST.md'), 'utf8')
+  const azureGuide = fs.readFileSync(path.join(repo, 'docs/deploy-azure-appservice.md'), 'utf8')
+  assert.match(checklist, /session pooler \(port 5432\)/)
+  assert.match(azureGuide, /C:\\Users\\damon\\Documents\\thebigideas-backup/)
+  assert.match(azureGuide, /backup-supabase\.sh/)
+  assert.match(azureGuide, /\/robots\.txt/)
+  assert.match(azureGuide, /\/legal\/privacy-policy/)
 })
