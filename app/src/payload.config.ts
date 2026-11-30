@@ -5,6 +5,8 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { devMailAdapter } from './lib/devMail'
+import { databasePoolConfig, readEnv } from './lib/dbPool'
+import { mediaStoragePlugins } from './lib/mediaStorage'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Categories } from './collections/Categories'
@@ -24,11 +26,15 @@ export default buildConfig({
   },
   collections: [Categories, Ideas, IdeaLinks, Facts, Leads, MethodVersions, Scores, Submissions, Votes, Comments, Arguments, Reports, FactCorrections, ModerationLog, TakedownRequests, PageHits, Users, Media],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  // Bracket access so the bundler cannot bake a build-time value into the function.
+  secret: readEnv(process.env, 'PAYLOAD_SECRET'),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL || '' }, push: false, migrationDir: path.resolve(dirname, 'migrations') }),
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3210',
+  // push stays off. Migrations are applied by `npm run deploy:content` against
+  // the direct or session connection, not on each serverless cold start
+  // (Payload's prodMigrations option slows Vercel cold starts).
+  db: postgresAdapter({ pool: databasePoolConfig(process.env), push: false, migrationDir: path.resolve(dirname, 'migrations') }),
+  serverURL: readEnv(process.env, 'NEXT_PUBLIC_SITE_URL') || 'http://localhost:3210',
   sharp,
   email: devMailAdapter as any,
-  plugins: [],
+  plugins: mediaStoragePlugins(process.env),
 })
