@@ -144,6 +144,10 @@ test('the production Dockerfile and slim Bicep do not contain secrets or a live 
   const bicep = fs.readFileSync(path.join(repo, 'infra/azure-appservice/main.bicep'), 'utf8')
   const workflow = fs.readFileSync(path.join(repo, '.github/workflows/ghcr-web.yml'), 'utf8')
   const script = fs.readFileSync(path.join(repo, 'infra/azure-appservice/deploy.sh'), 'utf8')
+  const dockerignore = fs.readFileSync(path.join(repo, '.dockerignore'), 'utf8')
+  // The MCP image is also built from the repo root, so mcp/ and libs/ must stay in the context.
+  assert.doesNotMatch(dockerignore, /(?:^|\n)mcp\/?\s*(?:\n|$)/)
+  assert.doesNotMatch(dockerignore, /(?:^|\n)libs\/?\s*(?:\n|$)/)
   for (const text of [dockerfile, bicep, workflow, script]) {
     assert.doesNotMatch(text, /postgresql:\/\/[^\s:]+:[^\s@]+@/i)
     assert.doesNotMatch(text, /ghp_[A-Za-z0-9]+/)

@@ -21,11 +21,11 @@
 **/.vercel
 **/.idea
 **/.DS_Store
+# mcp/ and libs/ must stay in the context: the Ask Sources MCP image is
+# also built from the repository root (mcp/AskSources.Mcp/Dockerfile).
 infra
 aspire
 demos
-mcp
-libs
 otel
 tools
 review
