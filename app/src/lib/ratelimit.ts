@@ -1,3 +1,4 @@
+import { isAzureAppService } from './dbPool'
 /** Sliding-window rate limiter with pluggable store. Production/local server: Postgres (shared across processes). Tests: memory. */
 export interface LimitStore { hit(key: string, max: number, windowSec: number, now: number): Promise<boolean> }
 
@@ -65,10 +66,16 @@ export async function limit(key: string, max: number, windowSec: number, now = D
   return st.hit(key, max, windowSec, now)
 }
 
-/** Trust ONLY the configured client-IP header (default CF-Connecting-IP, set by Cloudflare).
- *  X-Forwarded-For etc. are ignored because clients can forge them. Missing header => shared 'unknown' bucket. */
+/** Trust ONLY the configured client-IP header.
+ *  Default is CF-Connecting-IP, which Cloudflare sets and a visitor cannot forge.
+ *  On Vercel or Azure App Service set TBI_CLIENT_IP_HEADER=x-forwarded-for.
+ *  Vercel overwrites that header, so the first (leftmost) address is the visitor.
+ *  App Service appends the connecting client IP, so a visitor can prepend a fake
+ *  address; on Azure we keep the rightmost hop, which is the one Azure set.
+ *  A missing or malformed value shares the 'unknown' bucket. */
 export const clientIpHeader = () => (process.env.TBI_CLIENT_IP_HEADER || 'cf-connecting-ip').toLowerCase()
-export const clientIp = (h: Headers, header = clientIpHeader()) => {
-  const v = (h.get(header) || '').split(',')[0].trim()
+export const clientIp = (h: Headers, header = clientIpHeader(), env: Record<string, string | undefined> = process.env) => {
+  const parts = (h.get(header) || '').split(',').map((s) => s.trim()).filter(Boolean)
+  const v = (isAzureAppService(env) ? parts.at(-1) : parts[0]) || ''
   return /^[0-9a-fA-F:.]{2,45}$/.test(v) ? v : 'unknown'
 }

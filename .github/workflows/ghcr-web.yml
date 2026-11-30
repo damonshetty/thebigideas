@@ -1,0 +1,86 @@
+# Build and push the production website image to GHCR.
+# Does not deploy to Azure, sign in to Azure, or change DNS.
+# Manual dispatch or a tbi-web-v* tag only, so ordinary pushes and pull
+# requests do not spend GitHub Actions minutes on this heavy build.
+
+name: GHCR web image
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Image tag. Leave empty to use the short commit SHA.'
+        required: false
+        type: string
+      site_url:
+        description: 'NEXT_PUBLIC_SITE_URL baked into the client bundle.'
+        required: false
+        default: 'https://thebigideas.org'
+        type: string
+      ga_measurement_id:
+        description: 'Leave empty unless Damon wants the Google tag on this build.'
+        required: false
+        default: ''
+        type: string
+  push:
+    tags:
+      - 'tbi-web-v*'
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ghcr-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and push
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/damonshetty/thebigideas-web
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Choose tag
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          # Do not interpolate the dispatch input into the script text.
+          # Only a conservative tag may be written to GITHUB_OUTPUT.
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="$(echo "${GITHUB_SHA}" | cut -c1-12)"
+          fi
+          if ! printf '%s' "$TAG" | grep -Eq '^[A-Za-z0-9._-]{1,128}$'; then
+            echo "Choose tag: refusing a tag that is not 1-128 characters of A-Z, a-z, 0-9, dot, underscore or hyphen." >&2
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "image=${IMAGE}:${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: app/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.image }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ github.event_name == 'workflow_dispatch' && inputs.site_url || 'https://thebigideas.org' }}
+            NEXT_PUBLIC_GA_MEASUREMENT_ID=${{ github.event_name == 'workflow_dispatch' && inputs.ga_measurement_id || '' }}

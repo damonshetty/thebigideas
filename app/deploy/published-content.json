@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "exportedAt": "2026-11-28",
+  "note": "Sanitised catalogue for a new database. No users, passwords, sessions, emails or backups. Method v0.1 and the categories match the local seed, so /method and the category list work on an empty database. No idea is included: as of the 14 Nov 2026 launch-ideas status, none of the 32 researched ideas is published or confirmed. Re-run npm run deploy:export on the machine that has the local database before go-live if that database has published, non-EXAMPLE ideas that should be copied. The export skips EXAMPLE layout ideas.",
+  "methodVersions": [
+    {
+      "version": "0.1",
+      "scope": "global",
+      "status": "trial",
+      "harmsHandling": "note",
+      "changelog": "v0.1 criteria and weights accepted by Damon as a trial, to review. Harms shown as a sourced Downsides note, not scored.",
+      "criteria": [
+        { "key": "reach", "label": "Reach", "measures": "How many people use or benefit", "evidence": "Official statistics bodies, company filings, UN/WHO/ITU data", "weight": 25 },
+        { "key": "depth", "label": "Depth of impact", "measures": "Size of benefit per person", "evidence": "Peer-reviewed studies, official health/economic data", "weight": 25 },
+        { "key": "longevity", "label": "Longevity", "measures": "How long it has delivered value and still does", "evidence": "Dated primary records", "weight": 15 },
+        { "key": "enabling", "label": "Enabling power", "measures": "What else it made possible", "evidence": "Patent offices, citation databases with a suitable licence", "weight": 15 },
+        { "key": "recognition", "label": "Recognition", "measures": "Major official honours", "evidence": "Prize bodies’ own laureate lists", "weight": 10 },
+        { "key": "originality", "label": "Originality", "measures": "First of its kind vs incremental", "evidence": "Earliest primary record (patent, paper, filing)", "weight": 10 }
+      ]
+    }
+  ],
+  "categories": [
+    { "name": "Inventions: everyday technology", "slug": "everyday-technology", "kind": "scored", "description": "Objects and tools that changed daily life.", "order": 0, "status": "draft", "methodVersion": "0.1" },
+    { "name": "Medicine and health", "slug": "medicine-and-health", "kind": "scored", "description": "Treatments, practices and discoveries that improved health.", "order": 1, "status": "live", "methodVersion": "0.1" },
+    { "name": "Communication and computing", "slug": "communication-and-computing", "kind": "scored", "description": "Ways we share information and compute.", "order": 2, "status": "live", "methodVersion": "0.1" },
+    { "name": "Energy and transport", "slug": "energy-and-transport", "kind": "scored", "description": "How we power things and move around.", "order": 3, "status": "live", "methodVersion": "0.1" },
+    { "name": "Scientific breakthroughs", "slug": "scientific-breakthroughs", "kind": "scored", "description": "Theories and discoveries.", "order": 4, "status": "live", "methodVersion": "0.1" },
+    { "name": "Concepts and ways of thinking", "slug": "concepts", "kind": "scored", "description": "Mental tools and frameworks.", "order": 5, "status": "draft", "methodVersion": "0.1" },
+    { "name": "Business ideas and models", "slug": "business-ideas", "kind": "scored", "description": "Ways of organising trade and work.", "order": 6, "status": "draft", "methodVersion": "0.1" },
+    { "name": "Social and political ideas", "slug": "social-and-political-ideas", "kind": "scored", "description": "Ideas about how societies run.", "order": 7, "status": "draft", "methodVersion": "0.1" },
+    { "name": "Food and agriculture", "slug": "food-and-agriculture", "kind": "scored", "description": "How we grow, keep and share food.", "order": 8, "status": "draft", "methodVersion": "0.1" },
+    { "name": "New Ideas", "slug": "new-ideas", "kind": "new-ideas", "description": "Member-submitted ideas, ranked by People’s votes only.", "order": 9, "status": "live" }
+  ],
+  "ideas": [],
+  "facts": [],
+  "sources": []
+}

@@ -41,6 +41,28 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(dirname),
   },
+  // Ask the sources reads idea records from disk. The production build copies
+  // them into ask-corpus/ (the research folder sits outside this app, and a
+  // Vercel function only receives files the build traces).
+  outputFileTracingIncludes: {
+    '/ask': ['./ask-corpus/**/*'],
+    '/ask/**/*': ['./ask-corpus/**/*'],
+  },
+  // onnxruntime-node ships macOS and Windows binaries as well as Linux.
+  // Vercel runs Linux x64. Leaving the others in the function can push it
+  // over Hobby's 250 MB limit. The Linux x64 build stays.
+  outputFileTracingExcludes: {
+    '/*': [
+      './node_modules/onnxruntime-node/bin/napi-v3/darwin/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/win32/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/linux/arm64/**',
+    ],
+    '/**/*': [
+      './node_modules/onnxruntime-node/bin/napi-v3/darwin/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/win32/**',
+      './node_modules/onnxruntime-node/bin/napi-v3/linux/arm64/**',
+    ],
+  },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

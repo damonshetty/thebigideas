@@ -29,6 +29,7 @@ All four must be done and ticked before anything else happens.
 
 ## 2. Deploy
 
+- [ ] For the chosen Azure App Service plan, follow `docs/deploy-azure-appservice.md`. Do not create Azure resources until Damon has confirmed the monthly cost.
 - [ ] Run migrations against the target database, but only after step 0 has been done for **that** database.
 - [ ] Deploy the commit you noted. Smoke test the home page, one idea page, sign-in and `/robots.txt`.
 - [ ] Record what was deployed and when: the commit, the dump name, its sha256 and the time (UK).
@@ -48,10 +49,10 @@ Original plan:
 - `frame-src https://ourworldindata.org` (the only third-party frame: click-to-load OWID charts); `frame-ancestors 'none'`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `connect-src 'self'`.
 - Check: a11y, e2e, the OWID facade (load a chart), the admin panel (/admin may need its own looser policy), and the browser console for violations.
 
-## Supabase (when we move there)
+## Supabase on the free plan
 
-- [ ] Turn on **daily backups** as soon as the project is created. They come with Pro and above; check the retention days on the plan.
-- [ ] Turn on **Point-in-Time Recovery (PITR)** if the plan allows it. Damon decides this, because PITR is a paid add-on.
-- [ ] Keep running step 0 anyway. Our own `pg_dump` plus the off-box copy is the backup we control. Supabase backups are an extra layer, not a replacement.
-- [ ] Point `DATABASE_URL` at the Supabase connection string (use the session pooler or a direct connection for `pg_dump`). Never commit that string.
-- [ ] Do a test restore of a Supabase backup into a scratch project once, and write down how long it took.
+The free plan does not include Pro daily backups or point-in-time recovery, and turning those on is a paid choice. Do not upgrade the organisation, add the IPv4 add-on, or enable PITR unless Damon decides to pay.
+
+- [ ] The backup we control is still our own `pg_dump`, copied only to `C:\Users\damon\Documents\thebigideas-backup`. For the hosted database use `scripts/backup-supabase.sh` with `MIGRATE_DATABASE_URL` (direct connection or session pooler, port 5432). Never commit a dump or put one on GitHub or a cloud drive.
+- [ ] For the chosen Azure App Service plan, the running site uses the session pooler (port 5432) as `DATABASE_URL`. Migrations and dumps also use port 5432 (direct or session). Do not use the transaction pooler (port 6543). Never commit either string.
+- [ ] If you later deploy on Vercel instead, follow `docs/deploy-vercel-supabase.md`. In that case only, the running site uses the transaction pooler (port 6543) as `DATABASE_URL`, and migrations and dumps still use port 5432.
