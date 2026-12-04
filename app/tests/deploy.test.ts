@@ -202,5 +202,4 @@ test('the production Dockerfile and slim Bicep do not contain secrets or a live 
   assert.match(azureGuide, /C:\\Users\\damon\\Documents\\thebigideas-backup/)
   assert.match(azureGuide, /backup-supabase\.sh/)
   assert.match(azureGuide, /\/robots\.txt/)
-  assert.match(azureGuide, /\/legal\/privacy-policy/)
 })

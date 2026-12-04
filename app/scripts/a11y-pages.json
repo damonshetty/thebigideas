@@ -17,17 +17,10 @@
     "/idea/example-scored-idea",
     "/idea/example-missing-data",
     "/category/medicine-and-health",
-    "/submit",
     "/suggest/1",
     "/signup",
     "/login",
     "/forgot-password",
-    "/legal/privacy-policy",
-    "/legal/online-safety-risk-assessment",
-    "/legal/complaints",
-    "/legal/young-people",
-    "/legal/childrens-code-assessment",
-    "/legal/dpia",
     "/no-such-page"
   ],
   "signedIn": [

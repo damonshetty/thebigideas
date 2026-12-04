@@ -23,7 +23,7 @@ export default function About() {
     <p>The <Link href="/ranking">Big Ideas Score</Link> is worked out from confirmed facts using a <Link href="/method">published, versioned method</Link>. The current weights are a trial and will be reviewed.</p>
     <p>The <Link href="/peoples-rank">People’s rank</Link> is based on members’ votes. It is opinion and never feeds into the Big Ideas Score.</p>
     <h2>Mistakes and corrections</h2>
-    <p>If you think a fact, source or credit is wrong, use the Report button on the page or see <Link href="/legal/complaints">Reports, complaints and appeals</Link>. Changes to the scoring method are recorded in the <Link href="/method">method changelog</Link>.</p>
+    <p>If you think a fact, source or credit is wrong, use the Report button on the page. Changes to the scoring method are recorded in the <Link href="/method">method changelog</Link>.</p>
     <h2>Status</h2>
     <p>This is a private preview. Pages are not indexed by search engines, and the legal pages are drafts.</p>
   </div>)

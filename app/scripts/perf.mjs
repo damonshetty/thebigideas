@@ -4,7 +4,7 @@ import * as chromeLauncher from 'chrome-launcher'
 import { chromium } from 'playwright'
 const BASE = 'http://localhost:3210'
 const args = process.argv.slice(2).filter((a) => a !== '--staff')
-const pages = args.length ? args : ['/', '/ranking', '/method', '/idea/example-scored-idea', '/search?q=example', '/signup', '/legal/privacy-policy']
+const pages = args.length ? args : ['/', '/ranking', '/method', '/idea/example-scored-idea', '/search?q=example', '/signup']
 const chrome = await chromeLauncher.launch({ chromePath: chromium.executablePath(), chromeFlags: ['--headless=new', '--no-sandbox'] })
 let bad = 0
 // --staff: measure as the local admin (needed for draft previews). Credentials come from the gitignored file and are never printed.

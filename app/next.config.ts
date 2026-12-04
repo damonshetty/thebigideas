@@ -15,8 +15,7 @@ const nextConfig: NextConfig = {
   // Private preview: sitewide noindex header (pages, admin, API). Remove only when Damon says go.
   async rewrites() { return [{ source: '/favicon.ico', destination: '/favicon.svg' }] },
   async redirects() {
-    return [['privacy', 'privacy-policy'], ['terms', 'terms-of-service'], ['cookies', 'cookie-notice'], ['guidelines', 'community-guidelines'],
-      ['online-safety', 'online-safety-risk-assessment'], ['childrens-code', 'childrens-code-assessment'], ['under-18', 'young-people']]
+    return [['terms', 'terms-of-service'], ['cookies', 'cookie-notice'], ['guidelines', 'community-guidelines']]
       .map(([a, b]) => ({ source: `/legal/${a}`, destination: `/legal/${b}`, permanent: true }))
   },
   async headers() {

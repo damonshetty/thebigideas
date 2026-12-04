@@ -18,7 +18,7 @@ export default async function Teachers() {
     <Breadcrumbs crumbs={[{ name: 'Teachers’ pack' }]} here='/teachers' />
     <h1>Rank the inventions: a classroom activity</h1>
     <p className="lede">Free to print and use. About 40 minutes, ages 11 and up.</p>
-    <p><strong>No account is needed for this activity.</strong> Pupils do not sign up or vote. Voting in the People’s rank needs an account, and accounts are for people aged {siteConfig.minAge} or over (<Link href="/legal/young-people">young people’s guide</Link>).</p>
+    <p><strong>No account is needed for this activity.</strong> Pupils do not sign up or vote. Voting in the People’s rank needs an account, and accounts are for people aged {siteConfig.minAge} or over.</p>
     <p className="no-print"><PrintButton /></p>
     {mode === 'example' && <ExampleBanner />}
     <h2>How it works</h2>
