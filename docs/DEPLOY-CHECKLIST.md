@@ -53,6 +53,6 @@ Original plan:
 
 The free plan does not include Pro daily backups or point-in-time recovery, and turning those on is a paid choice. Do not upgrade the organisation, add the IPv4 add-on, or enable PITR unless Damon decides to pay.
 
-- [ ] The backup we control is still our own `pg_dump`, copied only to `C:\Users\damon\Documents\thebigideas-backup`. For the hosted database use `scripts/backup-supabase.sh` with `MIGRATE_DATABASE_URL` (direct connection or session pooler, port 5432). Never commit a dump or put one on GitHub or a cloud drive.
+- [ ] The backup we control is still our own `pg_dump`, copied only to `%USERPROFILE%\Documents\thebigideas-backup`. For the hosted database use `scripts/backup-supabase.sh` with `MIGRATE_DATABASE_URL` (direct connection or session pooler, port 5432). Never commit a dump or put one on GitHub or a cloud drive.
 - [ ] For the chosen Azure App Service plan, the running site uses the session pooler (port 5432) as `DATABASE_URL`. Migrations and dumps also use port 5432 (direct or session). Do not use the transaction pooler (port 6543). Never commit either string.
 - [ ] If you later deploy on Vercel instead, follow `docs/deploy-vercel-supabase.md`. In that case only, the running site uses the transaction pooler (port 6543) as `DATABASE_URL`, and migrations and dumps still use port 5432.
