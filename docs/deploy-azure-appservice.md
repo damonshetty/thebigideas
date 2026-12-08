@@ -20,7 +20,7 @@ Do these steps in this order. Stop and ask if a screen wants a paid upgrade, a c
 
 ### 1. Confirm the cost and check the trial
 
-1. You already have an Azure Free Trial subscription named **Azure subscription 1**, signed in as damonerazer@hotmail.com, created on 26 November 2026. Golf Assist already uses this subscription, with a £10 monthly budget alert called `ukgolfmap-monthly`.
+1. You already have an Azure Free Trial subscription named **Azure subscription 1**, signed in as you@example.com, created on 26 November 2026. Golf Assist already uses this subscription, with a £10 monthly budget alert called `ukgolfmap-monthly`.
 2. Open the Azure portal and check:
    - How much free credit is left.
    - The trial end date (a free account usually lasts 30 days, so around 26 December 2026).
@@ -70,19 +70,19 @@ npm run embeddings:reindex -- --allow-remote
 
 Save `PAYLOAD_SECRET` in your password manager. You will paste the same value into Azure. The commands refuse port 6543 and refuse Azure embeddings. If the `vector` extension needs a permission, enable **vector** under Database → Extensions and run the content load again.
 
-Then take a dump of the hosted database and copy it only to your PC, at `C:\Users\damon\Documents\thebigideas-backup`. Do not put the dump on GitHub or a cloud drive.
+Then take a dump of the hosted database and copy it only to your PC, at `%USERPROFILE%\Documents\thebigideas-backup`. Do not put the dump on GitHub or a cloud drive.
 
 ```bash
-BACKUP_DIR='/c/Users/damon/Documents/thebigideas-backup' \
+BACKUP_DIR='/mnt/c/Users/$USERNAME/Documents/thebigideas-backup' \
   MIGRATE_DATABASE_URL='postgresql://postgres:YOUR_DATABASE_PASSWORD@db.YOUR_PROJECT_REF.supabase.co:5432/postgres' \
   bash scripts/backup-supabase.sh
 ```
 
-If that folder is not visible from the shell, write the dump somewhere temporary and copy the `.dump` and `.sha256` files to `C:\Users\damon\Documents\thebigideas-backup` yourself. Check the hash there (in PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
+If that folder is not visible from the shell, write the dump somewhere temporary and copy the `.dump` and `.sha256` files to `%USERPROFILE%\Documents\thebigideas-backup` yourself. Check the hash there (in PowerShell: `Get-FileHash <file> -Algorithm SHA256`).
 
 ### 6. Sign in and run the script
 
-1. Install the Azure CLI if you need it, then `az login` as damonerazer@hotmail.com.
+1. Install the Azure CLI if you need it, then `az login` as you@example.com
 2. Check that the subscription is **Azure subscription 1**.
 3. From the repo, with secrets only in the shell (never in git):
 
