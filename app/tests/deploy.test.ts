@@ -199,7 +199,7 @@ test('the production Dockerfile and slim Bicep do not contain secrets or a live 
   const checklist = fs.readFileSync(path.join(repo, 'docs/DEPLOY-CHECKLIST.md'), 'utf8')
   const azureGuide = fs.readFileSync(path.join(repo, 'docs/deploy-azure-appservice.md'), 'utf8')
   assert.match(checklist, /session pooler \(port 5432\)/)
-  assert.match(azureGuide, /C:\\Users\\damon\\Documents\\thebigideas-backup/)
+  assert.match(azureGuide, /%USERPROFILE%\\Documents\\thebigideas-backup/)
   assert.match(azureGuide, /backup-supabase\.sh/)
   assert.match(azureGuide, /\/robots\.txt/)
 })
