@@ -6,7 +6,7 @@ test.describe.configure({ mode: 'serial' })
 test('a member can sign in from the keyboard', async ({ page }) => {
   await signIn(page, 'member')
   await expect(page.getByRole('link', { name: 'Moderation' })).toHaveCount(0)
-  await expect(page.getByRole('link', { name: 'Submit an idea' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Submit an idea' })).toHaveCount(0)
 })
 
 test('a moderator can sign in from the keyboard', async ({ page }) => {
@@ -14,12 +14,13 @@ test('a moderator can sign in from the keyboard', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Moderation' })).toBeVisible()
 })
 
-test('the member submit form has no serious or critical accessibility violations', async ({ page }) => {
+test('the submit page is gone', async ({ page }) => {
   await signIn(page, 'member')
-  await page.goto('/submit')
-  await expect(page.getByRole('heading', { name: 'Submit a new idea' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Submit for moderation' })).toBeEnabled()
-  await expectNoSeriousOrCritical(page, 'submit signed in')
+  const response = await page.goto('/submit')
+  expect(response?.status(), 'member /submit').toBe(404)
+  await expect(page.getByRole('heading', { name: 'We could not find that page' })).toBeVisible()
+  await expect(page.locator('#title')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Submit for moderation' })).toHaveCount(0)
 })
 
 test('the suggest page has no serious or critical accessibility violations', async ({ page }) => {
@@ -29,31 +30,6 @@ test('the suggest page has no serious or critical accessibility violations', asy
   await expect(page.getByRole('heading', { name: 'Suggest a source or correction' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Send suggestion' })).toBeEnabled()
   await expectNoSeriousOrCritical(page, 'suggest signed in')
-})
-
-test('a member can complete the submit form with the keyboard only', async ({ page }) => {
-  const run = readRun()
-  await signIn(page, 'member')
-  await page.goto('/submit')
-  await tabUntil(page, '#title')
-  await page.keyboard.type(run.submissionTitle)
-  await expect(page.getByText('Check prior art (patent searches)')).toBeVisible()
-  // The form can show more than one note. Wait for the similar-ideas note, not every note.
-  await expect(page.getByRole('status').filter({ hasText: /No similar ideas found|Similar ideas already listed|very close to an idea/ })).toBeVisible()
-  await tabUntil(page, '#description')
-  await page.keyboard.type('A keyboard-only sample that solves the problem of sending a form without a mouse. It is not a real idea and it asks for nothing confidential.')
-  await expect(page.getByText('You may want to add')).toHaveCount(0)
-  await tabUntil(page, '#category')
-  await tabUntil(page, '#link')
-  for (let n = 0; n < 4; n++) {
-    await tabUntil(page, 'input[type="checkbox"]:not(:checked)')
-    await page.keyboard.press('Space')
-  }
-  await tabUntil(page, 'form.stack button.btn:not(.ghost)')
-  const label = await page.evaluate(() => document.activeElement?.textContent || '')
-  expect(label).toContain('Submit for moderation')
-  await page.keyboard.press('Enter')
-  await expect(page.getByRole('status').filter({ hasText: 'waiting for a moderator' })).toBeVisible()
 })
 
 test('a member can send a suggestion with the keyboard only', async ({ page }) => {
@@ -94,7 +70,6 @@ test('a moderator sees the queue, including what the member sent', async ({ page
   const response = await page.goto('/moderation')
   expect(response?.status()).toBe(200)
   await expect(page.getByRole('heading', { name: 'Moderation queue' })).toBeVisible()
-  await expect(page.getByText(run.submissionTitle)).toBeVisible()
   await expect(page.getByText(run.suggestionNote)).toBeVisible()
   await expectNoSeriousOrCritical(page, 'moderation signed in')
 })

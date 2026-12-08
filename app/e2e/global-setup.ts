@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getPayload, type Payload } from 'payload'
 import config from '@payload-config'
-import { credentialsPath, SUGGESTION_NOTE, SUBMISSION_TITLE, type RunFile } from './run-file'
+import { credentialsPath, SUGGESTION_NOTE, type RunFile } from './run-file'
 import { assertConnectedDatabase, assertNoForeignRows, assertThrowawayDatabase } from './throwaway-db'
 
 const MEMBER_EMAIL = 'e2e-member@example.test'
@@ -70,7 +70,6 @@ export default async function globalSetup() {
       member: { email: MEMBER_EMAIL, password: memberPassword, displayName: 'E2E member' },
       moderator: { email: MODERATOR_EMAIL, password: moderatorPassword, displayName: 'E2E moderator' },
       suggestPath: `/suggest/${factId}`,
-      submissionTitle: SUBMISSION_TITLE,
       suggestionNote: SUGGESTION_NOTE,
     }
     fs.writeFileSync(file, JSON.stringify(body), { mode: 0o600 })

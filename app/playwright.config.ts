@@ -14,7 +14,7 @@ function childEnv(extra: Record<string, string>): Record<string, string> {
 function server(port: string, portfolio: string) {
   return {
     command: `npx next start -H 127.0.0.1 -p ${port}`,
-    url: `http://127.0.0.1:${port}/submit`,
+    url: `http://127.0.0.1:${port}/`,
     timeout: 180_000,
     reuseExistingServer: false,
     // The test runner loads TypeScript via NODE_OPTIONS. Next must not inherit that, or `next start` crashes.

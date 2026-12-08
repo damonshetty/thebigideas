@@ -175,7 +175,6 @@ test('banner: equal buttons, cookie link, no checkbox; settings control stays wh
   assert.match(open, /aria-modal="false"/)
   assert.match(open, /aria-labelledby="cookie-banner-title"/)
   assert.match(open, /href="\/legal\/cookie-notice"/)
-  assert.match(open, /href="\/legal\/privacy-policy"/)
   assert.match(open, />Accept analytics</)
   assert.match(open, />Reject analytics</)
   assert.doesNotMatch(open, /type="checkbox"|checked/)

@@ -50,6 +50,6 @@ export default async function Home() {
     <h2>New Ideas</h2>
     <p className="muted">Submitted by members, ranked by votes only. Not scored until there is verifiable impact.</p>
     {fresh.length ? <ol className="rank">{fresh.map((i: any) => <IdeaRow key={i.id} idea={i} right={<PeoplesBadge p={pm.get(String(i.id))} />} />)}</ol>
-      : <Empty>No new ideas published yet.{portfolioMode() ? ' Submissions are turned off in portfolio mode.' : <> <Link href="/submit">Submit one</Link>.</>}</Empty>}
+      : <Empty>No new ideas published yet.</Empty>}
   </>)
 }

@@ -31,7 +31,7 @@ export function CookieConsentView({
               <div id="cookie-banner-desc">
                 <p>
                   We can use Google Analytics to count which pages are read. It stays off unless you accept.
-                  Rejecting changes nothing else on the site. Read the <a href="/legal/cookie-notice">cookie notice</a> and the <a href="/legal/privacy-policy">privacy policy</a>.
+                  Rejecting changes nothing else on the site. Read the <a href="/legal/cookie-notice">cookie notice</a>.
                 </p>
                 {choice
                   ? <p>Your choice now: analytics {choice === 'accepted' ? 'on' : 'off'}.</p>

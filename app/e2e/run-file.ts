@@ -2,14 +2,12 @@ import { execSync } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
 
-export const SUBMISSION_TITLE = 'Zqx keyboard sample'
 export const SUGGESTION_NOTE = 'Please recheck this example fixture date.'
 
 export type RunFile = {
   member: { email: string; password: string; displayName: string }
   moderator: { email: string; password: string; displayName: string }
   suggestPath: string
-  submissionTitle: string
   suggestionNote: string
 }
 

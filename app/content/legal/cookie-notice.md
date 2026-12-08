@@ -41,4 +41,4 @@ If you reject after you had accepted, we tell the tag that analytics storage is 
 
 You can also block or delete cookies in your browser. You will not stay signed in without the strictly necessary sign-in cookie.
 
-Charts from Our World in Data load only if you click them. That is described in the [Privacy policy](/legal/privacy-policy). We do not use advertising cookies.
+Charts from Our World in Data load only if you click them. We do not use advertising cookies.

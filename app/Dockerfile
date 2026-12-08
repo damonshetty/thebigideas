@@ -74,6 +74,7 @@ COPY --from=build --chown=node:node /srv/app/node_modules ./node_modules
 COPY --from=build --chown=node:node /srv/app/.next ./.next
 COPY --from=build --chown=node:node /srv/app/public ./public
 COPY --from=build --chown=node:node /srv/app/ask-corpus ./ask-corpus
+COPY --from=build --chown=node:node /srv/app/content ./content
 COPY --from=build --chown=node:node /srv/app/src ./src
 COPY --from=build --chown=node:node /srv/app/next.config.ts ./next.config.ts
 COPY --from=bake --chown=node:node /srv/app/.cache/transformers /srv/app/.cache/transformers

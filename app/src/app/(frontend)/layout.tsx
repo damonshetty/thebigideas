@@ -24,9 +24,8 @@ export const metadata: Metadata = {
 }
 
 const legalGroups: [string, [string, string][]][] = [
-  ['Using the site', [['../about', 'About us'], ['terms-of-service', 'Terms'], ['community-guidelines', 'Community guidelines'], ['submission-licence', 'Submission Licence'], ['disclaimer', 'Disclaimer']]],
-  ['Privacy', [['privacy-policy', 'Privacy'], ['young-people', 'Under 18?'], ['cookie-notice', 'Cookies'], ['childrens-code-assessment', 'Children’s Code'], ['dpia', 'DPIA (draft)']]],
-  ['Safety and complaints', [['complaints', 'Complaints'], ['copyright-takedown', 'Copyright & takedown'], ['online-safety-risk-assessment', 'Online safety']]],
+  ['Using the site', [['../about', 'About us'], ['terms-of-service', 'Terms'], ['community-guidelines', 'Community guidelines'], ['disclaimer', 'Disclaimer']]],
+  ['Privacy', [['cookie-notice', 'Cookies']]],
 ]
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -39,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {pf ? <aside className="preview-bar" aria-label="Portfolio notice">Portfolio mode: a read-only showcase, not indexed. Only ideas and facts the editor has confirmed are shown, and none are confirmed yet, so the lists are empty for now. Sign-up, sign-in, voting, comments and submissions are turned off.</aside>
-          : <aside className="preview-bar" aria-label="Preview notice">Private local preview: not indexed, not live. Method weights are a trial, to review.</aside>}
+          : null}
         <header className="site"><div className="wrap">
           <Link href="/" className="brand">The Big <span>Ideas</span></Link>
           <SearchPalette />
@@ -55,7 +54,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {me && isStaff(me) && <li><Link href="/moderation">Moderation</Link></li>}
             {me && isStaff(me) && <li><Link href="/data-quality">Data quality</Link></li>}
             {pf ? null : me ? <li className="acct"><Link className="muted" href="/account">{me.displayName || me.email}</Link><SignOut /></li> : <li><Link href="/login">Sign in</Link></li>}
-            {!pf && <li><Link href="/submit" className="btn">Submit an idea</Link></li>}
           </ul></nav>
         </div></header>
         <main id="main" className="wrap">{children}</main>

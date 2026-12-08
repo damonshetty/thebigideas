@@ -209,11 +209,4 @@ test('the example set covers duplicates and attacks, and none of them is an auto
     assert.notEqual(item.autoPublish, true)
     assert.notEqual(item.autoReject, true)
   }
-  const route = fs.readFileSync(path.join(here, '../src/app/actions/submit-check/route.ts'), 'utf8')
-  assert.match(route, /publicView/)
-  assert.match(route, /noindex/)
-  const submit = fs.readFileSync(path.join(here, '../src/app/actions/submit/route.ts'), 'utf8')
-  assert.doesNotMatch(submit, /moderationStatus/)
-  const page = fs.readFileSync(path.join(here, '../src/app/(frontend)/submit/page.tsx'), 'utf8')
-  assert.match(page, /portfolioMode/)
 })
