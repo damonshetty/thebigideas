@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { expectNoSeriousOrCritical, readRun } from './helpers'
 
-test('portfolio mode hides the submit form and the submit link', async ({ page }) => {
-  await page.goto('/submit')
-  await expect(page.getByRole('heading', { name: 'Submitting ideas is turned off' })).toBeVisible()
+test('portfolio mode has no submit page and no submit link', async ({ page }) => {
+  const response = await page.goto('/submit')
+  expect(response?.status(), 'portfolio /submit').toBe(404)
+  await expect(page.getByRole('heading', { name: 'We could not find that page' })).toBeVisible()
   await expect(page.locator('#title')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Submit for moderation' })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Submit an idea' })).toHaveCount(0)

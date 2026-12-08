@@ -54,7 +54,7 @@ The page list is fixed:
 - `app/scripts/a11y-pages.json` — the pages
 - `app/scripts/a11y-pin.json` — the fingerprint
 
-A quiet edit to that list fails the check until the fingerprint is updated on purpose. The list is 25 public pages and 6 signed-in pages, on a wide screen and at 375 pixels, including the mobile menu open. The signed-in pages use an admin account created for that run. The password is written to a local file that git ignores. It is not uploaded and it is not printed.
+A quiet edit to that list fails the check until the fingerprint is updated on purpose. The list is 18 public pages and 6 signed-in pages, on a wide screen and at 375 pixels, including the mobile menu open. The submit page and the removed legal pages are not on the list. The signed-in pages use an admin account created for that run. The password is written to a local file that git ignores. It is not uploaded and it is not printed.
 
 On your own machine, `node scripts/a11y.mjs` (from the `app` folder, with the site already running) still fails if axe reports any problem at all, including moderate and minor. The GitHub job uses the serious and critical bar above.
 

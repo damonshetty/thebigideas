@@ -7,11 +7,11 @@ You do not need to read the code. The steps at the bottom are enough to run it o
 ## What it looks at
 
 - **Signing in.** A test member and a test moderator each sign in. The passwords are made up when the check starts. They are not saved in the project.
-- **Submitting an idea.** The form is at `/submit` (“Submit a new idea”). The check fills it in and sends it using only the keyboard: Tab, typing, Space for the tick boxes, and Enter. No mouse.
-- **Suggesting a correction.** The form is at `/suggest/…` (“Suggest a source or correction”). A signed-in member can send a note about a fact. That is also done from the keyboard.
-- **The moderation queue.** The page is `/moderation`. A moderator can see the idea and the suggestion that were just sent. A member cannot. Someone who is not signed in cannot. Those two get the site’s normal “page not found” page.
-- **Accessibility.** A tool called axe reads the submit page, the suggest page, and the moderation queue. The check fails if axe finds a **serious** or **critical** problem. Smaller notes are recorded but do not fail the check on their own.
-- **Portfolio mode.** This is the read-only showcase. With it switched on, “Submit an idea” is hidden, the submit form is hidden, and the suggest form is hidden. A short notice explains that those actions are turned off.
+- **Submitting an idea.** The submit page is gone. `/submit` is the site’s normal “page not found” page, and “Submit an idea” is not in the header.
+- **Suggesting a correction.** The form is at `/suggest/…` (“Suggest a source or correction”). A signed-in member can send a note about a fact. That is done from the keyboard: Tab, typing, and Enter. No mouse.
+- **The moderation queue.** The page is `/moderation`. A moderator can see the suggestion that was just sent. A member cannot. Someone who is not signed in cannot. Those two get the site’s normal “page not found” page.
+- **Accessibility.** A tool called axe reads the suggest page and the moderation queue. The check fails if axe finds a **serious** or **critical** problem. Smaller notes are recorded but do not fail the check on their own.
+- **Portfolio mode.** This is the read-only showcase. With it switched on, `/submit` is still “page not found”, “Submit an idea” is not shown, and the suggest form is hidden. A short notice explains that suggesting corrections is turned off.
 
 ## It does not use your database
 

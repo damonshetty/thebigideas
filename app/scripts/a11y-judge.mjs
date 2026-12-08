@@ -14,7 +14,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 export const PAGES_PATH = path.join(HERE, 'a11y-pages.json')
 export const PIN_PATH = path.join(HERE, 'a11y-pin.json')
 export const AXE_THRESHOLDS = { serious: 0, critical: 0 }
-export const MINIMUM_PUBLIC_PAGES = 25
+export const MINIMUM_PUBLIC_PAGES = 18
 export const MINIMUM_SIGNED_IN_PAGES = 6
 
 export function sha256(text) {

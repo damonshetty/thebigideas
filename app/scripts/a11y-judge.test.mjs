@@ -28,13 +28,13 @@ function cleanReport(overrides = {}) {
   }
 }
 
-test('the page list matches its fingerprint and stays at least 25 public and 6 signed-in pages', () => {
+test('the page list matches its fingerprint and stays at least 18 public and 6 signed-in pages', () => {
   const locked = verifyA11yPin()
   assert.deepEqual(locked.errors, [])
   assert.equal(locked.ok, true)
   assert.ok(locked.spec.pages.length >= MINIMUM_PUBLIC_PAGES)
   assert.ok(locked.spec.signedIn.length >= MINIMUM_SIGNED_IN_PAGES)
-  assert.equal(locked.spec.pages.length, 25)
+  assert.equal(locked.spec.pages.length, 18)
   assert.equal(locked.spec.signedIn.length, 6)
 })
 
